@@ -18,7 +18,7 @@ import time
 import urllib.parse
 import urllib.request
 
-UA = 'Mozilla/5.0 (moc-project-study; 公開補助資料整理)'
+UA = 'Mozilla/5.0 (compatible; moc-project-study public grant data)'
 DELAY = 1.5
 
 
