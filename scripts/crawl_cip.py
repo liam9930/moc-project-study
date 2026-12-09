@@ -45,6 +45,20 @@ def parse_pdf(path):
     return rows
 
 
+def is_music(r):
+    # 「影視音樂文化創意產業補助」的名稱裡有音樂，但電視節目、影片不算
+    text = (r['what'] + ' ' + r['who']).replace('詩歌', '').replace('影視音樂', '影視')
+    return bool(hk.MUSIC_RE.search(text)) and not hk.NOT_MUSIC_RE.search(r['what'])
+
+
+def program_of(what):
+    if '音樂產業補助' in what:
+        return '推展原住民族音樂產業補助'
+    if '音樂產業人才' in what:
+        return '原住民族音樂產業人才培育'
+    return '補助民間團體及個人（季報表）'
+
+
 def main():
     docs, seen = [], set()
     for p in range(1, 20):
@@ -78,24 +92,28 @@ def main():
             except Exception as e:
                 report.append({'title': title, 'file': fname, 'rows': 0, 'music': 0, 'note': f'解析失敗 {e}'})
                 continue
-            music = [r for r in rows if hk.MUSIC_RE.search((r['what'] + ' ' + r['who']).replace('詩歌', ''))
-                     and not hk.NOT_MUSIC_RE.search(r['what'])]
+            music = [r for r in rows if is_music(r)]
             report.append({'title': title, 'file': fname, 'rows': len(rows), 'music': len(music),
                            'note': '' if rows else '沒有可讀的表格'})
             print(f'{title} {fname}：{len(rows)} 筆，音樂關鍵字 {len(music)} 筆', flush=True)
             for r in music:
                 out.append({'funder': '原住民族委員會', 'funderUnit': '', 'year': year, 'round': rnd,
-                            'program': '補助民間團體及個人（季報表）', 'basis': '原住民族委員會補助民間團體及個人情形季報表',
+                            'program': program_of(r['what']), 'basis': '原住民族委員會補助民間團體及個人情形季報表',
                             'applicant': r['who'], 'caseName': r['what'], 'amount': r['amount'],
                             'note': r['date'], 'matchedBy': 'keyword', 'announcement': f'{title}（{fname}）', 'sourceUrl': u})
 
+    # 同一案會在後面幾季（累積金額）或不同份報表（一般／基金）重複出現，案名有時寫得較短：
+    # 同年度、同對象，案名相同或金額相同，就算同一案，留金額最大、案名最長的
     best = {}
-    for r in out:
-        k = (r['year'], r['applicant'], r['caseName'])
-        if k not in best or r['amount'] > best[k]['amount']:
-            best[k] = r
-    print(f'同年度重複出現合併掉 {len(out) - len(best)} 筆')
-    out = list(best.values())
+    for r in sorted(out, key=lambda r: (-r['amount'], -len(r['caseName']))):
+        k1 = (r['year'], r['applicant'], r['caseName'])
+        k2 = (r['year'], r['applicant'], r['amount'])
+        if k1 in best or k2 in best:
+            continue
+        best[k1] = best[k2] = r
+    n = len(out)
+    out = list({id(r): r for r in best.values()}.values())
+    print(f'重複出現合併掉 {n - len(out)} 筆')
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'grants.csv'), 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.DictWriter(f, hk.COLS, quoting=csv.QUOTE_ALL)
