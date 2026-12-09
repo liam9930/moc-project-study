@@ -11,6 +11,7 @@
 | --- | --- | --- |
 | `crawl-awards.mjs` | 抓文化部獎補助資訊網的「獲獎補助名單」公告（預設影視局流行音樂產業組，`--unit 49`） | `data/announcements.json`、`data/awards.csv` |
 | `download-attachments.mjs` | 下載公告附件，例如效益評估表（`--only 效益評估`） | `data/attachments/` |
+| `crawl-ncaf.mjs` | 抓國藝會補助名單，只留音樂相關（常態補助的音樂類，加上專案與國際交流中名稱有音樂關鍵字的） | `data/funders/ncaf/grants.csv`、`report.csv` |
 | `crawl-shows.mjs` | 抓各場館與主辦單位的演出（KKTIX、iNDIEVOX），用地址對回 `venues.json` 的場館，標上受補助藝人，每次執行累積 | `data/shows.csv`、`data/funded_artists_shows.csv`、`data/feeds_report.csv` |
 
 都是 Node 18 以上、不需安裝套件：
@@ -68,6 +69,15 @@ cd site && python3 -m http.server
 ```
 
 `.github/workflows/pages.yml` 在 main 有變動、或每日爬蟲跑完後，重新產生資料並發布到 GitHub Pages（需在 repo 的 Settings → Pages 把 Source 設成「GitHub Actions」）。
+
+## 其他補助單位（`data/funders/`）
+
+只收錢來自稅收的單位。調查結果與各單位資料格式見 `docs/funding-sources.md`。`.github/workflows/crawl-funders.yml` 每週跑一次：
+
+- `ncaf/`：國藝會（`crawl-ncaf.mjs`）
+- `moc-306/`：文化部影視及流行音樂發展司（`crawl-awards.mjs --unit 306 --out data/funders/moc-306 --match ...`），只留標題有「流行音樂」或「金曲」、不含駐村的公告
+
+`build_site_data.py` 會把這些併進網站資料；申請者名稱和受補助藝人的別名完全相同時，才算同一位藝人。
 
 ## 網站資料（`site/data/`）
 

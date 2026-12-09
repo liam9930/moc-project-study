@@ -27,11 +27,16 @@ async function init() {
   const funders = [...new Set(state.grants.map((g) => g.funder))].sort();
   $('funder').innerHTML = `<option value="">所有補助單位</option>` + funders.map((f) => `<option>${esc(f)}</option>`).join('');
   $('funder').hidden = funders.length < 2;
-  $('funder-note').textContent = funders.length < 2 ? `目前收錄的補助都來自${funders[0]}。` : `收錄 ${funders.length} 個補助單位。`;
+  $('funder-note').textContent = funders.length < 2 ? `目前收錄的補助都來自${funders[0]}。`
+    : `收錄 ${funders.length} 個用稅金補助音樂的單位：${funders.join('、')}。`;
   const progs = [...new Set(state.grants.map((g) => g.program))].sort();
   $('program').innerHTML = `<option value="${RELEASE}" selected>音樂作品（專輯、EP、原聲帶）</option><option value="">所有類別</option>`
     + progs.map((p) => `<option>${esc(p)}</option>`).join('');
 
+  // 「音樂作品」只是影視局的分類，選了其他單位就改成看所有類別
+  $('funder').addEventListener('input', () => {
+    if ($('funder').value && !$('funder').value.includes('影視及流行音樂產業局') && $('program').value === RELEASE) $('program').value = '';
+  });
   for (const id of ['q', 'funder', 'year', 'program', 'sort', 'onlyWork']) $(id).addEventListener('input', () => { state.shown = PAGE; apply(); });
   $('more').addEventListener('click', () => { state.shown += PAGE; render(); });
   window.addEventListener('hashchange', route);
@@ -45,10 +50,11 @@ function renderStats(year, funder) {
   const total = gs.reduce((s, g) => s + g.amount, 0);
   const music = gs.filter((g) => isRelease(g.program)).reduce((s, g) => s + g.amount, 0);
   const artists = new Set(gs.map((g) => g.artist).filter(Boolean)).size;
-  const label = year ? `${year} 年（${year + 1911}）` : '107–115 年';
+  const ys = gs.map((g) => g.year).filter(Boolean);
+  const label = year ? `${year} 年（${year + 1911}）` : ys.length ? `${Math.min(...ys)}–${Math.max(...ys)} 年` : '';
   $('stats').innerHTML = [
     [money(total), `${label}補助總額`],
-    [money(music), '其中音樂作品類'],
+    ...(music ? [[money(music), '其中影視局音樂作品類']] : []),
     [fmt(gs.length), '補助案'],
     [fmt(artists), '可辨識的藝人'],
   ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
@@ -136,7 +142,7 @@ function openGrant(id) {
     : g.artistGuess ? `${esc(g.artistGuess)} <span class="small">（推測，未確認）</span>` : '<span class="small">非單一藝人的案子</span>';
   const rows = [
     ['藝人', artistLink],
-    ['作品', g.work ? `《${esc(g.work)}》` : '<span class="small">評估表未列作品名</span>'],
+    ['作品', g.work ? `《${esc(g.work)}》` : (g.source ? '<span class="small">名單未列作品名</span>' : '<span class="small">評估表未列作品名</span>')],
     ['補助金額', `${fmt(g.amount)} 元`],
     ['年度', `${g.year} 年（${g.adYear}）`],
     ['補助單位', `${esc(g.funder)}${g.funderUnit ? `<span class="small">（${esc(g.funderUnit)}）</span>` : ''}`],
@@ -154,7 +160,7 @@ function openGrant(id) {
   $('detail').innerHTML = `<div class="dlg">
     <button class="close" aria-label="關閉" onclick="this.closest('dialog').close()">×</button>
     <h2>${g.work ? `《${esc(g.work)}》` : esc(g.artist || g.artistGuess || g.applicant)}</h2>
-    <div class="small">${esc(g.announcement)}（${esc(g.publishDate)} 公告）</div>
+    ${g.announcement ? `<div class="small">${esc(g.announcement)}（${esc(g.publishDate)} 公告）</div>` : ''}
     <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     ${ev?.benefit ? `<div class="small">效益評估表寫的成果：</div><div class="benefit">${esc(ev.benefit)}</div>` : ''}
     ${L.spotify ? `<div class="listen">

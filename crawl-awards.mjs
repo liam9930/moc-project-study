@@ -4,6 +4,9 @@
 // 用法：
 //   node crawl-awards.mjs                 # 預設抓「流行音樂產業組」(unitKeyWord ,49,)
 //   node crawl-awards.mjs --unit 49 --delay 2000
+//   node crawl-awards.mjs --unit 306 --out data/funders/moc-306 --match '流行音樂|金曲'
+//     --out   輸出資料夾（預設 ./data）
+//     --match 只抓標題符合這個正規式的公告（其他單位的公告常混有非音樂的案子）
 //
 // 輸出（./data/）：
 //   announcements.json  每則公告：標題、條款、單位、日期、各區塊總額、案件、評審、附件
@@ -25,7 +28,8 @@ const args = Object.fromEntries(
 const UNIT = args.unit ?? '49'; // 49 = 流行音樂產業組
 const DELAY = Number(args.delay ?? 1500); // 每次請求間隔，請對公家網站客氣一點
 const PER_SIZE = 10;
-const OUT = path.resolve('data');
+const OUT = path.resolve(args.out ?? 'data');
+const MATCH = args.match ? new RegExp(args.match) : null;
 const RAW = path.join(OUT, 'raw');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -229,6 +233,11 @@ async function main() {
     await sleep(DELAY);
   }
   if (Number.isFinite(total) && items.length !== total) console.warn(`⚠ 列表筆數 ${items.length} 與網站顯示的 ${total} 不一致`);
+  if (MATCH) {
+    const before = items.length;
+    items.splice(0, items.length, ...items.filter((x) => MATCH.test(x.title)));
+    console.log(`--match 留下 ${items.length}/${before} 則公告`);
+  }
 
   const announcements = [];
   const failed = [];
