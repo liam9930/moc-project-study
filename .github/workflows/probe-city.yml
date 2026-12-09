@@ -1,0 +1,14 @@
+name: probe-city
+# 暫時：看縣市 PDF 抽出來的表格長什麼樣，合併前刪掉
+on:
+  push:
+    branches: ['claude/city-funders-*']
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pdfplumber
+      - run: python3 scripts/crawl_city_pdfs.py --dump --only taichung
+      - run: python3 scripts/crawl_city_pdfs.py --dump --only kaohsiung
