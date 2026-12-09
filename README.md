@@ -45,7 +45,7 @@ node crawl-shows.mjs            # 加 --debug 另存 iNDIEVOX 原始頁面
 - `weekly`：有公開固定班表的才填（目前只有 Blue Note、Sappho）。
 - `programs`：參與過的政府補助或串聯活動。
 - 地址出自官方公告、臺北旅遊網場館介紹與媒體報導；5 間仍待查（`note` 有標）。其中有售票的場館也加進了 `venues.json`，讓爬蟲能把主辦單位賣的場次對回去。
-- 座標：`scripts/geocode.mjs` 用 OpenStreetMap Nominatim 查，每天跟著爬蟲跑，只查還沒有座標的。`geoPrecision` 標示是對到門牌，還是只對到路段（約略位置）。地圖使用時需標示 © OpenStreetMap contributors。
+- 座標：`scripts/geocode.mjs` 每天跟著爬蟲跑。臺北市的地址比對[臺北市門牌位置數值資料](https://data.gov.tw/dataset/155472)（民政局，每月更新），從 TWD97 轉成經緯度；其他縣市或對不到的才用 OpenStreetMap Nominatim（需標示 © OpenStreetMap contributors）。`geoPrecision` 標示精度：`門牌`、`鄰近門牌（N號）`、`路段（約略）`。
 
 ## 已整理的資料（`data/awards/`）
 
