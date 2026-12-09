@@ -23,7 +23,7 @@ STOP_LATIN = {'band', 'the', 'live', 'music', 'tour', 'feat', 'records', 'studio
 AMBIGUOUS = {'百合花', '敢敢', '緩緩', '上山', '好樂團', '靜物', '野巢', '看日早晚',
              '世界', '南海', '塑膠', '我是', '水源', '溪流', '畫室', '童心', '遊樂', '銀河', '葉子', '粗大',
              '百頁', '拾音', '飛鴻', '馬尾', '煙圈', '紙鳶', '魚條', '迌迌', '・光',
-             'YELLOW', 'Manía'}
+             'YELLOW', 'Manía', 'ONE'}
 
 
 def clean(name: str) -> str:
@@ -53,7 +53,8 @@ def aliases(name: str):
         run = run.strip()
         words = [w for w in re.split(r'\s+', run) if w.lower() not in STOP_LATIN]
         joined = ' '.join(words)
-        if len(re.sub(r'[^A-Za-z]', '', joined)) >= 3:
+        # 英文別名至少 4 個字母，除非它就是整個名字（避免 ONE、Man 這類短字）
+        if len(re.sub(r'[^A-Za-z]', '', joined)) >= 4 or joined == s:
             out.add(joined)
     return sorted(a for a in out if a not in AMBIGUOUS and len(re.sub(r'\W', '', a)) >= 2)
 
@@ -64,10 +65,12 @@ def main():
     total = collections.Counter()
     years = collections.defaultdict(set)
     names = collections.defaultdict(set)
+    display = {}
     for r in rows:
         if r['confidence'] not in ('high', 'medium') or not r['artist_guess']:
             continue
         a = clean(r['artist_guess'].strip()) or r['artist_guess'].strip()
+        a = display.setdefault(a.lower().replace(' ', ''), a)  # 大小寫、空白不同的寫法算同一位
         total[a] += int(r['amount'] or 0)
         years[a].add(r['year'])
         names[a].add(r['artist_guess'].strip())

@@ -254,9 +254,13 @@ async function main() {
   console.log(`其中 ${tagged} 筆有受補助藝人`);
 
   // 每位受補助藝人：演出幾場、在哪些縣市、雙北以外幾場
+  // KKTIX 常把同一場拆成好幾個票區活動（VIP、站席 A/B/C），所以用「場館＋開演時間」算一場
   const byArtist = {};
   for (const r of rows) for (const a of (r.fundedArtists || '').split('; ').filter(Boolean)) {
-    const x = (byArtist[a] ||= { artist: a, shows: 0, outsideTaipeiArea: 0, cities: {}, last: '' });
+    const x = (byArtist[a] ||= { artist: a, shows: 0, outsideTaipeiArea: 0, cities: {}, last: '', seen: new Set() });
+    const key = `${r.venue}|${r.start}`;
+    if (x.seen.has(key)) continue;
+    x.seen.add(key);
     x.shows++;
     if (r.city && !['臺北市', '新北市'].includes(r.city)) x.outsideTaipeiArea++;
     x.cities[r.city || '未知'] = (x.cities[r.city || '未知'] || 0) + 1;

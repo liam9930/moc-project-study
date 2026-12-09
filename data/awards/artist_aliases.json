@@ -1,5 +1,23 @@
 [
  {
+  "artist": "青虫aoi",
+  "aliases": [
+   "青虫",
+   "青虫 aoi",
+   "青虫aoi"
+  ],
+  "totalAmount": 4300000,
+  "years": [
+   "108",
+   "111",
+   "115"
+  ],
+  "namesOnSite": [
+   "青虫 aoi",
+   "青虫aoi"
+  ]
+ },
+ {
   "artist": "薛詒丹",
   "aliases": [
    "薛詒丹"
@@ -103,22 +121,6 @@
   ]
  },
  {
-  "artist": "青虫aoi",
-  "aliases": [
-   "aoi",
-   "青虫",
-   "青虫aoi"
-  ],
-  "totalAmount": 2600000,
-  "years": [
-   "111",
-   "115"
-  ],
-  "namesOnSite": [
-   "青虫aoi"
-  ]
- },
- {
   "artist": "黃珮舒",
   "aliases": [
    "黃珮舒"
@@ -158,6 +160,25 @@
   ],
   "namesOnSite": [
    "許含光"
+  ]
+ },
+ {
+  "artist": "Skyline 天際線融合爵士樂團",
+  "aliases": [
+   "Skyline",
+   "Skyline 天際線融合爵士樂團",
+   "Skyline天際線融合爵士樂團",
+   "天際線融合爵士",
+   "天際線融合爵士樂團"
+  ],
+  "totalAmount": 2600000,
+  "years": [
+   "109",
+   "113"
+  ],
+  "namesOnSite": [
+   "Skyline 天際線融合爵士樂團",
+   "Skyline天際線融合爵士樂團"
   ]
  },
  {
@@ -435,7 +456,6 @@
   "artist": "洪信傑- JAY HUNG(ONE",
   "aliases": [
    "JAY HUNG",
-   "ONE",
    "洪信傑",
    "洪信傑- JAY HUNG(ONE"
   ],
@@ -476,7 +496,6 @@
  {
   "artist": "PiA吳蓓雅",
   "aliases": [
-   "PiA",
    "PiA吳蓓雅",
    "吳蓓雅"
   ],
@@ -701,21 +720,6 @@
   ]
  },
  {
-  "artist": "青虫 aoi",
-  "aliases": [
-   "aoi",
-   "青虫",
-   "青虫 aoi"
-  ],
-  "totalAmount": 1700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "青虫 aoi"
-  ]
- },
- {
   "artist": "王榆鈞與時間樂隊 原始的嚮往",
   "aliases": [
    "原始的嚮往",
@@ -729,6 +733,29 @@
   ],
   "namesOnSite": [
    "王榆鈞與時間樂隊 原始的嚮往"
+  ]
+ },
+ {
+  "artist": "問題總部It's Your Fault",
+  "aliases": [
+   "It's Your Fault",
+   "It's your fault",
+   "問題總部",
+   "問題總部 It's Your Fault",
+   "問題總部 It's your fault",
+   "問題總部It's Your Fault"
+  ],
+  "totalAmount": 1687274,
+  "years": [
+   "108",
+   "109",
+   "112",
+   "113"
+  ],
+  "namesOnSite": [
+   "問題總部 It's Your Fault",
+   "問題總部 It's your fault",
+   "問題總部It's Your Fault"
   ]
  },
  {
@@ -1162,6 +1189,23 @@
   ],
   "namesOnSite": [
    "鐵擊"
+  ]
+ },
+ {
+  "artist": "Meuko! Meuko!",
+  "aliases": [
+   "Meuko",
+   "Meuko! Meuko!",
+   "Meuko!Meuko!"
+  ],
+  "totalAmount": 1350000,
+  "years": [
+   "107",
+   "114"
+  ],
+  "namesOnSite": [
+   "Meuko! Meuko!",
+   "Meuko!Meuko!"
   ]
  },
  {
@@ -1611,7 +1655,6 @@
  {
   "artist": "PiA吳蓓雅 首部本土原創音樂故事",
   "aliases": [
-   "PiA",
    "PiA吳蓓雅 首部本土原創音樂故事",
    "吳蓓雅",
    "首部本土原創音樂故事"
@@ -1635,22 +1678,6 @@
   ],
   "namesOnSite": [
    "謝銘祐"
-  ]
- },
- {
-  "artist": "Skyline 天際線融合爵士樂團",
-  "aliases": [
-   "Skyline",
-   "Skyline 天際線融合爵士樂團",
-   "天際線融合爵士",
-   "天際線融合爵士樂團"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "Skyline 天際線融合爵士樂團"
   ]
  },
  {
@@ -2283,22 +2310,6 @@
   ]
  },
  {
-  "artist": "Skyline天際線融合爵士樂團",
-  "aliases": [
-   "Skyline",
-   "Skyline天際線融合爵士樂團",
-   "天際線融合爵士",
-   "天際線融合爵士樂團"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "Skyline天際線融合爵士樂團"
-  ]
- },
- {
   "artist": "孫盛希",
   "aliases": [
    "孫盛希"
@@ -2661,7 +2672,6 @@
  {
   "artist": "高真TRU",
   "aliases": [
-   "TRU",
    "高真",
    "高真TRU"
   ],
@@ -2911,7 +2921,6 @@
  {
   "artist": "黃宇寒HAN",
   "aliases": [
-   "HAN",
    "黃宇寒",
    "黃宇寒HAN"
   ],
@@ -3088,7 +3097,6 @@
  {
   "artist": "Fi-Né粉內",
   "aliases": [
-   "Fi-N",
    "Fi-Né粉內",
    "粉內"
   ],
@@ -3257,6 +3265,22 @@
   ]
  },
  {
+  "artist": "YILITH",
+  "aliases": [
+   "YILITH",
+   "Yilith"
+  ],
+  "totalAmount": 850000,
+  "years": [
+   "110",
+   "113"
+  ],
+  "namesOnSite": [
+   "YILITH",
+   "Yilith"
+  ]
+ },
+ {
   "artist": "DSPS",
   "aliases": [
    "DSPS"
@@ -3346,6 +3370,22 @@
   ]
  },
  {
+  "artist": "Codie",
+  "aliases": [
+   "Codie",
+   "codie"
+  ],
+  "totalAmount": 850000,
+  "years": [
+   "109",
+   "110"
+  ],
+  "namesOnSite": [
+   "Codie",
+   "codie"
+  ]
+ },
+ {
   "artist": "萬龍",
   "aliases": [
    "萬龍"
@@ -3372,22 +3412,6 @@
   ],
   "namesOnSite": [
    "The Tic Tac"
-  ]
- },
- {
-  "artist": "問題總部 It's your fault",
-  "aliases": [
-   "It's your fault",
-   "問題總部",
-   "問題總部 It's your fault"
-  ],
-  "totalAmount": 850000,
-  "years": [
-   "108",
-   "109"
-  ],
-  "namesOnSite": [
-   "問題總部 It's your fault"
   ]
  },
  {
@@ -3450,7 +3474,6 @@
  {
   "artist": "縉 Jin",
   "aliases": [
-   "Jin",
    "縉 Jin"
   ],
   "totalAmount": 800000,
@@ -3590,7 +3613,6 @@
  {
   "artist": "LEO37+SOSS",
   "aliases": [
-   "LEO37",
    "LEO37+SOSS",
    "SOSS"
   ],
@@ -3680,20 +3702,6 @@
   ],
   "namesOnSite": [
    "體熊專科"
-  ]
- },
- {
-  "artist": "Meuko!Meuko!",
-  "aliases": [
-   "Meuko",
-   "Meuko!Meuko!"
-  ],
-  "totalAmount": 800000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "Meuko!Meuko!"
   ]
  },
  {
@@ -5247,7 +5255,6 @@
  {
   "artist": "烏流oo-Lâu",
   "aliases": [
-   "oo-L",
    "烏流",
    "烏流oo-Lâu"
   ],
@@ -5257,19 +5264,6 @@
   ],
   "namesOnSite": [
    "烏流oo-Lâu"
-  ]
- },
- {
-  "artist": "YILITH",
-  "aliases": [
-   "YILITH"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "YILITH"
   ]
  },
  {
@@ -5533,7 +5527,6 @@
  {
   "artist": "KbN 凱比鳥",
   "aliases": [
-   "KbN",
    "KbN 凱比鳥",
    "凱比鳥"
   ],
@@ -5610,21 +5603,6 @@
   ],
   "namesOnSite": [
    "Multiverse"
-  ]
- },
- {
-  "artist": "問題總部 It's Your Fault",
-  "aliases": [
-   "It's Your Fault",
-   "問題總部",
-   "問題總部 It's Your Fault"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "112"
-  ],
-  "namesOnSite": [
-   "問題總部 It's Your Fault"
   ]
  },
  {
@@ -5917,8 +5895,6 @@
   "artist": "陳懿 EVE + The Lab(原團名:E V E a.k.a. 酷酷小乖乖 & 實驗室)",
   "aliases": [
    "E V E a.k.a",
-   "EVE",
-   "Lab",
    "原團名",
    "實驗室",
    "酷酷小乖乖",
@@ -5987,7 +5963,6 @@
  {
   "artist": "TWO樂團",
   "aliases": [
-   "TWO",
    "TWO樂團"
   ],
   "totalAmount": 700000,
@@ -6067,19 +6042,6 @@
   ],
   "namesOnSite": [
    "粗大BAND"
-  ]
- },
- {
-  "artist": "Codie",
-  "aliases": [
-   "Codie"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "Codie"
   ]
  },
  {
@@ -6273,7 +6235,6 @@
  {
   "artist": "王雁盟&KbN",
   "aliases": [
-   "KbN",
    "王雁盟",
    "王雁盟&KbN"
   ],
@@ -7101,7 +7062,6 @@
  {
   "artist": "The Fur.",
   "aliases": [
-   "Fur",
    "The Fur."
   ],
   "totalAmount": 700000,
@@ -7458,20 +7418,6 @@
   ],
   "namesOnSite": [
    "倒車入庫"
-  ]
- },
- {
-  "artist": "Meuko! Meuko!",
-  "aliases": [
-   "Meuko",
-   "Meuko! Meuko!"
-  ],
-  "totalAmount": 550000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "Meuko! Meuko!"
   ]
  },
  {
@@ -7890,7 +7836,6 @@
  {
   "artist": "頂加集會M.L.C",
   "aliases": [
-   "M.L.C",
    "頂加集會",
    "頂加集會M.L.C"
   ],
@@ -8037,7 +7982,6 @@
  {
   "artist": "貓膽汁 Cat’s Bile",
   "aliases": [
-   "Cat",
    "s Bile",
    "貓膽汁",
    "貓膽汁 Cat’s Bile"
@@ -8348,7 +8292,6 @@
  {
   "artist": "塑膠Boy(s)",
   "aliases": [
-   "Boy",
    "塑膠Boy(s)"
   ],
   "totalAmount": 150000,
@@ -8518,19 +8461,6 @@
   ],
   "namesOnSite": [
    "偏執狂"
-  ]
- },
- {
-  "artist": "Yilith",
-  "aliases": [
-   "Yilith"
-  ],
-  "totalAmount": 150000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "Yilith"
   ]
  },
  {
@@ -8716,19 +8646,6 @@
   ]
  },
  {
-  "artist": "codie",
-  "aliases": [
-   "codie"
-  ],
-  "totalAmount": 150000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "codie"
-  ]
- },
- {
   "artist": "E V E a.k.a. 酷酷小乖乖",
   "aliases": [
    "E V E a.k.a",
@@ -8741,19 +8658,6 @@
   ],
   "namesOnSite": [
    "E V E a.k.a. 酷酷小乖乖"
-  ]
- },
- {
-  "artist": "Manía",
-  "aliases": [
-   "Man"
-  ],
-  "totalAmount": 150000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "Manía"
   ]
  },
  {
@@ -8878,21 +8782,6 @@
   ],
   "namesOnSite": [
    "二本貓"
-  ]
- },
- {
-  "artist": "問題總部It's Your Fault",
-  "aliases": [
-   "It's Your Fault",
-   "問題總部",
-   "問題總部It's Your Fault"
-  ],
-  "totalAmount": 137274,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "問題總部It's Your Fault"
   ]
  },
  {
