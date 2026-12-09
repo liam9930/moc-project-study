@@ -1,13 +1,13 @@
 name: probe-reach
-# 暫時：測 GitHub Actions 連不連得到各單位網站，合併前刪掉
+# 暫時：試跑客委會爬蟲，合併前刪掉
 on:
   push:
     branches: ['claude/hakka-cip-*']
 jobs:
-  reach:
+  run:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
-      - run: |
-          for u in https://www.hakka.gov.tw/chhakka/app/data/list?id=326 https://www.cip.gov.tw/zh-tw/news/data-list/1DBF9228B388688D/index.html?cumid=1DBF9228B388688D https://www.news.taichung.gov.tw/ https://webc.hakka.gov.tw/ ; do
-            echo "$u => $(curl -s -o /dev/null -m 30 -w '%{http_code} %{time_total}s' -A 'Mozilla/5.0' "$u")"
-          done
+      - uses: actions/checkout@v4
+      - run: pip install pdfplumber
+      - run: python3 scripts/crawl_hakka.py --dump 2
