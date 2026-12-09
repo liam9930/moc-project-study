@@ -1,0 +1,49 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 專案概要
+
+文化部影視局流行音樂補助資料，加上全台現場演出資料的收集。要回答兩個問題：補助的錢去了哪裡、產生了什麼？音樂實際在哪裡發生？README、程式註解、commit 訊息都用繁體中文（臺，不用台），新寫的內容照這個慣例。
+
+## 指令
+
+Node 腳本需要 Node 18 以上，不用安裝套件（沒有 package.json、沒有測試、沒有 lint）。要在 repo 根目錄執行，因為路徑都是相對路徑（`venues.json`、`data/...`）。
+
+```
+node crawl-shows.mjs                 # 抓演出，累積到 data/shows.json；--debug 另存 iNDIEVOX 原始 HTML，--delay <ms>
+node scripts/geocode.mjs             # 補場館座標（只查缺的或還沒到「門牌」精度的）；--force 全部重查
+node crawl-awards.mjs                # 抓補助公告（--unit 49 = 流行音樂產業組，--delay <ms>）
+node download-attachments.mjs --only 效益評估
+python3 scripts/build_artist_aliases.py   # artist_map.csv → data/awards/artist_aliases.json
+```
+
+`scripts/build_artists.py`、`fest.py`、`parse2.py` 用寫死的相對路徑讀 `awards.csv` 或 `zip/eval_unique/*.pdf`，是一次性的整理腳本，要在放那些檔案的目錄執行（`build_artists.py` 可以傳 CSV 路徑當參數）。`parse2.py` 需要 `pdfplumber`。
+
+## 架構與資料流
+
+兩條獨立的管線，在「受補助藝人」交會：
+
+1. **補助**：`crawl-awards.mjs` → `data/awards.csv`（原始，`data/raw/` 是 HTML 快取，不進版控）→ `scripts/build_artists.py` 推出申請案對應哪位藝人（`artist_map.csv`，含 confidence：high/medium/low/none，並修正網站 107–108 年欄位錯置）→ `build_artist_aliases.py` 只取 high/medium 產生比對別名。誤判的短名字加進該腳本的 `AMBIGUOUS` 再重跑。
+2. **演出**：`crawl-shows.mjs` 的三個來源，依序：
+   - `venues.json` 中場館自己的 KKTIX（`<slug>.kktix.cc/events.json`）與 iNDIEVOX 頁面：全部收。
+   - KKTIX 全站最新活動：只留地點對得上場館的，並把它的主辦單位子網域自動加進 `organizers.json` 的 `discovered`。
+   - `organizers.json` 的 `seeds` + `discovered` 帳號：同樣只留對得上場館的。
+
+   對回場館靠 `makeMatcher`：先比 `aliases`（長的優先），再比 `address` 子字串。所以加新場館時，`aliases` 與 `address` 決定主辦單位的演出能不能被歸進來。
+
+**累積式資料**：`data/shows.json` 以演出網址為 key，每次執行合併並更新 `firstSeen`/`lastSeen`，不會刪舊資料（iNDIEVOX 只列近期場次，靠每天跑才累積得到）。`shows.csv` 與 `funded_artists_shows.csv` 每次都從 `shows.json` 整份重寫；`fundedArtists` 每次也重新標記，所以改別名檔後重跑爬蟲就會更新舊資料。`funded_artists_shows.csv` 以「場館＋開演時間」去重，因為 KKTIX 常把同一場拆成多個票區活動。
+
+**地理編碼**（`scripts/geocode.mjs`）：同時寫回 `venues.json` 與 `data/regular_venues.json`（並重產 `regular_venues.csv`）。臺北市地址比對民政局門牌資料（TWD97 → WGS84），其他用 Nominatim。`geoSource: "manual"` 的不會被覆蓋，手動修正座標時要設這個值。`venues.json` 的格式是一行一個場館，腳本會用這個格式重寫，手動編輯時維持一致。
+
+`data/regular_venues.json` 是人工整理的常態演出場所（不賣票、爬蟲抓不到），和 `shows.json` 分開；有售票的也要加進 `venues.json` 才會被比對。
+
+## 自動排程
+
+`.github/workflows/crawl-shows.yml` 每天臺北 03:17 跑 `geocode.mjs`（失敗不擋）再跑 `crawl-shows.mjs`，有變動就以 `data: 演出資料與場館座標 YYYY-MM-DD` commit 回 main。因此 `data/shows.*`、`feeds_report.csv`、`funded_artists_shows.csv`、`organizers.json`、`venues.json`、`regular_venues.*` 會被 bot 更新：手動改這些檔前先 `git pull`，避免衝突。新增需要 bot commit 的輸出檔時，要一併加進 workflow 的 `git add` 清單。
+
+## 注意
+
+- 對外請求刻意放慢（預設 1500ms 間隔），對公家網站與 KKTIX 保持客氣，不要拿掉。
+- `organizers.json` 的 `seeds` 有些是猜的；帳號是否存在、抓到幾筆、留下幾筆看 `data/feeds_report.csv`。
+- 演出資料只涵蓋 KKTIX 與 iNDIEVOX；Nominatim 的結果需標示 © OpenStreetMap contributors。
