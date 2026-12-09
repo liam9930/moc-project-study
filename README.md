@@ -11,6 +11,8 @@
 | --- | --- | --- |
 | `crawl-awards.mjs` | 抓文化部獎補助資訊網的「獲獎補助名單」公告（預設影視局流行音樂產業組，`--unit 49`） | `data/announcements.json`、`data/awards.csv` |
 | `download-attachments.mjs` | 下載公告附件，例如效益評估表（`--only 效益評估`） | `data/attachments/` |
+| `scripts/crawl_kaohsiung.py` | 抓高雄市文化局表演藝術補助一覽表（PDF）中的音樂類與大港開唱 | `data/funders/kaohsiung-culture/grants.csv`、`report.csv` |
+| `scripts/crawl_hakka.py` | 抓客委會每季補助情形公告（PDF），用關鍵字挑出音樂相關 | `data/funders/hakka/grants.csv`、`report.csv` |
 | `crawl-ncaf.mjs` | 抓國藝會補助名單，只留音樂相關（常態補助的音樂類，加上專案與國際交流中名稱有音樂關鍵字的） | `data/funders/ncaf/grants.csv`、`report.csv` |
 | `crawl-shows.mjs` | 抓各場館與主辦單位的演出（KKTIX、iNDIEVOX），用地址對回 `venues.json` 的場館，標上受補助藝人，每次執行累積 | `data/shows.csv`、`data/funded_artists_shows.csv`、`data/feeds_report.csv` |
 
@@ -76,6 +78,12 @@ cd site && python3 -m http.server
 
 - `ncaf/`：國藝會（`crawl-ncaf.mjs`）
 - `moc-306/`：文化部影視及流行音樂發展司（`crawl-awards.mjs --unit 306 --out data/funders/moc-306 --match ...`），只留標題有「流行音樂」或「金曲」、不含駐村的公告
+- `kaohsiung-culture/`：高雄市政府文化局（`scripts/crawl_kaohsiung.py`，需要 `pdfplumber`）。藝文補助公告裡「表演藝術類獲補助一覽表」PDF 的音樂類段落，加上「2012–2019 大港開唱補助經費列表」。每份 PDF 抽到幾筆看 `report.csv`；101 年以前的表格格式不同，多半抽不到音樂類，104 年 9–12 月也是。
+- `hakka/`：客家委員會（`scripts/crawl_hakka.py`，需要 `pdfplumber`）。「獎補助結果」裡每季的「補助情形公告」PDF 是所有補助混在一起，所以用關鍵字（音樂、歌、樂團、合唱、八音等）挑出音樂相關的案子，網站上標成「關鍵字判定為音樂」；名稱有「工程、規劃設計、裝修、景觀」等字的硬體案不算。季報的金額是「含累積金額」，同年度、同對象、同事項只留金額最大的一筆。102 年的季報表格抽不出來，108 年第 4 季解析失敗，每季抽到幾筆看 `report.csv`。
+
+不能自動抓、手動整理的：
+
+- `taichung-news/`：臺中市政府新聞局流行音樂補助（109 年起）與推廣硬地音樂活動補助（107–109 年）。新聞局網站從 GitHub Actions 連不到，所以從[歷年補助核定結果](https://www.news.taichung.gov.tw/14786/14864/1519161/1519171/1519173/1519567/post)的 PDF 手動整理，各年合計都和 PDF 上的補助總金額核對過。112 年、108 年兩次與 109 年硬地音樂的 PDF 字型沒有對照表，文字抽不出來，還沒收；115 年春浪音樂節來函放棄，金額記為 0。
 
 `build_site_data.py` 會把這些併進網站資料；申請者名稱和受補助藝人的別名完全相同時，才算同一位藝人。
 
