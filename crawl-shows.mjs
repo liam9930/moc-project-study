@@ -76,19 +76,46 @@ function makeMatcher(venues) {
 
 const kktixSlug = (url = '') => url.match(/^https?:\/\/([\w-]+)\.kktix\.cc\//)?.[1] || '';
 
-async function fetchKktixFeed(url) {
+// 每個 KKTIX 帳號抓了什麼，寫進 data/feeds_report.csv，用來確認候選帳號存不存在
+const feedReport = [];
+async function fetchKktixFeed(url, slug = kktixSlug(url) || url) {
   const raw = await get(url);
-  if (!raw) return [];
-  try { return JSON.parse(raw).entry || []; } catch { console.warn(`  ✗ ${url}: 不是 JSON`); return []; }
+  const rep = { slug, title: '', entries: 0, kept: 0, status: raw ? 'ok' : '抓不到或不存在' };
+  feedReport.push(rep);
+  if (!raw) return Object.assign([], { rep });
+  try {
+    const json = JSON.parse(raw);
+    rep.title = (json.title || '').replace(/ 近期公開活動 - KKTIX$/, '');
+    rep.entries = (json.entry || []).length;
+    return Object.assign(json.entry || [], { rep });
+  } catch { rep.status = '不是 JSON'; console.warn(`  ✗ ${url}: 不是 JSON`); return Object.assign([], { rep }); }
+}
+
+// ---------- 受補助藝人 ----------
+// data/awards/artist_aliases.json 由 scripts/build_artist_aliases.py 產生
+async function loadArtistMatcher() {
+  const p = `${DATA}/awards/artist_aliases.json`;
+  if (!existsSync(p)) return () => [];
+  const list = JSON.parse(await readFile(p, 'utf8'));
+  const pats = list.flatMap(({ artist, aliases }) => aliases.map((a) => {
+    const esc = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // 英文名前後不能接英數字，避免 Andr 對到 Andrew
+    return [artist, /[A-Za-z]/.test(a) && !/[\u3400-\u9fff]/.test(a)
+      ? new RegExp(`(^|[^A-Za-z0-9])${esc}(?![A-Za-z0-9])`, 'i')
+      : new RegExp(esc)];
+  }));
+  return (text = '') => [...new Set(pats.filter(([, re]) => re.test(text)).map(([artist]) => artist))];
 }
 
 // venue 有值：場館自己的帳號，全部算這個館。venue 為 null：主辦單位帳號，只留對得上場館的。
 function kktixToShows(entries, venue, match) {
   const out = [];
+  if (entries.rep) entries.rep.kept = 0;
   for (const e of entries) {
     const c = parseKktixContent(e.content);
     const v = venue || match(c.placeName, c.address);
     if (!v) continue;
+    if (entries.rep) entries.rep.kept++;
     out.push({
       id: e.url,
       source: 'kktix',
@@ -158,7 +185,7 @@ async function crawlIndievox(venue) {
 }
 
 // ---------- 累積與輸出 ----------
-const CSV_COLS = ['start', 'city', 'venue', 'title', 'organizer', 'organizerSlug', 'source', 'placeName', 'address', 'url', 'firstSeen', 'lastSeen', 'summary'];
+const CSV_COLS = ['start', 'city', 'venue', 'title', 'fundedArtists', 'organizer', 'organizerSlug', 'source', 'placeName', 'address', 'url', 'firstSeen', 'lastSeen', 'summary'];
 const csvCell = (v) => {
   const s = String(v ?? '');
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -213,10 +240,32 @@ async function main() {
   }
   await writeFile(orgPath, JSON.stringify(orgs, null, 2) + '\n');
 
+  // 每次都重新標記受補助藝人，名單更新後舊資料也會跟著更新
+  const matchArtists = await loadArtistMatcher();
+  for (const r of Object.values(db)) r.fundedArtists = matchArtists(`${r.title} ${r.summary}`).join('; ');
+  const tagged = Object.values(db).filter((r) => r.fundedArtists).length;
+  const RCOLS = ['slug', 'title', 'status', 'entries', 'kept'];
+  await writeFile(`${DATA}/feeds_report.csv`, '\uFEFF' + [RCOLS.join(','), ...feedReport.map((r) => RCOLS.map((c) => csvCell(r[c])).join(','))].join('\n'));
+
   const rows = Object.values(db).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   await writeFile(dbPath, JSON.stringify(db, null, 2));
   await writeFile(`${DATA}/shows.csv`, '﻿' + [CSV_COLS.join(','), ...rows.map((r) => CSV_COLS.map((c) => csvCell(r[c])).join(','))].join('\n'));
   console.log(`\n本次抓到 ${total} 筆，新增 ${added} 筆，累積 ${rows.length} 筆 → ${DATA}/shows.csv`);
+  console.log(`其中 ${tagged} 筆有受補助藝人`);
+
+  // 每位受補助藝人：演出幾場、在哪些縣市、雙北以外幾場
+  const byArtist = {};
+  for (const r of rows) for (const a of (r.fundedArtists || '').split('; ').filter(Boolean)) {
+    const x = (byArtist[a] ||= { artist: a, shows: 0, outsideTaipeiArea: 0, cities: {}, last: '' });
+    x.shows++;
+    if (r.city && !['臺北市', '新北市'].includes(r.city)) x.outsideTaipeiArea++;
+    x.cities[r.city || '未知'] = (x.cities[r.city || '未知'] || 0) + 1;
+    if ((r.start || '') > x.last) x.last = r.start || '';
+  }
+  const ACOLS = ['artist', 'shows', 'outsideTaipeiArea', 'cities', 'last'];
+  const aRows = Object.values(byArtist).sort((a, b) => b.shows - a.shows)
+    .map((x) => ({ ...x, cities: Object.entries(x.cities).sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} ${n}`).join('、') }));
+  await writeFile(`${DATA}/funded_artists_shows.csv`, '\uFEFF' + [ACOLS.join(','), ...aRows.map((r) => ACOLS.map((c) => csvCell(r[c])).join(','))].join('\n'));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

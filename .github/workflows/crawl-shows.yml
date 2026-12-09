@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/shows.json data/shows.csv organizers.json
+          git add data/shows.json data/shows.csv data/feeds_report.csv data/funded_artists_shows.csv organizers.json
           if git diff --cached --quiet; then
             echo "沒有新資料"
           else

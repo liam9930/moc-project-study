@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | `crawl-awards.mjs` | 抓文化部獎補助資訊網的「獲獎補助名單」公告（預設影視局流行音樂產業組，`--unit 49`） | `data/announcements.json`、`data/awards.csv` |
 | `download-attachments.mjs` | 下載公告附件，例如效益評估表（`--only 效益評估`） | `data/attachments/` |
-| `crawl-shows.mjs` | 抓各場館與主辦單位的演出（KKTIX、iNDIEVOX），用地址對回 `venues.json` 的場館，每次執行累積 | `data/shows.json`、`data/shows.csv` |
+| `crawl-shows.mjs` | 抓各場館與主辦單位的演出（KKTIX、iNDIEVOX），用地址對回 `venues.json` 的場館，標上受補助藝人，每次執行累積 | `data/shows.csv`、`data/funded_artists_shows.csv`、`data/feeds_report.csv` |
 
 都是 Node 18 以上、不需安裝套件：
 
@@ -26,7 +26,16 @@ node crawl-shows.mjs            # 加 --debug 另存 iNDIEVOX 原始頁面
 ## 設定
 
 - `venues.json`：場館名單。`kktix` / `indievox` 是場館自己的售票頁；`address` 與 `aliases` 用來把主辦單位的演出對回場館。
-- `organizers.json`：KKTIX 主辦單位子網域。`seeds` 手動加入，`discovered` 由爬蟲自動加入。
+- `organizers.json`：KKTIX 主辦單位子網域。`seeds` 手動加入，`discovered` 由爬蟲自動加入。哪些帳號真的存在、抓到幾筆、留下幾筆，看 `data/feeds_report.csv`。
+- `data/awards/artist_aliases.json`：受補助藝人的比對別名，由 `python3 scripts/build_artist_aliases.py` 從 `artist_map.csv` 產生。誤判的名字加到腳本的 `AMBIGUOUS` 再重跑。
+
+## 輸出
+
+| 檔案 | 內容 |
+| --- | --- |
+| `data/shows.csv` | 每場演出：時間、縣市、場館、標題、`fundedArtists`（受補助藝人）、主辦、網址、第一次與最後一次抓到的日期 |
+| `data/funded_artists_shows.csv` | 每位受補助藝人：演出場數、雙北以外場數、各縣市場數、最近一場 |
+| `data/feeds_report.csv` | 每個 KKTIX 帳號的抓取結果 |
 
 ## 已整理的資料（`data/awards/`）
 

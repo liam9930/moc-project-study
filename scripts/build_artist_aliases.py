@@ -1,0 +1,84 @@
+"""從 artist_map.csv 產生受補助藝人的比對用別名，輸出 data/awards/artist_aliases.json。
+
+crawl-shows.mjs 會讀這個檔，用演出標題與簡介比對，在每場演出標上 fundedArtists。
+
+    python3 scripts/build_artist_aliases.py
+
+規則：
+- 只取 confidence 為 high / medium 的 artist_guess
+- 去掉年份、全形字、「首張」「本土」這類雜訊
+- 一個名字拆成中文段與英文段，各自當別名（「呂士軒 Trout Fresh」→「呂士軒」「Trout Fresh」）
+- 中文別名至少 2 字、英文至少 3 字母；太常見的字（樂團、音樂、band、live…）不算
+"""
+import csv, json, re, unicodedata, collections
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / 'data/awards/artist_map.csv'
+OUT = ROOT / 'data/awards/artist_aliases.json'
+
+STOP_CJK = {'樂團', '樂隊', '音樂', '工作室', '合唱團', '四重奏', '三重奏', '大樂團', '專輯', '首張', '本土', '台北', '臺北', '台灣', '臺灣', '巡迴', '演唱會', '發行', '計畫'}
+STOP_LATIN = {'band', 'the', 'live', 'music', 'tour', 'feat', 'records', 'studio', 'and', 'orchestra', 'quartet', 'trio', 'project', 'taiwan', 'taipei', 'dj', 'mr', 'ft'}
+# 太常見、容易誤判的單一名稱：出現在標題時多半不是這個藝人
+AMBIGUOUS = {'百合花', '敢敢', '緩緩', '上山', '好樂團', '靜物', '野巢', '看日早晚',
+             '世界', '南海', '塑膠', '我是', '水源', '溪流', '畫室', '童心', '遊樂', '銀河', '葉子', '粗大',
+             '百頁', '拾音', '飛鴻', '馬尾', '煙圈', '紙鳶', '魚條', '迌迌', '・光',
+             'YELLOW', 'Manía'}
+
+
+def clean(name: str) -> str:
+    s = unicodedata.normalize('NFKC', name)
+    s = re.sub(r'[《》「」【】]', ' ', s)
+    s = re.sub(r'(19|20)\d{2}', ' ', s)
+    s = re.sub(r'(首張|本土|專輯|EP)$', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def aliases(name: str):
+    s = clean(name)
+    out = set()
+    if s:
+        out.add(s)
+    runs = re.findall(r'[㐀-鿿぀-ヿ]+', s)
+    for run in runs:
+        # 兩個字的中文別名最容易誤判（客家、世界、椅子…），只在它就是整個中文名字時才收
+        if len(run) >= 3 or (len(run) == 2 and len(runs) == 1):
+            if run not in STOP_CJK:
+                out.add(run)
+        stripped = re.sub('(樂團|樂隊)$', '', run)
+        if stripped != run and len(stripped) >= 3:
+            out.add(stripped)
+    latin = re.findall(r"[A-Za-z][A-Za-z0-9'&.\- ]*[A-Za-z0-9]", s)
+    for run in latin:
+        run = run.strip()
+        words = [w for w in re.split(r'\s+', run) if w.lower() not in STOP_LATIN]
+        joined = ' '.join(words)
+        if len(re.sub(r'[^A-Za-z]', '', joined)) >= 3:
+            out.add(joined)
+    return sorted(a for a in out if a not in AMBIGUOUS and len(re.sub(r'\W', '', a)) >= 2)
+
+
+def main():
+    rows = list(csv.DictReader(open(SRC, encoding='utf-8-sig')))
+    # 同一個藝人在不同年度可能寫法不同（「巴奈」「巴奈2020」「美秀集團2021」），先合併
+    total = collections.Counter()
+    years = collections.defaultdict(set)
+    names = collections.defaultdict(set)
+    for r in rows:
+        if r['confidence'] not in ('high', 'medium') or not r['artist_guess']:
+            continue
+        a = clean(r['artist_guess'].strip()) or r['artist_guess'].strip()
+        total[a] += int(r['amount'] or 0)
+        years[a].add(r['year'])
+        names[a].add(r['artist_guess'].strip())
+    out = []
+    for a, amt in total.most_common():
+        al = sorted({x for n in names[a] for x in aliases(n)})
+        if al:
+            out.append({'artist': a, 'aliases': al, 'totalAmount': amt, 'years': sorted(years[a]), 'namesOnSite': sorted(names[a])})
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'{len(out)} 位藝人 → {OUT.relative_to(ROOT)}')
+
+
+if __name__ == '__main__':
+    main()
