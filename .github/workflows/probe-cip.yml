@@ -1,0 +1,11 @@
+name: probe-cip
+# 暫時：看原民會網站結構，合併前刪掉
+on:
+  push:
+    branches: ['claude/cip-*']
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/_probe_cip.py
