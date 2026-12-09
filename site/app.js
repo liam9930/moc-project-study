@@ -10,13 +10,16 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const STATUS = { '完成': ['已完成', 'ok'], '執行中': ['執行中', 'warn'], '其他': ['評估表未標進度', ''] };
 
 async function init() {
-  const [grants, artists] = await Promise.all([
+  const [grants, artists, programs] = await Promise.all([
     fetch('data/grants.json').then((r) => r.json()),
     fetch('data/artists.json').then((r) => r.json()),
+    fetch('data/programs.json').then((r) => r.json()),
   ]).catch(() => { $('grid').textContent = '資料載入失敗，請重新整理。'; throw new Error('load'); });
   // 網站本身的重複列不顯示
   state.grants = grants.filter((g) => !g.flags.includes('網站重複列'));
   for (const a of artists) state.artists.set(a.name, a);
+  state.programs = programs.programs;
+  state.programsSource = programs.source;
   state.byId = new Map(grants.map((g) => [g.id, g]));
 
   const years = [...new Set(state.grants.map((g) => g.year))].filter(Boolean).sort((a, b) => b - a);
@@ -51,6 +54,31 @@ function renderStats(year, funder) {
   ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
 }
 
+function programBlock(name, p) {
+  return `<div class="pinfo">
+    <b>${esc(name)}</b>${p.cap ? `<span class="chip">${esc(p.cap)}</span>` : ''}
+    <p><span class="small">補助對象：</span>${esc(p.who)}</p>
+    <p><span class="small">條件：</span>${esc(p.conditions)}</p>
+    <p class="small">依據「${esc(p.basis)}」，${esc(p.version)}</p>
+  </div>`;
+}
+
+// 選了類別就說明這類補助給誰、要符合什麼條件
+function renderProgramInfo(prog) {
+  const P = state.programs || {};
+  let names;
+  if (prog === RELEASE) names = Object.keys(P).filter(isRelease);
+  else if (prog) names = [prog];
+  else names = Object.keys(P);
+  const blocks = names.filter((n) => P[n]).map((n) => programBlock(n, P[n])).join('');
+  const label = prog === RELEASE ? '音樂作品類包含哪些補助？' : prog ? `「${prog}」補助給誰？` : '各類補助給誰？';
+  $('program-info').innerHTML = blocks ? `<details ${prog && prog !== RELEASE ? 'open' : ''}>
+    <summary>${esc(label)}</summary>
+    <div class="pinfo-grid">${blocks}</div>
+    <p class="small">摘錄自<a href="${esc(state.programsSource)}" target="_blank" rel="noopener">文化部獎補助資訊網</a>的各要點，條件以當年度官方要點為準。</p>
+  </details>` : '';
+}
+
 function apply() {
   const q = $('q').value.trim().toLowerCase();
   const year = +$('year').value || null;
@@ -58,6 +86,7 @@ function apply() {
   const funder = $('funder').value;
   const onlyWork = $('onlyWork').checked;
   renderStats(year, funder);
+  renderProgramInfo(prog);
   let list = state.grants.filter((g) =>
     (!funder || g.funder === funder) &&
     (!year || g.year === year) &&
@@ -112,7 +141,7 @@ function openGrant(id) {
     ['年度', `${g.year} 年（${g.adYear}）`],
     ['補助單位', `${esc(g.funder)}${g.funderUnit ? `<span class="small">（${esc(g.funderUnit)}）</span>` : ''}`],
     ['依據', esc(g.basis)],
-    ['類別', esc(g.program)],
+    ['類別', esc(g.program) + (state.programs?.[g.program] ? `<div class="small">補助對象：${esc(state.programs[g.program].who)}</div>` : '')],
     ['申請者', esc(g.applicant)],
     ['案名', esc(g.case)],
   ];

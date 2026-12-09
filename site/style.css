@@ -78,3 +78,10 @@ tr.click:hover td { background: var(--chip); }
 .foot { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; padding-bottom: 40px; color: var(--muted); font-size: .85rem; }
 
 .funder-note { margin: 12px 0 0; }
+
+#program-info details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 6px 0 10px; }
+#program-info summary { cursor: pointer; color: var(--accent); }
+.pinfo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 10px; }
+.pinfo { border-top: 1px solid var(--line); padding-top: 8px; font-size: .9rem; }
+.pinfo b { margin-right: 8px; }
+.pinfo p { margin: 4px 0; }
