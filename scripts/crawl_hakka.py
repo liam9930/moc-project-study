@@ -69,20 +69,22 @@ def announcements():
         form = {'page': page, 'pageSize': 50, '_csrf': csrf.group(1) if csrf else ''}
         h = get(LIST, data=urllib.parse.urlencode(form).encode())
         found = 0
-        for m in re.finditer(r'href="([^"]*serno=([0-9a-f-]{36})[^"]*)"[^>]*>([\s\S]*?)</a>', h):
-            if 'givensubsidy' not in m.group(1):
+        # 每則公告是一個 <a href="...serno=..."> 區塊，標題在 <p class="subject">
+        for blk in re.split(r'<a\s', h)[1:]:
+            href = re.match(r'[^>]*href="([^"]*givensubsidy[^"]*serno=([0-9a-f-]{36})[^"]*)"', blk)
+            subj = re.search(r'class="subject">([^<]+)<', blk.split('</a>')[0])
+            if not href or not subj:
                 continue
-            serno = m.group(2)
-            text = re.sub(r'<[^>]+>|\s+', ' ', m.group(3))
-            t = re.search(r'(\S+年度第\S季補助情形公告)', text)
+            serno = href.group(2)
+            t = re.search(r'(\S+年度第\S季補助情形公告)', subj.group(1))
             if serno in seen or not t:
                 continue
             seen.add(serno)
             found += 1
+            m = href
             docs.append({'url': urllib.parse.urljoin(BASE, html.unescape(m.group(1))), 'title': t.group(1)})
-        subj = re.findall(r'class="subject">([^<]+)<', h)
-        print(f'  列表第 {page + 1} 頁：{found} 則新季報；標題 {len(subj)} 個：{subj[:3]}…{subj[-2:]}', flush=True)
-        if not found and page > 1:
+        print(f'  列表第 {page + 1} 頁：{found} 則季報', flush=True)
+        if '查無資料' in h:
             break
     return docs
 
