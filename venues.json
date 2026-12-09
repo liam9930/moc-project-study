@@ -19,5 +19,16 @@
   {"name": "高雄流行音樂中心", "city": "高雄市", "kktix": "kpmc", "address": "真愛路1號", "aliases": ["高雄流行音樂中心", "高流", "海音館"]},
   {"name": "Manni Cafe 很多咖啡", "city": "臺中市", "indievox": "很多咖啡", "kktix": "mannicafe", "address": "篤行路17號", "aliases": ["很多咖啡", "Manni Cafe"]},
   {"name": "ThERE 音樂展演空間", "city": "", "indievox": "ThERE音樂展演空間", "aliases": ["ThERE音樂展演空間"]},
-  {"name": "彌聲 MixingStudio", "city": "", "indievox": "彌聲MixingStudio", "aliases": ["彌聲"]}
+  {"name": "彌聲 MixingStudio", "city": "", "indievox": "彌聲MixingStudio", "aliases": ["彌聲"]},
+  {"name": "Blue Note Taipei 台北藍調", "city": "臺北市", "address": "羅斯福路三段171號", "aliases": ["Blue Note", "台北藍調"]},
+  {"name": "Sappho Live Jazz", "city": "臺北市", "aliases": ["Sappho"]},
+  {"name": "EZ5 Live House", "city": "臺北市", "address": "安和路二段211號", "aliases": ["EZ5"]},
+  {"name": "billboard Live Taipei", "city": "臺北市", "aliases": ["billboard Live"]},
+  {"name": "MOONDOG", "city": "臺北市", "aliases": ["MOONDOG"]},
+  {"name": "Super 346 Live House", "city": "臺北市", "aliases": ["Super 346", "Super346"]},
+  {"name": "Corner House 角落文創展演空間", "city": "臺北市", "aliases": ["Corner House"]},
+  {"name": "NUZONE 展演空間", "city": "臺北市", "aliases": ["NUZONE"]},
+  {"name": "Dixielane 迪士巷", "city": "臺北市", "aliases": ["Dixielane", "迪士巷"]},
+  {"name": "野地方 Wild Lab", "city": "臺北市", "aliases": ["野地方", "Wild Lab"]},
+  {"name": "享象 Rhythmscape", "city": "臺北市", "aliases": ["享象", "Rhythmscape"]}
 ]

@@ -1,0 +1,54 @@
+{
+  "_說明": "臺北常態現場音樂場所（音樂酒吧、音樂餐廳、爵士酒吧、小型 Live House）。這些場所多半不透過售票平台、靠固定班表或 FB/IG 公告演出，所以和 shows.json 的單場售票演出分開記錄。weekly 只收有公開固定班表的場所；programs 記錄參與過的政府補助或串聯活動。地址空白者待補。",
+  "lastChecked": "2026-12-09",
+  "programsInfo": {
+    "臺北非常Live!2026": "臺北市文化局主辦，2026/8/1–9/6，入選 27 個名額（實列 26 處），共 78 場；補助業者策辦演出。名單：https://www.gov.taipei/News_Content.aspx?n=D0042A87C2F0270A&s=F56412940CE66B9D",
+    "巷弄即興台2025": "2025 台北爵士音樂節的酒吧場次，9 間爵士酒吧與音樂空間，2025/9/3–9/19 各一場。"
+  },
+  "venues": [
+    {"name": "Blue Note Taipei 台北藍調", "aliases": ["Blue Note", "台北藍調"], "type": "爵士酒吧", "district": "大安區", "address": "羅斯福路三段171號4樓", "genres": ["爵士"], "nightsPerWeek": 7,
+     "weekly": [
+       {"day": "一", "act": "輔大爵士重奏團"},
+       {"day": "三", "act": "Balanced Jazz Band（Jam Session）"},
+       {"day": "五", "act": "單週 藍調爵士五重奏／雙週 變形蟲爵士樂團"},
+       {"day": "六", "act": "烏野薰爵士四重奏"},
+       {"day": "日", "act": "每月特別演出"}
+     ],
+     "time": "21:30–24:00", "announce": "Facebook", "programs": ["巷弄即興台2025"], "note": "1974 年創立。班表出自 MUZIK 整理文章，需再向官方 FB 確認是否仍有效。"},
+    {"name": "Sappho Live Jazz 薩珀音樂餐坊", "aliases": ["Sappho"], "type": "爵士酒吧", "district": "大安區", "address": "安和路（B1）", "genres": ["爵士"], "nightsPerWeek": 6,
+     "weekly": [{"day": "二", "act": "Jam Session（免入場費）"}, {"day": "日", "act": "Jam Session（免入場費）"}, {"day": "三至六", "act": "每月樂團，FB 公告"}],
+     "announce": "Facebook（每月班表）", "programs": ["臺北非常Live!2026", "巷弄即興台2025"]},
+    {"name": "Dixielane 迪士巷咖啡", "aliases": ["Dixielane", "迪士巷"], "type": "爵士酒吧", "genres": ["爵士"], "announce": "售票平台＋FB", "programs": ["巷弄即興台2025"], "note": "有售票（入場＋低消）場次，可再查是否在 KKTIX/Accupass 有帳號。"},
+    {"name": "Brickpapa", "aliases": ["Brickpapa"], "type": "爵士酒吧", "genres": ["爵士"], "programs": ["巷弄即興台2025"]},
+    {"name": "ONYX Jazz Club", "aliases": ["ONYX"], "type": "爵士酒吧", "genres": ["爵士"], "programs": ["巷弄即興台2025"]},
+    {"name": "Rev-Now", "aliases": ["Rev-Now"], "type": "爵士酒吧", "genres": ["爵士"], "programs": ["巷弄即興台2025"]},
+    {"name": "女巫店", "aliases": ["女巫店", "Witch House"], "type": "Live House", "district": "大安區", "address": "新生南路三段56巷7號", "genres": ["獨立", "民謠", "爵士"], "announce": "FB/IG", "programs": ["巷弄即興台2025"], "inVenuesJson": true},
+    {"name": "Kahu Craft Beer Garden", "aliases": ["Kahu"], "type": "餐酒館", "district": "北投區", "genres": ["爵士"], "programs": ["巷弄即興台2025"]},
+
+    {"name": "China Pa Dining & Live Music 中國父", "aliases": ["China Pa"], "type": "音樂餐廳", "genres": ["爵士", "跨界"], "programs": ["臺北非常Live!2026"]},
+    {"name": "Oldie Goodie Live Bar", "aliases": ["Oldie Goodie"], "type": "音樂酒吧", "genres": ["西洋老歌", "駐唱"], "programs": ["臺北非常Live!2026"]},
+    {"name": "聲島咖啡 BEING CAFE", "aliases": ["聲島咖啡", "BEING CAFE"], "type": "咖啡館", "programs": ["臺北非常Live!2026"]},
+    {"name": "存在音樂信義店 BEING MUSIC", "aliases": ["存在音樂", "BEING MUSIC"], "type": "展演空間", "district": "信義區", "programs": ["臺北非常Live!2026"]},
+    {"name": "吾家音樂展演空間", "aliases": ["吾家音樂"], "type": "展演空間", "genres": ["民歌"], "programs": ["臺北非常Live!2026"]},
+    {"name": "MOONDOG", "aliases": ["MOONDOG"], "type": "Live House", "address": "微風廣場內", "genres": ["獨立", "國際樂團"], "programs": ["臺北非常Live!2026"]},
+    {"name": "黑鳥咖啡 Blackbird Coffee", "aliases": ["黑鳥咖啡", "Blackbird Coffee"], "type": "咖啡館", "genres": ["爵士"], "programs": ["臺北非常Live!2026"]},
+    {"name": "Super 346 Live House", "aliases": ["Super 346"], "type": "Live House", "genres": ["搖滾"], "programs": ["臺北非常Live!2026"]},
+    {"name": "NUZONE 展演空間", "aliases": ["NUZONE"], "type": "展演空間", "programs": ["臺北非常Live!2026"]},
+    {"name": "Zentopia Taipei 禪托邦餐酒館", "aliases": ["Zentopia", "禪托邦"], "type": "餐酒館", "district": "大安區", "address": "忠孝東路四段289號B1", "genres": ["駐唱"], "programs": ["臺北非常Live!2026"]},
+    {"name": "藝富文創展演館（杰克音樂）", "aliases": ["藝富文創", "杰克音樂"], "type": "展演空間", "genres": ["搖滾"], "programs": ["臺北非常Live!2026"]},
+    {"name": "MAJI MAJI 集食行樂 & TRIANGLE", "aliases": ["MAJI MAJI", "集食行樂", "TRIANGLE"], "type": "複合空間", "district": "中山區", "programs": ["臺北非常Live!2026"]},
+    {"name": "Corner House 角落文創展演空間", "aliases": ["Corner House"], "type": "展演空間", "programs": ["臺北非常Live!2026"]},
+    {"name": "Music Corner 角落音樂餐廳", "aliases": ["Music Corner", "角落音樂"], "type": "音樂餐廳", "district": "松山區", "address": "八德路三段34號1樓", "genres": ["靈魂", "爵士", "西洋流行", "駐唱"], "programs": ["臺北非常Live!2026"]},
+    {"name": "延聲音樂", "aliases": ["延聲音樂"], "type": "展演空間", "genres": ["原聲"], "programs": ["臺北非常Live!2026"]},
+    {"name": "凝聚力音樂娛樂", "aliases": ["凝聚力音樂"], "type": "展演空間", "programs": ["臺北非常Live!2026"]},
+    {"name": "billboard Live Taipei", "aliases": ["billboard Live"], "type": "Live House", "district": "信義區", "genres": ["國際", "流行"], "announce": "官網售票", "programs": ["臺北非常Live!2026"], "note": "有正式售票，之後可評估加進爬蟲。"},
+    {"name": "LUCKY CYPHER", "aliases": ["LUCKY CYPHER"], "type": "展演空間", "genres": ["嘻哈", "開放麥"], "programs": ["臺北非常Live!2026"]},
+    {"name": "野地方 Wild Lab", "aliases": ["野地方", "Wild Lab"], "type": "展演空間", "genres": ["搖滾", "獨立"], "programs": ["臺北非常Live!2026"]},
+    {"name": "EZ5 Live House", "aliases": ["EZ5"], "type": "音樂餐廳", "district": "大安區", "address": "安和路二段211號", "genres": ["駐唱", "拉丁", "流行"], "programs": ["臺北非常Live!2026"]},
+    {"name": "享象 Rhythmscape", "aliases": ["享象", "Rhythmscape"], "type": "展演空間", "genres": ["爵士", "大樂團"], "programs": ["臺北非常Live!2026"]},
+    {"name": "PIPE Live Music", "aliases": ["PIPE"], "type": "Live House", "district": "中正區", "address": "思源街1號", "genres": ["電子", "獨立"], "programs": ["臺北非常Live!2026"], "inVenuesJson": true},
+    {"name": "公館水岸廣場", "aliases": ["水岸廣場"], "type": "戶外", "district": "中正區", "programs": ["臺北非常Live!2026"], "note": "戶外舞台，不是常態場所，只在活動期間有演出。"},
+    {"name": "Smexy 音樂餐廳", "aliases": ["SMEXY"], "type": "音樂餐廳", "genres": ["流行", "K-Pop", "爵士"], "programs": ["臺北非常Live!2026", "巷弄即興台2025"]},
+    {"name": "雅痞書店", "aliases": ["雅痞"], "type": "書店", "genres": ["爵士"], "programs": ["臺北非常Live!2026"]}
+  ]
+}

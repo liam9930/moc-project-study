@@ -37,6 +37,15 @@ node crawl-shows.mjs            # 加 --debug 另存 iNDIEVOX 原始頁面
 | `data/funded_artists_shows.csv` | 每位受補助藝人：演出場數、雙北以外場數、各縣市場數、最近一場 |
 | `data/feeds_report.csv` | 每個 KKTIX 帳號的抓取結果 |
 
+## 常態演出場所（`data/regular_venues.json`、`.csv`）
+
+臺北的音樂酒吧、音樂餐廳、爵士酒吧多半不賣票，而是固定班表或在 FB/IG 公告，所以售票平台抓不到。這份名單人工整理，和 `shows.json` 的單場售票演出分開：
+
+- 來源：臺北市文化局「2026 臺北非常Live!」入選場館（26 處），加上 2025 台北爵士音樂節「巷弄即興台」的 9 間爵士酒吧。
+- `weekly`：有公開固定班表的才填（目前只有 Blue Note、Sappho）。
+- `programs`：參與過的政府補助或串聯活動。
+- 地址空白的待補。其中有售票的場館也加進了 `venues.json`，讓爬蟲能把主辦單位賣的場次對回去。
+
 ## 已整理的資料（`data/awards/`）
 
 | 檔案 | 內容 |
