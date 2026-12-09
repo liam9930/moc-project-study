@@ -13,6 +13,7 @@
     <a href="#" class="brand">補助音樂追蹤</a>
     <p class="lede">文化部影視局 107–115 年的流行音樂補助，每一筆給了誰、多少錢、做出什麼作品。這裡不下結論，聽聽看，自己判斷。</p>
     <div class="stats" id="stats"></div>
+    <p class="small funder-note" id="funder-note"></p>
   </div>
 </header>
 
@@ -20,6 +21,7 @@
   <section id="list-view">
     <form class="filters" id="filters" onsubmit="return false">
       <input type="search" id="q" placeholder="搜尋藝人、專輯、申請單位、案名" aria-label="搜尋">
+      <select id="funder" aria-label="補助單位" hidden></select>
       <select id="year" aria-label="年度"><option value="">所有年度</option></select>
       <select id="program" aria-label="補助類別"></select>
       <select id="sort" aria-label="排序">

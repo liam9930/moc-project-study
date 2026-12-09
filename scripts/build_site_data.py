@@ -110,6 +110,10 @@ for i, (a, m) in enumerate(zip(awards, amap)):
         'id': i,
         'year': int(year) if year.isdigit() else None,
         'adYear': int(year) + 1911 if year.isdigit() else None,
+        # 目前只抓了影視局流行音樂產業組的公告；之後納入其他單位時由各自的來源填這兩欄
+        'funder': '文化部影視及流行音樂產業局',
+        'funderUnit': '流行音樂產業組',
+        'basis': a['pointName'].strip(),
         'program': m['program'],
         'applicant': applicant,
         'case': case,

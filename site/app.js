@@ -28,11 +28,15 @@ async function init() {
 
   const years = [...new Set(state.grants.map((g) => g.year))].filter(Boolean).sort((a, b) => b - a);
   $('year').innerHTML += years.map((y) => `<option value="${y}">${y} 年（${y + 1911}）</option>`).join('');
+  const funders = [...new Set(state.grants.map((g) => g.funder))].sort();
+  $('funder').innerHTML = `<option value="">所有補助單位</option>` + funders.map((f) => `<option>${esc(f)}</option>`).join('');
+  $('funder').hidden = funders.length < 2;
+  $('funder-note').textContent = funders.length < 2 ? `目前收錄的補助都來自${funders[0]}。` : `收錄 ${funders.length} 個補助單位。`;
   const progs = [...new Set(state.grants.map((g) => g.program))].sort();
   $('program').innerHTML = `<option value="${RELEASE}" selected>音樂作品（專輯、EP、原聲帶）</option><option value="">所有類別</option>`
     + progs.map((p) => `<option>${esc(p)}</option>`).join('');
 
-  for (const id of ['q', 'year', 'program', 'sort', 'onlyWork']) $(id).addEventListener('input', () => { state.shown = PAGE; apply(); });
+  for (const id of ['q', 'funder', 'year', 'program', 'sort', 'onlyWork']) $(id).addEventListener('input', () => { state.shown = PAGE; apply(); });
   $('more').addEventListener('click', () => { state.shown += PAGE; render(); });
   window.addEventListener('hashchange', route);
   apply();
@@ -43,8 +47,10 @@ function apply() {
   const q = $('q').value.trim().toLowerCase();
   const year = +$('year').value || null;
   const prog = $('program').value;
+  const funder = $('funder').value;
   const onlyWork = $('onlyWork').checked;
   let list = state.grants.filter((g) =>
+    (!funder || g.funder === funder) &&
     (!year || g.year === year) &&
     (!prog || (prog === RELEASE ? isRelease(g.program) : g.program === prog)) &&
     (!onlyWork || g.work) &&
@@ -95,6 +101,8 @@ function openGrant(id) {
     ['作品', g.work ? `《${esc(g.work)}》` : '<span class="small">評估表未列作品名</span>'],
     ['補助金額', `${fmt(g.amount)} 元`],
     ['年度', `${g.year} 年（${g.adYear}）`],
+    ['補助單位', `${esc(g.funder)}${g.funderUnit ? `<span class="small">（${esc(g.funderUnit)}）</span>` : ''}`],
+    ['依據', esc(g.basis)],
     ['類別', esc(g.program)],
     ['申請者', esc(g.applicant)],
     ['案名', esc(g.case)],
