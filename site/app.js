@@ -7,6 +7,11 @@ const $ = (id) => document.getElementById(id);
 const fmt = (n) => n.toLocaleString('zh-TW');
 const money = (n) => (n >= 1e8 ? `${(n / 1e8).toFixed(2)} 億` : n >= 1e4 ? `${fmt(Math.round(n / 1e4))} 萬` : `${fmt(n)} 元`);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// 金額級距（萬元，含下限不含上限）。依實際分布切：國藝會多在 10–30 萬，影視局專輯多在 50–200 萬
+const BANDS = [
+  ['未滿 10 萬', null, 10], ['10–30 萬', 10, 30], ['30–50 萬', 30, 50], ['50–100 萬', 50, 100],
+  ['100–200 萬', 100, 200], ['200–500 萬', 200, 500], ['500 萬以上', 500, null],
+];
 const STATUS = { '完成': ['已完成', 'ok'], '執行中': ['執行中', 'warn'], '其他': ['評估表未標進度', ''] };
 
 async function init() {
@@ -29,15 +34,20 @@ async function init() {
   $('funder').hidden = funders.length < 2;
   $('funder-note').textContent = funders.length < 2 ? `目前收錄的補助都來自${funders[0]}。`
     : `收錄 ${funders.length} 個用稅金補助音樂的單位：${funders.join('、')}。`;
-  const progs = [...new Set(state.grants.map((g) => g.program))].sort();
-  $('program').innerHTML = `<option value="${RELEASE}" selected>音樂作品（專輯、EP、原聲帶）</option><option value="">所有類別</option>`
-    + progs.map((p) => `<option>${esc(p)}</option>`).join('');
+  fillPrograms('', RELEASE);
 
-  // 「音樂作品」只是影視局的分類，選了其他單位就改成看所有類別
-  $('funder').addEventListener('input', () => {
-    if ($('funder').value && !$('funder').value.includes('影視及流行音樂產業局') && $('program').value === RELEASE) $('program').value = '';
+  // 類別跟著補助單位變：只列該單位有的類別；原本選的類別還在就保留
+  $('funder').addEventListener('input', () => fillPrograms($('funder').value, $('program').value));
+  $('bands').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-band]');
+    if (!b) return;
+    const [, lo, hi] = BANDS[+b.dataset.band];
+    const same = $('amin').value === String(lo ?? '') && $('amax').value === String(hi ?? '');
+    $('amin').value = same ? '' : lo ?? '';
+    $('amax').value = same ? '' : hi ?? '';
+    state.shown = PAGE; apply();
   });
-  for (const id of ['q', 'funder', 'year', 'program', 'sort', 'onlyWork']) $(id).addEventListener('input', () => { state.shown = PAGE; apply(); });
+  for (const id of ['q', 'funder', 'year', 'program', 'sort', 'onlyWork', 'amin', 'amax']) $(id).addEventListener('input', () => { state.shown = PAGE; apply(); });
   $('more').addEventListener('click', () => { state.shown += PAGE; render(); });
   window.addEventListener('hashchange', route);
   apply();
@@ -45,6 +55,17 @@ async function init() {
 }
 
 // 上方的總數只跟著年度與補助單位變，不受類別、搜尋影響，才看得出「那一年總共發了多少」
+function fillPrograms(funder, keep) {
+  const gs = funder ? state.grants.filter((g) => g.funder === funder) : state.grants;
+  const progs = [...new Set(gs.map((g) => g.program))].filter(Boolean).sort();
+  const hasRelease = progs.some(isRelease);
+  $('program').innerHTML = (hasRelease ? `<option value="${RELEASE}">音樂作品（專輯、EP、原聲帶）</option>` : '')
+    + `<option value="">所有類別</option>`
+    + progs.map((p) => `<option value="${esc(p)}">${esc(p)}（${fmt(gs.filter((g) => g.program === p).length)}）</option>`).join('');
+  const ok = keep === '' || (keep === RELEASE ? hasRelease : progs.includes(keep));
+  $('program').value = ok ? keep : '';
+}
+
 function renderStats(year, funder) {
   const gs = state.grants.filter((g) => (!year || g.year === year) && (!funder || g.funder === funder));
   const total = gs.reduce((s, g) => s + g.amount, 0);
@@ -91,14 +112,18 @@ function apply() {
   const prog = $('program').value;
   const funder = $('funder').value;
   const onlyWork = $('onlyWork').checked;
+  const lo = $('amin').value === '' ? null : +$('amin').value * 1e4;
+  const hi = $('amax').value === '' ? null : +$('amax').value * 1e4;
   renderStats(year, funder);
   renderProgramInfo(prog);
-  let list = state.grants.filter((g) =>
+  const base = state.grants.filter((g) =>
     (!funder || g.funder === funder) &&
     (!year || g.year === year) &&
     (!prog || (prog === RELEASE ? isRelease(g.program) : g.program === prog)) &&
     (!onlyWork || g.work) &&
     (!q || [g.artist, g.artistGuess, g.work, g.applicant, g.case].some((s) => s && s.toLowerCase().includes(q))));
+  renderBands(base);
+  let list = base.filter((g) => (lo == null || g.amount >= lo) && (hi == null || g.amount < hi));
   const sort = $('sort').value;
   list.sort(sort === 'year' ? (a, b) => b.year - a.year || b.amount - a.amount
     : sort === 'amount-asc' ? (a, b) => a.amount - b.amount : (a, b) => b.amount - a.amount);
@@ -106,6 +131,20 @@ function apply() {
   const sum = list.reduce((s, g) => s + g.amount, 0);
   $('count').textContent = `下方列出 ${fmt(list.length)} 筆，合計 ${money(sum)}`;
   render();
+}
+
+// 每個級距旁邊標出在其他篩選條件下有幾筆，長條顯示占比
+function renderBands(base) {
+  const counts = BANDS.map(([, lo, hi]) => base.filter((g) => (lo == null || g.amount >= lo * 1e4) && (hi == null || g.amount < hi * 1e4)).length);
+  const max = Math.max(1, ...counts);
+  const cur = [$('amin').value, $('amax').value];
+  $('bands').innerHTML = BANDS.map(([label, lo, hi], i) => {
+    const on = cur[0] === String(lo ?? '') && cur[1] === String(hi ?? '') && (cur[0] || cur[1]);
+    return `<button type="button" class="band ${on ? 'on' : ''}" data-band="${i}" aria-pressed="${!!on}" ${counts[i] ? '' : 'disabled'}>
+      <span class="bar" style="--w:${(counts[i] / max) * 100}%"></span>
+      <span class="bl">${label}</span><span class="bn">${fmt(counts[i])}</span>
+    </button>`;
+  }).join('');
 }
 
 function card(g) {
