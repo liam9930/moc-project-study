@@ -1,0 +1,14 @@
+name: probe
+on: { workflow_dispatch: {} }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sL https://data.gov.tw/api/v2/rest/dataset/155472 -o meta.json; head -c 3000 meta.json; echo
+          URL=$(python3 -c "import json;d=json.load(open('meta.json'));r=d.get('result',d);print([x.get('resourceDownloadUrl') or x.get('downloadURL') for x in r.get('distribution',[])][0])")
+          echo "URL=$URL"
+          curl -sL "$URL" -o addr.csv; ls -la addr.csv; file addr.csv
+          head -c 1500 addr.csv | iconv -f big5 -t utf-8 2>/dev/null || head -c 1500 addr.csv
+          echo; echo ---; grep -c "" addr.csv
+          grep -m5 "羅斯福路三段" addr.csv | head -5
