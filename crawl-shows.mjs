@@ -171,7 +171,8 @@ async function crawlIndievox(venue) {
       id: detailUrl,
       source: 'indievox',
       venue: venue.name,
-      city: venue.city,
+      // 場館縣市未知時，從詳情頁文字找第一個縣市名
+      city: venue.city || county(d ? stripTags(d) : ''),
       start: date,
       title: stripTags(title).replace(/\s*[|｜-]\s*iNDIEVOX.*$/i, ''),
       summary: stripTags(desc).slice(0, 300),

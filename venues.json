@@ -14,6 +14,10 @@
   {"name": "迴響音樂藝文展演空間 SOUND", "city": "臺中市", "indievox": "迴響", "address": "中山路108號", "aliases": ["迴響", "SOUND LIVE HOUSE"]},
   {"name": "TCRC Live House", "city": "臺南市", "address": "西門路二段314號", "aliases": ["TCRC"]},
   {"name": "後台 Backstage Live", "city": "高雄市", "address": "海邊路15-3號", "aliases": ["後台 Backstage", "Backstage Live"]},
-  {"name": "Live Warehouse", "city": "高雄市", "address": "真愛路1號", "aliases": ["LIVE WAREHOUSE", "高雄流行音樂中心"]},
-  {"name": "百樂門酒館 Paramount", "city": "高雄市", "aliases": ["百樂門"]}
+  {"name": "Live Warehouse", "city": "高雄市", "aliases": ["LIVE WAREHOUSE"], "indievox": "LIVE WAREHOUSE"},
+  {"name": "百樂門酒館 Paramount", "city": "高雄市", "aliases": ["百樂門", "Paramount Bar"], "indievox": "Paramount Bar 百樂門酒館"},
+  {"name": "高雄流行音樂中心", "city": "高雄市", "kktix": "kpmc", "address": "真愛路1號", "aliases": ["高雄流行音樂中心", "高流", "海音館"]},
+  {"name": "Manni Cafe 很多咖啡", "city": "臺中市", "indievox": "很多咖啡", "kktix": "mannicafe", "address": "篤行路17號", "aliases": ["很多咖啡", "Manni Cafe"]},
+  {"name": "ThERE 音樂展演空間", "city": "", "indievox": "ThERE音樂展演空間", "aliases": ["ThERE音樂展演空間"]},
+  {"name": "彌聲 MixingStudio", "city": "", "indievox": "彌聲MixingStudio", "aliases": ["彌聲"]}
 ]
