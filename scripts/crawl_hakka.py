@@ -69,7 +69,9 @@ def announcements():
         form = {'page': page, 'pageSize': 50, '_csrf': csrf.group(1) if csrf else ''}
         h = get(LIST, data=urllib.parse.urlencode(form).encode())
         found = 0
-        for m in re.finditer(r'href="([^"]*module=givensubsidy[^"]*serno=([0-9a-f-]{36})[^"]*)"[^>]*>([\s\S]*?)</a>', h):
+        for m in re.finditer(r'href="([^"]*serno=([0-9a-f-]{36})[^"]*)"[^>]*>([\s\S]*?)</a>', h):
+            if 'givensubsidy' not in m.group(1):
+                continue
             serno = m.group(2)
             text = re.sub(r'<[^>]+>|\s+', ' ', m.group(3))
             t = re.search(r'(\S+年度第\S季補助情形公告)', text)
@@ -78,7 +80,8 @@ def announcements():
             seen.add(serno)
             found += 1
             docs.append({'url': urllib.parse.urljoin(BASE, html.unescape(m.group(1))), 'title': t.group(1)})
-        print(f'  列表第 {page + 1} 頁：{found} 則新季報（頁面 {len(h)} 字元，serno {len(re.findall("serno=", h))} 個）', flush=True)
+        subj = re.findall(r'class="subject">([^<]+)<', h)
+        print(f'  列表第 {page + 1} 頁：{found} 則新季報；標題 {len(subj)} 個：{subj[:3]}…{subj[-2:]}', flush=True)
         if not found and page > 1:
             break
     return docs
