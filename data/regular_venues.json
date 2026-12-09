@@ -47,11 +47,11 @@
     "巷弄即興台2025"
    ],
    "note": "1974 年創立。班表出自 MUZIK 整理文章，需再向官方 FB 確認是否仍有效。",
-   "lat": 25.021034,
-   "lng": 121.529326,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區羅斯福路三段"
+   "lat": 25.021411,
+   "lng": 121.527686,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "羅斯福路三段171號"
   },
   {
    "name": "Sappho Live Jazz 薩珀音樂餐坊",
@@ -85,11 +85,11 @@
     "巷弄即興台2025"
    ],
    "note": "原在安和路一段102巷1號B1，已搬到林森北路。",
-   "lat": 25.065336,
-   "lng": 121.525736,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市中山區林森北路"
+   "lat": 25.061793,
+   "lng": 121.525475,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "林森北路500號"
   },
   {
    "name": "Dixielane 迪士巷咖啡",
@@ -108,11 +108,11 @@
    "note": "有售票（入場＋低消）場次，可再查是否在 KKTIX/Accupass 有帳號。",
    "district": "大同區",
    "address": "迪化街一段117號",
-   "lat": 25.055327,
-   "lng": 121.510044,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大同區迪化街一段"
+   "lat": 25.057352,
+   "lng": 121.509843,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "迪化街一段117號"
   },
   {
    "name": "Brickpapa",
@@ -129,11 +129,11 @@
    "district": "內湖區",
    "address": "基湖路37號",
    "note": "玩具店兼活動空間",
-   "lat": 25.082385,
-   "lng": 121.565517,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市內湖區基湖路"
+   "lat": 25.079561,
+   "lng": 121.56488,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "基湖路37號"
   },
   {
    "name": "ONYX Jazz Club",
@@ -149,11 +149,11 @@
    ],
    "district": "萬華區",
    "address": "康定路19號",
-   "lat": 25.039223,
-   "lng": 121.501901,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市萬華區康定路"
+   "lat": 25.045426,
+   "lng": 121.50328,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "康定路19號"
   },
   {
    "name": "Rev-Now",
@@ -169,11 +169,11 @@
    ],
    "district": "大安區",
    "address": "延吉街259號B1",
-   "lat": 25.044078,
-   "lng": 121.553416,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區延吉街"
+   "lat": 25.034383,
+   "lng": 121.556682,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "延吉街259號"
   },
   {
    "name": "女巫店",
@@ -194,11 +194,11 @@
     "巷弄即興台2025"
    ],
    "inVenuesJson": true,
-   "lat": 25.020449,
-   "lng": 121.533481,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區新生南路三段56巷"
+   "lat": 25.020476,
+   "lng": 121.533667,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "新生南路三段56巷7號"
   },
   {
    "name": "Kahu Craft Beer Garden",
@@ -214,11 +214,11 @@
     "巷弄即興台2025"
    ],
    "address": "溫泉路103-1號",
-   "lat": 25.136226,
-   "lng": 121.510798,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市北投區溫泉路"
+   "lat": 25.136426,
+   "lng": 121.511254,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "溫泉路103之1號"
   },
   {
    "name": "China Pa Dining & Live Music 中國父",
@@ -235,11 +235,11 @@
    ],
    "district": "松山區",
    "address": "南京東路三段285號B1",
-   "lat": 25.051669,
-   "lng": 121.548838,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市松山區南京東路三段"
+   "lat": 25.052012,
+   "lng": 121.545871,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "南京東路三段285號"
   },
   {
    "name": "Oldie Goodie Live Bar",
@@ -257,11 +257,11 @@
    "district": "大安區",
    "address": "羅斯福路三段171號2樓",
    "note": "與 Blue Note 同棟。2021 年師大路原址歇業，現址出自臺北旅遊網場館介紹。",
-   "lat": 25.021034,
-   "lng": 121.529326,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區羅斯福路三段"
+   "lat": 25.021411,
+   "lng": 121.527686,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "羅斯福路三段171號"
   },
   {
    "name": "聲島咖啡 BEING CAFE",
@@ -287,9 +287,11 @@
     "臺北非常Live!2026"
    ],
    "address": "莊敬路391巷12號1樓",
-   "lat": 25.0281081,
-   "lng": 121.5658576,
-   "geoSource": "friendlystore.taipei"
+   "lat": 25.02814,
+   "lng": 121.565836,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "莊敬路391巷12號"
   },
   {
    "name": "吾家音樂展演空間",
@@ -305,11 +307,11 @@
    ],
    "district": "萬華區",
    "address": "昆明街126號4樓",
-   "lat": 25.04374,
-   "lng": 121.505028,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市萬華區昆明街"
+   "lat": 25.043385,
+   "lng": 121.504842,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "昆明街126號"
   },
   {
    "name": "MOONDOG",
@@ -327,11 +329,11 @@
    ],
    "district": "大安區",
    "note": "微風廣場內，樓層待查。",
-   "lat": 25.035627,
-   "lng": 121.543721,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區復興南路一段"
+   "lat": 25.04459,
+   "lng": 121.544077,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "鄰近門牌（71號）",
+   "geoQuery": "復興南路一段39號"
   },
   {
    "name": "黑鳥咖啡 Blackbird Coffee",
@@ -349,9 +351,11 @@
    "district": "北投區",
    "address": "中和街433號",
    "note": "披頭四主題咖啡館；需確認是否為非常Live!的同一間。",
-   "lat": 25.1439451,
-   "lng": 121.4977832,
-   "geoSource": "friendlystore.taipei"
+   "lat": 25.143963,
+   "lng": 121.497802,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "中和街433號"
   },
   {
    "name": "Super 346 Live House",
@@ -367,11 +371,11 @@
    ],
    "district": "中山區",
    "address": "松江路25巷40號",
-   "lat": 25.047651,
-   "lng": 121.534372,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市中山區松江路25巷"
+   "lat": 25.047635,
+   "lng": 121.535747,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "松江路25巷40號"
   },
   {
    "name": "NUZONE 展演空間",
@@ -384,11 +388,11 @@
    ],
    "district": "大安區",
    "address": "市民大道三段198號2樓",
-   "lat": 25.045126,
-   "lng": 121.533653,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區市民大道三段"
+   "lat": 25.044377,
+   "lng": 121.53998,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "鄰近門牌（206號）",
+   "geoQuery": "市民大道三段198號"
   },
   {
    "name": "Zentopia Taipei 禪托邦餐酒館",
@@ -405,11 +409,11 @@
    "programs": [
     "臺北非常Live!2026"
    ],
-   "lat": 25.041542,
-   "lng": 121.551046,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區忠孝東路四段"
+   "lat": 25.041611,
+   "lng": 121.554737,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "忠孝東路四段289號"
   },
   {
    "name": "藝富文創展演館（杰克音樂）",
@@ -440,11 +444,11 @@
    ],
    "address": "玉門街1號",
    "note": "花博圓山園區內",
-   "lat": 25.070272,
-   "lng": 121.520216,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市中山區玉門街"
+   "lat": 25.070359,
+   "lng": 121.520497,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "玉門街1號"
   },
   {
    "name": "Corner House 角落文創展演空間",
@@ -474,7 +478,12 @@
    ],
    "programs": [
     "臺北非常Live!2026"
-   ]
+   ],
+   "lat": 25.048066,
+   "lng": 121.551941,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "八德路三段34號"
   },
   {
    "name": "延聲音樂",
@@ -525,11 +534,11 @@
    ],
    "note": "有正式售票，之後可評估加進爬蟲。 ATT 4 FUN 7樓",
    "address": "松壽路12號7樓",
-   "lat": 25.035888,
-   "lng": 121.564504,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市信義區松壽路"
+   "lat": 25.035668,
+   "lng": 121.566021,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "松壽路12號"
   },
   {
    "name": "LUCKY CYPHER",
@@ -562,11 +571,11 @@
    ],
    "district": "中正區",
    "address": "杭州南路一段147號B1",
-   "lat": 25.03925,
-   "lng": 121.525475,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市中正區杭州南路一段"
+   "lat": 25.035961,
+   "lng": 121.52462,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "杭州南路一段147號"
   },
   {
    "name": "EZ5 Live House",
@@ -584,11 +593,11 @@
    "programs": [
     "臺北非常Live!2026"
    ],
-   "lat": 25.028771,
-   "lng": 121.550572,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區安和路二段"
+   "lat": 25.026075,
+   "lng": 121.5502,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "安和路二段211號"
   },
   {
    "name": "享象 Rhythmscape",
@@ -606,11 +615,11 @@
    ],
    "district": "大安區",
    "address": "忠孝東路四段15號5樓之3",
-   "lat": 25.041542,
-   "lng": 121.551046,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區忠孝東路四段"
+   "lat": 25.041837,
+   "lng": 121.544384,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "忠孝東路四段15號"
   },
   {
    "name": "PIPE Live Music",
@@ -628,11 +637,11 @@
     "臺北非常Live!2026"
    ],
    "inVenuesJson": true,
-   "lat": 25.015023,
-   "lng": 121.532128,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市中正區思源街"
+   "lat": 25.01359,
+   "lng": 121.530594,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "思源街1號"
   },
   {
    "name": "公館水岸廣場",
@@ -646,11 +655,11 @@
    ],
    "note": "戶外舞台，不是常態場所，只在活動期間有演出。 與 PIPE 同址",
    "address": "思源街1號",
-   "lat": 25.015023,
-   "lng": 121.532128,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市中正區思源街"
+   "lat": 25.01359,
+   "lng": 121.530594,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "思源街1號"
   },
   {
    "name": "Smexy 音樂餐廳",
@@ -669,11 +678,11 @@
    ],
    "district": "松山區",
    "address": "民生東路三段131號B1",
-   "lat": 25.057852,
-   "lng": 121.54416,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市松山區民生東路三段"
+   "lat": 25.057945,
+   "lng": 121.547898,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "民生東路三段131號"
   },
   {
    "name": "雅痞書店",
@@ -689,11 +698,11 @@
    ],
    "district": "大安區",
    "address": "復興南路一段126巷1號3樓",
-   "lat": 25.042943,
-   "lng": 121.543594,
-   "geoSource": "nominatim",
-   "geoPrecision": "路段（約略）",
-   "geoQuery": "臺北市大安區復興南路一段126巷"
+   "lat": 25.043311,
+   "lng": 121.543,
+   "geoSource": "臺北市門牌位置數值資料",
+   "geoPrecision": "門牌",
+   "geoQuery": "復興南路一段126巷1號"
   }
  ]
 }
