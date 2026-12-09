@@ -42,6 +42,8 @@ def cn_year(s):
 OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
 MUSIC_RE = re.compile(r'音樂|歌|樂團|樂隊|專輯|演唱|八音|合唱|管樂|弦樂|國樂|樂集|樂曲|唱片|詞曲|作曲|樂器|吟唱|MV|演奏')
+# 名稱有音樂字眼、但其實是硬體工程（紀念館裝修、音樂公園景觀、山歌步道等）的不算
+NOT_MUSIC_RE = re.compile(r'工程|規劃設計|裝修|修繕|景觀|營造|建置|設置計畫|興建|整建|步道|公園')
 COLS = ['funder', 'funderUnit', 'year', 'round', 'program', 'basis', 'applicant', 'caseName', 'amount', 'note',
         'matchedBy', 'announcement', 'sourceUrl']
 
@@ -147,7 +149,8 @@ def main():
             except Exception as e:
                 report.append({'title': d['title'], 'file': u, 'rows': 0, 'music': 0, 'note': f'解析失敗 {e}'})
                 continue
-            music = [r for r in rows if MUSIC_RE.search((r['what'] + ' ' + r['who']).replace('詩歌', ''))]
+            music = [r for r in rows if MUSIC_RE.search((r['what'] + ' ' + r['who']).replace('詩歌', ''))
+                     and not NOT_MUSIC_RE.search(r['what'])]
             report.append({'title': d['title'], 'file': u, 'rows': len(rows), 'music': len(music),
                            'note': '' if rows else '沒有可讀的表格'})
             print(f"{d['title']}：{len(rows)} 筆，音樂關鍵字 {len(music)} 筆", flush=True)
