@@ -58,6 +58,25 @@ node crawl-shows.mjs            # 加 --debug 另存 iNDIEVOX 原始頁面
 
 `scripts/` 是產生這些檔案的 Python 腳本。
 
+## 網站（`site/`）
+
+純靜態網頁，不需建置工具。本機預覽：
+
+```
+python3 scripts/build_site_data.py
+cd site && python3 -m http.server
+```
+
+`.github/workflows/pages.yml` 在 main 有變動、或每日爬蟲跑完後，重新產生資料並發布到 GitHub Pages（需在 repo 的 Settings → Pages 把 Source 設成「GitHub Actions」）。
+
+## 網站資料（`site/data/`）
+
+`python3 scripts/build_site_data.py` 把補助名單、藝人對應、效益評估表與演出合成網站用的 JSON：
+
+- `grants.json`：每筆補助案，附上對到的效益評估（進度、作品名、曲數、發行年月、效益說明）與試聽搜尋連結。評估表用「同年度＋同申請者（或藝人）＋類別相符＋案名最像」配對；早期評估表的金額是單期款，所以金額只當加分。115 年的案子還沒有評估表。
+- `artists.json`：每位藝人（和 `artist_summary.csv` 同一套規則，只算 high / medium）的補助總額、案子與演出。
+- 試聽連結是 Spotify／StreetVoice／YouTube 的搜尋頁，不是確認過的專輯頁。
+
 ## 注意
 
 - 獎補助資訊網的資料以網站公告為準；網站本身有欄位錯置（107–108 年）與重複列（110 年錄製升級），`build_artists.py` 會標記。

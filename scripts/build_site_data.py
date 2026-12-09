@@ -1,0 +1,172 @@
+"""把補助名單、藝人對應、效益評估表、演出資料合成網站用的 JSON。
+
+輸出：
+  site/data/grants.json   每一筆補助案（含作品、發行、效益說明、試聽搜尋連結）
+  site/data/artists.json  每位藝人：補助總額、案子清單、演出場次
+
+執行：python3 scripts/build_site_data.py
+"""
+import csv, json, re, collections, difflib, urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+D = ROOT / 'data'
+OUT = ROOT / 'site' / 'data'
+OUT.mkdir(parents=True, exist_ok=True)
+
+def read(p):
+    return list(csv.DictReader(open(p, encoding='utf-8-sig')))
+
+awards = read(D / 'awards' / 'awards.csv')
+amap = read(D / 'awards' / 'artist_map.csv')
+evals = read(D / 'awards' / 'eval_table.csv')
+shows = read(D / 'shows.csv') if (D / 'shows.csv').exists() else []
+assert len(awards) == len(amap)
+
+def norm(s):
+    return re.sub(r'[\s　「」《》〈〉()（）\-_.,，、:：!！?？\'"]', '', (s or '')).lower()
+
+def num(s):
+    s = re.sub(r'[^\d]', '', s or '')
+    return int(s) if s else 0
+
+# ---- 效益評估表：同一案會有多期款，各自一列 ----
+STATUS_RANK = {'完成': 3, '執行中': 2, '其他': 1}
+def eval_year(e):
+    m = re.match(r'\s*(\d{3})', e['plan']) or re.match(r'(\d{3})_', e['file'])
+    return m.group(1) if m else ''
+
+PERIOD = re.compile(r'[（(]?第[一二三四123、,，\s]+期款[)）]?|補助款$')
+ev_index = collections.defaultdict(list)
+for e in evals:
+    # 部分「出國活動」表格解析時欄位錯位，計畫名落在 work 欄
+    e['_plan'] = norm(PERIOD.sub('', e['plan'] or e['work']))
+    ev_index[(eval_year(e), norm(e['target']))].append(e)
+
+def sim(a, b):
+    if not a or not b:
+        return 0.0
+    return difflib.SequenceMatcher(None, a, b).ratio() + (0.5 if a in b or b in a else 0)
+
+# 評估表類別 → 補助名單類別（關鍵字包含即可）
+EVAL_PROGRAM = {'出國活動': '國外', '本土語言': '本土語言', '星品牌': '星品牌', '文化黑潮': '文化黑潮'}
+RELEASE_EVAL = {'創作樂團', '本土語言', '錄製升級', '企製升級', '創作新聲', '影視原創'}
+
+def same_program(eval_prog, grant_prog):
+    return eval_prog == '其他' or EVAL_PROGRAM.get(eval_prog, eval_prog) in grant_prog
+
+def match_eval(year, keys, case, amount, program):
+    """同一申請者同一年可能有多案：用案名和評估表計畫名的相似度挑出同一案，再取進度最新的一列。
+    早期評估表的金額是單期款，不一定等於核定總額，所以金額只當加分。"""
+    cands = [e for k in keys for e in ev_index.get((year, k), []) if same_program(e['program'], program)]
+    if not cands:
+        return None
+    c = norm(case)
+    scored = [(sim(c, e['_plan']) + (0.3 if num(e['approve']) == amount else 0), e) for e in cands]
+    top = max(sc for sc, _ in scored)
+    plans = {e['_plan'] for _, e in scored}
+    if len(plans) > 1 and top < 0.35:
+        return None  # 對不出是哪一案，寧可不配
+    best_plan = next(e['_plan'] for sc, e in scored if sc == top)
+    group = [e for _, e in scored if e['_plan'] == best_plan]
+    row = max(group, key=lambda e: (STATUS_RANK.get(e['status'], 0), bool(e['work']), num(e['spent'])))
+    return top, (year, norm(row['target']), best_plan), row
+
+def roc_to_ad(s):
+    m = re.match(r'(\d{2,3})\s*/\s*(\d{1,2})', s or '')
+    return f'{int(m.group(1)) + 1911}-{int(m.group(2)):02d}' if m else ''
+
+def work_from_case(case):
+    m = re.search(r'[《【〈](.+?)[》】〉]', case)
+    return m.group(1).strip() if m else ''
+
+def listen_links(artist, work):
+    q = ' '.join(x for x in (artist, work) if x)
+    if not q:
+        return {}
+    e = urllib.parse.quote(q)
+    return {
+        'spotify': f'https://open.spotify.com/search/{e}',
+        'streetvoice': f'https://streetvoice.com/search/?q={e}',
+        'youtube': f'https://www.youtube.com/results?search_query={e}',
+    }
+
+claims = collections.defaultdict(list)  # 同一份評估只能配給一筆補助
+grants = []
+for i, (a, m) in enumerate(zip(awards, amap)):
+    year = m['year']
+    applicant, case = m['applicant'], m['caseName']
+    guess = re.sub(r'\s+', ' ', m['artist_guess']).strip()
+    # 和 build_artists.py 的 artist_summary 一致：只有 high / medium 算確定的藝人，low 只當「可能是」
+    artist = guess if m['confidence'] in ('high', 'medium') else ''
+    amount = num(m['amount'])
+    keys = [norm(applicant)] + ([norm(artist)] if artist else [])
+    hit = match_eval(year, keys, case, amount, m['program'])
+    ev = hit[2] if hit else None
+    if hit:
+        claims[hit[1]].append((hit[0], i))
+    work = (ev['work'] if ev and ev['work'] and ev['program'] in RELEASE_EVAL else '') or work_from_case(case)
+    g = {
+        'id': i,
+        'year': int(year) if year.isdigit() else None,
+        'adYear': int(year) + 1911 if year.isdigit() else None,
+        'program': m['program'],
+        'applicant': applicant,
+        'case': case,
+        'amount': amount,
+        'artist': artist,
+        'artistConfidence': m['confidence'],
+        'artistGuess': guess if not artist else '',
+        'work': work,
+        'publishDate': a['publishDate'],
+        'announcement': a['title'],
+        'flags': [f for f, v in (('網站重複列', m['duplicate_on_site']), ('待人工確認', m['needs_review'])) if v],
+    }
+    if ev:
+        g['eval'] = {
+            'status': ev['status'],
+            'tracks': num(ev['tracks']) or None,
+            'release': roc_to_ad(ev['release']),
+            'benefit': ev['benefit'],
+            'source': ev['file'],
+        }
+    g['listen'] = listen_links(artist or guess, work)
+    grants.append(g)
+
+# 一份評估被多筆補助搶到時，只留給案名最像的那筆
+for plan, cs in claims.items():
+    if len(cs) > 1:
+        keep = max(cs)[1]
+        for _, gi in cs:
+            if gi != keep:
+                grants[gi].pop('eval', None)
+                if grants[gi]['work'] and not work_from_case(grants[gi]['case']):
+                    grants[gi]['work'] = ''
+                    grants[gi]['listen'] = listen_links(grants[gi]['artist'], '')
+
+# ---- 藝人 ----
+show_by_artist = collections.defaultdict(list)
+for s in shows:
+    for name in filter(None, (x.strip() for x in s.get('fundedArtists', '').split(';'))):
+        show_by_artist[name].append({k: s[k] for k in ('start', 'city', 'venue', 'title', 'url')})
+
+artists = {}
+for g in grants:
+    if not g['artist'] or '網站重複列' in g['flags']:
+        continue
+    a = artists.setdefault(g['artist'], {'name': g['artist'], 'total': 0, 'grants': []})
+    a['total'] += g['amount']
+    a['grants'].append(g['id'])
+for name, a in artists.items():
+    a['shows'] = sorted(show_by_artist.get(name, []), key=lambda s: s['start'], reverse=True)
+    a['years'] = sorted({grants[i]['year'] for i in a['grants'] if grants[i]['year']})
+
+json.dump(grants, open(OUT / 'grants.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump(sorted(artists.values(), key=lambda a: -a['total']), open(OUT / 'artists.json', 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+
+with_eval = sum('eval' in g for g in grants)
+with_work = sum(bool(g['work']) for g in grants)
+released = sum(bool(g.get('eval', {}).get('release')) for g in grants)
+print(f'補助案 {len(grants)} 筆，對到效益評估表 {with_eval}，有作品名 {with_work}，有發行年月 {released}')
+print(f'藝人 {len(artists)} 位，有演出紀錄 {sum(bool(a["shows"]) for a in artists.values())} 位')
