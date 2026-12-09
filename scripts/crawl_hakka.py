@@ -62,9 +62,12 @@ def get(url, data=None, binary=False):
 
 def announcements():
     docs, seen = [], set()
-    get(BASE + '/chhakka/app/data/list?id=326')  # 先拿 session cookie，POST 分頁才有效
+    # 先拿 session cookie 與 _csrf，POST 分頁才有效
+    first = get(BASE + '/chhakka/app/data/list?id=326')
+    csrf = re.search(r'name="_csrf"\s+value="([^"]+)"', first)
     for page in range(0, 40):
-        h = get(LIST, data=urllib.parse.urlencode({'page': page}).encode())
+        form = {'page': page, 'pageSize': 50, '_csrf': csrf.group(1) if csrf else ''}
+        h = get(LIST, data=urllib.parse.urlencode(form).encode())
         found = 0
         for m in re.finditer(r'href="([^"]*module=givensubsidy[^"]*serno=([0-9a-f-]{36})[^"]*)"[^>]*>([\s\S]*?)</a>', h):
             serno = m.group(2)
