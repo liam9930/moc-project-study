@@ -58,6 +58,17 @@ node crawl-shows.mjs            # 加 --debug 另存 iNDIEVOX 原始頁面
 
 `scripts/` 是產生這些檔案的 Python 腳本。
 
+## 網站（`site/`）
+
+純靜態網頁，不需建置工具。本機預覽：
+
+```
+python3 scripts/build_site_data.py
+cd site && python3 -m http.server
+```
+
+`.github/workflows/pages.yml` 在 main 有變動、或每日爬蟲跑完後，重新產生資料並發布到 GitHub Pages（需在 repo 的 Settings → Pages 把 Source 設成「GitHub Actions」）。
+
 ## 網站資料（`site/data/`）
 
 `python3 scripts/build_site_data.py` 把補助名單、藝人對應、效益評估表與演出合成網站用的 JSON：

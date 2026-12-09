@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>補助音樂追蹤：文化部流行音樂補助了哪些作品</title>
+<meta name="description" content="107–115 年文化部影視局流行音樂補助名單：誰拿了多少、做出了什麼作品。資料攤開，由你判斷。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="brand">補助音樂追蹤</a>
+    <p class="lede">文化部影視局 107–115 年的流行音樂補助，每一筆給了誰、多少錢、做出什麼作品。這裡不下結論，聽聽看，自己判斷。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="list-view">
+    <form class="filters" id="filters" onsubmit="return false">
+      <input type="search" id="q" placeholder="搜尋藝人、專輯、申請單位、案名" aria-label="搜尋">
+      <select id="year" aria-label="年度"><option value="">所有年度</option></select>
+      <select id="program" aria-label="補助類別"></select>
+      <select id="sort" aria-label="排序">
+        <option value="amount">金額高到低</option>
+        <option value="year">年度新到舊</option>
+        <option value="amount-asc">金額低到高</option>
+      </select>
+      <label class="check"><input type="checkbox" id="onlyWork"> 只看有作品名的</label>
+    </form>
+    <p class="result-count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more" hidden>顯示更多</button>
+  </section>
+
+  <section id="artist-view" hidden></section>
+</main>
+
+<dialog id="detail"></dialog>
+
+<footer class="wrap foot">
+  <p>資料來源：<a href="https://grants.moc.gov.tw/Web/" target="_blank" rel="noopener">文化部獎補助資訊網</a>的獲補助名單公告與效益評估表；演出資料來自 KKTIX、iNDIEVOX，只涵蓋有在這兩個平台售票的場次。</p>
+  <p>注意：補助是按「案」核定，通常一案是一張專輯或 EP，不是單曲。藝人名稱是從申請者與案名推出來的，可能有誤；試聽連結是搜尋頁，不保證找到的就是該作品。115 年的案子尚無效益評估表。</p>
+  <p><a href="https://github.com/liam9930/moc-project-study" target="_blank" rel="noopener">原始資料與程式碼</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

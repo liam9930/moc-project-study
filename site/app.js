@@ -1,0 +1,156 @@
+const PAGE = 60;
+const RELEASE = '__release';
+const isRelease = (p) => p.startsWith('製作發行') || p === '本土語言專輯';
+const state = { grants: [], artists: new Map(), shown: PAGE, filtered: [] };
+const $ = (id) => document.getElementById(id);
+
+const fmt = (n) => n.toLocaleString('zh-TW');
+const money = (n) => (n >= 1e8 ? `${(n / 1e8).toFixed(2)} 億` : n >= 1e4 ? `${fmt(Math.round(n / 1e4))} 萬` : `${fmt(n)} 元`);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STATUS = { '完成': ['已完成', 'ok'], '執行中': ['執行中', 'warn'], '其他': ['評估表未標進度', ''] };
+
+async function init() {
+  const [grants, artists] = await Promise.all([
+    fetch('data/grants.json').then((r) => r.json()),
+    fetch('data/artists.json').then((r) => r.json()),
+  ]).catch(() => { $('grid').textContent = '資料載入失敗，請重新整理。'; throw new Error('load'); });
+  // 網站本身的重複列不顯示
+  state.grants = grants.filter((g) => !g.flags.includes('網站重複列'));
+  for (const a of artists) state.artists.set(a.name, a);
+  state.byId = new Map(grants.map((g) => [g.id, g]));
+
+  const total = state.grants.reduce((s, g) => s + g.amount, 0);
+  $('stats').innerHTML = [
+    [money(total), '補助總額'],
+    [fmt(state.grants.length), '補助案'],
+    [fmt(state.artists.size), '可辨識的藝人'],
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+
+  const years = [...new Set(state.grants.map((g) => g.year))].filter(Boolean).sort((a, b) => b - a);
+  $('year').innerHTML += years.map((y) => `<option value="${y}">${y} 年（${y + 1911}）</option>`).join('');
+  const progs = [...new Set(state.grants.map((g) => g.program))].sort();
+  $('program').innerHTML = `<option value="${RELEASE}" selected>音樂作品（專輯、EP、原聲帶）</option><option value="">所有類別</option>`
+    + progs.map((p) => `<option>${esc(p)}</option>`).join('');
+
+  for (const id of ['q', 'year', 'program', 'sort', 'onlyWork']) $(id).addEventListener('input', () => { state.shown = PAGE; apply(); });
+  $('more').addEventListener('click', () => { state.shown += PAGE; render(); });
+  window.addEventListener('hashchange', route);
+  apply();
+  route();
+}
+
+function apply() {
+  const q = $('q').value.trim().toLowerCase();
+  const year = +$('year').value || null;
+  const prog = $('program').value;
+  const onlyWork = $('onlyWork').checked;
+  let list = state.grants.filter((g) =>
+    (!year || g.year === year) &&
+    (!prog || (prog === RELEASE ? isRelease(g.program) : g.program === prog)) &&
+    (!onlyWork || g.work) &&
+    (!q || [g.artist, g.artistGuess, g.work, g.applicant, g.case].some((s) => s && s.toLowerCase().includes(q))));
+  const sort = $('sort').value;
+  list.sort(sort === 'year' ? (a, b) => b.year - a.year || b.amount - a.amount
+    : sort === 'amount-asc' ? (a, b) => a.amount - b.amount : (a, b) => b.amount - a.amount);
+  state.filtered = list;
+  const sum = list.reduce((s, g) => s + g.amount, 0);
+  $('count').textContent = `${fmt(list.length)} 筆，合計 ${money(sum)}`;
+  render();
+}
+
+function card(g) {
+  const who = g.artist || g.artistGuess || g.applicant;
+  const st = g.eval && STATUS[g.eval.status];
+  return `<button class="card" data-id="${g.id}">
+    <span class="who">${esc(who)}</span>
+    <span class="work ${g.work ? '' : 'none'}">${g.work ? `《${esc(g.work)}》` : esc(g.case)}</span>
+    <span class="meta">
+      <span class="chip">${g.year} 年</span>
+      <span class="chip">${esc(g.program)}</span>
+      ${st ? `<span class="chip ${st[1]}">${st[0]}</span>` : ''}
+    </span>
+    <span class="amt">${fmt(g.amount)} 元</span>
+  </button>`;
+}
+
+function render() {
+  const list = state.filtered.slice(0, state.shown);
+  $('grid').innerHTML = list.map(card).join('');
+  $('more').hidden = state.filtered.length <= state.shown;
+}
+
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-id]');
+  if (c) openGrant(+c.dataset.id);
+});
+
+function openGrant(id) {
+  const g = state.byId.get(id);
+  const ev = g.eval;
+  const artistLink = g.artist
+    ? `<a href="#artist/${encodeURIComponent(g.artist)}" onclick="document.getElementById('detail').close()">${esc(g.artist)}</a>`
+    : g.artistGuess ? `${esc(g.artistGuess)} <span class="small">（推測，未確認）</span>` : '<span class="small">非單一藝人的案子</span>';
+  const rows = [
+    ['藝人', artistLink],
+    ['作品', g.work ? `《${esc(g.work)}》` : '<span class="small">評估表未列作品名</span>'],
+    ['補助金額', `${fmt(g.amount)} 元`],
+    ['年度', `${g.year} 年（${g.adYear}）`],
+    ['類別', esc(g.program)],
+    ['申請者', esc(g.applicant)],
+    ['案名', esc(g.case)],
+  ];
+  if (ev) {
+    rows.push(['執行進度', STATUS[ev.status]?.[0] || esc(ev.status)]);
+    if (ev.tracks) rows.push(['曲數', `${ev.tracks} 首`]);
+    if (ev.release) rows.push(['發行', esc(ev.release)]);
+  }
+  const L = g.listen || {};
+  $('detail').innerHTML = `<div class="dlg">
+    <button class="close" aria-label="關閉" onclick="this.closest('dialog').close()">×</button>
+    <h2>${g.work ? `《${esc(g.work)}》` : esc(g.artist || g.artistGuess || g.applicant)}</h2>
+    <div class="small">${esc(g.announcement)}（${esc(g.publishDate)} 公告）</div>
+    <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    ${ev?.benefit ? `<div class="small">效益評估表寫的成果：</div><div class="benefit">${esc(ev.benefit)}</div>` : ''}
+    ${L.spotify ? `<div class="listen">
+      <a href="${L.spotify}" target="_blank" rel="noopener">在 Spotify 搜尋</a>
+      <a href="${L.streetvoice}" target="_blank" rel="noopener">在 StreetVoice 搜尋</a>
+      <a href="${L.youtube}" target="_blank" rel="noopener">在 YouTube 搜尋</a>
+    </div>` : ''}
+    ${g.flags.length ? `<p class="small">資料備註：${g.flags.map(esc).join('、')}</p>` : ''}
+  </div>`;
+  $('detail').showModal();
+}
+
+function route() {
+  const m = location.hash.match(/^#artist\/(.+)$/);
+  const a = m && state.artists.get(decodeURIComponent(m[1]));
+  if ($('detail').open) $('detail').close();
+  $('list-view').hidden = !!a;
+  $('artist-view').hidden = !a;
+  if (!a) return;
+  const gs = a.grants.map((id) => state.byId.get(id)).sort((x, y) => y.year - x.year);
+  $('artist-view').innerHTML = `
+    <a href="#" class="back">← 回到全部補助</a>
+    <div class="artist-head">
+      <h1>${esc(a.name)}</h1>
+      <div class="stats">
+        <div class="stat"><b>${fmt(a.total)} 元</b><span>補助總額</span></div>
+        <div class="stat"><b>${gs.length}</b><span>補助案</span></div>
+        <div class="stat"><b>${a.shows.length}</b><span>抓到的售票演出</span></div>
+      </div>
+    </div>
+    <h2>補助紀錄</h2>
+    <table><thead><tr><th>年度</th><th>類別</th><th>作品／案名</th><th>進度</th><th class="num">金額</th></tr></thead><tbody>
+    ${gs.map((g) => `<tr class="click" data-id="${g.id}"><td>${g.year}</td><td>${esc(g.program)}</td>
+      <td>${g.work ? `《${esc(g.work)}》` : esc(g.case)}</td><td>${g.eval ? (STATUS[g.eval.status]?.[0] || '') : '<span class="small">無評估表</span>'}</td>
+      <td class="num">${fmt(g.amount)}</td></tr>`).join('')}
+    </tbody></table>
+    <h2>演出</h2>
+    ${a.shows.length ? `<table><thead><tr><th>時間</th><th>縣市</th><th>場館</th><th>演出</th></tr></thead><tbody>
+      ${a.shows.map((s) => `<tr><td>${esc(s.start.slice(0, 10))}</td><td>${esc(s.city)}</td><td>${esc(s.venue)}</td>
+      <td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></td></tr>`).join('')}
+    </tbody></table>` : '<p class="small">目前沒有抓到 KKTIX／iNDIEVOX 上的售票演出。不代表沒有演出，可能是用其他平台售票或不售票。</p>'}`;
+  window.scrollTo(0, 0);
+}
+
+init();
