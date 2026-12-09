@@ -71,7 +71,7 @@ def announcements():
         found = 0
         # 每則公告是一個 <a href="...serno=..."> 區塊，標題在 <p class="subject">
         for blk in re.split(r'<a\s', h)[1:]:
-            href = re.match(r'[^>]*href="([^"]*givensubsidy[^"]*serno=([0-9a-f-]{36})[^"]*)"', blk)
+            href = re.match(r'[^>]*href="([^"]*givensubsidy[^"]*serno=([^"&]+)[^"]*)"', blk)
             subj = re.search(r'class="subject">([^<]+)<', blk.split('</a>')[0])
             if not href or not subj:
                 continue
