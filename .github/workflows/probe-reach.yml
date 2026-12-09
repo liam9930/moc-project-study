@@ -11,4 +11,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install pdfplumber
       - run: python3 scripts/crawl_hakka.py
-      - run: cut -d, -f3,4,7,8,9 data/funders/hakka/grants.csv | head -80; cat data/funders/hakka/report.csv
+      - run: python3 -c "import csv;r=list(csv.DictReader(open('data/funders/hakka/grants.csv',encoding='utf-8-sig')));r.sort(key=lambda x:-int(x['amount']));[print(x['year'],x['amount'],x['applicant'],x['caseName'][:50]) for x in r[:25]]";cat data/funders/hakka/report.csv | grep -v ",\"0\",\"\"" | head -30

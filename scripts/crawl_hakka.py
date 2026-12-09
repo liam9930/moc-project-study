@@ -157,6 +157,16 @@ def main():
                             'applicant': r['who'], 'caseName': r['what'], 'amount': r['amount'],
                             'note': r['date'], 'matchedBy': 'keyword', 'announcement': d['title'], 'sourceUrl': u})
 
+    # 季報的金額欄是「含累積金額」，同一案可能在後面幾季重複出現：同年度、同對象、同事項只留金額最大的一筆
+    best = {}
+    for r in out:
+        k = (r['year'], r['applicant'], r['caseName'])
+        if k not in best or r['amount'] > best[k]['amount']:
+            best[k] = r
+    dup = len(out) - len(best)
+    out = list(best.values())
+    print(f'同年度重複出現（累積金額）合併掉 {dup} 筆')
+
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'grants.csv'), 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.DictWriter(f, COLS, quoting=csv.QUOTE_ALL)
