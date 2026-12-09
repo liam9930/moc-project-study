@@ -1,0 +1,46 @@
+name: crawl-funders
+
+# 其他用稅金補助音樂的單位（見 docs/funding-sources.md）。名單一年只更新幾次，每週跑一次就夠。
+on:
+  schedule:
+    # 每週一臺北時間 04:41（UTC 週日 20:41）
+    - cron: '41 20 * * 0'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl-funders
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 國藝會（音樂類與關鍵字）
+        run: node crawl-ncaf.mjs
+        continue-on-error: true
+
+      - name: 文化部影視及流行音樂發展司（流行音樂相關公告，不含駐村）
+        run: node crawl-awards.mjs --unit 306 --out data/funders/moc-306 --match '^(?!.*駐村).*(流行音樂|金曲)'
+        continue-on-error: true
+
+      - name: 有變動才 commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/funders
+          if git diff --cached --quiet; then
+            echo "沒有新資料"
+          else
+            git commit -m "data: 其他補助單位名單 $(TZ=Asia/Taipei date +%F)"
+            git push
+          fi

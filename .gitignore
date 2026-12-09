@@ -4,3 +4,4 @@ data/raw-shows/
 data/attachments/
 data/eval_unique*/
 .DS_Store
+data/funders/*/raw/

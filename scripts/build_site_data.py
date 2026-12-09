@@ -148,6 +148,75 @@ for plan, cs in claims.items():
                     grants[gi]['work'] = ''
                     grants[gi]['listen'] = listen_links(grants[gi]['artist'], '')
 
+# ---- 其他補助單位（data/funders/<id>/）----
+# 兩種格式：
+#   grants.csv  已統一欄位（crawl-ncaf.mjs 等）
+#   awards.csv  crawl-awards.mjs 抓文化部其他單位的原始格式
+FUNDER_UNITS = {  # 文化部獎補助資訊網的單位代號 → (補助單位, 承辦單位)
+    'moc-306': ('文化部', '影視及流行音樂發展司'),
+    'moc-53': ('文化部', '藝術發展司'),
+    'moc-47': ('國立傳統藝術中心', ''),
+    'moc-35': ('文化部', '人文及出版司'),
+    'moc-37': ('文化部', '文化交流司'),
+}
+
+alias_to_artist = {}
+alias_path = D / 'awards' / 'artist_aliases.json'
+if alias_path.exists():
+    for a in json.load(open(alias_path, encoding='utf-8')):
+        for n in a['aliases'] + [a['artist']]:
+            alias_to_artist[norm(n)] = a['artist']
+
+def program_from_title(title, point):
+    t = re.sub(r'^\d+年(度)?', '', point or title)
+    t = re.sub(r'[「」『』]', '', t)
+    t = re.sub(r'(作業要點|補助要點|要點|補助案|獲補助名單|補助名單).*$', '', t)
+    return t.replace('文化部', '').strip() or title
+
+def add_other(row, funder, unit, src):
+    year = int(row['year']) if str(row['year']).isdigit() else None
+    applicant = row['applicant'].strip()
+    artist = alias_to_artist.get(norm(applicant), '')
+    case = row['caseName'].strip()
+    g = {
+        'id': len(grants),
+        'year': year,
+        'adYear': year + 1911 if year else None,
+        'funder': funder,
+        'funderUnit': unit,
+        'basis': row.get('basis', ''),
+        'program': row['program'],
+        'applicant': applicant,
+        'case': case,
+        'amount': num(str(row['amount'])),
+        'artist': artist,
+        'artistConfidence': 'high' if artist else 'none',
+        'artistGuess': '',
+        'work': work_from_case(case),
+        'publishDate': row.get('publishDate', ''),
+        'announcement': row.get('announcement', ''),
+        'flags': ['關鍵字判定為音樂'] if row.get('matchedBy') == 'keyword' else [],
+        'source': src,
+    }
+    g['listen'] = listen_links(artist, g['work']) if artist else {}
+    grants.append(g)
+
+for d in sorted((D / 'funders').glob('*/')) if (D / 'funders').exists() else []:
+    if (d / 'grants.csv').exists():
+        for r in read(d / 'grants.csv'):
+            add_other(r, r['funder'], r['funderUnit'], d.name)
+    elif (d / 'awards.csv').exists() and d.name in FUNDER_UNITS:
+        funder, unit = FUNDER_UNITS[d.name]
+        for r in read(d / 'awards.csv'):
+            m = re.match(r'(\d{2,3})年', r['title']) or re.match(r'(\d{2,3})/', r['publishDate'])
+            add_other({
+                'year': m.group(1) if m else '',
+                'program': program_from_title(r['title'], r['pointName']),
+                'basis': r['pointName'].strip(),
+                'applicant': r['applicant'], 'caseName': r['caseName'], 'amount': r['amount'],
+                'publishDate': r['publishDate'], 'announcement': r['title'],
+            }, funder, unit, d.name)
+
 # ---- 藝人 ----
 show_by_artist = collections.defaultdict(list)
 for s in shows:
