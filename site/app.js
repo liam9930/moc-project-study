@@ -7,6 +7,11 @@ const $ = (id) => document.getElementById(id);
 const fmt = (n) => n.toLocaleString('zh-TW');
 const money = (n) => (n >= 1e8 ? `${(n / 1e8).toFixed(2)} 億` : n >= 1e4 ? `${fmt(Math.round(n / 1e4))} 萬` : `${fmt(n)} 元`);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// 金額級距（萬元，含下限不含上限）。依實際分布切：國藝會多在 10–30 萬，影視局專輯多在 50–200 萬
+const BANDS = [
+  ['未滿 10 萬', null, 10], ['10–30 萬', 10, 30], ['30–50 萬', 30, 50], ['50–100 萬', 50, 100],
+  ['100–200 萬', 100, 200], ['200–500 萬', 200, 500], ['500 萬以上', 500, null],
+];
 const STATUS = { '完成': ['已完成', 'ok'], '執行中': ['執行中', 'warn'], '其他': ['評估表未標進度', ''] };
 
 async function init() {
@@ -37,7 +42,16 @@ async function init() {
   $('funder').addEventListener('input', () => {
     if ($('funder').value && !$('funder').value.includes('影視及流行音樂產業局') && $('program').value === RELEASE) $('program').value = '';
   });
-  for (const id of ['q', 'funder', 'year', 'program', 'sort', 'onlyWork']) $(id).addEventListener('input', () => { state.shown = PAGE; apply(); });
+  $('bands').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-band]');
+    if (!b) return;
+    const [, lo, hi] = BANDS[+b.dataset.band];
+    const same = $('amin').value === String(lo ?? '') && $('amax').value === String(hi ?? '');
+    $('amin').value = same ? '' : lo ?? '';
+    $('amax').value = same ? '' : hi ?? '';
+    state.shown = PAGE; apply();
+  });
+  for (const id of ['q', 'funder', 'year', 'program', 'sort', 'onlyWork', 'amin', 'amax']) $(id).addEventListener('input', () => { state.shown = PAGE; apply(); });
   $('more').addEventListener('click', () => { state.shown += PAGE; render(); });
   window.addEventListener('hashchange', route);
   apply();
@@ -91,14 +105,18 @@ function apply() {
   const prog = $('program').value;
   const funder = $('funder').value;
   const onlyWork = $('onlyWork').checked;
+  const lo = $('amin').value === '' ? null : +$('amin').value * 1e4;
+  const hi = $('amax').value === '' ? null : +$('amax').value * 1e4;
   renderStats(year, funder);
   renderProgramInfo(prog);
-  let list = state.grants.filter((g) =>
+  const base = state.grants.filter((g) =>
     (!funder || g.funder === funder) &&
     (!year || g.year === year) &&
     (!prog || (prog === RELEASE ? isRelease(g.program) : g.program === prog)) &&
     (!onlyWork || g.work) &&
     (!q || [g.artist, g.artistGuess, g.work, g.applicant, g.case].some((s) => s && s.toLowerCase().includes(q))));
+  renderBands(base);
+  let list = base.filter((g) => (lo == null || g.amount >= lo) && (hi == null || g.amount < hi));
   const sort = $('sort').value;
   list.sort(sort === 'year' ? (a, b) => b.year - a.year || b.amount - a.amount
     : sort === 'amount-asc' ? (a, b) => a.amount - b.amount : (a, b) => b.amount - a.amount);
@@ -106,6 +124,20 @@ function apply() {
   const sum = list.reduce((s, g) => s + g.amount, 0);
   $('count').textContent = `下方列出 ${fmt(list.length)} 筆，合計 ${money(sum)}`;
   render();
+}
+
+// 每個級距旁邊標出在其他篩選條件下有幾筆，長條顯示占比
+function renderBands(base) {
+  const counts = BANDS.map(([, lo, hi]) => base.filter((g) => (lo == null || g.amount >= lo * 1e4) && (hi == null || g.amount < hi * 1e4)).length);
+  const max = Math.max(1, ...counts);
+  const cur = [$('amin').value, $('amax').value];
+  $('bands').innerHTML = BANDS.map(([label, lo, hi], i) => {
+    const on = cur[0] === String(lo ?? '') && cur[1] === String(hi ?? '') && (cur[0] || cur[1]);
+    return `<button type="button" class="band ${on ? 'on' : ''}" data-band="${i}" aria-pressed="${!!on}" ${counts[i] ? '' : 'disabled'}>
+      <span class="bar" style="--w:${(counts[i] / max) * 100}%"></span>
+      <span class="bl">${label}</span><span class="bn">${fmt(counts[i])}</span>
+    </button>`;
+  }).join('');
 }
 
 function card(g) {

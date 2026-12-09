@@ -85,3 +85,16 @@ tr.click:hover td { background: var(--chip); }
 .pinfo { border-top: 1px solid var(--line); padding-top: 8px; font-size: .9rem; }
 .pinfo b { margin-right: 8px; }
 .pinfo p { margin: 4px 0; }
+
+/* 金額區間 */
+.amount { flex: 1 1 100%; border: 0; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.amount legend { float: left; color: var(--muted); font-size: .9rem; margin-right: 4px; padding: 0; }
+.bands { display: flex; flex-wrap: wrap; gap: 6px; }
+.band { position: relative; overflow: hidden; display: inline-flex; gap: 6px; align-items: baseline; padding: 5px 10px; border: 1px solid var(--line, #ddd); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .88rem; cursor: pointer; }
+.band .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: var(--w); background: var(--accent); opacity: .6; }
+.band .bn { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.band.on { background: var(--ink, #222); color: var(--bg, #fff); border-color: transparent; }
+.band.on .bn { color: inherit; opacity: .8; }
+.band:disabled { opacity: .4; cursor: default; }
+.range { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: .9rem; }
+.range input { width: 6.5em; padding: 4px 8px; }

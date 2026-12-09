@@ -30,6 +30,14 @@
         <option value="amount-asc">金額低到高</option>
       </select>
       <label class="check"><input type="checkbox" id="onlyWork"> 只看有作品名的</label>
+      <fieldset class="amount" aria-label="金額區間">
+        <legend>金額</legend>
+        <div class="bands" id="bands"></div>
+        <span class="range">自訂
+          <input type="number" id="amin" min="0" step="1" inputmode="decimal" placeholder="最低" aria-label="最低金額（萬元）"> –
+          <input type="number" id="amax" min="0" step="1" inputmode="decimal" placeholder="最高" aria-label="最高金額（萬元）"> 萬元
+        </span>
+      </fieldset>
     </form>
     <div id="program-info"></div>
     <p class="result-count" id="count"></p>
