@@ -10,4 +10,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install pdfplumber
-      - run: python3 scripts/crawl_hakka.py --dump 2
+      - run: python3 scripts/crawl_hakka.py
+      - run: cut -d, -f3,4,7,8,9 data/funders/hakka/grants.csv | head -80; cat data/funders/hakka/report.csv
