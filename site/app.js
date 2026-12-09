@@ -19,13 +19,6 @@ async function init() {
   for (const a of artists) state.artists.set(a.name, a);
   state.byId = new Map(grants.map((g) => [g.id, g]));
 
-  const total = state.grants.reduce((s, g) => s + g.amount, 0);
-  $('stats').innerHTML = [
-    [money(total), '補助總額'],
-    [fmt(state.grants.length), '補助案'],
-    [fmt(state.artists.size), '可辨識的藝人'],
-  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
-
   const years = [...new Set(state.grants.map((g) => g.year))].filter(Boolean).sort((a, b) => b - a);
   $('year').innerHTML += years.map((y) => `<option value="${y}">${y} 年（${y + 1911}）</option>`).join('');
   const funders = [...new Set(state.grants.map((g) => g.funder))].sort();
@@ -43,12 +36,28 @@ async function init() {
   route();
 }
 
+// 上方的總數只跟著年度與補助單位變，不受類別、搜尋影響，才看得出「那一年總共發了多少」
+function renderStats(year, funder) {
+  const gs = state.grants.filter((g) => (!year || g.year === year) && (!funder || g.funder === funder));
+  const total = gs.reduce((s, g) => s + g.amount, 0);
+  const music = gs.filter((g) => isRelease(g.program)).reduce((s, g) => s + g.amount, 0);
+  const artists = new Set(gs.map((g) => g.artist).filter(Boolean)).size;
+  const label = year ? `${year} 年（${year + 1911}）` : '107–115 年';
+  $('stats').innerHTML = [
+    [money(total), `${label}補助總額`],
+    [money(music), '其中音樂作品類'],
+    [fmt(gs.length), '補助案'],
+    [fmt(artists), '可辨識的藝人'],
+  ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
+}
+
 function apply() {
   const q = $('q').value.trim().toLowerCase();
   const year = +$('year').value || null;
   const prog = $('program').value;
   const funder = $('funder').value;
   const onlyWork = $('onlyWork').checked;
+  renderStats(year, funder);
   let list = state.grants.filter((g) =>
     (!funder || g.funder === funder) &&
     (!year || g.year === year) &&
@@ -60,7 +69,7 @@ function apply() {
     : sort === 'amount-asc' ? (a, b) => a.amount - b.amount : (a, b) => b.amount - a.amount);
   state.filtered = list;
   const sum = list.reduce((s, g) => s + g.amount, 0);
-  $('count').textContent = `${fmt(list.length)} 筆，合計 ${money(sum)}`;
+  $('count').textContent = `下方列出 ${fmt(list.length)} 筆，合計 ${money(sum)}`;
   render();
 }
 
