@@ -78,7 +78,8 @@ def announcements():
             seen.add(serno)
             found += 1
             docs.append({'url': urllib.parse.urljoin(BASE, html.unescape(m.group(1))), 'title': t.group(1)})
-        if not found:
+        print(f'  列表第 {page + 1} 頁：{found} 則新季報（頁面 {len(h)} 字元，serno {len(re.findall("serno=", h))} 個）', flush=True)
+        if not found and page > 1:
             break
     return docs
 
@@ -141,7 +142,7 @@ def main():
             except Exception as e:
                 report.append({'title': d['title'], 'file': u, 'rows': 0, 'music': 0, 'note': f'解析失敗 {e}'})
                 continue
-            music = [r for r in rows if MUSIC_RE.search(r['what'] + ' ' + r['who'])]
+            music = [r for r in rows if MUSIC_RE.search((r['what'] + ' ' + r['who']).replace('詩歌', ''))]
             report.append({'title': d['title'], 'file': u, 'rows': len(rows), 'music': len(music),
                            'note': '' if rows else '沒有可讀的表格'})
             print(f"{d['title']}：{len(rows)} 筆，音樂關鍵字 {len(music)} 筆", flush=True)
