@@ -34,14 +34,10 @@ async function init() {
   $('funder').hidden = funders.length < 2;
   $('funder-note').textContent = funders.length < 2 ? `目前收錄的補助都來自${funders[0]}。`
     : `收錄 ${funders.length} 個用稅金補助音樂的單位：${funders.join('、')}。`;
-  const progs = [...new Set(state.grants.map((g) => g.program))].sort();
-  $('program').innerHTML = `<option value="${RELEASE}" selected>音樂作品（專輯、EP、原聲帶）</option><option value="">所有類別</option>`
-    + progs.map((p) => `<option>${esc(p)}</option>`).join('');
+  fillPrograms('', RELEASE);
 
-  // 「音樂作品」只是影視局的分類，選了其他單位就改成看所有類別
-  $('funder').addEventListener('input', () => {
-    if ($('funder').value && !$('funder').value.includes('影視及流行音樂產業局') && $('program').value === RELEASE) $('program').value = '';
-  });
+  // 類別跟著補助單位變：只列該單位有的類別；原本選的類別還在就保留
+  $('funder').addEventListener('input', () => fillPrograms($('funder').value, $('program').value));
   $('bands').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-band]');
     if (!b) return;
@@ -59,6 +55,17 @@ async function init() {
 }
 
 // 上方的總數只跟著年度與補助單位變，不受類別、搜尋影響，才看得出「那一年總共發了多少」
+function fillPrograms(funder, keep) {
+  const gs = funder ? state.grants.filter((g) => g.funder === funder) : state.grants;
+  const progs = [...new Set(gs.map((g) => g.program))].filter(Boolean).sort();
+  const hasRelease = progs.some(isRelease);
+  $('program').innerHTML = (hasRelease ? `<option value="${RELEASE}">音樂作品（專輯、EP、原聲帶）</option>` : '')
+    + `<option value="">所有類別</option>`
+    + progs.map((p) => `<option value="${esc(p)}">${esc(p)}（${fmt(gs.filter((g) => g.program === p).length)}）</option>`).join('');
+  const ok = keep === '' || (keep === RELEASE ? hasRelease : progs.includes(keep));
+  $('program').value = ok ? keep : '';
+}
+
 function renderStats(year, funder) {
   const gs = state.grants.filter((g) => (!year || g.year === year) && (!funder || g.funder === funder));
   const total = gs.reduce((s, g) => s + g.amount, 0);
