@@ -37,10 +37,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 客家委員會（季報表，音樂關鍵字，PDF）
+      - name: 高雄市政府文化局（表演藝術補助音樂類、大港開唱，PDF）
         run: |
           pip install pdfplumber
-          python3 scripts/crawl_hakka.py
+          python3 scripts/crawl_kaohsiung.py
+        continue-on-error: true
+
+      - name: 客家委員會（季報表，音樂關鍵字，PDF）
+        run: python3 scripts/crawl_hakka.py
         continue-on-error: true
 
       - name: 有變動才 commit
