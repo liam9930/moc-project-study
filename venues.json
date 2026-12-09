@@ -21,14 +21,14 @@
   {"name": "ThERE 音樂展演空間", "city": "", "indievox": "ThERE音樂展演空間", "aliases": ["ThERE音樂展演空間"]},
   {"name": "彌聲 MixingStudio", "city": "", "indievox": "彌聲MixingStudio", "aliases": ["彌聲"]},
   {"name": "Blue Note Taipei 台北藍調", "city": "臺北市", "address": "羅斯福路三段171號", "aliases": ["Blue Note", "台北藍調"]},
-  {"name": "Sappho Live Jazz", "city": "臺北市", "aliases": ["Sappho"]},
+  {"name": "Sappho Live Jazz", "city": "臺北市", "aliases": ["Sappho"], "address": "林森北路500號"},
   {"name": "EZ5 Live House", "city": "臺北市", "address": "安和路二段211號", "aliases": ["EZ5"]},
-  {"name": "billboard Live Taipei", "city": "臺北市", "aliases": ["billboard Live"]},
+  {"name": "billboard Live Taipei", "city": "臺北市", "aliases": ["billboard Live"], "address": "松壽路12號"},
   {"name": "MOONDOG", "city": "臺北市", "aliases": ["MOONDOG"]},
-  {"name": "Super 346 Live House", "city": "臺北市", "aliases": ["Super 346", "Super346"]},
+  {"name": "Super 346 Live House", "city": "臺北市", "aliases": ["Super 346", "Super346"], "address": "松江路25巷40號"},
   {"name": "Corner House 角落文創展演空間", "city": "臺北市", "aliases": ["Corner House"]},
-  {"name": "NUZONE 展演空間", "city": "臺北市", "aliases": ["NUZONE"]},
-  {"name": "Dixielane 迪士巷", "city": "臺北市", "aliases": ["Dixielane", "迪士巷"]},
-  {"name": "野地方 Wild Lab", "city": "臺北市", "aliases": ["野地方", "Wild Lab"]},
-  {"name": "享象 Rhythmscape", "city": "臺北市", "aliases": ["享象", "Rhythmscape"]}
+  {"name": "NUZONE 展演空間", "city": "臺北市", "aliases": ["NUZONE"], "address": "市民大道三段198號"},
+  {"name": "Dixielane 迪士巷", "city": "臺北市", "aliases": ["Dixielane", "迪士巷"], "address": "迪化街一段117號"},
+  {"name": "野地方 Wild Lab", "city": "臺北市", "aliases": ["野地方", "Wild Lab"], "address": "杭州南路一段147號"},
+  {"name": "享象 Rhythmscape", "city": "臺北市", "aliases": ["享象", "Rhythmscape"], "address": "忠孝東路四段15號"}
 ]

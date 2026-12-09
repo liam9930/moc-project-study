@@ -44,7 +44,8 @@ node crawl-shows.mjs            # 加 --debug 另存 iNDIEVOX 原始頁面
 - 來源：臺北市文化局「2026 臺北非常Live!」入選場館（26 處），加上 2025 台北爵士音樂節「巷弄即興台」的 9 間爵士酒吧。
 - `weekly`：有公開固定班表的才填（目前只有 Blue Note、Sappho）。
 - `programs`：參與過的政府補助或串聯活動。
-- 地址空白的待補。其中有售票的場館也加進了 `venues.json`，讓爬蟲能把主辦單位賣的場次對回去。
+- 地址出自官方公告、臺北旅遊網場館介紹與媒體報導；5 間仍待查（`note` 有標）。其中有售票的場館也加進了 `venues.json`，讓爬蟲能把主辦單位賣的場次對回去。
+- 座標：`scripts/geocode.mjs` 用 OpenStreetMap Nominatim 查，每天跟著爬蟲跑，只查還沒有座標的。`geoPrecision` 標示是對到門牌，還是只對到路段（約略位置）。地圖使用時需標示 © OpenStreetMap contributors。
 
 ## 已整理的資料（`data/awards/`）
 
