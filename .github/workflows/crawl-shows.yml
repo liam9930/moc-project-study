@@ -1,0 +1,40 @@
+name: crawl-shows
+
+on:
+  schedule:
+    # 每天臺北時間 03:17（UTC 19:17），避開整點尖峰
+    - cron: '17 19 * * *'
+  workflow_dispatch: {}   # 也可以在 Actions 頁面手動按 Run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl-shows
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 抓演出資料
+        run: node crawl-shows.mjs
+
+      - name: 有變動才 commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/shows.json data/shows.csv organizers.json
+          if git diff --cached --quiet; then
+            echo "沒有新資料"
+          else
+            git commit -m "data: 演出資料 $(TZ=Asia/Taipei date +%F)"
+            git push
+          fi

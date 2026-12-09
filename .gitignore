@@ -1,0 +1,6 @@
+node_modules/
+data/raw/
+data/raw-shows/
+data/attachments/
+data/eval_unique*/
+.DS_Store
