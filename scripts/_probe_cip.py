@@ -11,9 +11,14 @@ for m in re.finditer(r'function doPage[\s\S]{0,600}',h): print('JS',re.sub(r'\s+
 for m in re.finditer(r'<form[^>]*>',h): print('FORM',m.group(0))
 for m in re.finditer(r'<input[^>]*type="hidden"[^>]*>',h): print('HID',m.group(0)[:200])
 links=[]
+for m in re.finditer(r'href="([^"]*(?:detail|content|\.pdf|\.ods|\.odt|\.xls)[^"]*)"[^>]*>([\s\S]{0,300}?)</a>',h):
+    print('D',re.sub(r'<[^>]+>|\s+',' ',m.group(2)).strip()[:80],'|',html.unescape(m.group(1))[:180]); links.append(html.unescape(m.group(1)))
+links=links[:1]
+if False:
+  links=[]
 for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>([\s\S]{0,300}?)</a>',h):
     t=re.sub(r'<[^>]+>|\s+',' ',m.group(2)).strip()
-    if re.search(r'季|年',t) and 'news' in m.group(1): print('A',t[:80],'|',html.unescape(m.group(1))[:160]); links.append(html.unescape(m.group(1)))
+    pass
 if links:
     d=get(urllib.request.urljoin(u,links[0])).decode('utf-8','replace')
     print('DETAIL',links[0])
