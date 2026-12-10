@@ -145,8 +145,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   fs.writeFileSync('venues.json', '[\n' + venues.map((v) => '  ' + JSON.stringify(v)).join(',\n') + '\n]\n');
   fs.writeFileSync('data/regular_venues.json', JSON.stringify(reg, null, 1) + '\n');
   const csvq = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
-  const cols = ['name', 'type', 'district', 'address', 'lat', 'lng', 'geoPrecision', 'geoSource', 'genres', 'nightsPerWeek', 'weekly', 'announce', 'programs', 'note'];
+  const cols = ['name', 'city', 'type', 'district', 'address', 'lat', 'lng', 'geoPrecision', 'geoSource', 'genres', 'nightsPerWeek', 'weekly', 'announce', 'programs', 'note'];
   const rows = reg.venues.map((v) => cols.map((c) => csvq(
-    c === 'genres' || c === 'programs' ? (v[c] || []).join('、') : c === 'weekly' ? (v.weekly || []).map((w) => `週${w.day} ${w.act}`).join('；') : v[c])).join(','));
+    c === 'city' ? v.city || '臺北市' : c === 'genres' || c === 'programs' ? (v[c] || []).join('、') : c === 'weekly' ? (v.weekly || []).map((w) => `週${w.day} ${w.act}`).join('；') : v[c])).join(','));
   fs.writeFileSync('data/regular_venues.csv', '﻿' + [cols.join(','), ...rows].join('\n') + '\n');
 }
