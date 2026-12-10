@@ -4,6 +4,7 @@
 公告列表 → 每則公告的 PDF → pdfplumber 讀表格 → 只留「音樂類」段落
 → data/funders/kaohsiung-culture/grants.csv 與 report.csv。
 PDF 快取在 data/funders/kaohsiung-culture/raw/（不進版控）。需要 pdfplumber。
+程式讀不了的 PDF（掃描檔、沒有格線的表格）人工抄錄在 manual.csv，遇到同一個 PDF 時改用那裡的資料。
 
 --dump 印出抽到的表格，用來調整解析規則。
 """
@@ -13,6 +14,7 @@ import html
 import os
 import re
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 
@@ -69,6 +71,24 @@ def amount(s):
     return int(m.group(0)) if m else None
 
 
+CJK = '\u3400-\u9fff'
+# CJK 相容字（U+F900–FAFF，例如「樂」U+F914、「年」U+F98E）與康熙部首（「⼤」U+2F24）換成一般的字；
+# 全形標點不動，維持和其他補助單位一致
+_COMPAT = re.compile('[\u2e80-\u2fdf\uf900-\ufaff]')
+
+
+def norm(s):
+    return _COMPAT.sub(lambda m: unicodedata.normalize('NFKC', m.group(0)), s)
+
+
+def unjustify(s, applicant=False):
+    """早期 PDF 左右對齊，字中間被塞空格（「南 臺 灣室 內 樂協會團」）。
+    申請單位：中文字之間的空格都拿掉；案名：只拿掉「字 字 字」這種連續單字的空格，保留「小提琴 大提琴」"""
+    if applicant:
+        return re.sub(rf'(?<=[{CJK}])\s+(?=[{CJK}])', '', s)
+    return re.sub(rf'(?:[{CJK}]\s){{2,}}[{CJK}]', lambda m: re.sub(r'\s', '', m.group(0)), s)
+
+
 def parse_pdf(path, title):
     """回傳 (rows, note)。rows 是 dict：category, applicant, caseName, amount, date"""
     import pdfplumber
@@ -80,9 +100,11 @@ def parse_pdf(path, title):
         return [], '沒有可讀的表格（可能是掃描檔）'
     for t in tables:
         for raw in t:
-            cells = [(c or '').replace('\n', '').strip() for c in raw]
+            # 早期 PDF 的「樂」是相容字 U+F914，不正規化的話「音樂類」對不上
+            cells = [norm((c or '').replace('\n', '')).strip() for c in raw]
             line = ''.join(cells)
-            m = re.search(r'一覽表\s*[—–\-－]+\s*([^\s(（]+類)', line)
+            # 「一覽表—音樂類」，104 年 9–12 月是「一覽表 音樂類」（沒有破折號）
+            m = re.search(r'一覽表\s*[—–\-－]*\s*([^\s(（—–\-－]+類)', line)
             if m:
                 cat = m.group(1)
                 continue
@@ -93,13 +115,15 @@ def parse_pdf(path, title):
                     'name': next(i for i, c in enumerate(cells) if '活動名稱' in c),
                     'time': next((i for i, c in enumerate(cells) if '活動時間' in c), None),
                     'amt': next(i for i, c in enumerate(cells) if '核定' in c),
+                    'ask': next((i for i, c in enumerate(cells) if '申請補' in c), None),
                 }
                 continue
             if not hdr or not line:
                 continue
-            end = hdr['time'] if hdr['time'] is not None else hdr['amt']
+            # 活動名稱之後的第一個欄位（99 年第 2 期是「申請補助」排在「活動時間」前面）
+            end = min(i for i in (hdr['time'], hdr['ask'], hdr['amt']) if i is not None and i > hdr['name'])
             name = ' '.join(c for c in cells[hdr['name']:end] if c)
-            no = cells[hdr['no']]
+            no = cells[hdr['no']].rstrip('.')
             amt = amount(cells[hdr['amt']]) if hdr['amt'] < len(cells) else None
             if not no and amt is None and rows:
                 # 上一列被折行：把文字接回去
@@ -124,6 +148,14 @@ def main():
     global DELAY
     DELAY = a.delay
 
+    # 人工抄錄：PDF 檔名 → 列
+    manual = {}
+    mpath = os.path.join(OUT, 'manual.csv')
+    if os.path.exists(mpath):
+        with open(mpath, newline='', encoding='utf-8-sig') as f:
+            for r in csv.DictReader(f):
+                manual.setdefault(os.path.basename(urllib.parse.urlparse(r['sourceUrl']).path), []).append(r)
+
     docs = announcements()
     print(f'高雄：{len(docs)} 則公告', flush=True)
     out, report = [], []
@@ -131,14 +163,22 @@ def main():
         h = get(d['detail'])
         pdfs = [urllib.parse.urljoin(BASE, html.unescape(u)) for u in
                 dict.fromkeys(re.findall(r'href="([^"]*PhotoData/[^"]+\.(?:pdf|PDF))"', h))]
-        title = d['title']
-        ym = re.match(r'(\d{3})\s*年\s*(\d+\s*-\s*\d+\s*月)?', title)
+        title = norm(d['title'])  # 有些標題的「年」是相容字 U+F98E
+        ym = re.match(r'(\d{2,3})\s*年\s*(\d+\s*-\s*\d+\s*月)?', title)
+        # 101 年以前是「第一期、第2期」；102-2 是「102-2 藝文活動」
+        ph = re.search(r'第\s*([一二三四1-4])\s*期', title) or re.match(r'\d{3}-(\d)\s', title)
         for u in pdfs:
             path = os.path.join(OUT, 'raw', os.path.basename(urllib.parse.urlparse(u).path))
             os.makedirs(os.path.dirname(path), exist_ok=True)
             if not os.path.exists(path):
                 with open(path, 'wb') as f:
                     f.write(get(u, binary=True))
+            if os.path.basename(path) in manual:
+                m = manual[os.path.basename(path)]
+                out += m
+                report.append({'title': title, 'pdf': u, 'rows': len(m), 'music': len(m), 'note': '人工抄錄（manual.csv）'})
+                print(f'{title}：人工抄錄 {len(m)} 筆', flush=True)
+                continue
             rows, note = parse_pdf(path, title)
             music = [r for r in rows if r['category'] == '音樂類']
             report.append({'title': title, 'pdf': u, 'rows': len(rows), 'music': len(music), 'note': note})
@@ -154,9 +194,14 @@ def main():
                 else:
                     year = ym.group(1) if ym else ''
                     rnd = re.sub(r'\s', '', ym.group(2)) if ym and ym.group(2) else ''
+                    if not rnd and ph:
+                        rnd = '第' + {'1': '一', '2': '二', '3': '三', '4': '四'}.get(ph.group(1), ph.group(1)) + '期'
+                    if not ym:
+                        ym2 = re.match(r'(\d{3})-\d', title)
+                        year = ym2.group(1) if ym2 else ''
                     program, basis = '表演藝術活動補助（音樂類）', '高雄市政府文化局藝文活動經費補助作業要點'
                 out.append({'funder': FUNDER, 'funderUnit': UNIT, 'year': year, 'round': rnd, 'program': program,
-                            'basis': basis, 'applicant': r['applicant'], 'caseName': r['caseName'],
+                            'basis': basis, 'applicant': unjustify(r['applicant'], True), 'caseName': unjustify(r['caseName']),
                             'amount': r['amount'], 'note': r['date'], 'matchedBy': 'category',
                             'announcement': title, 'sourceUrl': u})
 
@@ -168,7 +213,7 @@ def main():
         w = csv.DictWriter(f, ['title', 'pdf', 'rows', 'music', 'note'], quoting=csv.QUOTE_ALL)
         w.writeheader()
         w.writerows(report)
-    print(f'寫入 {len(out)} 筆音樂類補助，合計 {sum(r["amount"] for r in out):,} 元')
+    print(f'寫入 {len(out)} 筆音樂類補助，合計 {sum(int(r["amount"]) for r in out):,} 元')
 
 
 if __name__ == '__main__':
