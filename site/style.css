@@ -73,6 +73,15 @@ th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line
 th { color: var(--muted); font-weight: 500; }
 td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr.click { cursor: pointer; }
+.plans { display: grid; gap: 12px; margin: 10px 0 28px; }
+.plan { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.plan-head { all: unset; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; width: 100%; cursor: pointer; }
+.plan-head:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.plan-head .plan-name { flex: 1 1 16em; font-weight: 600; }
+.plan-head .amt { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plan dl { display: grid; grid-template-columns: 5em 1fr; gap: 4px 12px; margin: 10px 0 0; font-size: .9rem; }
+.plan dt { color: var(--muted); }
+.plan dd { margin: 0; }
 tr.click:hover td { background: var(--chip); }
 
 .foot { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; padding-bottom: 40px; color: var(--muted); font-size: .85rem; }

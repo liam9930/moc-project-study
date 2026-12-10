@@ -1,5 +1,247 @@
 [
  {
+  "artist": "美秀集團",
+  "aliases": [
+   "美秀集團"
+  ],
+  "totalAmount": 13865687,
+  "years": [
+   "108",
+   "110",
+   "114"
+  ],
+  "namesOnSite": [
+   "美秀集團",
+   "美秀集團2021"
+  ]
+ },
+ {
+  "artist": "淺堤",
+  "aliases": [
+   "淺堤"
+  ],
+  "totalAmount": 12275000,
+  "years": [
+   "109",
+   "110",
+   "115"
+  ],
+  "namesOnSite": [
+   "淺堤"
+  ]
+ },
+ {
+  "artist": "血肉果汁機",
+  "aliases": [
+   "血肉果汁機"
+  ],
+  "totalAmount": 10929600,
+  "years": [
+   "108",
+   "109",
+   "110",
+   "115"
+  ],
+  "namesOnSite": [
+   "血肉果汁機"
+  ]
+ },
+ {
+  "artist": "林強 & guests",
+  "aliases": [
+   "guests",
+   "林強",
+   "林強 & guests"
+  ],
+  "totalAmount": 10700000,
+  "years": [
+   "107",
+   "108"
+  ],
+  "namesOnSite": [
+   "林強 & guests"
+  ]
+ },
+ {
+  "artist": "9m88",
+  "aliases": [
+   "9m88"
+  ],
+  "totalAmount": 10300000,
+  "years": [
+   "108",
+   "110"
+  ],
+  "namesOnSite": [
+   "9m88"
+  ]
+ },
+ {
+  "artist": "黃宣",
+  "aliases": [
+   "黃宣"
+  ],
+  "totalAmount": 8780000,
+  "years": [
+   "109",
+   "111"
+  ],
+  "namesOnSite": [
+   "黃宣"
+  ]
+ },
+ {
+  "artist": "康士坦的變化球",
+  "aliases": [
+   "康士坦的變化球"
+  ],
+  "totalAmount": 8700000,
+  "years": [
+   "109",
+   "113"
+  ],
+  "namesOnSite": [
+   "康士坦的變化球"
+  ]
+ },
+ {
+  "artist": "Suming舒米恩",
+  "aliases": [
+   "Suming",
+   "Suming舒米恩",
+   "舒米恩"
+  ],
+  "totalAmount": 6336700,
+  "years": [
+   "107",
+   "108",
+   "109",
+   "112"
+  ],
+  "namesOnSite": [
+   "Suming舒米恩"
+  ]
+ },
+ {
+  "artist": "雷擎",
+  "aliases": [
+   "雷擎"
+  ],
+  "totalAmount": 6300000,
+  "years": [
+   "109",
+   "112",
+   "115"
+  ],
+  "namesOnSite": [
+   "雷擎"
+  ]
+ },
+ {
+  "artist": "鄭宜農",
+  "aliases": [
+   "鄭宜農"
+  ],
+  "totalAmount": 6053000,
+  "years": [
+   "108",
+   "109",
+   "110",
+   "112"
+  ],
+  "namesOnSite": [
+   "鄭宜農"
+  ]
+ },
+ {
+  "artist": "Andr",
+  "aliases": [
+   "Andr"
+  ],
+  "totalAmount": 5750000,
+  "years": [
+   "111",
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "Andr"
+  ]
+ },
+ {
+  "artist": "Crispy脆樂團",
+  "aliases": [
+   "Crispy",
+   "Crispy脆樂團",
+   "脆樂團"
+  ],
+  "totalAmount": 4908000,
+  "years": [
+   "108",
+   "109",
+   "110",
+   "111"
+  ],
+  "namesOnSite": [
+   "Crispy脆樂團"
+  ]
+ },
+ {
+  "artist": "恐龍的皮 The Dinosaur’s Skin",
+  "aliases": [
+   "Dinosaur",
+   "s Skin",
+   "恐龍的皮",
+   "恐龍的皮 The Dinosaur’s Skin"
+  ],
+  "totalAmount": 4900000,
+  "years": [
+   "110",
+   "111",
+   "112",
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "恐龍的皮 The Dinosaur’s Skin"
+  ]
+ },
+ {
+  "artist": "蘇珮卿",
+  "aliases": [
+   "蘇珮卿"
+  ],
+  "totalAmount": 4900000,
+  "years": [
+   "110",
+   "111",
+   "114"
+  ],
+  "namesOnSite": [
+   "蘇珮卿"
+  ]
+ },
+ {
+  "artist": "Skyline 天際線融合爵士樂團",
+  "aliases": [
+   "Skyline",
+   "Skyline 天際線融合爵士樂團",
+   "Skyline天際線融合爵士樂團",
+   "天際線融合爵士",
+   "天際線融合爵士樂團"
+  ],
+  "totalAmount": 4773578,
+  "years": [
+   "109",
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "Skyline 天際線融合爵士樂團",
+   "Skyline天際線融合爵士樂團"
+  ]
+ },
+ {
   "artist": "青虫aoi",
   "aliases": [
    "青虫",
@@ -18,6 +260,36 @@
   ]
  },
  {
+  "artist": "LINION",
+  "aliases": [
+   "LINION"
+  ],
+  "totalAmount": 4300000,
+  "years": [
+   "108",
+   "111",
+   "114",
+   "115"
+  ],
+  "namesOnSite": [
+   "LINION"
+  ]
+ },
+ {
+  "artist": "孫盛希",
+  "aliases": [
+   "孫盛希"
+  ],
+  "totalAmount": 4200000,
+  "years": [
+   "109",
+   "115"
+  ],
+  "namesOnSite": [
+   "孫盛希"
+  ]
+ },
+ {
   "artist": "薛詒丹",
   "aliases": [
    "薛詒丹"
@@ -33,17 +305,33 @@
   ]
  },
  {
-  "artist": "蘇珮卿",
+  "artist": "Cicada",
   "aliases": [
-   "蘇珮卿"
+   "Cicada"
   ],
-  "totalAmount": 3700000,
+  "totalAmount": 3980000,
   "years": [
    "110",
+   "112",
    "114"
   ],
   "namesOnSite": [
-   "蘇珮卿"
+   "Cicada"
+  ]
+ },
+ {
+  "artist": "老王樂隊",
+  "aliases": [
+   "老王樂隊"
+  ],
+  "totalAmount": 3800000,
+  "years": [
+   "107",
+   "108",
+   "112"
+  ],
+  "namesOnSite": [
+   "老王樂隊"
   ]
  },
  {
@@ -61,63 +349,351 @@
   ]
  },
  {
-  "artist": "雷擎",
+  "artist": "許哲珮",
   "aliases": [
-   "雷擎"
+   "許哲珮"
   ],
-  "totalAmount": 3100000,
+  "totalAmount": 3500000,
   "years": [
+   "107",
+   "113",
+   "114"
+  ],
+  "namesOnSite": [
+   "許哲珮"
+  ]
+ },
+ {
+  "artist": "許郁瑛",
+  "aliases": [
+   "許郁瑛"
+  ],
+  "totalAmount": 3450000,
+  "years": [
+   "110",
+   "112"
+  ],
+  "namesOnSite": [
+   "許郁瑛"
+  ]
+ },
+ {
+  "artist": "?te壞特",
+  "aliases": [
+   "?te壞特",
+   "壞特"
+  ],
+  "totalAmount": 3400000,
+  "years": [
+   "110",
+   "111"
+  ],
+  "namesOnSite": [
+   "?te壞特",
+   "？te壞特"
+  ]
+ },
+ {
+  "artist": "春麵樂隊",
+  "aliases": [
+   "春麵樂隊"
+  ],
+  "totalAmount": 3350000,
+  "years": [
+   "108",
+   "110",
+   "113"
+  ],
+  "namesOnSite": [
+   "春麵樂隊"
+  ]
+ },
+ {
+  "artist": "黃瑞豐",
+  "aliases": [
+   "黃瑞豐"
+  ],
+  "totalAmount": 3350000,
+  "years": [
+   "110",
+   "113"
+  ],
+  "namesOnSite": [
+   "黃瑞豐"
+  ]
+ },
+ {
+  "artist": "我是機車少女",
+  "aliases": [
+   "我是機車少女"
+  ],
+  "totalAmount": 3346665,
+  "years": [
+   "108",
    "109",
+   "111",
+   "114",
+   "115"
+  ],
+  "namesOnSite": [
+   "我是機車少女"
+  ]
+ },
+ {
+  "artist": "吉那罐子樂團",
+  "aliases": [
+   "吉那罐子",
+   "吉那罐子樂團"
+  ],
+  "totalAmount": 3300000,
+  "years": [
+   "107",
+   "109",
+   "114"
+  ],
+  "namesOnSite": [
+   "吉那罐子樂團"
+  ]
+ },
+ {
+  "artist": "呂允",
+  "aliases": [
+   "呂允"
+  ],
+  "totalAmount": 3300000,
+  "years": [
+   "114"
+  ],
+  "namesOnSite": [
+   "呂允"
+  ]
+ },
+ {
+  "artist": "靛藍小孩 Indigo Soul Children",
+  "aliases": [
+   "Indigo Soul Children",
+   "靛藍小孩",
+   "靛藍小孩 Indigo Soul Children"
+  ],
+  "totalAmount": 3200000,
+  "years": [
+   "107",
+   "110"
+  ],
+  "namesOnSite": [
+   "靛藍小孩 Indigo Soul Children"
+  ]
+ },
+ {
+  "artist": "洪佩瑜",
+  "aliases": [
+   "洪佩瑜"
+  ],
+  "totalAmount": 3150000,
+  "years": [
+   "110",
+   "111"
+  ],
+  "namesOnSite": [
+   "洪佩瑜"
+  ]
+ },
+ {
+  "artist": "椅子樂團",
+  "aliases": [
+   "椅子樂團"
+  ],
+  "totalAmount": 3117022,
+  "years": [
+   "108",
+   "109",
+   "114",
+   "115"
+  ],
+  "namesOnSite": [
+   "椅子樂團"
+  ]
+ },
+ {
+  "artist": "周自從 自從彼時陣",
+  "aliases": [
+   "周自從",
+   "周自從 自從彼時陣",
+   "自從彼時陣"
+  ],
+  "totalAmount": 3000000,
+  "years": [
+   "110",
+   "113"
+  ],
+  "namesOnSite": [
+   "周自從 自從彼時陣"
+  ]
+ },
+ {
+  "artist": "Night Keepers 守夜人樂團",
+  "aliases": [
+   "Night Keepers",
+   "Night Keepers 守夜人樂團",
+   "守夜人",
+   "守夜人樂團"
+  ],
+  "totalAmount": 2961790,
+  "years": [
+   "108",
+   "109",
+   "114"
+  ],
+  "namesOnSite": [
+   "Night Keepers 守夜人樂團"
+  ]
+ },
+ {
+  "artist": "格式塔少女(ゲシュタルト乙女",
+  "aliases": [
+   "ゲシュタルト乙女",
+   "格式塔少女",
+   "格式塔少女(ゲシュタルト乙女"
+  ],
+  "totalAmount": 2915148,
+  "years": [
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "格式塔少女(ゲシュタルト乙女",
+   "格式塔少女（ゲシュタルト乙女"
+  ]
+ },
+ {
+  "artist": "Vast & Hazy",
+  "aliases": [
+   "Vast & Hazy"
+  ],
+  "totalAmount": 2900000,
+  "years": [
+   "110"
+  ],
+  "namesOnSite": [
+   "Vast & Hazy"
+  ]
+ },
+ {
+  "artist": "當代電影大師",
+  "aliases": [
+   "當代電影大師"
+  ],
+  "totalAmount": 2850000,
+  "years": [
+   "108",
+   "109",
+   "114"
+  ],
+  "namesOnSite": [
+   "當代電影大師"
+  ]
+ },
+ {
+  "artist": "聲子蟲樂團",
+  "aliases": [
+   "聲子蟲",
+   "聲子蟲樂團"
+  ],
+  "totalAmount": 2800000,
+  "years": [
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "聲子蟲樂團"
+  ]
+ },
+ {
+  "artist": "以莉高露",
+  "aliases": [
+   "以莉高露"
+  ],
+  "totalAmount": 2800000,
+  "years": [
+   "108",
+   "114"
+  ],
+  "namesOnSite": [
+   "以莉高露",
+   "以莉高露2019"
+  ]
+ },
+ {
+  "artist": "旺福",
+  "aliases": [
+   "旺福"
+  ],
+  "totalAmount": 2799934,
+  "years": [
+   "110",
+   "112"
+  ],
+  "namesOnSite": [
+   "旺福"
+  ]
+ },
+ {
+  "artist": "Yufu",
+  "aliases": [
+   "Yufu"
+  ],
+  "totalAmount": 2753469,
+  "years": [
    "112",
    "115"
   ],
   "namesOnSite": [
-   "雷擎"
+   "Yufu",
+   "《Yufu"
   ]
  },
  {
-  "artist": "LINION",
+  "artist": "The Fur.",
   "aliases": [
-   "LINION"
+   "The Fur."
   ],
-  "totalAmount": 3100000,
+  "totalAmount": 2729786,
   "years": [
    "108",
-   "111",
-   "114"
+   "109"
   ],
   "namesOnSite": [
-   "LINION"
+   "The Fur."
   ]
  },
  {
-  "artist": "Andr",
+  "artist": "A_Root同根生",
   "aliases": [
-   "Andr"
+   "A_Root同根生",
+   "Root",
+   "同根生"
   ],
-  "totalAmount": 2800000,
+  "totalAmount": 2700000,
+  "years": [
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "A_Root同根生"
+  ]
+ },
+ {
+  "artist": "GIGO",
+  "aliases": [
+   "GIGO"
+  ],
+  "totalAmount": 2600000,
   "years": [
    "111",
    "115"
   ],
   "namesOnSite": [
-   "Andr"
-  ]
- },
- {
-  "artist": "Crispy脆樂團",
-  "aliases": [
-   "Crispy",
-   "Crispy脆樂團",
-   "脆樂團"
-  ],
-  "totalAmount": 2700000,
-  "years": [
-   "108",
-   "111"
-  ],
-  "namesOnSite": [
-   "Crispy脆樂團"
+   "GIGO"
   ]
  },
  {
@@ -163,64 +739,6 @@
   ]
  },
  {
-  "artist": "Skyline 天際線融合爵士樂團",
-  "aliases": [
-   "Skyline",
-   "Skyline 天際線融合爵士樂團",
-   "Skyline天際線融合爵士樂團",
-   "天際線融合爵士",
-   "天際線融合爵士樂團"
-  ],
-  "totalAmount": 2600000,
-  "years": [
-   "109",
-   "113"
-  ],
-  "namesOnSite": [
-   "Skyline 天際線融合爵士樂團",
-   "Skyline天際線融合爵士樂團"
-  ]
- },
- {
-  "artist": "黃瑞豐",
-  "aliases": [
-   "黃瑞豐"
-  ],
-  "totalAmount": 2600000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "黃瑞豐"
-  ]
- },
- {
-  "artist": "旺福",
-  "aliases": [
-   "旺福"
-  ],
-  "totalAmount": 2600000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "旺福"
-  ]
- },
- {
-  "artist": "許郁瑛",
-  "aliases": [
-   "許郁瑛"
-  ],
-  "totalAmount": 2600000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "許郁瑛"
-  ]
- },
- {
   "artist": "吳金黛",
   "aliases": [
    "吳金黛"
@@ -234,6 +752,20 @@
   ]
  },
  {
+  "artist": "搖滾童謠",
+  "aliases": [
+   "搖滾童謠"
+  ],
+  "totalAmount": 2600000,
+  "years": [
+   "108",
+   "110"
+  ],
+  "namesOnSite": [
+   "搖滾童謠"
+  ]
+ },
+ {
   "artist": "Marz23",
   "aliases": [
    "Marz23"
@@ -244,6 +776,22 @@
   ],
   "namesOnSite": [
    "Marz23"
+  ]
+ },
+ {
+  "artist": "Mong Tong 夢東",
+  "aliases": [
+   "Mong Tong",
+   "Mong Tong 夢東",
+   "夢東"
+  ],
+  "totalAmount": 2523750,
+  "years": [
+   "112",
+   "113"
+  ],
+  "namesOnSite": [
+   "Mong Tong 夢東"
   ]
  },
  {
@@ -275,6 +823,35 @@
   ]
  },
  {
+  "artist": "Limi",
+  "aliases": [
+   "Limi"
+  ],
+  "totalAmount": 2500000,
+  "years": [
+   "110",
+   "111",
+   "112"
+  ],
+  "namesOnSite": [
+   "Limi"
+  ]
+ },
+ {
+  "artist": "戴曉君",
+  "aliases": [
+   "戴曉君"
+  ],
+  "totalAmount": 2400000,
+  "years": [
+   "108",
+   "115"
+  ],
+  "namesOnSite": [
+   "戴曉君"
+  ]
+ },
+ {
   "artist": "巴奈",
   "aliases": [
    "巴奈"
@@ -303,30 +880,16 @@
   ]
  },
  {
-  "artist": "Vast & Hazy",
+  "artist": "wannasleep",
   "aliases": [
-   "Vast & Hazy"
+   "wannasleep"
   ],
-  "totalAmount": 2400000,
+  "totalAmount": 2350000,
   "years": [
-   "110"
+   "113"
   ],
   "namesOnSite": [
-   "Vast & Hazy"
-  ]
- },
- {
-  "artist": "?te壞特",
-  "aliases": [
-   "?te壞特",
-   "壞特"
-  ],
-  "totalAmount": 2400000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "？te壞特"
+   "wannasleep"
   ]
  },
  {
@@ -340,6 +903,19 @@
   ],
   "namesOnSite": [
    "KAXA"
+  ]
+ },
+ {
+  "artist": "Gummy B",
+  "aliases": [
+   "Gummy B"
+  ],
+  "totalAmount": 2300000,
+  "years": [
+   "114"
+  ],
+  "namesOnSite": [
+   "Gummy B"
   ]
  },
  {
@@ -370,34 +946,6 @@
   ]
  },
  {
-  "artist": "春麵樂隊",
-  "aliases": [
-   "春麵樂隊"
-  ],
-  "totalAmount": 2300000,
-  "years": [
-   "108",
-   "113"
-  ],
-  "namesOnSite": [
-   "春麵樂隊"
-  ]
- },
- {
-  "artist": "許哲珮",
-  "aliases": [
-   "許哲珮"
-  ],
-  "totalAmount": 2300000,
-  "years": [
-   "107",
-   "113"
-  ],
-  "namesOnSite": [
-   "許哲珮"
-  ]
- },
- {
   "artist": "陳嫺靜",
   "aliases": [
    "陳嫺靜"
@@ -424,35 +972,6 @@
   ]
  },
  {
-  "artist": "9m88",
-  "aliases": [
-   "9m88"
-  ],
-  "totalAmount": 2300000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "9m88"
-  ]
- },
- {
-  "artist": "Suming舒米恩",
-  "aliases": [
-   "Suming",
-   "Suming舒米恩",
-   "舒米恩"
-  ],
-  "totalAmount": 2286700,
-  "years": [
-   "107",
-   "109"
-  ],
-  "namesOnSite": [
-   "Suming舒米恩"
-  ]
- },
- {
   "artist": "洪信傑- JAY HUNG(ONE",
   "aliases": [
    "JAY HUNG",
@@ -468,19 +987,6 @@
   ]
  },
  {
-  "artist": "美秀集團",
-  "aliases": [
-   "美秀集團"
-  ],
-  "totalAmount": 2200000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "美秀集團2021"
-  ]
- },
- {
   "artist": "Starr Chen",
   "aliases": [
    "Starr Chen"
@@ -491,6 +997,22 @@
   ],
   "namesOnSite": [
    "Starr Chen"
+  ]
+ },
+ {
+  "artist": "甜約翰 Sweet John",
+  "aliases": [
+   "Sweet John",
+   "甜約翰",
+   "甜約翰 Sweet John"
+  ],
+  "totalAmount": 2200000,
+  "years": [
+   "108",
+   "110"
+  ],
+  "namesOnSite": [
+   "甜約翰 Sweet John"
   ]
  },
  {
@@ -521,6 +1043,20 @@
   ],
   "namesOnSite": [
    "庸俗救星"
+  ]
+ },
+ {
+  "artist": "黃子軒與山平快",
+  "aliases": [
+   "黃子軒與山平快"
+  ],
+  "totalAmount": 2017176,
+  "years": [
+   "108",
+   "109"
+  ],
+  "namesOnSite": [
+   "黃子軒與山平快"
   ]
  },
  {
@@ -568,19 +1104,6 @@
   ]
  },
  {
-  "artist": "洪佩瑜",
-  "aliases": [
-   "洪佩瑜"
-  ],
-  "totalAmount": 2000000,
-  "years": [
-   "111"
-  ],
-  "namesOnSite": [
-   "洪佩瑜"
-  ]
- },
- {
   "artist": "何芸娜",
   "aliases": [
    "何芸娜"
@@ -591,6 +1114,50 @@
   ],
   "namesOnSite": [
    "何芸娜"
+  ]
+ },
+ {
+  "artist": "ØZI",
+  "aliases": [
+   "ØZI"
+  ],
+  "totalAmount": 1957568,
+  "years": [
+   "108",
+   "112"
+  ],
+  "namesOnSite": [
+   "ØZI"
+  ]
+ },
+ {
+  "artist": "DSPS",
+  "aliases": [
+   "DSPS"
+  ],
+  "totalAmount": 1900000,
+  "years": [
+   "108",
+   "110",
+   "113"
+  ],
+  "namesOnSite": [
+   "DSPS"
+  ]
+ },
+ {
+  "artist": "百合花 Lilium",
+  "aliases": [
+   "Lilium",
+   "百合花 Lilium"
+  ],
+  "totalAmount": 1900000,
+  "years": [
+   "109",
+   "111"
+  ],
+  "namesOnSite": [
+   "百合花 Lilium"
   ]
  },
  {
@@ -636,6 +1203,32 @@
   ]
  },
  {
+  "artist": "皇后皮箱",
+  "aliases": [
+   "皇后皮箱"
+  ],
+  "totalAmount": 1800000,
+  "years": [
+   "112"
+  ],
+  "namesOnSite": [
+   "皇后皮箱"
+  ]
+ },
+ {
+  "artist": "海豚刑警",
+  "aliases": [
+   "海豚刑警"
+  ],
+  "totalAmount": 1800000,
+  "years": [
+   "111"
+  ],
+  "namesOnSite": [
+   "海豚刑警"
+  ]
+ },
+ {
   "artist": "乩童秩序樂團",
   "aliases": [
    "乩童秩序",
@@ -650,16 +1243,50 @@
   ]
  },
  {
-  "artist": "以莉高露",
+  "artist": "落差草原WWWW",
   "aliases": [
-   "以莉高露"
+   "WWWW",
+   "落差草原",
+   "落差草原WWWW"
   ],
   "totalAmount": 1800000,
   "years": [
+   "107",
    "108"
   ],
   "namesOnSite": [
-   "以莉高露2019"
+   "落差草原WWWW"
+  ]
+ },
+ {
+  "artist": "Everydaze",
+  "aliases": [
+   "Everydaze"
+  ],
+  "totalAmount": 1779731,
+  "years": [
+   "109",
+   "112",
+   "115"
+  ],
+  "namesOnSite": [
+   "Everydaze"
+  ]
+ },
+ {
+  "artist": "楊士弘 Midi Yang",
+  "aliases": [
+   "Midi Yang",
+   "楊士弘",
+   "楊士弘 Midi Yang"
+  ],
+  "totalAmount": 1750000,
+  "years": [
+   "108",
+   "110"
+  ],
+  "namesOnSite": [
+   "楊士弘 Midi Yang"
   ]
  },
  {
@@ -677,20 +1304,6 @@
   ]
  },
  {
-  "artist": "Limi",
-  "aliases": [
-   "Limi"
-  ],
-  "totalAmount": 1700000,
-  "years": [
-   "110",
-   "112"
-  ],
-  "namesOnSite": [
-   "Limi"
-  ]
- },
- {
   "artist": "JADE",
   "aliases": [
    "JADE"
@@ -702,21 +1315,6 @@
   ],
   "namesOnSite": [
    "JADE"
-  ]
- },
- {
-  "artist": "周自從 自從彼時陣",
-  "aliases": [
-   "周自從",
-   "周自從 自從彼時陣",
-   "自從彼時陣"
-  ],
-  "totalAmount": 1700000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "周自從 自從彼時陣"
   ]
  },
  {
@@ -759,17 +1357,31 @@
   ]
  },
  {
-  "artist": "Everydaze",
+  "artist": "黃宇寒HAN",
   "aliases": [
-   "Everydaze"
+   "黃宇寒",
+   "黃宇寒HAN"
   ],
-  "totalAmount": 1650000,
+  "totalAmount": 1666000,
   "years": [
-   "109",
-   "112"
+   "110"
   ],
   "namesOnSite": [
-   "Everydaze"
+   "黃宇寒HAN"
+  ]
+ },
+ {
+  "artist": "I Mean Us",
+  "aliases": [
+   "I Mean Us"
+  ],
+  "totalAmount": 1610874,
+  "years": [
+   "109",
+   "110"
+  ],
+  "namesOnSite": [
+   "I Mean Us"
   ]
  },
  {
@@ -783,19 +1395,6 @@
   ],
   "namesOnSite": [
    "高偉勛"
-  ]
- },
- {
-  "artist": "ØZI",
-  "aliases": [
-   "ØZI"
-  ],
-  "totalAmount": 1572000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "ØZI"
   ]
  },
  {
@@ -829,16 +1428,19 @@
   ]
  },
  {
-  "artist": "呂允",
+  "artist": "Dizparity, SOPHY",
   "aliases": [
-   "呂允"
+   "Dizparity",
+   "Dizparity, SOPHY",
+   "SOPHY"
   ],
   "totalAmount": 1500000,
   "years": [
-   "114"
+   "112",
+   "113"
   ],
   "namesOnSite": [
-   "呂允"
+   "Dizparity, SOPHY"
   ]
  },
  {
@@ -966,6 +1568,34 @@
   ]
  },
  {
+  "artist": "普通隊長",
+  "aliases": [
+   "普通隊長"
+  ],
+  "totalAmount": 1491890,
+  "years": [
+   "112",
+   "115"
+  ],
+  "namesOnSite": [
+   "普通隊長"
+  ]
+ },
+ {
+  "artist": "葉穎",
+  "aliases": [
+   "葉穎"
+  ],
+  "totalAmount": 1434581,
+  "years": [
+   "109",
+   "113"
+  ],
+  "namesOnSite": [
+   "葉穎"
+  ]
+ },
+ {
   "artist": "异境樂團",
   "aliases": [
    "异境樂團"
@@ -977,20 +1607,6 @@
   ],
   "namesOnSite": [
    "异境樂團"
-  ]
- },
- {
-  "artist": "普通隊長",
-  "aliases": [
-   "普通隊長"
-  ],
-  "totalAmount": 1400000,
-  "years": [
-   "112",
-   "115"
-  ],
-  "namesOnSite": [
-   "普通隊長"
   ]
  },
  {
@@ -1192,6 +1808,20 @@
   ]
  },
  {
+  "artist": "G5SH",
+  "aliases": [
+   "G5SH"
+  ],
+  "totalAmount": 1400000,
+  "years": [
+   "107",
+   "109"
+  ],
+  "namesOnSite": [
+   "G5SH"
+  ]
+ },
+ {
   "artist": "Meuko! Meuko!",
   "aliases": [
    "Meuko",
@@ -1220,6 +1850,21 @@
   ],
   "namesOnSite": [
    "EmptyORio"
+  ]
+ },
+ {
+  "artist": "尋人啟事樂團",
+  "aliases": [
+   "尋人啟事",
+   "尋人啟事樂團"
+  ],
+  "totalAmount": 1350000,
+  "years": [
+   "109",
+   "110"
+  ],
+  "namesOnSite": [
+   "尋人啟事樂團"
   ]
  },
  {
@@ -1369,21 +2014,6 @@
   ],
   "namesOnSite": [
    "熊仔 第五張錄音室"
-  ]
- },
- {
-  "artist": "格式塔少女(ゲシュタルト乙女",
-  "aliases": [
-   "ゲシュタルト乙女",
-   "格式塔少女",
-   "格式塔少女(ゲシュタルト乙女"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "115"
-  ],
-  "namesOnSite": [
-   "格式塔少女（ゲシュタルト乙女"
   ]
  },
  {
@@ -1586,19 +2216,6 @@
   ]
  },
  {
-  "artist": "Cicada",
-  "aliases": [
-   "Cicada"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "Cicada"
-  ]
- },
- {
   "artist": "鄒序",
   "aliases": [
    "鄒序"
@@ -1720,20 +2337,6 @@
   ]
  },
  {
-  "artist": "聲子蟲樂團",
-  "aliases": [
-   "聲子蟲",
-   "聲子蟲樂團"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "聲子蟲樂團"
-  ]
- },
- {
   "artist": "LÜCY",
   "aliases": [
    "LÜCY"
@@ -1773,19 +2376,6 @@
   ],
   "namesOnSite": [
    "鶴The Crane"
-  ]
- },
- {
-  "artist": "wannasleep",
-  "aliases": [
-   "wannasleep"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "wannasleep"
   ]
  },
  {
@@ -2128,19 +2718,6 @@
   ]
  },
  {
-  "artist": "GIGO",
-  "aliases": [
-   "GIGO"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "111"
-  ],
-  "namesOnSite": [
-   "GIGO"
-  ]
- },
- {
   "artist": "RayRay",
   "aliases": [
    "RayRay"
@@ -2151,6 +2728,21 @@
   ],
   "namesOnSite": [
    "RayRay"
+  ]
+ },
+ {
+  "artist": "十九兩樂團",
+  "aliases": [
+   "十九兩",
+   "十九兩樂團"
+  ],
+  "totalAmount": 1300000,
+  "years": [
+   "108",
+   "110"
+  ],
+  "namesOnSite": [
+   "十九兩樂團"
   ]
  },
  {
@@ -2284,19 +2876,6 @@
   ]
  },
  {
-  "artist": "葉穎",
-  "aliases": [
-   "葉穎"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "葉穎"
-  ]
- },
- {
   "artist": "春艷",
   "aliases": [
    "春艷"
@@ -2310,19 +2889,6 @@
   ]
  },
  {
-  "artist": "孫盛希",
-  "aliases": [
-   "孫盛希"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "孫盛希"
-  ]
- },
- {
   "artist": "海翁囝仔",
   "aliases": [
    "海翁囝仔"
@@ -2333,19 +2899,6 @@
   ],
   "namesOnSite": [
    "海翁囝仔"
-  ]
- },
- {
-  "artist": "搖滾童謠",
-  "aliases": [
-   "搖滾童謠"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "搖滾童謠"
   ]
  },
  {
@@ -2389,19 +2942,6 @@
   ]
  },
  {
-  "artist": "鄭宜農",
-  "aliases": [
-   "鄭宜農"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "鄭宜農"
-  ]
- },
- {
   "artist": "臺語爵士",
   "aliases": [
    "臺語爵士"
@@ -2412,6 +2952,21 @@
   ],
   "namesOnSite": [
    "臺語爵士專輯"
+  ]
+ },
+ {
+  "artist": "荷爾蒙少年 Hormone Boys",
+  "aliases": [
+   "Hormone Boys",
+   "荷爾蒙少年",
+   "荷爾蒙少年 Hormone Boys"
+  ],
+  "totalAmount": 1285000,
+  "years": [
+   "110"
+  ],
+  "namesOnSite": [
+   "荷爾蒙少年 Hormone Boys"
   ]
  },
  {
@@ -2550,19 +3105,6 @@
   ]
  },
  {
-  "artist": "血肉果汁機",
-  "aliases": [
-   "血肉果汁機"
-  ],
-  "totalAmount": 1200000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "血肉果汁機"
-  ]
- },
- {
   "artist": "台灣隊長",
   "aliases": [
    "台灣隊長"
@@ -2603,19 +3145,6 @@
   ]
  },
  {
-  "artist": "戴曉君",
-  "aliases": [
-   "戴曉君"
-  ],
-  "totalAmount": 1200000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "戴曉君"
-  ]
- },
- {
   "artist": "廖柏雅",
   "aliases": [
    "廖柏雅"
@@ -2626,6 +3155,20 @@
   ],
   "namesOnSite": [
    "廖柏雅"
+  ]
+ },
+ {
+  "artist": "漂流出口",
+  "aliases": [
+   "漂流出口"
+  ],
+  "totalAmount": 1152885,
+  "years": [
+   "113",
+   "114"
+  ],
+  "namesOnSite": [
+   "漂流出口"
   ]
  },
  {
@@ -2657,19 +3200,6 @@
   ]
  },
  {
-  "artist": "Yufu",
-  "aliases": [
-   "Yufu"
-  ],
-  "totalAmount": 1100000,
-  "years": [
-   "115"
-  ],
-  "namesOnSite": [
-   "《Yufu"
-  ]
- },
- {
   "artist": "高真TRU",
   "aliases": [
    "高真",
@@ -2681,19 +3211,6 @@
   ],
   "namesOnSite": [
    "高真TRU"
-  ]
- },
- {
-  "artist": "Gummy B",
-  "aliases": [
-   "Gummy B"
-  ],
-  "totalAmount": 1100000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "Gummy B"
   ]
  },
  {
@@ -2769,6 +3286,23 @@
   ]
  },
  {
+  "artist": "MANAGONA草本藥師樂團",
+  "aliases": [
+   "MANAGONA",
+   "MANAGONA草本藥師樂團",
+   "草本藥師",
+   "草本藥師樂團"
+  ],
+  "totalAmount": 1047305,
+  "years": [
+   "114",
+   "115"
+  ],
+  "namesOnSite": [
+   "MANAGONA草本藥師樂團"
+  ]
+ },
+ {
   "artist": "RIBINGU",
   "aliases": [
    "RIBINGU"
@@ -2809,16 +3343,16 @@
   ]
  },
  {
-  "artist": "本土語言流行",
+  "artist": "歐巴尚青",
   "aliases": [
-   "本土語言流行"
+   "歐巴尚青"
   ],
   "totalAmount": 1000000,
   "years": [
    "113"
   ],
   "namesOnSite": [
-   "本土語言流行"
+   "歐巴尚青"
   ]
  },
  {
@@ -2904,35 +3438,6 @@
   ]
  },
  {
-  "artist": "我是機車少女",
-  "aliases": [
-   "我是機車少女"
-  ],
-  "totalAmount": 1000000,
-  "years": [
-   "108",
-   "109",
-   "111"
-  ],
-  "namesOnSite": [
-   "我是機車少女"
-  ]
- },
- {
-  "artist": "黃宇寒HAN",
-  "aliases": [
-   "黃宇寒",
-   "黃宇寒HAN"
-  ],
-  "totalAmount": 1000000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "黃宇寒HAN"
-  ]
- },
- {
   "artist": "YAHDDY",
   "aliases": [
    "YAHDDY"
@@ -2974,19 +3479,6 @@
   ]
  },
  {
-  "artist": "淺堤",
-  "aliases": [
-   "淺堤"
-  ],
-  "totalAmount": 1000000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "淺堤"
-  ]
- },
- {
   "artist": "大地之歌樂團-行樂千山",
   "aliases": [
    "大地之歌",
@@ -3000,19 +3492,6 @@
   ],
   "namesOnSite": [
    "大地之歌樂團-行樂千山"
-  ]
- },
- {
-  "artist": "椅子樂團",
-  "aliases": [
-   "椅子樂團"
-  ],
-  "totalAmount": 1000000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "椅子樂團"
   ]
  },
  {
@@ -3079,19 +3558,6 @@
   ],
   "namesOnSite": [
    "羅妍婷"
-  ]
- },
- {
-  "artist": "漂流出口",
-  "aliases": [
-   "漂流出口"
-  ],
-  "totalAmount": 900000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "漂流出口"
   ]
  },
  {
@@ -3195,6 +3661,21 @@
   ]
  },
  {
+  "artist": "五五身樂團",
+  "aliases": [
+   "五五身",
+   "五五身樂團"
+  ],
+  "totalAmount": 882550,
+  "years": [
+   "108",
+   "109"
+  ],
+  "namesOnSite": [
+   "五五身樂團"
+  ]
+ },
+ {
   "artist": "心頭肉",
   "aliases": [
    "心頭肉"
@@ -3281,20 +3762,6 @@
   ]
  },
  {
-  "artist": "DSPS",
-  "aliases": [
-   "DSPS"
-  ],
-  "totalAmount": 850000,
-  "years": [
-   "108",
-   "113"
-  ],
-  "namesOnSite": [
-   "DSPS"
-  ]
- },
- {
   "artist": "王ADEN",
   "aliases": [
    "ADEN",
@@ -3320,23 +3787,6 @@
   ],
   "namesOnSite": [
    "Blueburn"
-  ]
- },
- {
-  "artist": "恐龍的皮 The Dinosaur’s Skin",
-  "aliases": [
-   "Dinosaur",
-   "s Skin",
-   "恐龍的皮",
-   "恐龍的皮 The Dinosaur’s Skin"
-  ],
-  "totalAmount": 850000,
-  "years": [
-   "110",
-   "112"
-  ],
-  "namesOnSite": [
-   "恐龍的皮 The Dinosaur’s Skin"
   ]
  },
  {
@@ -3426,20 +3876,6 @@
   ],
   "namesOnSite": [
    "霓虹愛神"
-  ]
- },
- {
-  "artist": "當代電影大師",
-  "aliases": [
-   "當代電影大師"
-  ],
-  "totalAmount": 850000,
-  "years": [
-   "108",
-   "109"
-  ],
-  "namesOnSite": [
-   "當代電影大師"
   ]
  },
  {
@@ -3554,21 +3990,6 @@
   ]
  },
  {
-  "artist": "靛藍小孩 Indigo Soul Children",
-  "aliases": [
-   "Indigo Soul Children",
-   "靛藍小孩",
-   "靛藍小孩 Indigo Soul Children"
-  ],
-  "totalAmount": 800000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "靛藍小孩 Indigo Soul Children"
-  ]
- },
- {
   "artist": "無妄合作社 No-nonsense Collective",
   "aliases": [
    "No-nonsense Collective",
@@ -3625,20 +4046,6 @@
   ]
  },
  {
-  "artist": "吉那罐子樂團",
-  "aliases": [
-   "吉那罐子",
-   "吉那罐子樂團"
-  ],
-  "totalAmount": 800000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "吉那罐子樂團"
-  ]
- },
- {
   "artist": "Chick en Chicks",
   "aliases": [
    "Chick en Chicks"
@@ -3662,19 +4069,6 @@
   ],
   "namesOnSite": [
    "Overtone"
-  ]
- },
- {
-  "artist": "老王樂隊",
-  "aliases": [
-   "老王樂隊"
-  ],
-  "totalAmount": 800000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "老王樂隊"
   ]
  },
  {
@@ -3715,21 +4109,6 @@
   ],
   "namesOnSite": [
    "熱寫生"
-  ]
- },
- {
-  "artist": "落差草原WWWW",
-  "aliases": [
-   "WWWW",
-   "落差草原",
-   "落差草原WWWW"
-  ],
-  "totalAmount": 800000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "落差草原WWWW"
   ]
  },
  {
@@ -3884,16 +4263,18 @@
   ]
  },
  {
-  "artist": "黃宣",
+  "artist": "SADOG",
   "aliases": [
-   "黃宣"
+   "SADOG"
   ],
-  "totalAmount": 780000,
+  "totalAmount": 784149,
   "years": [
-   "109"
+   "110",
+   "114"
   ],
   "namesOnSite": [
-   "黃宣"
+   "SADOG",
+   "ＳＡＤＯＧ"
   ]
  },
  {
@@ -4895,22 +5276,6 @@
   ]
  },
  {
-  "artist": "MANAGONA草本藥師樂團",
-  "aliases": [
-   "MANAGONA",
-   "MANAGONA草本藥師樂團",
-   "草本藥師",
-   "草本藥師樂團"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "MANAGONA草本藥師樂團"
-  ]
- },
- {
   "artist": "Masterpiece 矯正會",
   "aliases": [
    "Masterpiece",
@@ -5238,21 +5603,6 @@
   ]
  },
  {
-  "artist": "A_Root同根生",
-  "aliases": [
-   "A_Root同根生",
-   "Root",
-   "同根生"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "A_Root同根生"
-  ]
- },
- {
   "artist": "烏流oo-Lâu",
   "aliases": [
    "烏流",
@@ -5264,21 +5614,6 @@
   ],
   "namesOnSite": [
    "烏流oo-Lâu"
-  ]
- },
- {
-  "artist": "Dizparity, SOPHY",
-  "aliases": [
-   "Dizparity",
-   "Dizparity, SOPHY",
-   "SOPHY"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "Dizparity, SOPHY"
   ]
  },
  {
@@ -5565,34 +5900,6 @@
   ]
  },
  {
-  "artist": "皇后皮箱",
-  "aliases": [
-   "皇后皮箱"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "112"
-  ],
-  "namesOnSite": [
-   "皇后皮箱"
-  ]
- },
- {
-  "artist": "Mong Tong 夢東",
-  "aliases": [
-   "Mong Tong",
-   "Mong Tong 夢東",
-   "夢東"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "112"
-  ],
-  "namesOnSite": [
-   "Mong Tong 夢東"
-  ]
- },
- {
   "artist": "Multiverse",
   "aliases": [
    "Multiverse"
@@ -5824,19 +6131,6 @@
   ],
   "namesOnSite": [
    "Ken Deng樂團"
-  ]
- },
- {
-  "artist": "海豚刑警",
-  "aliases": [
-   "海豚刑警"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "111"
-  ],
-  "namesOnSite": [
-   "海豚刑警"
   ]
  },
  {
@@ -6110,19 +6404,6 @@
   ]
  },
  {
-  "artist": "SADOG",
-  "aliases": [
-   "SADOG"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "ＳＡＤＯＧ"
-  ]
- },
- {
   "artist": "Kasiraw鹹豬肉樂團",
   "aliases": [
    "Kasiraw",
@@ -6202,21 +6483,6 @@
   ],
   "namesOnSite": [
    "聲子蟲"
-  ]
- },
- {
-  "artist": "甜約翰 Sweet John",
-  "aliases": [
-   "Sweet John",
-   "甜約翰",
-   "甜約翰 Sweet John"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "甜約翰 Sweet John"
   ]
  },
  {
@@ -6568,19 +6834,6 @@
   ]
  },
  {
-  "artist": "康士坦的變化球",
-  "aliases": [
-   "康士坦的變化球"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "康士坦的變化球"
-  ]
- },
- {
   "artist": "參劈",
   "aliases": [
    "參劈"
@@ -6661,19 +6914,6 @@
   ]
  },
  {
-  "artist": "I Mean Us",
-  "aliases": [
-   "I Mean Us"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "I Mean Us"
-  ]
- },
- {
   "artist": "Tonic 5",
   "aliases": [
    "Tonic 5"
@@ -6697,20 +6937,6 @@
   ],
   "namesOnSite": [
    "尋找尼歐"
-  ]
- },
- {
-  "artist": "百合花 Lilium",
-  "aliases": [
-   "Lilium",
-   "百合花 Lilium"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "百合花 Lilium"
   ]
  },
  {
@@ -6821,34 +7047,6 @@
   ]
  },
  {
-  "artist": "黃子軒與山平快",
-  "aliases": [
-   "黃子軒與山平快"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "黃子軒與山平快"
-  ]
- },
- {
-  "artist": "楊士弘 Midi Yang",
-  "aliases": [
-   "Midi Yang",
-   "楊士弘",
-   "楊士弘 Midi Yang"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "楊士弘 Midi Yang"
-  ]
- },
- {
   "artist": "Go GO Machine Orchestra",
   "aliases": [
    "Go GO Machine",
@@ -6948,22 +7146,6 @@
   ]
  },
  {
-  "artist": "Night Keepers 守夜人樂團",
-  "aliases": [
-   "Night Keepers",
-   "Night Keepers 守夜人樂團",
-   "守夜人",
-   "守夜人樂團"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "Night Keepers 守夜人樂團"
-  ]
- },
- {
   "artist": "拾叁樂團",
   "aliases": [
    "拾叁樂團"
@@ -7060,19 +7242,6 @@
   ]
  },
  {
-  "artist": "The Fur.",
-  "aliases": [
-   "The Fur."
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "The Fur."
-  ]
- },
- {
   "artist": "害喜喜",
   "aliases": [
    "害喜喜"
@@ -7083,35 +7252,6 @@
   ],
   "namesOnSite": [
    "害喜喜"
-  ]
- },
- {
-  "artist": "十九兩樂團",
-  "aliases": [
-   "十九兩",
-   "十九兩樂團"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "十九兩樂團"
-  ]
- },
- {
-  "artist": "林強 & guests",
-  "aliases": [
-   "guests",
-   "林強",
-   "林強 & guests"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "林強 & guests"
   ]
  },
  {
@@ -7602,6 +7742,22 @@
   ]
  },
  {
+  "artist": "Theseus忒修斯",
+  "aliases": [
+   "Theseus",
+   "Theseus忒修斯",
+   "忒修斯"
+  ],
+  "totalAmount": 223570,
+  "years": [
+   "108",
+   "114"
+  ],
+  "namesOnSite": [
+   "Theseus忒修斯"
+  ]
+ },
+ {
   "artist": "Nocturnal Nihil",
   "aliases": [
    "Nocturnal Nihil"
@@ -7677,19 +7833,6 @@
   ],
   "namesOnSite": [
    "霹靂小隊"
-  ]
- },
- {
-  "artist": "G5SH",
-  "aliases": [
-   "G5SH"
-  ],
-  "totalAmount": 200000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "G5SH"
   ]
  },
  {
@@ -8562,35 +8705,6 @@
   ]
  },
  {
-  "artist": "荷爾蒙少年 Hormone Boys",
-  "aliases": [
-   "Hormone Boys",
-   "荷爾蒙少年",
-   "荷爾蒙少年 Hormone Boys"
-  ],
-  "totalAmount": 150000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "荷爾蒙少年 Hormone Boys"
-  ]
- },
- {
-  "artist": "尋人啟事樂團",
-  "aliases": [
-   "尋人啟事",
-   "尋人啟事樂團"
-  ],
-  "totalAmount": 150000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "尋人啟事樂團"
-  ]
- },
- {
   "artist": "才能有限公司",
   "aliases": [
    "才能有限公司"
@@ -8729,21 +8843,6 @@
   ]
  },
  {
-  "artist": "Theseus忒修斯",
-  "aliases": [
-   "Theseus",
-   "Theseus忒修斯",
-   "忒修斯"
-  ],
-  "totalAmount": 150000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "Theseus忒修斯"
-  ]
- },
- {
   "artist": "MAFANA樂團",
   "aliases": [
    "MAFANA",
@@ -8755,20 +8854,6 @@
   ],
   "namesOnSite": [
    "MAFANA樂團"
-  ]
- },
- {
-  "artist": "五五身樂團",
-  "aliases": [
-   "五五身",
-   "五五身樂團"
-  ],
-  "totalAmount": 150000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "五五身樂團"
   ]
  },
  {
