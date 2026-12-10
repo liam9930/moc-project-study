@@ -5,6 +5,9 @@
 → data/funders/hakka/grants.csv（matchedBy=keyword）、report.csv，
 以及 review.csv（沒命中關鍵字、但名稱有唱、曲、謠等字的案子，給人工檢查有沒有漏找）。
 PDF 快取在 data/funders/hakka/raw/（不進版控）。需要 pdfplumber。
+
+102 年第一、二、四季的 PDF 中文字是圖片，用 macOS Vision OCR 一次轉好存在 manual_102.csv，
+遇到這三則公告就讀那個檔（OCR 可能有錯字，金額與日期是 PDF 原本的文字，不受影響）。
 """
 import argparse
 import csv
@@ -13,6 +16,7 @@ import html
 import os
 import re
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 
@@ -62,6 +66,15 @@ COLS = ['funder', 'funderUnit', 'year', 'round', 'program', 'basis', 'applicant'
         'matchedBy', 'announcement', 'sourceUrl']
 
 
+# 部分 PDF 用了 CJK 相容字（「金」是 U+F90A、「樂」是 U+F914），看起來一樣但比對不到。
+# 只轉這兩段，不用整份 NFKC，免得全形標點也被改掉
+_COMPAT = re.compile(r'[\u2e80-\u2fdf\uf900-\ufaff]')
+
+
+def norm(s):
+    return _COMPAT.sub(lambda m: unicodedata.normalize('NFKC', m.group(0)), s)
+
+
 def music_text(r):
     t = r['what'] + ' ' + r['who']
     for w in NOT_MUSIC_WORDS:
@@ -88,6 +101,18 @@ def dedupe(rows):
         if k not in best or r['amount'] > best[k]['amount']:
             best[k] = r
     return list(best.values())
+
+
+def manual_rows():
+    """manual_102.csv：公告標題 → 列（格式和 parse_pdf 一樣）"""
+    path = os.path.join(OUT, 'manual_102.csv')
+    got = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf-8-sig') as f:
+            for r in csv.DictReader(f):
+                got.setdefault(r['announcement'], []).append(
+                    {'what': r['caseName'], 'who': r['applicant'], 'amount': int(r['amount']), 'date': r['date']})
+    return got
 
 
 def get(url, data=None, binary=False):
@@ -140,7 +165,7 @@ def parse_pdf(path):
         for p in pdf.pages:
             for t in p.extract_tables():
                 for raw in t:
-                    cells = [(c or '').replace('\n', '').strip() for c in raw]
+                    cells = [norm(c or '').replace('\n', '').strip() for c in raw]
                     if any('事項' in c for c in cells) and any('對象' in c for c in cells):
                         hdr = {
                             'what': next(i for i, c in enumerate(cells) if '事項' in c),
@@ -169,6 +194,7 @@ def main():
     docs = announcements()
     print(f'客委會：{len(docs)} 則季報公告', flush=True)
     out, report, review = [], [], []
+    manual = manual_rows()
     for d in docs:
         h = get(d['url'])
         atts = [urllib.parse.urljoin(BASE, html.unescape(u)) for u in
@@ -187,15 +213,15 @@ def main():
                     report.append({'title': d['title'], 'file': u, 'rows': 0, 'music': 0, 'note': '不是 PDF'})
                     continue
             try:
-                rows = parse_pdf(path)
+                rows = manual[d['title']] if d['title'] in manual and i == 0 else parse_pdf(path)
             except Exception as e:
-                report.append({'title': d['title'], 'file': u, 'rows': 0, 'music': 0, 'note': f'解析失敗 {e}'})
+                report.append({'title': d['title'], 'file': u, 'rows': 0, 'music': 0, 'note': f'解析失敗 {e!r}'})
                 continue
             music = [r for r in rows if is_music(r)]
             review += [{'year': year, 'round': rnd, 'applicant': r['who'], 'caseName': r['what'], 'amount': r['amount'],
                         'announcement': d['title'], 'sourceUrl': u} for r in rows if not is_music(r) and needs_review(r)]
             report.append({'title': d['title'], 'file': u, 'rows': len(rows), 'music': len(music),
-                           'note': '' if rows else '沒有可讀的表格'})
+                           'note': ('OCR（manual_102.csv）' if d['title'] in manual and i == 0 else '') if rows else '沒有可讀的表格'})
             print(f"{d['title']}：{len(rows)} 筆，音樂關鍵字 {len(music)} 筆", flush=True)
             for r in music:
                 out.append({'funder': '客家委員會', 'funderUnit': '', 'year': year, 'round': rnd,
