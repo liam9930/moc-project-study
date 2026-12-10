@@ -47,7 +47,7 @@ def parse_pdf(path):
 
 def is_music(r):
     # 「影視音樂文化創意產業補助」的名稱裡有音樂，但電視節目、影片不算
-    text = (r['what'] + ' ' + r['who']).replace('詩歌', '').replace('影視音樂', '影視')
+    text = hk.music_text(r).replace('影視音樂', '影視')
     return bool(hk.MUSIC_RE.search(text)) and not hk.NOT_MUSIC_RE.search(r['what'])
 
 
