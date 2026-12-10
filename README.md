@@ -16,8 +16,14 @@
 | 國家文化藝術基金會 | [補助名單查詢](https://www.ncafroc.org.tw/search_founding_list.html) | `crawl-ncaf.mjs` |
 | 客家委員會 | [獎補助結果](https://www.hakka.gov.tw/chhakka/app/data/list?id=326)每季補助情形公告（PDF，關鍵字挑音樂） | `scripts/crawl_hakka.py` |
 | 原住民族委員會 | [補助團體私人情形報表](https://www.cip.gov.tw/zh-tw/news/data-list/A0B9313839EF53DE/index.html?cumid=A0B9313839EF53DE)（PDF，111 年起，關鍵字挑音樂） | `scripts/crawl_cip.py` |
+| `scripts/crawl_tainan.py` | 抓臺南市文化局對民間團體補(捐)助經費明細表（ODS），用關鍵字挑出音樂相關 | `data/funders/tainan-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_hualien.py` | 抓花蓮縣文化局對民間團體補(捐)助經費明細表（PDF），用關鍵字挑出音樂相關 | `data/funders/hualien-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_taipei.py` | 抓臺北市文化局藝文補助結果公告（PDF）中的音樂類、傳統音樂類，兩岸／國際文化交流的音樂類型，以及年度演藝團隊的音樂組 | `data/funders/taipei-culture/grants.csv`、`report.csv` |
 | 臺中市政府新聞局 | [流行音樂補助歷年核定結果](https://www.news.taichung.gov.tw/14786/14864/1519161/1519171/1519173/1519567/post)（PDF） | 手動整理 |
 | 高雄市政府文化局 | [藝文補助公告](https://khcc.kcg.gov.tw/)的表演藝術類補助一覽表（PDF）、大港開唱補助經費 | `scripts/crawl_kaohsiung.py` |
+| 臺南市政府文化局 | [支付或接受的補助](https://culture.tainan.gov.tw/form/index?Parser=2,8,66)的對民間團體補(捐)助經費明細表（ODS，108 年起，關鍵字挑音樂） | `scripts/crawl_tainan.py` |
+| 花蓮縣文化局 | [政府資訊公開](https://www.hccc.gov.tw/zh-tw/Download/List/40)的對民間團體補(捐)助經費明細表（PDF，107 年起，關鍵字挑音樂） | `scripts/crawl_hualien.py` |
+| 臺北市政府文化局 | [最新消息](https://culture.gov.taipei/News.aspx?n=63F36AA6E434AD08&sms=78D644F2755ACCAA)的藝文補助結果公告（PDF，107 年起，音樂類與傳統音樂類）、年度演藝團隊徵選結果 | `scripts/crawl_taipei.py` |
 
 演出：KKTIX、iNDIEVOX（`crawl-shows.mjs`）。常態演出場所：臺北市文化局「臺北非常Live!」、台北爵士音樂節公告等（人工整理）。座標：臺北市門牌位置數值資料、OpenStreetMap Nominatim（© OpenStreetMap contributors）。
 
@@ -102,6 +108,13 @@ cd site && python3 -m http.server
 
   關鍵字一定會漏：`review.csv` 列出沒命中關鍵字、但案名有唱、曲、謠、鼓、聲等字的案子（已排除「調查、觀音、娛樂」這類常見雜訊），照金額排序，用來人工檢查。發現真的是音樂的，就把對應的字補進 `MUSIC_RE`。
 - `cip/`：原住民族委員會（`scripts/crawl_cip.py`，沿用 `crawl_hakka.py` 的關鍵字規則）。「補助團體私人情形報表」每季有好幾份 PDF（一般、基金、特別預算），目前網站上只有 111 年以後。「推展原住民族音樂產業補助」的案子會歸到這個類別，其他的是「補助民間團體及個人（季報表）」；「影視音樂文化創意產業補助」裡的電視節目、影片不算。同一案常在不同季或不同份報表重複出現，同年度、同對象，案名或金額相同的只留一筆。
+- `tainan-culture/`：臺南市政府文化局（`scripts/crawl_tainan.py`，不需要額外套件）。「支付或接受的補助」裡的「對民間團體補(捐)助經費明細表」ODS，108 年起，每年上下半年各一份。明細表是當年累計（下半年那份寫「至12月止」），所以每年只用涵蓋到最晚月份的那一份，不把各期加總；用了哪一份、沒用哪一份看 `report.csv`。所有補助混在一起，用關鍵字挑音樂：沿用 `crawl_hakka.py` 的規則，另加北管、南管、箏、擊樂、爵士、重奏等臺南常見的字；歌仔戲、「XX歌劇團」（臺南的都是歌仔戲班）、視覺藝術與影視案子不算。表上單位是千元，寫進 CSV 時換成元。每份都和表上印的「合計」核對，結果寫在 `report.csv`。表演藝術類補助的事項只寫「115年第一期表演藝術類補助-<團體>」，看不出內容，沒命中關鍵字的都列進 `review.csv` 給人工檢查。
+- `hualien-culture/`：花蓮縣文化局（`scripts/crawl_hualien.py`，需要 `pdfplumber`）。「政府資訊公開」裡的「對民間團體補(捐)助經費明細表」PDF，107 年起，每年第 2 季、第 4 季各一份。表格格式和臺南相同，每年選一份、關鍵字規則、合計核對都沿用 `crawl_tainan.py`。107 年第 4 季與 108 年的格線是細長的填色矩形，pdfplumber 預設抓不到表格，改用矩形的位置當格線。107 年的表沒有合計列，無法核對；112、114 年與 108 年和表上合計差 1–2 千元，是每筆四捨五入到千元的誤差。「補助資訊」裡另有 114、115 年的表演藝術補助名單 ODS，可以拿來核對，但年份太短，沒有另外抓。
+- `taipei-culture/`：臺北市政府文化局（`scripts/crawl_taipei.py`，需要 `pdfplumber`）。文化局「支付或接受之補助」的季報 104 年以後只剩文創發展科，表演藝術的補助改從「最新消息」裡的補助結果公告抓，107 年起：
+  - 常態藝文補助（一年兩期）：PDF 依類別分段，只留「音樂類」「傳統音樂類」（`matchedBy=category`）。標題有時畫在表格的前幾列裡，有時同一頁先接續上一類、再開始下一類，所以每個表格各自看它上方到表頭列之間的文字決定類別。每個類別的序號應該是 1..N 連號，抽到的筆數和序號不合會寫在 `report.csv`；目前每一期都連號。「營運扶植」子表的序號另外從 1 起算，記在 `note`。
+  - 「兩岸/國際文化交流」（出國）補助（一年四期）：只留「類型」含「音樂」的（音樂、傳統音樂），交流國家記在 `note`。
+  - 年度（傑出）演藝團隊：金額只寫在公告內文（「台北打擊樂團」新臺幣75萬元），組別在附件的歷年獲選名單，只留音樂組。
+  - 缺的：108–110 年各只公告了一期常態補助；110 年那期只有「第一次公告」（沒有音樂類），第二次公告沒有找到。109 年演藝團隊沒有公告。109、110 年的疫情專案補助名單沒有分類別，108–110 年的「表演藝術專案補助」沒有音樂類別（多是戲劇、舞蹈、音樂劇），都還沒收。
 
 不能自動抓、手動整理的：
 
