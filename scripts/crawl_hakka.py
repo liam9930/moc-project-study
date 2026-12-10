@@ -96,8 +96,33 @@ def music_text(r):
     return t
 
 
+# 看 review.csv 補的字，只用在客委會（crawl_cip.py 共用 MUSIC_RE，原民會的「樂舞」很多，另外處理）。
+# 樂器字只看案名，申請者常有人名帶「琴」
+EXTRA_WHAT_RE = re.compile(r'二胡|胡琴|南胡|椰胡|笛|琴|弦|嗩吶|擊樂|說唱|唸唱|念唱|樂舞|傳唱|教唱|唱遊|彈唱|唱客|美聲|聲樂|'
+                           r'民謠|主題曲|聲林之王|童謠.*(創作|展演|演出|比賽|唱)|(創作|展演|比賽).*童謠')
+EXTRA_WHO_RE = re.compile(r'樂舞|說唱')
+EXTRA_NOT = ('琴棋書畫', '笛聲響起', '有聲書', '有聲電子書')
+# 客家戲曲（採茶戲、客家大戲）：收，但另成一類（見 program_of）
+OPERA_RE = re.compile(r'戲曲|大戲|採茶戲|採茶劇|三腳採茶')
+OPERA_PROGRAM = '客家戲曲（季報表）'
+
+
+def is_opera(r):
+    return bool(OPERA_RE.search(r['what']) or re.search(r'採茶', r['who']))
+
+
+def music_words(r):
+    """不算戲曲，有沒有音樂字"""
+    what = r['what']
+    for w in EXTRA_NOT:
+        what = what.replace(w, '')
+    return bool(MUSIC_RE.search(music_text(r)) or EXTRA_WHAT_RE.search(what) or EXTRA_WHO_RE.search(r['who']))
+
+
 def is_music(r):
-    return bool(MUSIC_RE.search(music_text(r))) and not NOT_MUSIC_RE.search(r['what'])
+    if NOT_MUSIC_RE.search(r['what']):
+        return False
+    return music_words(r) or is_opera(r)
 
 
 def needs_review(r):
@@ -112,6 +137,9 @@ def program_of(r):
     for pat, name in POP_PROGRAMS:
         if pat.search(what.replace(' ', '')):
             return name
+    # 只靠戲曲字才算音樂的歸戲曲類；「客家歌謠、八音暨採茶戲推廣」這種本來就有音樂字的照原本分
+    if is_opera(r) and not music_words(r):
+        return OPERA_PROGRAM
     if not COMMUNITY_RE.search(what):
         return GENERAL_PROGRAM
     if CLASS_RE.search(what) and not re.search(r'八音|北管', what):
