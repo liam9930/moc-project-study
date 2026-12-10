@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
       - name: 國藝會（音樂類與關鍵字）
         run: node crawl-ncaf.mjs
@@ -33,7 +33,7 @@ jobs:
         run: node crawl-awards.mjs --unit 306 --out data/funders/moc-306 --match '^(?!.*駐村).*(流行音樂|金曲)'
         continue-on-error: true
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
