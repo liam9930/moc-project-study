@@ -195,7 +195,8 @@ def add_other(row, funder, unit, src):
         'work': work_from_case(case),
         'publishDate': row.get('publishDate', ''),
         'announcement': row.get('announcement', ''),
-        'flags': ['關鍵字判定為音樂'] if row.get('matchedBy') == 'keyword' else [],
+        'flags': (['關鍵字判定為音樂'] if row.get('matchedBy') == 'keyword' else [])
+                 + (['金額為核定上限，實際撥款依核銷'] if row.get('note', '').startswith('核定上限') else []),
         'source': src,
     }
     g['listen'] = listen_links(artist, g['work']) if artist else {}
