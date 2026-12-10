@@ -1,9 +1,10 @@
 {
- "_說明": "臺北常態現場音樂場所（音樂酒吧、音樂餐廳、爵士酒吧、小型 Live House）。這些場所多半不透過售票平台、靠固定班表或 FB/IG 公告演出，所以和 shows.json 的單場售票演出分開記錄。weekly 只收有公開固定班表的場所；programs 記錄參與過的政府補助或串聯活動。地址空白者待補。",
+ "_說明": "常態現場音樂場所（音樂酒吧、音樂餐廳、爵士酒吧、小型 Live House）。這些場所多半不透過售票平台、靠固定班表或 FB/IG 公告演出，所以和 shows.json 的單場售票演出分開記錄。weekly 只收有公開固定班表的場所；programs 記錄參與過的政府補助或串聯活動。地址空白者待補。city 空白者為臺北市。",
  "lastChecked": "2026-12-09",
  "programsInfo": {
   "臺北非常Live!2026": "臺北市文化局主辦，2026/8/1–9/6，入選 27 個名額（實列 26 處），共 78 場；補助業者策辦演出。名單：https://www.gov.taipei/News_Content.aspx?n=D0042A87C2F0270A&s=F56412940CE66B9D",
-  "巷弄即興台2025": "2025 台北爵士音樂節的酒吧場次，9 間爵士酒吧與音樂空間，2025/9/3–9/19 各一場。"
+  "巷弄即興台2025": "2025 台北爵士音樂節的酒吧場次，9 間爵士酒吧與音樂空間，2025/9/3–9/19 各一場。",
+  "高雄活化流行音樂創作展演空間試辦計畫115": "高雄市文化局主辦，115/9/1–11/30，補助 live house 與音樂餐廳支付樂手演出費，A／B／C 級每月上限 4–10 萬，7 家獲補助（見 data/funders/kaohsiung-culture/live_venues.csv）。審查結果：https://khcc.kcg.gov.tw/PhotoData/PtLej2FCP3Fcgtc.pdf"
  },
  "venues": [
   {
@@ -699,6 +700,115 @@
    "geoSource": "臺北市門牌位置數值資料",
    "geoPrecision": "門牌",
    "geoQuery": "復興南路一段126巷1號"
+  },
+  {
+   "name": "BANANA 音樂館",
+   "aliases": [
+    "BANANA音樂館",
+    "香蕉音樂"
+   ],
+   "city": "高雄市",
+   "type": "音樂展演空間",
+   "district": "鹽埕區",
+   "address": "大義街2號",
+   "genres": [],
+   "announce": "官網節目表（bananamusic.tw）",
+   "programs": [
+    "高雄活化流行音樂創作展演空間試辦計畫115"
+   ],
+   "note": "駁二大義倉庫 C6-1。2021 年開幕時以古典音樂沙龍為定位；115 年試辦計畫 C 級。",
+   "lat": 22.620716,
+   "lng": 120.285794,
+   "geoSource": "nominatim",
+   "geoPrecision": "路段（約略）",
+   "geoQuery": "高雄市鹽埕區大義街"
+  },
+  {
+   "name": "Madker 美德客音樂餐酒館",
+   "aliases": [
+    "美德客",
+    "Madker",
+    "美德客音樂餐酒館"
+   ],
+   "city": "高雄市",
+   "type": "音樂餐酒館",
+   "district": "鹽埕區",
+   "address": "七賢三路43號",
+   "genres": [],
+   "announce": "Facebook",
+   "programs": [
+    "高雄活化流行音樂創作展演空間試辦計畫115"
+   ],
+   "note": "Madker Live House & Restaurant。104、106、108、115 年都獲試辦計畫補助（115 年 C 級）。"
+  },
+  {
+   "name": "爵式 WiJazz Records",
+   "aliases": [
+    "爵式",
+    "WiJazz"
+   ],
+   "city": "高雄市",
+   "type": "爵士酒吧",
+   "district": "鹽埕區",
+   "address": "真愛路1號",
+   "genres": [
+    "爵士"
+   ],
+   "announce": "Facebook；部分場次在高雄流行音樂中心官網售票",
+   "programs": [
+    "高雄活化流行音樂創作展演空間試辦計畫115"
+   ],
+   "note": "高雄流行音樂中心音浪塔 2 樓，兼唱片行與咖啡。和高流同一個地址，放進 venues.json 會讓地址比對混在一起，所以放這裡。115 年試辦計畫 B 級。",
+   "lat": 22.617812,
+   "lng": 120.287753,
+   "geoSource": "nominatim",
+   "geoPrecision": "路段（約略）",
+   "geoQuery": "高雄市鹽埕區真愛路"
+  },
+  {
+   "name": "藍色狂想 Blue Fantasy",
+   "aliases": [
+    "藍色狂想",
+    "藍色狂想音樂派",
+    "藍色狂想 PUB",
+    "Blue Fantasy"
+   ],
+   "city": "高雄市",
+   "type": "音樂餐廳",
+   "district": "苓雅區",
+   "address": "五福一路111號",
+   "genres": [
+    "西洋流行（翻唱）"
+   ],
+   "announce": "Facebook",
+   "programs": [
+    "高雄活化流行音樂創作展演空間試辦計畫115"
+   ],
+   "note": "1990 年由紀華麟創立，每晚有樂團演出，以翻唱西洋流行歌曲為主。115 年試辦計畫 B 級。"
+  },
+  {
+   "name": "山寨音樂餐廳",
+   "aliases": [
+    "山寨",
+    "山寨 音樂餐廳"
+   ],
+   "city": "高雄市",
+   "type": "音樂餐廳",
+   "district": "前金區",
+   "address": "新盛二街75號",
+   "genres": [
+    "原住民音樂"
+   ],
+   "announce": "Facebook",
+   "programs": [
+    "高雄活化流行音樂創作展演空間試辦計畫115"
+   ],
+   "note": "原住民音樂餐廳，有駐唱樂團，週末有原住民樂團演出。106、108、115 年獲試辦計畫補助（115 年 B 級）。",
+   "lat": 22.627054,
+   "lng": 120.297445,
+   "geoSource": "nominatim",
+   "geoPrecision": "路段（約略）",
+   "geoQuery": "高雄市前金區新盛二街"
   }
  ]
 }
