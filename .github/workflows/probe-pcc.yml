@@ -1,0 +1,11 @@
+name: probe-pcc
+# 暫時：測試標案資料來源，合併前刪掉
+on:
+  push:
+    branches: ['claude/tenders-*']
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/_probe_pcc.py
