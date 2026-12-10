@@ -60,5 +60,7 @@ jobs:
             echo "沒有新資料"
           else
             git commit -m "data: 其他補助單位名單 $(TZ=Asia/Taipei date +%F)"
+            # 爬蟲跑的時候 main 可能有新的合併，先接上再推
+            git pull --rebase origin main
             git push
           fi
