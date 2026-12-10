@@ -1,9 +1,25 @@
 # moc-project-study
 
-文化部流行音樂補助資料，以及全台現場演出的資料收集。目標是回答兩個問題：
+政府用稅金補助音樂的資料，以及全臺現場演出的資料收集。目標是回答兩個問題：
 
 - 補助的錢去了哪裡、產生了什麼？
 - 音樂實際在哪裡發生？
+
+## 資料來源
+
+補助（詳見下方「其他補助單位」與 `docs/funding-sources.md`）：
+
+| 補助單位 | 來源 | 取得方式 |
+| --- | --- | --- |
+| 文化部影視及流行音樂產業局（流行音樂產業組） | [文化部獎補助資訊網](https://grants.moc.gov.tw/Web/)獲補助名單公告、效益評估表 | `crawl-awards.mjs` |
+| 文化部影視及流行音樂發展司 | 同上，只留流行音樂、金曲相關公告 | `crawl-awards.mjs --unit 306` |
+| 國家文化藝術基金會 | [補助名單查詢](https://www.ncafroc.org.tw/search_founding_list.html) | `crawl-ncaf.mjs` |
+| 客家委員會 | [獎補助結果](https://www.hakka.gov.tw/chhakka/app/data/list?id=326)每季補助情形公告（PDF，關鍵字挑音樂） | `scripts/crawl_hakka.py` |
+| 原住民族委員會 | [補助團體私人情形報表](https://www.cip.gov.tw/zh-tw/news/data-list/A0B9313839EF53DE/index.html?cumid=A0B9313839EF53DE)（PDF，111 年起，關鍵字挑音樂） | `scripts/crawl_cip.py` |
+| 臺中市政府新聞局 | [流行音樂補助歷年核定結果](https://www.news.taichung.gov.tw/14786/14864/1519161/1519171/1519173/1519567/post)（PDF） | 手動整理 |
+| 高雄市政府文化局 | [藝文補助公告](https://khcc.kcg.gov.tw/)的表演藝術類補助一覽表（PDF）、大港開唱補助經費 | `scripts/crawl_kaohsiung.py` |
+
+演出：KKTIX、iNDIEVOX（`crawl-shows.mjs`）。常態演出場所：臺北市文化局「臺北非常Live!」、台北爵士音樂節公告等（人工整理）。座標：臺北市門牌位置數值資料、OpenStreetMap Nominatim（© OpenStreetMap contributors）。
 
 ## 爬蟲
 

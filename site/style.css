@@ -76,6 +76,8 @@ tr.click { cursor: pointer; }
 tr.click:hover td { background: var(--chip); }
 
 .foot { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; padding-bottom: 40px; color: var(--muted); font-size: .85rem; }
+.foot .sources { margin: 4px 0 12px; padding-left: 1.2em; }
+.foot .sources li { margin: 2px 0; }
 
 .funder-note { margin: 12px 0 0; }
 
