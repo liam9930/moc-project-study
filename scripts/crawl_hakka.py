@@ -66,6 +66,11 @@ TEACH_RE = re.compile(r'研習|培訓|傳習|師資|班|講座|工坊|營')
 CLASS_RE = re.compile(r'(歌謠|歌唱|山歌|合唱|才藝|長青|樂齡|成長|學習|社區|研習)班|媽媽教室')
 TRAINING_PROGRAM = '音樂人才培訓與樂團研習（季報表）'
 GENERAL_PROGRAM = '補助民間團體及個人（季報表）'
+# 客家流行音樂的專門計畫沒有公開核定名單，錢都在季報裡；案名寫了計畫名稱的就歸到該計畫
+POP_PROGRAMS = [
+    (re.compile(r'金曲歌手MV製作及推廣'), '客家流行音樂金曲歌手MV製作及推廣補助'),
+    (re.compile(r'介入主流'), '客家流行音樂介入主流推廣補助'),
+]
 # 沒命中 MUSIC_RE、但可能是音樂的字，列進 review.csv
 REVIEW_RE = re.compile(r'唱|曲|謠|調|聲|音|樂|鼓|笛|琴|弦|嗩吶|胡')
 REVIEW_NOISE = ('快樂', '歡樂', '樂齡', '樂活', '安樂', '康樂', '語音', '音標', '發音', '拼音', '影音', '音訊', '聲明',
@@ -104,6 +109,9 @@ def needs_review(r):
 
 def program_of(r):
     what, who = r['what'], r['who']
+    for pat, name in POP_PROGRAMS:
+        if pat.search(what.replace(' ', '')):
+            return name
     if not COMMUNITY_RE.search(what):
         return GENERAL_PROGRAM
     if CLASS_RE.search(what) and not re.search(r'八音|北管', what):
