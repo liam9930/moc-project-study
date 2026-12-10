@@ -13,7 +13,8 @@
 | --- | --- | --- |
 | 文化部影視及流行音樂產業局（流行音樂產業組） | [文化部獎補助資訊網](https://grants.moc.gov.tw/Web/)獲補助名單公告、效益評估表 | `crawl-awards.mjs` |
 | 文化部影視及流行音樂發展司 | 同上，只留流行音樂、金曲相關公告 | `crawl-awards.mjs --unit 306` |
-| 國家文化藝術基金會 | [補助名單查詢](https://www.ncafroc.org.tw/search_founding_list.html) | `crawl-ncaf.mjs` |
+| 國家文化藝術基金會 | [補助名單查詢](https://www.ncafroc.org.tw/search_founding_list.html) | `scripts/crawl_tenders.py` | 查政府電子採購網的決標公告，標案名稱含「音樂」「演唱」「樂團」的勞務採購 | `data/tenders/tenders.csv` |
+| `crawl-ncaf.mjs` |
 | 客家委員會 | [獎補助結果](https://www.hakka.gov.tw/chhakka/app/data/list?id=326)每季補助情形公告（PDF，關鍵字挑音樂） | `scripts/crawl_hakka.py` |
 | 原住民族委員會 | [補助團體私人情形報表](https://www.cip.gov.tw/zh-tw/news/data-list/A0B9313839EF53DE/index.html?cumid=A0B9313839EF53DE)（PDF，111 年起，關鍵字挑音樂） | `scripts/crawl_cip.py` |
 | `scripts/crawl_tainan.py` | 抓臺南市文化局對民間團體補(捐)助經費明細表（ODS），用關鍵字挑出音樂相關 | `data/funders/tainan-culture/grants.csv`、`report.csv`、`review.csv` |
@@ -24,6 +25,8 @@
 | 臺南市政府文化局 | [支付或接受的補助](https://culture.tainan.gov.tw/form/index?Parser=2,8,66)的對民間團體補(捐)助經費明細表（ODS，108 年起，關鍵字挑音樂） | `scripts/crawl_tainan.py` |
 | 花蓮縣文化局 | [政府資訊公開](https://www.hccc.gov.tw/zh-tw/Download/List/40)的對民間團體補(捐)助經費明細表（PDF，107 年起，關鍵字挑音樂） | `scripts/crawl_hualien.py` |
 | 臺北市政府文化局 | [最新消息](https://culture.gov.taipei/News.aspx?n=63F36AA6E434AD08&sms=78D644F2755ACCAA)的藝文補助結果公告（PDF，107 年起，音樂類與傳統音樂類）、年度演藝團隊徵選結果 | `scripts/crawl_taipei.py` |
+
+標案（政府採購，和補助分開，不算進補助總額）：[政府電子採購網](https://web.pcc.gov.tw/prkms/tender/common/agent/indexTenderAgent)決標公告，`scripts/crawl_tenders.py`。
 
 演出：KKTIX、iNDIEVOX（`crawl-shows.mjs`）。常態演出場所：臺北市文化局「臺北非常Live!」、台北爵士音樂節公告等（人工整理）。座標：臺北市門牌位置數值資料、OpenStreetMap Nominatim（© OpenStreetMap contributors）。
 
@@ -122,11 +125,22 @@ cd site && python3 -m http.server
 
 `build_site_data.py` 會把這些併進網站資料；申請者名稱和受補助藝人的別名完全相同時，才算同一位藝人。
 
+## 標案（`data/tenders/`）
+
+政府「買服務」的錢：委託廠商辦演唱會、音樂節、頒獎典禮、宣傳活動等。和補助性質不同，網站上放在獨立的「標案」分頁，不算進補助總額。
+
+- 來源是政府電子採購網的決標公告查詢，107 年起逐年用標案名稱關鍵字（音樂、演唱、樂團）查，只查勞務類；工程類（場館興建、修繕）與財物類（樂器、音響設備）不收，名稱有工程、印製、清潔、維護等字樣的也排除（`NOT_MUSIC_RE`）。
+- 欄位：決標公告日期、機關、案號、決標公告序號、標案名稱、招標方式、決標金額、原公告連結。同一案同一序號有更正公告時留最新的；後續擴充、契約變更是另一筆公告，各自列出。
+- 得標廠商只在明細頁，但明細頁連看幾筆就會跳出驗證碼（防大量查詢），所以不抓，網站上連到原公告。查詢頁若也出現驗證碼，爬蟲會停下，沒查完的年度沿用舊資料。
+- 只靠名稱判斷，學校的音樂比賽、校際交流、社區音樂會等也會收進來；名稱沒有這些字的音樂活動（例如只寫「跨年晚會」）會漏掉。
+- `crawl-funders.yml` 每週重查今年與去年；要重抓全部時跑 `python3 scripts/crawl_tenders.py --from 107`。
+
 ## 網站資料（`site/data/`）
 
 `python3 scripts/build_site_data.py` 把補助名單、藝人對應、效益評估表與演出合成網站用的 JSON：
 
 - `grants.json`：每筆補助案，附上對到的效益評估（進度、作品名、曲數、發行年月、效益說明）與試聽搜尋連結。評估表用「同年度＋同申請者（或藝人）＋類別相符＋案名最像」配對；早期評估表的金額是單期款，所以金額只當加分。115 年的案子還沒有評估表。
+- `tenders.json`：音樂相關標案，網站「標案」分頁用，和 `grants.json` 分開。
 - `artists.json`：每位藝人（和 `artist_summary.csv` 同一套規則，只算 high / medium）的補助總額、案子與演出。
 - 試聽連結是 Spotify／StreetVoice／YouTube 的搜尋頁，不是確認過的專輯頁。
 
