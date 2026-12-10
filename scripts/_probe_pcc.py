@@ -1,8 +1,12 @@
-import sys, re; sys.path.insert(0,'scripts')
+import sys, re, time; sys.path.insert(0,'scripts')
 import crawl_tenders as c
-tot,rows=c.search('演唱','2025/01/01','2025/12/31',1)
-for r in rows[:4]:
+tot,rows=c.search('音樂','2025/01/01','2025/03/31',1)
+print('rows',len(rows))
+bad=0
+for i,r in enumerate(rows[:40]):
     t=c.get(f'{c.BASE}/prkms/urlSelector/common/atm?pk={r["pk"]}')
-    print('=====',r['tenderName'],len(t), c.detail.__name__)
-    for m in list(re.finditer(r'suppName|得標廠商|標的分類|履約地點',t))[:14]:
-        print('  CTX',m.group(0),'|',re.sub(r'\s+',' ',t[m.start()-120:m.start()+220]))
+    d=c.detail.__wrapped__(t) if hasattr(c.detail,'__wrapped__') else None
+    ok='suppName' in t
+    print(i,len(t),ok,re.findall(r'<title>([^<]*)',t)[:1], c.text(t)[2600:2700] if not ok else '')
+    if not ok and bad<2:
+        bad+=1; print('BADPAGE', c.text(t)[:200], '...', c.text(t)[-3000:])
