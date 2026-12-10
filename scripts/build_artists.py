@@ -5,8 +5,16 @@
   medium  從案名抽：《專輯》前後的名字、「X首張／第N張／全新…專輯」的 X
   low     抽出來的字串偏長或含可疑字眼，需要人工確認
   none    原聲帶、節目、音樂節、培訓等「不是某位藝人的作品」的案子
+
+第二輪（known_artist_in_case）：行銷推廣、赴國外、星品牌經紀等案子常是公司申請，案名裡才寫藝人
+（「血肉果汁機赴美國…」「鄭宜農2023年度行銷推廣計畫」）。第一輪已確認（high / medium）的藝人，
+其別名（規則同 build_artist_aliases.py）出現在這類案子的案名裡時，記為 medium。
+同一案名對到多位藝人時取最長的別名，並標 needs_review；新媒體節目、跨界合製也標 needs_review。
 """
-import csv, re, sys, collections
+import csv, os, re, sys, collections, unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_artist_aliases import aliases, clean as clean_alias  # noqa: E402
 
 src = sys.argv[1] if len(sys.argv) > 1 else 'awards.csv'
 rows = list(csv.DictReader(open(src, encoding='utf-8-sig')))
@@ -44,7 +52,7 @@ ARTIST_PROJECT_PROGRAMS = {'行銷推廣', '星品牌經紀', '赴國外參與�
 
 # ---- 3. 從案名抽藝人 ----
 NOISE_PREFIX = re.compile(
-    r'^(\d{2,3}年度?)?[「」\s]*(本土語言)?流行音樂[^：:\-–—]*?(計畫補助案|補助案|補助|計畫|徵案)[」\s]*(第[一二三四五六]類)?[：:\-–—]?\s*'
+    r'^(\d{2,3}年度?)?[「」\s]*(本土語言)?流行音樂[^：:\-–—─]*?(計畫補助案|補助案|補助|計畫|徵案)[」\s]*(第[一二三四五六]類)?[：:\-–—─]*\s*'
 )
 SUFFIX_WORDS = re.compile(
     r'(的)?(?:首張|第[一二三四五六七八九十\d]+張|全新|最新|個人|全創作|創作|跨界|概念|同名|新|首部|雙|'
@@ -53,7 +61,7 @@ SUFFIX_WORDS = re.compile(
 )
 PROJECT_WORDS = re.compile(r'(\d{4}年?)?\s*(年度)?(新專輯)?.{0,6}?(行銷|推廣|巡迴|巡演|演唱會|海外|國際|全球|品牌|企劃|企畫|計畫|計劃).*$')
 LANG_ONLY = re.compile(r'^(台語|臺語|客語|華語|族語|英文|日文|爵士|演奏|電子音樂|第[一二三四五六]類|補助案?)$')
-TRAIL = re.compile(r'[\s\-–—:：,，、/\|\[\]【】()（）"“”\'‘’]+$|^[\s\-–—:：,，、/\|\[\]【】()（）"“”\'‘’]+')
+TRAIL = re.compile(r'[\s\-–—─_:：,，、/\|\[\]【】()（）"“”\'‘’]+$|^[\s\-–—─_:：,，、/\|\[\]【】()（）"“”\'‘’]+')
 BAD = re.compile(r'(計畫|計劃|企劃|企畫|製作|發行|行銷|巡迴|巡演|演唱會|音樂節|節目|培訓|課程|專案|平台|平臺|推廣|補助|原聲帶|配樂|海外|國際|發展)')
 
 def clean(s):
@@ -63,7 +71,13 @@ def clean(s):
     return s.strip()
 
 def extract_from_case(case, project=False):
-    c = NOISE_PREFIX.sub('', case.strip())
+    # 有的案名前綴重複兩次（「113年本土語言…補助案：本土語言…補助案──「歐巴尚青…」）
+    c = case.strip()
+    for _ in range(3):
+        c2 = NOISE_PREFIX.sub('', c)
+        if c2 == c:
+            break
+        c = c2
     c = c.strip('[]【】 ')
     # 開頭被引號包住的團名：「春麵樂隊…、『乩童秩序』樂團之…
     m = re.match(r'^[「『]([^」』《》]{1,20})[」』]\s*(樂團|樂隊)?(之|的)?', c)
@@ -146,6 +160,48 @@ for r in rows:
         'needs_review': 'Y' if conf == 'low' or (conf == 'medium' and (prog not in RELEASE_PROGRAMS or len(artist) > 12 or re.search(r'[\u4e00-\u9fff]\s+[\u4e00-\u9fff]', artist))) else '',
     })
 
+# ---- 3b. 第二輪：案名裡有已確認藝人的名字 ----
+KNOWN_PROGRAMS = RELEASE_PROGRAMS | ARTIST_PROJECT_PROGRAMS | {'製作發行-影視原創', '跨界合製', '新媒體節目'}
+# 案名比對專用的排除：音樂節名稱（Jade Music Festival）、第一輪抽錯的名字（「浮生錄」是專輯名，
+# 「實驗室」「有感覺」是較長團名拆出來的別名，會對到「火器實驗室」「好有感覺音樂事業」）
+CASE_AMBIGUOUS = {'JADE', '浮生錄', '實驗室', '有感覺'}
+
+def nfkc(s):
+    return unicodedata.normalize('NFKC', s)
+
+known = {}  # 別名 → 顯示用的藝人名
+for o in out:
+    if o['confidence'] in ('high', 'medium') and o['artist_guess'] and not o['duplicate_on_site']:
+        name = clean_alias(o['artist_guess']) or o['artist_guess'].strip()
+        for al in aliases(o['artist_guess']):
+            if al not in CASE_AMBIGUOUS and not re.search(r'流行音樂|本土語言', al):
+                known.setdefault(nfkc(al), name)
+patterns = []
+for al, name in known.items():
+    if re.search(r'[A-Za-z]', al) and not re.search(r'[\u3400-\u9fff]', al):
+        p = re.compile(r'(?<![A-Za-z0-9])' + re.escape(al) + r'(?![A-Za-z0-9])', re.I)  # 英文名要整個字
+    else:
+        p = re.compile(re.escape(al))
+    patterns.append((len(al), al, name, p))
+patterns.sort(key=lambda x: -x[0])
+
+upgraded = 0
+for o in out:
+    if o['confidence'] in ('high', 'medium') or o['program'] not in KNOWN_PROGRAMS:
+        continue
+    case = nfkc(o['caseName'])
+    hits = []
+    for _, al, name, p in patterns:
+        if name not in [h[1] for h in hits] and not any(al in h[0] for h in hits) and p.search(case):
+            hits.append((al, name))
+    if not hits:
+        continue
+    upgraded += 1
+    o['artist_guess'], o['confidence'] = hits[0][1], 'medium'
+    o['method'] = 'known_artist_in_case' + (f"（另有：{'、'.join(h[1] for h in hits[1:])}）" if len(hits) > 1 else '')
+    # 新媒體節目、跨界合製常是多位藝人或節目，案名有藝人也不一定是他的案子
+    o['needs_review'] = 'Y' if len(hits) > 1 or o['program'] in ('新媒體節目', '跨界合製') else ''
+
 with open('artist_map.csv', 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
     w.writeheader()
@@ -168,4 +224,5 @@ with open('artist_summary.csv', 'w', newline='', encoding='utf-8-sig') as f:
         w.writerow([k, v['amount'], v['cases'], ' '.join(sorted(v['years'])), ' / '.join(sorted(v['programs']))])
 
 c = collections.Counter(o['confidence'] for o in out)
+print('known_artist_in_case', upgraded)
 print('duplicates', sum(o['duplicate_on_site'] == 'Y' for o in out), 'rows', len(out), dict(c), 'swapped announcements', len(swapped_ann), 'artists', len(agg))

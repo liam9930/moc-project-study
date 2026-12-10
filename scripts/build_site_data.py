@@ -121,6 +121,8 @@ for i, (a, m) in enumerate(zip(awards, amap)):
         'artist': artist,
         'artistConfidence': m['confidence'],
         'artistGuess': guess if not artist else '',
+        # 申請者不是藝人本人、藝人名是從案名比對出來的（build_artists.py 第二輪）
+        'artistFromCase': m['method'].startswith('known_artist_in_case'),
         'work': work,
         'publishDate': a['publishDate'],
         'announcement': a['title'],
@@ -132,6 +134,7 @@ for i, (a, m) in enumerate(zip(awards, amap)):
             'tracks': num(ev['tracks']) or None,
             'release': roc_to_ad(ev['release']),
             'benefit': ev['benefit'],
+            'use': ev['use'],
             'source': ev['file'],
         }
     g['listen'] = listen_links(artist or guess, work)

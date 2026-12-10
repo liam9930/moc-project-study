@@ -6,7 +6,7 @@
 0254a624e110,115,赴國外參與國際活動,Nocturnal Nihil,台灣樂團Nocturnal Nihil赴印尼Hammer Sonic音樂祭演出,205000,Nocturnal Nihil,medium,individual_applicant,,,Y
 0254a624e110,115,赴國外參與國際活動,破地獄 Scattered Purgatory,破地獄 Scattered Purgatory 2026 年 赴法國 Nuits Sonores 演出,35073,破地獄 Scattered Purgatory,medium,individual_applicant,,,Y
 0254a624e110,115,赴國外參與國際活動,繹琛有限公司,繹琛有限公司赴2026MusicLaneFestival,168466,,none,,,,
-0254a624e110,115,赴國外參與國際活動,普英奎唱片有限公司,2026年普通隊長「FREEDOM NAGOYA 2026」參演暨日本巡迴計畫,91890,2026年普通隊長,low,before_title_mark,,,Y
+0254a624e110,115,赴國外參與國際活動,普英奎唱片有限公司,2026年普通隊長「FREEDOM NAGOYA 2026」參演暨日本巡迴計畫,91890,普通隊長,medium,known_artist_in_case,,,
 eb515c1afaef,115,製作發行-創作新聲,王崇赫,FTK同名專輯,700000,王崇赫,high,individual_applicant (藝名可能是：FTK),,,
 eb515c1afaef,115,製作發行-創作新聲,王品心,Logic Code | Eurorack & Drum電子音樂專輯,650000,王品心,high,individual_applicant,,,
 eb515c1afaef,115,製作發行-創作新聲,彭郁雯,彭郁雯個人創作專輯《覓心》,700000,彭郁雯,high,individual_applicant,,,
@@ -50,7 +50,7 @@ eb515c1afaef,115,製作發行-創作新聲,石佩荃,NIMBLE NIMBLE,700000,石佩
 304a36af3edb,115,本土語言專輯,山嵐文創企業社,蔡家蓁《慢性病》台語專輯,1300000,蔡家蓁,medium,before_title_mark,,,
 304a36af3edb,115,本土語言專輯,典選音樂事業股份有限公司,《大漢》楊肅浩第三張創作專輯製作,1300000,楊肅浩,medium,after_title_mark,,,
 304a36af3edb,115,本土語言專輯,葡萄長文創工作室,《織命 Tsit-miā》,1300000,,none,,,,
-304a36af3edb,115,本土語言專輯,禾睦文化有限公司,Gigo 天堂的特務 / 地獄的臥底,1300000,,none,,,,
+304a36af3edb,115,本土語言專輯,禾睦文化有限公司,Gigo 天堂的特務 / 地獄的臥底,1300000,GIGO,medium,known_artist_in_case,,,
 304a36af3edb,115,本土語言專輯,動脈音樂文化傳播有限公司,荒山亮 人生藍調,1300000,,none,,,,
 304a36af3edb,115,本土語言專輯,有謙廣告有限公司,我以前不認識她,1300000,,none,,,,
 304a36af3edb,115,本土語言專輯,自來有限公司,林奕碩個人臺語專輯,1300000,林奕碩,medium,before_album_word,,,
@@ -88,8 +88,8 @@ f4997bf719d7,115,製作發行-錄製升級,春雷音樂有限公司,雷擎第三
 772acc7c70c9,115,製作發行-影視原創,有序音樂有限公司,《哥哥可以跟我打勾勾嗎》電影原聲帶,700000,,none,not_artist_release,,,
 c0758264ca44,115,星品牌經紀,星鏈艾歐亞股份有限公司,HUR+ 國際女團IP拓展計劃,8000000,,none,,,,
 c0758264ca44,115,星品牌經紀,果核音樂玫瑰森林農場有限公司,芯品牌計畫,8000000,,none,,,,
-c0758264ca44,115,星品牌經紀,湯與海音樂股份有限公司,《沈默的鉅作》淺堤十週年品牌躍升暨國際拓展計畫,8000000,淺堤十週年品牌躍升暨國際拓展計畫,low,after_title_mark,,,Y
-c0758264ca44,115,星品牌經紀,前來藝術股份有限公司,血肉果汁機－新專輯與海外拓展計畫,8000000,血肉果汁機－,low,before_album_word,,,Y
+c0758264ca44,115,星品牌經紀,湯與海音樂股份有限公司,《沈默的鉅作》淺堤十週年品牌躍升暨國際拓展計畫,8000000,淺堤,medium,known_artist_in_case,,,
+c0758264ca44,115,星品牌經紀,前來藝術股份有限公司,血肉果汁機－新專輯與海外拓展計畫,8000000,血肉果汁機,medium,known_artist_in_case,,,
 6f3f6cf6a1b6,115,製作發行-創作樂團,¡Vamos!,流行音樂製作發行補助(創作樂團類),700000,¡Vamos!,high,band_name_field,,,
 6f3f6cf6a1b6,115,製作發行-創作樂團,Bella Cry,流行音樂製作發行補助(創作樂團類),600000,Bella Cry,high,band_name_field,,,
 6f3f6cf6a1b6,115,製作發行-創作樂團,blu mush,流行音樂製作發行補助(創作樂團類),700000,blu mush,high,band_name_field,,,
@@ -120,23 +120,23 @@ c0758264ca44,115,星品牌經紀,前來藝術股份有限公司,血肉果汁機�
 6f3f6cf6a1b6,115,製作發行-創作樂團,貓膽汁,流行音樂製作發行補助(創作樂團類),700000,貓膽汁,high,band_name_field,,,
 6f3f6cf6a1b6,115,製作發行-創作樂團,鯊魚煙囪,流行音樂製作發行補助(創作樂團類),700000,鯊魚煙囪,high,band_name_field,,,
 c1cd0d132c46,115,行銷推廣,大賞門文化傳播有限公司,《People：客家人物音樂誌》專輯行銷推廣企劃案,1200000,《People：客家人物音樂誌》,low,before_album_word,,,Y
-c1cd0d132c46,115,行銷推廣,艾提企劃有限公司,孫盛希 Shi Shi《The Taste Of...》世界巡迴演唱會,2900000,孫盛希 Shi Shi,low,before_title_mark,,,Y
+c1cd0d132c46,115,行銷推廣,艾提企劃有限公司,孫盛希 Shi Shi《The Taste Of...》世界巡迴演唱會,2900000,孫盛希,medium,known_artist_in_case,,,
 c1cd0d132c46,115,行銷推廣,數日子音樂工作室,海外演出推廣暨EP發行計畫,1200000,海外演出推廣暨,low,before_album_word,,,Y
 c1cd0d132c46,115,行銷推廣,那屋瓦文化有限公司,Makav真愛第二張專輯行銷推廣計畫,980000,Makav真愛,low,before_album_word,,,Y
 c1cd0d132c46,115,行銷推廣,回聲社音樂有限公司,回聲樂團 Echo of Your Soul - 2026 概念專輯行銷與日本市場佈局計畫,3000000,回聲樂團 Echo of Your Soul,low,before_dash,,,Y
-c1cd0d132c46,115,行銷推廣,福記音樂創意工作室,Andr首次亞洲巡迴計畫,1800000,,none,,,,
+c1cd0d132c46,115,行銷推廣,福記音樂創意工作室,Andr首次亞洲巡迴計畫,1800000,Andr,medium,known_artist_in_case,,,
 c1cd0d132c46,115,行銷推廣,吳蓓雅工作室有限公司,Neo Retro PiA,850000,,none,,,,
-c1cd0d132c46,115,行銷推廣,黯馬音樂製造有限公司,聲子蟲樂團 2026-2027 亞洲巡迴,1500000,,none,,,,
-c1cd0d132c46,115,行銷推廣,銀翼文創有限公司,恐龍的皮海外整合行銷計畫,1600000,,none,,,,
-c1cd0d132c46,115,行銷推廣,瑪嘎地文化有限公司,戴曉君Sauljaljui VAIVAIK 尋走十週年巡演計畫,1200000,,none,,,,
-c1cd0d132c46,115,行銷推廣,機少出品有限公司,我是機車少女第二張專輯<The Band>亞洲巡迴,2000000,我是機車少女,low,before_title_mark,,,Y
-c1cd0d132c46,115,行銷推廣,集體珊瑚音樂有限公司,Yufu Asia Expansion⾳樂⾏銷計畫,800000,,none,,,,
+c1cd0d132c46,115,行銷推廣,黯馬音樂製造有限公司,聲子蟲樂團 2026-2027 亞洲巡迴,1500000,聲子蟲樂團,medium,known_artist_in_case,,,
+c1cd0d132c46,115,行銷推廣,銀翼文創有限公司,恐龍的皮海外整合行銷計畫,1600000,恐龍的皮 The Dinosaur’s Skin,medium,known_artist_in_case,,,
+c1cd0d132c46,115,行銷推廣,瑪嘎地文化有限公司,戴曉君Sauljaljui VAIVAIK 尋走十週年巡演計畫,1200000,戴曉君,medium,known_artist_in_case,,,
+c1cd0d132c46,115,行銷推廣,機少出品有限公司,我是機車少女第二張專輯<The Band>亞洲巡迴,2000000,我是機車少女,medium,known_artist_in_case,,,
+c1cd0d132c46,115,行銷推廣,集體珊瑚音樂有限公司,Yufu Asia Expansion⾳樂⾏銷計畫,800000,Yufu,medium,known_artist_in_case,,,
 c1cd0d132c46,115,行銷推廣,那就恭喜音樂股份有限公司,庸俗感性：台灣生活場域的音樂共感行動,1000000,庸俗感性,low,before_colon,,,Y
 c1cd0d132c46,115,行銷推廣,谷威人有限公司,雲端司機歐美巡演計畫,1200000,,none,,,,
-c1cd0d132c46,115,行銷推廣,東城音樂製作有限公司,Skyline《城市之聲 City Voices》專輯國際行銷推廣計劃,2000000,Skyline,low,before_title_mark,,,Y
-c1cd0d132c46,115,行銷推廣,春雷音樂有限公司,雷擎《春子》專輯亞洲行銷企劃,1600000,雷擎,low,before_title_mark,,,Y
-c1cd0d132c46,115,行銷推廣,創銘實業股份有限公司,A_Root同根生十週年亞洲巡演計畫,2000000,,none,,,,
-c1cd0d132c46,115,行銷推廣,嘿黑豹工作室,LINION《自己自己 mi casa su casa》 海外巡演計畫,1200000,LINION,low,before_title_mark,,,Y
+c1cd0d132c46,115,行銷推廣,東城音樂製作有限公司,Skyline《城市之聲 City Voices》專輯國際行銷推廣計劃,2000000,Skyline 天際線融合爵士樂團,medium,known_artist_in_case,,,
+c1cd0d132c46,115,行銷推廣,春雷音樂有限公司,雷擎《春子》專輯亞洲行銷企劃,1600000,雷擎,medium,known_artist_in_case,,,
+c1cd0d132c46,115,行銷推廣,創銘實業股份有限公司,A_Root同根生十週年亞洲巡演計畫,2000000,A_Root同根生,medium,known_artist_in_case,,,
+c1cd0d132c46,115,行銷推廣,嘿黑豹工作室,LINION《自己自己 mi casa su casa》 海外巡演計畫,1200000,LINION,medium,known_artist_in_case,,,
 c1cd0d132c46,115,行銷推廣,華貴娛樂股份有限公司,Thailand First Knock - GX,1500000,Thailand First Knock,low,before_dash,,,Y
 0723dbe3503f,115,行銷推廣,祈菩行文化事業有限公司,2026第八屆愛之日常音樂節＠西雅圖＆＠台中市 第一、二期款,5000000,,none,,,,
 0723dbe3503f,115,行銷推廣,願境網訊股份有限公司,第21屆KKBOX風雲榜,2500000,,none,,,,
@@ -154,7 +154,7 @@ f669b8e7c815,115,行銷推廣,笨道策展有限公司,2026浪人祭,10000000,,n
 f669b8e7c815,115,行銷推廣,夥球擊股份有限公司,2026 火球祭 FIREBALL Fest.,8000000,,none,,,,
 19249dc57d08,115,赴國外參與國際活動,林孟珊,國際電子音樂創作與研習 Amsterdam Dance Event (ADE) 2025 – ADE Lab Incepted,24989,林孟珊,medium,individual_applicant,,,Y
 19249dc57d08,115,赴國外參與國際活動,林浩汝,2025 Amsterdam Dance Event 演出暨媒合交流,64467,林浩汝,medium,individual_applicant,,,Y
-19249dc57d08,115,赴國外參與國際活動,陳郁夫,Yufu：2025泰國Wonderfruit音樂節演出計畫,53469,Yufu,low,before_colon,,,Y
+19249dc57d08,115,赴國外參與國際活動,陳郁夫,Yufu：2025泰國Wonderfruit音樂節演出計畫,53469,Yufu,medium,known_artist_in_case,,,
 19249dc57d08,115,赴國外參與國際活動,夢迴夜行有限公司,2025台流新南向 Taiwan Beats 泰國商務交流團,14517,,none,,,,
 19249dc57d08,115,赴國外參與國際活動,風潮音樂經紀股份有限公司,臺灣音樂國際策展與交流計畫_2025WOMEX,421729,,none,,,,
 19249dc57d08,115,赴國外參與國際活動,睿至股份有限公司,赴澳洲雪梨SXSW參展,413661,,none,,,,
@@ -171,13 +171,13 @@ f669b8e7c815,115,行銷推廣,夥球擊股份有限公司,2026 火球祭 FIREBAL
 19249dc57d08,115,赴國外參與國際活動,三番迪斯可有限公司,2025 TAIWAN BEATS 台流新南向,15000,,none,,,,
 19249dc57d08,115,赴國外參與國際活動,星鏈艾歐亞股份有限公司,2025 TAIWAN BEATS 泰國商務交流團,30000,,none,,,,
 19249dc57d08,115,赴國外參與國際活動,浮現音樂藝文有限公司,2025 台流新南向 Taiwan Beats,15000,,none,,,,
-19249dc57d08,115,赴國外參與國際活動,MANAGONA草本藥師樂團,MANAGONA 草本藥師樂團「SXSW Sydney、Parramatta Lanes 澳洲巡迴演出暨媒合交流計畫」,347305,MANAGONA 草本藥師樂團,low,before_title_mark,,,Y
-19249dc57d08,115,赴國外參與國際活動,每天都在工作室,Everydaze赴日本大阪參與 2025MINAMI WHEEL音樂節,129731,,none,,,,
+19249dc57d08,115,赴國外參與國際活動,MANAGONA草本藥師樂團,MANAGONA 草本藥師樂團「SXSW Sydney、Parramatta Lanes 澳洲巡迴演出暨媒合交流計畫」,347305,MANAGONA草本藥師樂團,medium,known_artist_in_case,,,
+19249dc57d08,115,赴國外參與國際活動,每天都在工作室,Everydaze赴日本大阪參與 2025MINAMI WHEEL音樂節,129731,Everydaze,medium,known_artist_in_case,,,
 19249dc57d08,115,赴國外參與國際活動,好日子企劃工作室,Paradise Lots 多樂園赴韓國全州 2025 Picnic Forest Festival 演出,92082,,none,,,,
 19249dc57d08,115,赴國外參與國際活動,闊思音樂有限公司,克里夫 Cliff 新專輯宣傳 – 溫哥華Jade Music Festival演出,29316,克里夫 Cliff,low,before_dash,,,Y
 19249dc57d08,115,赴國外參與國際活動,歪的音樂有限公司,怕胖團參與泰國大山音樂節演出,165238,,none,,,,
-19249dc57d08,115,赴國外參與國際活動,明天的歌有限公司,椅子樂團赴 2025 SXSW SYDNEY 參演交流,511097,,none,,,,
-19249dc57d08,115,赴國外參與國際活動,日海木有限公司,2025格式塔少女赴日本 Minami Wheel參演計畫,65148,,none,,,,
+19249dc57d08,115,赴國外參與國際活動,明天的歌有限公司,椅子樂團赴 2025 SXSW SYDNEY 參演交流,511097,椅子樂團,medium,known_artist_in_case,,,
+19249dc57d08,115,赴國外參與國際活動,日海木有限公司,2025格式塔少女赴日本 Minami Wheel參演計畫,65148,格式塔少女(ゲシュタルト乙女,medium,known_artist_in_case,,,
 aec968e73e88,115,人才培訓,臺北城市科技大學流行音樂事業系,流行音樂產業連結培育人才計畫,2000000,,none,not_artist_release,,,
 aec968e73e88,115,人才培訓,國立臺灣藝術大學音樂學系,臺藝大音樂系進修學士班 115年展望流行卓越計畫,2000000,,none,not_artist_release,,,
 aec968e73e88,115,人才培訓,國立臺北藝術大學音樂與影像跨域學士學位學程,流行音樂科技跨域樞紐人才培育計畫,2000000,,none,not_artist_release,,,
@@ -217,9 +217,9 @@ bd7b094ccecc,115,人才培訓,淺動藝文有限公司,靈感、技術、產業�
 7de2f01facb8,114,赴國外參與國際活動,瑪嘎地文化工作室,瑪嘎地文化工作室 2025國際民謠聯盟,353825,,none,,,,
 7de2f01facb8,114,赴國外參與國際活動,風潮音樂國際股份有限公司,風潮音樂歐洲推廣計畫_2025TMW,442750,,none,,,,
 7de2f01facb8,114,赴國外參與國際活動,剴韻坊,2025TMW台灣舞台-Erhu Meets Sitar 演出計畫,125031,,none,,,,
-7de2f01facb8,114,赴國外參與國際活動,福桑股份有限公司,福桑音樂赴日本沖繩Music Lane Festivel Okinawa演出＿鹿洐人、SADOG,84149,,none,,,,
+7de2f01facb8,114,赴國外參與國際活動,福桑股份有限公司,福桑音樂赴日本沖繩Music Lane Festivel Okinawa演出＿鹿洐人、SADOG,84149,SADOG,medium,known_artist_in_case,,,
 58aa3de0f2a5,114,本土語言專輯,大融容社,浮世The Flowting World,900000,,none,,,,
-58aa3de0f2a5,114,本土語言專輯,無限美好文創娛樂有限公司,吉那罐子Vous SOul SO烏疏疏,1300000,,none,,,,
+58aa3de0f2a5,114,本土語言專輯,無限美好文創娛樂有限公司,吉那罐子Vous SOul SO烏疏疏,1300000,吉那罐子樂團,medium,known_artist_in_case,,,
 58aa3de0f2a5,114,本土語言專輯,大瓢蟲文化有限公司,Vuize王鍾惟《TEAL BLUE》專輯製作發行計畫,1300000,Vuize王鍾惟,medium,before_title_mark,,,
 58aa3de0f2a5,114,本土語言專輯,宝島唱片股份有限公司,從台灣國際化---馬曉安第二張母語專輯《SilverLining》,1300000,從台灣國際化---馬曉安第二張母語,low,before_title_mark,,,Y
 58aa3de0f2a5,114,本土語言專輯,率禾製作設計有限公司,《正來尞》邱舒第二張客語創作專輯,1300000,邱舒,medium,after_title_mark,,,
@@ -240,7 +240,7 @@ bd7b094ccecc,115,人才培訓,淺動藝文有限公司,靈感、技術、產業�
 58aa3de0f2a5,114,本土語言專輯,大吉祥整合行銷有限公司,第三代馬蘭吟唱隊/Amazing,1300000,,none,,,,
 040ce8a4dfb4,114,星品牌經紀,睦木文化股份有限公司,114 年度流行音樂星品牌經紀發展計畫 —— 溫蒂漫步深耕亞洲發展計畫,8000000,,none,,,,
 040ce8a4dfb4,114,星品牌經紀,歡樂沙西米有限公司,做一場名為 deca joins 的美夢 —— 2026年音樂策展與世界巡迴計畫,8000000,,none,,,,
-040ce8a4dfb4,114,星品牌經紀,火玄火包股份有限公司,美秀集團「時代巨星」製造推廣計畫,8000000,美秀集團,low,before_title_mark,,,Y
+040ce8a4dfb4,114,星品牌經紀,火玄火包股份有限公司,美秀集團「時代巨星」製造推廣計畫,8000000,美秀集團,medium,known_artist_in_case,,,
 6a7c7f7fede3,114,製作發行-創作新聲,林書妍,sulysalt,700000,林書妍,high,individual_applicant,,,
 6a7c7f7fede3,114,製作發行-創作新聲,呂文翔 Kincyang Lihang,呂文翔 Kincyang Lihang 首張族語創作數位迷你專輯《Rmngaw》,620000,呂文翔 Kincyang Lihang,high,individual_applicant,,,
 6a7c7f7fede3,114,製作發行-創作新聲,詹森淮,【偏航 Veer Off Course】 專輯製作發行企劃書,700000,詹森淮,high,individual_applicant (藝名可能是：偏航 Veer Off Course),,,
@@ -343,20 +343,20 @@ b8edc9400ece,114,製作發行-錄製升級,切音樂電影有限公司,Feng E: R
 b8edc9400ece,114,製作發行-錄製升級,果核音樂玫瑰森林農場有限公司,Baby and Friends,1300000,,none,,,,
 b8edc9400ece,114,製作發行-錄製升級,少年家有限公司,阿跨面、寶寶熊 《饒舌霹靂雙人組》專輯企劃,1100000,阿跨面、寶寶熊,medium,before_title_mark,,,
 b8edc9400ece,114,製作發行-錄製升級,律森文化事業有限公司,最佳嘻哈專輯,1300000,最佳嘻哈,medium,before_album_word,,,
-b8edc9400ece,114,製作發行-錄製升級,創銘實業股份有限公司,四十已立．以莉高露,1000000,,none,,,,
+b8edc9400ece,114,製作發行-錄製升級,創銘實業股份有限公司,四十已立．以莉高露,1000000,以莉高露,medium,known_artist_in_case,,,
 db42ca4fe0d5,114,行銷推廣,海口味有限公司,拍謝少年二十週年系列亞洲巡演： 「現場處理」,2000000,拍謝少年二十週年系列亞洲巡演,low,before_title_mark,,,Y
 db42ca4fe0d5,114,行銷推廣,典選音樂事業股份有限公司,《像咱這款人》專輯行銷推廣企畫案,1140000,《像咱這款人》,low,before_album_word,,,Y
 db42ca4fe0d5,114,行銷推廣,呵呵有限公司,Whyte第三張專輯行銷計畫,840000,Whyte,low,before_album_word,,,Y
 db42ca4fe0d5,114,行銷推廣,湯與海音樂有限公司,十年有成： 深耕台灣、邁向世界,1400000,十年有成,low,before_colon,,,Y
-db42ca4fe0d5,114,行銷推廣,雪人有限公司,許哲珮《樹洞裡可以悲傷》行銷推廣計畫,1200000,許哲珮,low,before_title_mark,,,Y
-db42ca4fe0d5,114,行銷推廣,明天的歌有限公司,當代電影大師 《你在注視那遙遠的地方》 專輯發行行銷企畫書,2000000,當代電影大師,low,before_title_mark,,,Y
-db42ca4fe0d5,114,行銷推廣,放飛音樂有限公司,守夜人 Night Keepers [ 我以為宇宙跟我說好了] 專輯行銷計畫,1100000,守夜人 Night Keepers [ 我以為宇宙跟我說好了,low,before_album_word,,,Y
+db42ca4fe0d5,114,行銷推廣,雪人有限公司,許哲珮《樹洞裡可以悲傷》行銷推廣計畫,1200000,許哲珮,medium,known_artist_in_case,,,
+db42ca4fe0d5,114,行銷推廣,明天的歌有限公司,當代電影大師 《你在注視那遙遠的地方》 專輯發行行銷企畫書,2000000,當代電影大師,medium,known_artist_in_case,,,
+db42ca4fe0d5,114,行銷推廣,放飛音樂有限公司,守夜人 Night Keepers [ 我以為宇宙跟我說好了] 專輯行銷計畫,1100000,Night Keepers 守夜人樂團,medium,known_artist_in_case,,,
 db42ca4fe0d5,114,行銷推廣,連鍾玖美滿娛樂有限公司,《粗大Band 2025專輯行銷計畫》,1000000,《粗大Band,low,before_album_word,,,Y
 db42ca4fe0d5,114,行銷推廣,天空娛樂股份有限公司,GENBLUE - 1st EP Album [ACT LIKE THAT] 國際行銷計畫,2000000,GENBLUE,low,before_dash,,,Y
-db42ca4fe0d5,114,行銷推廣,夜間限定有限公司,Gummy B《更好》專輯行銷企劃,1200000,Gummy B,low,before_title_mark,,,Y
+db42ca4fe0d5,114,行銷推廣,夜間限定有限公司,Gummy B《更好》專輯行銷企劃,1200000,Gummy B,medium,known_artist_in_case,,,
 db42ca4fe0d5,114,行銷推廣,默聲音樂有限公司,HUSH / GO BIG 亞洲行銷企劃,1200000,,none,,,,
 db42ca4fe0d5,114,行銷推廣,火氣音樂股份有限公司,進擊的龐克之旅－2025 BUTTER RIOT 行銷企劃,1200000,,none,,,,
-db42ca4fe0d5,114,行銷推廣,添翼文創事業有限公司,創作新星 呂允 市場推廣計畫,1800000,,none,,,,
+db42ca4fe0d5,114,行銷推廣,添翼文創事業有限公司,創作新星 呂允 市場推廣計畫,1800000,呂允,medium,known_artist_in_case,,,
 db42ca4fe0d5,114,行銷推廣,自來有限公司,萬事美妙巡演計畫,1000000,,none,,,,
 d7a3d7990e65,114,行銷推廣,三川娛樂有限公司,信徒文化季-乙巳第一科 / 謝神演唱會,1000000,,none,,,,
 d7a3d7990e65,114,行銷推廣,我爵文創有限公司,2025南方爵士行動：臺南爵士嘉年華 × 高雄共振計畫,1000000,2025南方爵士行動,low,before_colon,,,Y
@@ -389,8 +389,8 @@ d1b323bed130,114,赴國外參與國際活動,洋蔥設計有限公司,洋蔥設�
 3d2ab81bbe42,114,赴國外參與國際活動,黃柏翰,2024 Diskonnected Wonderfruit 音樂節演出,58308,黃柏翰,medium,individual_applicant,,,Y
 3d2ab81bbe42,114,赴國外參與國際活動,五樓創意有限公司,英語金曲復興運動(Golden English Party) 赴香港 Clockenflap音樂節,144238,,none,,,,
 3d2ab81bbe42,114,赴國外參與國際活動,湯與海音樂有限公司,赴日本東京BiKN音樂節演出,320014,,none,,,,
-3d2ab81bbe42,114,赴國外參與國際活動,明天的歌有限公司,2024 Big Mountain Festival 音樂節演出 - 椅子樂團,105925,,none,,,,
-3d2ab81bbe42,114,赴國外參與國際活動,奧少年有限公司,「Theseus忒修斯母語創作樂團海外音樂節演出 — 加拿大溫哥華 Jade Music Fest. 」,73570,Theseus忒修斯母語創作樂團海外音樂節演出,low,before_dash,,,Y
+3d2ab81bbe42,114,赴國外參與國際活動,明天的歌有限公司,2024 Big Mountain Festival 音樂節演出 - 椅子樂團,105925,椅子樂團,medium,known_artist_in_case,,,
+3d2ab81bbe42,114,赴國外參與國際活動,奧少年有限公司,「Theseus忒修斯母語創作樂團海外音樂節演出 — 加拿大溫哥華 Jade Music Fest. 」,73570,Theseus忒修斯,medium,known_artist_in_case,,,
 2c01377d3dd2,114,赴國外參與國際活動,傅晨娟,Hollywood Music Workshop 配樂/數位音樂研習營,152558,傅晨娟,medium,individual_applicant,,,Y
 2c01377d3dd2,114,赴國外參與國際活動,蘇郁涵,參加美國 International Music Creators + Collaborators Workshop 國際爵士音樂工作坊,34283,蘇郁涵,medium,individual_applicant,,,Y
 2c01377d3dd2,114,赴國外參與國際活動,周岳澄,Hollywood Music Workshop 配樂/數位音樂研習營,152558,周岳澄,medium,individual_applicant,,,Y
@@ -402,8 +402,8 @@ d1b323bed130,114,赴國外參與國際活動,洋蔥設計有限公司,洋蔥設�
 2c01377d3dd2,114,赴國外參與國際活動,嗯比嘻嘻工作室,SXSW Sydney 2024 -嗯比嘻嘻工作室參展暨產業媒合交流計畫,247045,,none,,,,
 2c01377d3dd2,114,赴國外參與國際活動,邊學邊玩有限公司,NON LUCK OF MINE 無幸所得赴韓國全州 2024 Picnic Forest Festival 演出,82645,,none,,,,
 2c01377d3dd2,114,赴國外參與國際活動,瑪嘎地文化工作室,瑪嘎地文化工作室 2024光州街頭藝人大賽,27895,,none,,,,
-2c01377d3dd2,114,赴國外參與國際活動,巫呼逆工作室,2024漂流出口SXSW Sydney演出,252885,,none,,,,
-2c01377d3dd2,114,赴國外參與國際活動,機少出品有限公司,我是機車少女I'mdifficult赴2024 SXSW Sydney演出及交流,346665,,none,,,,
+2c01377d3dd2,114,赴國外參與國際活動,巫呼逆工作室,2024漂流出口SXSW Sydney演出,252885,漂流出口,medium,known_artist_in_case,,,
+2c01377d3dd2,114,赴國外參與國際活動,機少出品有限公司,我是機車少女I'mdifficult赴2024 SXSW Sydney演出及交流,346665,我是機車少女,medium,known_artist_in_case,,,
 503a348fe92c,114,文化黑潮國際節目,天空娛樂股份有限公司,天空無極限男團音樂選秀節目-SCOOL,30000000,,none,not_artist_release,,,
 503a348fe92c,114,文化黑潮國際節目,踢帕娛樂股份有限公司,原子少年2,36000000,,none,not_artist_release,,,
 503a348fe92c,114,文化黑潮國際節目,五条文化股份有限公司,樂團祭,33000000,,none,not_artist_release,,,
@@ -454,9 +454,9 @@ e6aefbc894e6,113,赴國外參與國際活動,柏樂文化事業有限公司,琴�
 24087c071a69,113,本土語言專輯,荒島文化有限公司,113年本土語言流行音樂專輯製作發行補助案：春麵樂隊客語創作專輯,1100000,春麵樂隊,medium,before_album_word,,,
 24087c071a69,113,本土語言專輯,三十而立有限公司,113年本土語言流行音樂專輯製作發行補助案：嬉班子 鬆鬆鬆Sang-sang-sang,1300000,,none,,,,
 24087c071a69,113,本土語言專輯,晚安島音樂娛樂有限公司,113年本土語言流行音樂專輯製作發行補助案：在地國際化—馬克 SAVAGE.M 台語饒舌專輯,1300000,在地國際化—馬克 SAVAGE.M,low,before_album_word,,,Y
-24087c071a69,113,本土語言專輯,二三啪股份有限公司,113年本土語言流行音樂專輯製作發行補助案：周自從 人造人間,1300000,,none,,,,
+24087c071a69,113,本土語言專輯,二三啪股份有限公司,113年本土語言流行音樂專輯製作發行補助案：周自從 人造人間,1300000,周自從 自從彼時陣,medium,known_artist_in_case,,,
 24087c071a69,113,本土語言專輯,這虎音樂有限公司,113年本土語言流行音樂專輯製作發行補助案：寄命,1000000,,none,,,,
-24087c071a69,113,本土語言專輯,時代創藝企業有限公司,113年本土語言流行音樂專輯製作發行補助案：本土語言流行音樂專輯製作發行補助案──「歐巴尚青_第二張全創作專輯【尚青的浪漫】企畫案」,1000000,本土語言流行,medium,before_title_mark,,,
+24087c071a69,113,本土語言專輯,時代創藝企業有限公司,113年本土語言流行音樂專輯製作發行補助案：本土語言流行音樂專輯製作發行補助案──「歐巴尚青_第二張全創作專輯【尚青的浪漫】企畫案」,1000000,歐巴尚青,medium,before_title_mark,,,
 24087c071a69,113,本土語言專輯,三川娛樂有限公司,113年本土語言流行音樂專輯製作發行補助案：謝銘祐《偏南》專輯,1300000,謝銘祐,medium,before_title_mark,,,
 24087c071a69,113,本土語言專輯,十一音像有限公司,113年本土語言流行音樂專輯製作發行補助案：Afropop of Paiwan,1300000,,none,,,,
 4aefa20b7727,113,製作發行-錄製升級,東城音樂製作有限公司,Skyline 天際線融合爵士樂團 《城市之聲 City Voices》專輯,1300000,Skyline 天際線融合爵士樂團,medium,before_title_mark,,,Y
@@ -551,12 +551,12 @@ af1563264597,113,人才培訓,大禾音樂製作有限公司,《搖籃計畫Vol.
 af1563264597,113,人才培訓,聲量音創股份有限公司,1500 Sound Academy 流行音樂人才培育計畫,3500000,,none,not_artist_release,,,
 af1563264597,113,人才培訓,強力文創有限公司,2024 強力文創- 錄音師職人專班,900000,,none,not_artist_release,,,
 af1563264597,113,人才培訓,若霖股份有限公司,113年流行音樂國際交流工作坊,1200000,,none,not_artist_release,,,
-83cdf3ea2a2d,113,行銷推廣,福祿壽音樂娛樂有限公司,Andr《怪物圖鑑》首張專輯行銷計畫,1150000,Andr,low,before_title_mark,,,Y
-83cdf3ea2a2d,113,行銷推廣,夜間限定有限公司,wannasleep《且且》 專輯發片暨巡迴海內外宣傳企劃,1050000,wannasleep,low,before_title_mark,,,Y
-83cdf3ea2a2d,113,行銷推廣,波光粼粼有限公司,台灣樂團格式塔少女 2024年新作發行暨國內外行銷推廣計畫,1550000,,none,,,,
-83cdf3ea2a2d,113,行銷推廣,銀翼文創有限公司,恐龍的皮海外巡演計畫,1500000,,none,,,,
-83cdf3ea2a2d,113,行銷推廣,果核音樂玫瑰森林農場有限公司,黃瑞豐x鍾興民 讓世界聽見台灣最美的核心-世界巡迴的起點：瑞士「洄岸．日落」音樂會,750000,,none,,,,
-83cdf3ea2a2d,113,行銷推廣,靡靡之音國際有限公司,2024 Mong Tong & Musicians Tour （MT&MT）推廣企劃,1700000,,none,,,,
+83cdf3ea2a2d,113,行銷推廣,福祿壽音樂娛樂有限公司,Andr《怪物圖鑑》首張專輯行銷計畫,1150000,Andr,medium,known_artist_in_case,,,
+83cdf3ea2a2d,113,行銷推廣,夜間限定有限公司,wannasleep《且且》 專輯發片暨巡迴海內外宣傳企劃,1050000,wannasleep,medium,known_artist_in_case,,,
+83cdf3ea2a2d,113,行銷推廣,波光粼粼有限公司,台灣樂團格式塔少女 2024年新作發行暨國內外行銷推廣計畫,1550000,格式塔少女(ゲシュタルト乙女,medium,known_artist_in_case,,,
+83cdf3ea2a2d,113,行銷推廣,銀翼文創有限公司,恐龍的皮海外巡演計畫,1500000,恐龍的皮 The Dinosaur’s Skin,medium,known_artist_in_case,,,
+83cdf3ea2a2d,113,行銷推廣,果核音樂玫瑰森林農場有限公司,黃瑞豐x鍾興民 讓世界聽見台灣最美的核心-世界巡迴的起點：瑞士「洄岸．日落」音樂會,750000,黃瑞豐,medium,known_artist_in_case,,,
+83cdf3ea2a2d,113,行銷推廣,靡靡之音國際有限公司,2024 Mong Tong & Musicians Tour （MT&MT）推廣企劃,1700000,Mong Tong 夢東,medium,known_artist_in_case,,,
 83cdf3ea2a2d,113,行銷推廣,火氣音樂股份有限公司,2024 滅火器人間壯遊,2000000,,none,,,,
 83cdf3ea2a2d,113,行銷推廣,零加壹文創整合有限公司,2024馮羿Ukulele搖滾星國際巡迴行銷推廣計畫,1500000,,none,,,,
 83cdf3ea2a2d,113,行銷推廣,愛玩音樂有限公司,舞思愛《說走就走》唱遊行銷計畫,1100000,舞思愛,low,before_title_mark,,,Y
@@ -570,7 +570,7 @@ af1563264597,113,人才培訓,若霖股份有限公司,113年流行音樂國際�
 06d5f081be28,113,行銷推廣,街聲股份有限公司,2024 Park Park Carnival 叭叭嘉年華,2000000,,none,,,,
 06d5f081be28,113,行銷推廣,若谷股份有限公司,Legacy Presents《千人展Ⅱ》系列演出,1700000,Legacy Presents,low,before_title_mark,,,Y
 06d5f081be28,113,行銷推廣,廣韻文化有限公司,2024 Kuma Tribe 黑熊部落音樂祭,1200000,,none,,,,
-28e780a70c35,113,星品牌經紀,聲音的卡夫卡股份有限公司,113年流行音樂星品牌經紀國際發展計畫-康士坦的變化球《眠月線TRACK TO SLEEPING MOON》世界巡迴,8000000,康士坦的變化球,low,before_title_mark,,,Y
+28e780a70c35,113,星品牌經紀,聲音的卡夫卡股份有限公司,113年流行音樂星品牌經紀國際發展計畫-康士坦的變化球《眠月線TRACK TO SLEEPING MOON》世界巡迴,8000000,康士坦的變化球,medium,known_artist_in_case,,,
 28e780a70c35,113,星品牌經紀,偶爾偉大有限公司,113年流行音樂星品牌經紀國際發展計畫-傷心欲絕「把愛噴出來給他們看看」星品牌企劃,8000000,傷心欲絕,low,before_title_mark,,,Y
 28e780a70c35,113,星品牌經紀,不搖就滾創意股份有限公司,八三夭「顛倒世界」世界發展計畫,8000000,八三夭,low,before_title_mark,,,Y
 28e780a70c35,113,星品牌經紀,其後音樂股份有限公司,"Singing, Dancing, Still Moving",8000000,,none,,,,
@@ -596,7 +596,7 @@ af1563264597,113,人才培訓,若霖股份有限公司,113年流行音樂國際�
 69c2d7441aa9,113,赴國外參與國際活動,浮現音樂藝文有限公司,2023Taiwan Beats泰國商務交流團_補助申請,25000,,none,,,,
 69c2d7441aa9,113,赴國外參與國際活動,台北創世紀室內暨吉他樂團,第九屆聖雷莫國際吉他藝術節,16278,,none,,,,
 69c2d7441aa9,113,赴國外參與國際活動,湯與海音樂有限公司,赴日本東京 BiKN 音樂節演出,287071,,none,,,,
-69c2d7441aa9,113,赴國外參與國際活動,子皿有限公司,2023 Mong Tong Le Guess Who? 音樂節演出,123750,,none,,,,
+69c2d7441aa9,113,赴國外參與國際活動,子皿有限公司,2023 Mong Tong Le Guess Who? 音樂節演出,123750,Mong Tong 夢東,medium,known_artist_in_case,,,
 41bd6d993ac5,113,赴國外參與國際活動,傅晨娟,Hollywood Music Workshop配樂研習營,94120,傅晨娟,medium,individual_applicant,,,Y
 41bd6d993ac5,113,赴國外參與國際活動,周岳澄,Hollywood Music Workshop 配樂研習營,87510,周岳澄,medium,individual_applicant,,,Y
 41bd6d993ac5,113,赴國外參與國際活動,徐翎境,赴柏林藝術大學-集體即興創作和聲音作曲與表演暑期進修課程,86433,徐翎境,medium,individual_applicant,,,Y
@@ -622,9 +622,9 @@ af1563264597,113,人才培訓,若霖股份有限公司,113年流行音樂國際�
 41bd6d993ac5,113,赴國外參與國際活動,杰瑞音樂有限公司,112-113 年流行音樂拓展東南亞市場計畫—新加坡,25000,,none,,,,
 41bd6d993ac5,113,赴國外參與國際活動,風潮音樂國際股份有限公司,風潮音樂WOMEX 2023參展活動,422588,,none,,,,
 41bd6d993ac5,113,赴國外參與國際活動,心流創藝有限公司,台灣音樂在國際獨立音樂盛典中綻放：探索、成長與靈感的交融,377993,,none,,,,
-41bd6d993ac5,113,赴國外參與國際活動,東城音樂製作有限公司,Skyline新加坡 2023 Jazz in July音樂節演出,173578,,none,,,,
+41bd6d993ac5,113,赴國外參與國際活動,東城音樂製作有限公司,Skyline新加坡 2023 Jazz in July音樂節演出,173578,Skyline 天際線融合爵士樂團,medium,known_artist_in_case,,,
 41bd6d993ac5,113,赴國外參與國際活動,孔雀眼工作室,2023 LYNN令晴赴加拿大音樂週Canadian Music Week音樂節演出,290900,,none,,,,
-41bd6d993ac5,113,赴國外參與國際活動,心流創藝有限公司,來自臺灣的空靈美聲-葉穎《遷徙Migration》首爾音樂週演出與交流計畫,134581,來自臺灣的空靈美聲-葉穎,low,before_title_mark,,,Y
+41bd6d993ac5,113,赴國外參與國際活動,心流創藝有限公司,來自臺灣的空靈美聲-葉穎《遷徙Migration》首爾音樂週演出與交流計畫,134581,葉穎,medium,known_artist_in_case,,,
 41bd6d993ac5,113,赴國外參與國際活動,小島大歌影音工作室,小島大歌韓國首演 韓國光州ACC世界音樂節,219389,,none,,,,
 41bd6d993ac5,113,赴國外參與國際活動,柏樂文化事業有限公司,琴人樂坊赴韓國光州2023 Gwangju Busking World Cup演出,49648,,none,,,,
 41bd6d993ac5,113,赴國外參與國際活動,五樓創意有限公司,DJ QuestionMark 赴英國音樂節 Boomtown,118374,,none,,,,
@@ -651,7 +651,7 @@ b801e8174471,112,製作發行-錄製升級,銀翼文創有限公司,吳獻創作
 b801e8174471,112,製作發行-錄製升級,聲音的卡夫卡股份有限公司,鄭雙雙首張全創作專輯,1550000,鄭,medium,before_album_word,,,
 b801e8174471,112,製作發行-錄製升級,龍大謝音樂有限公司,王ADEN個人首張專輯『BE A LOVER』,850000,王ADEN,medium,before_title_mark,,,
 b801e8174471,112,製作發行-錄製升級,浪漫與實際工作室,阿蘭 AC《穿著⻄裝上太空》創作專輯,650000,阿蘭 AC,medium,before_title_mark,,,
-b801e8174471,112,製作發行-錄製升級,集體珊瑚音樂有限公司,集體珊瑚音樂有限公司 Yufu（郁夫）“Are You Vaccinated?”《你的疫苗打了嗎》,800000,,none,,,,
+b801e8174471,112,製作發行-錄製升級,集體珊瑚音樂有限公司,集體珊瑚音樂有限公司 Yufu（郁夫）“Are You Vaccinated?”《你的疫苗打了嗎》,800000,Yufu,medium,known_artist_in_case,,,
 b801e8174471,112,製作發行-錄製升級,同言有限公司,潘寧首張創作專輯《黑房子》,500000,潘寧,medium,before_title_mark,,,
 b801e8174471,112,製作發行-錄製升級,顏社企業有限公司,陳嫺靜 第一張全創作專輯,2300000,陳嫺靜,medium,before_album_word,,,
 b801e8174471,112,製作發行-錄製升級,無成娛樂文化股份有限公司,JADE《Play Station》,1000000,JADE,medium,before_title_mark,,,
@@ -662,7 +662,7 @@ b801e8174471,112,製作發行-錄製升級,碩樂國際娛樂股份有限公司,
 b801e8174471,112,製作發行-錄製升級,中觀文化有限公司,柯智棠《My Nova》專輯,1300000,柯智棠,medium,before_title_mark,,,
 b801e8174471,112,製作發行-錄製升級,福祿壽音樂娛樂有限公司,Mandark首張創作專輯-《BADA88》,1300000,Mandark,medium,before_title_mark,,,
 cc87c62197eb,112,赴國外參與國際活動,FUTURE AFTER A SECOND,FUTURE AFTER A SECOND參與Wacken Metal Battle Philippines 2023演出,218805,FUTURE AFTER A SECOND,medium,individual_applicant,,,Y
-cc87c62197eb,112,赴國外參與國際活動,新樂園音樂有限公司,ØZI 2023年赴泰國ROLLING LOUD演出,140037,,none,,,,
+cc87c62197eb,112,赴國外參與國際活動,新樂園音樂有限公司,ØZI 2023年赴泰國ROLLING LOUD演出,140037,ØZI,medium,known_artist_in_case,,,
 cc87c62197eb,112,赴國外參與國際活動,相遇音樂有限公司,2023麋先生 MIXER Future Echoes 瑞典音樂節演出,339086,,none,,,,
 77ac1dcd6a1d,112,製作發行-影視原創,勒芙麗商號,青春並不溫柔電影原聲帶,605500,,none,not_artist_release,,,
 77ac1dcd6a1d,112,製作發行-影視原創,天空之城音樂製作有限公司,《老狐狸》電影原聲帶,1200000,,none,not_artist_release,,,
@@ -745,18 +745,18 @@ a1c2c9c3c95f,112,人才培訓,強力文創有限公司,112年流行音樂人才�
 a1c2c9c3c95f,112,人才培訓,奧尼斯音樂有限公司,第四屆 洛杉磯音樂家學院流行音樂工作坊,1200000,,none,not_artist_release,,,
 a1c2c9c3c95f,112,人才培訓,南川音樂有限公司,《音樂修羅道，煉獄 Second Round！》——音樂企劃製作行銷一條龍課程,0,,none,not_artist_release,,,
 a1c2c9c3c95f,112,人才培訓,二之間有限公司,112年流行音樂人才培訓補助案「演唱會燈光人才培訓計畫〈逐光〉」,500000,,none,not_artist_release,,,
-bd6fcdcc228e,112,行銷推廣,舒米恩工作室,2023 Suming舒米恩——癒合巡遊吟唱會,1550000,,none,,,,
-bd6fcdcc228e,112,行銷推廣,邸仕音樂工作室,Dizparity 2023年行銷計畫,800000,,none,,,,
-bd6fcdcc228e,112,行銷推廣,風潮音樂國際股份有限公司,Cicada亞澳跨域感官體驗式巡演計畫,2000000,,none,,,,
-bd6fcdcc228e,112,行銷推廣,邊走邊聽有限公司,鄭宜農2023年度行銷推廣計畫-金黃色篇章,1100000,,none,,,,
-bd6fcdcc228e,112,行銷推廣,明天的歌有限公司,皇后皮箱《從今以後的我們 Ever After》專輯發行暨成團15週年紀念行銷企劃,1100000,皇后皮箱,low,before_title_mark,,,Y
+bd6fcdcc228e,112,行銷推廣,舒米恩工作室,2023 Suming舒米恩——癒合巡遊吟唱會,1550000,Suming舒米恩,medium,known_artist_in_case,,,
+bd6fcdcc228e,112,行銷推廣,邸仕音樂工作室,Dizparity 2023年行銷計畫,800000,"Dizparity, SOPHY",medium,known_artist_in_case,,,
+bd6fcdcc228e,112,行銷推廣,風潮音樂國際股份有限公司,Cicada亞澳跨域感官體驗式巡演計畫,2000000,Cicada,medium,known_artist_in_case,,,
+bd6fcdcc228e,112,行銷推廣,邊走邊聽有限公司,鄭宜農2023年度行銷推廣計畫-金黃色篇章,1100000,鄭宜農,medium,known_artist_in_case,,,
+bd6fcdcc228e,112,行銷推廣,明天的歌有限公司,皇后皮箱《從今以後的我們 Ever After》專輯發行暨成團15週年紀念行銷企劃,1100000,皇后皮箱,medium,known_artist_in_case,,,
 bd6fcdcc228e,112,行銷推廣,那屋瓦文化有限公司,那屋瓦原民新創『Kivi分水嶺』 巡迴演出計畫,1000000,那屋瓦原民新創,low,before_title_mark,,,Y
 bd6fcdcc228e,112,行銷推廣,空氣腦唱片有限公司,deca joins世界巡迴行銷計畫-Reverie’s edge 被遺忘的遐想,2500000,,none,,,,
-bd6fcdcc228e,112,行銷推廣,壞鄰居有限公司,2023年老王樂隊新作及巡迴行銷計畫－黃色的房子映照清晨的天空,2000000,,none,,,,
-bd6fcdcc228e,112,行銷推廣,浮氣音樂有限公司,台灣音樂人雷擎2023年國內外行銷推廣計畫,1600000,,none,,,,
+bd6fcdcc228e,112,行銷推廣,壞鄰居有限公司,2023年老王樂隊新作及巡迴行銷計畫－黃色的房子映照清晨的天空,2000000,老王樂隊,medium,known_artist_in_case,,,
+bd6fcdcc228e,112,行銷推廣,浮氣音樂有限公司,台灣音樂人雷擎2023年國內外行銷推廣計畫,1600000,雷擎,medium,known_artist_in_case,,,
 bd6fcdcc228e,112,行銷推廣,睦木文化股份有限公司,溫蒂漫步2023年 新專輯發行暨海內外推廣行銷計畫,2300000,溫蒂漫步2023年,low,before_album_word,,,Y
 bd6fcdcc228e,112,行銷推廣,火氣音樂股份有限公司,Fire Next 迎接我們的新篇章 2023 滅火器行銷企劃,1200000,,none,,,,
-bd6fcdcc228e,112,行銷推廣,得樂音樂整合工作室,許郁瑛《In the Cave》行銷計畫,850000,許郁瑛,low,before_title_mark,,,Y
+bd6fcdcc228e,112,行銷推廣,得樂音樂整合工作室,許郁瑛《In the Cave》行銷計畫,850000,許郁瑛,medium,known_artist_in_case,,,
 5c4fcad99db0,112,行銷推廣,自在合作行,Cloud music & art Festival後謠影像詩,2500000,,none,,,,
 5c4fcad99db0,112,行銷推廣,米大創意有限公司,2023阿米斯音樂節,3500000,,none,,,,
 5c4fcad99db0,112,行銷推廣,合為貴有限公司,貴人散步音樂節_台灣音樂出口加速器,5000000,,none,,,,
@@ -770,8 +770,8 @@ dc3fdeaf1b4a,112,星品牌經紀,野聲音娛樂有限公司,112年流行音樂�
 4ed9634f5c3f,112,赴國外參與國際活動,蕭青陽企業有限公司,出席國際音樂獎頒獎典禮,519808,,none,,,,
 c767dd16388b,112,赴國外參與國際活動,廖仲雲,德國法蘭克福Benny Greb & Chris Coleman爵士鼓大師班,106963,廖仲雲,medium,individual_applicant,,,Y
 c767dd16388b,112,赴國外參與國際活動,小島大歌影音工作室,小島大歌參展WOMEX 2022,152935,,none,,,,
-c767dd16388b,112,赴國外參與國際活動,新樂園音樂有限公司,ØZI赴日參與2022年SUMMER SONIC音樂節演出,245531,,none,,,,
-c767dd16388b,112,赴國外參與國際活動,旺福愛你有限公司,旺福Summer Sonic 2022,199934,,none,,,,
+c767dd16388b,112,赴國外參與國際活動,新樂園音樂有限公司,ØZI赴日參與2022年SUMMER SONIC音樂節演出,245531,ØZI,medium,known_artist_in_case,,,
+c767dd16388b,112,赴國外參與國際活動,旺福愛你有限公司,旺福Summer Sonic 2022,199934,旺福,medium,known_artist_in_case,,,
 c767dd16388b,112,赴國外參與國際活動,火氣音樂股份有限公司,2022滅火器Fire Ex. FUJI ROCK FESTIVAL富士搖滾音樂節演出,269906,,none,,,,
 c767dd16388b,112,赴國外參與國際活動,合作藝文有限公司,大象體操-韓國Incheon Pentaport音樂節演出,78368,,none,,,,
 07fcc0e74134,111,赴國外參與國際活動,李政瀚,2022葛萊美獎-八歌浪,448959,李政瀚,medium,individual_applicant,,,Y
@@ -892,7 +892,7 @@ b875cf3d4ada,111,製作發行-創作樂團,清醒夢 Wake Back To Bed,流行音�
 b875cf3d4ada,111,製作發行-創作樂團,水水夥伴,流行音樂製作發行補助(創作樂團類),150000,水水夥伴,high,band_name_field,,,
 b875cf3d4ada,111,製作發行-創作樂團,Ten YU,流行音樂製作發行補助(創作樂團類),150000,Ten YU,high,band_name_field,,,
 b875cf3d4ada,111,製作發行-創作樂團,Kalabebe,流行音樂製作發行補助(創作樂團類),150000,Kalabebe,high,band_name_field,,,
-37ff45e10a01,111,星品牌經紀,否極泰來音樂股份有限公司,111年流行音樂星品牌經紀國際發展計畫「YELLOW黃宣國際音樂狂潮發展計畫」,8000000,,none,,,,
+37ff45e10a01,111,星品牌經紀,否極泰來音樂股份有限公司,111年流行音樂星品牌經紀國際發展計畫「YELLOW黃宣國際音樂狂潮發展計畫」,8000000,黃宣,medium,known_artist_in_case,,,
 37ff45e10a01,111,星品牌經紀,凱開而彈有限公司,111年流行音樂星品牌經紀國際發展計畫「我一無是處的人生」明星音樂人計畫,8000000,我一無是處的人生,low,quoted_name,,,Y
 37ff45e10a01,111,星品牌經紀,海口味有限公司,111年流行音樂星品牌經紀國際發展計畫「拍謝少年 海海人生歌友會計畫」,8000000,,none,,,,
 37ff45e10a01,111,星品牌經紀,羅特國際製作股份有限公司,111年流行音樂星品牌經紀國際發展計畫「台灣超級特種樂團揚昇世界計畫」,8000000,,none,,,,
@@ -906,14 +906,14 @@ de558de17b38,111,行銷推廣,林廣財音樂工作室,《浮生錄：廣財與�
 de558de17b38,111,行銷推廣,三川娛樂有限公司,「人生換場」行銷企劃補助案,1100000,人生換場,low,quoted_name,,,Y
 de558de17b38,111,行銷推廣,好好的一個工作室,好樂團《在遊蕩的路上學會寬容》行銷企劃案,1400000,好樂團,low,before_title_mark,,,Y
 de558de17b38,111,行銷推廣,小島大歌影音工作室,Our Island專輯行銷暨美國、歐洲120天表藝中心巡演,2000000,Our Island,low,before_album_word,,,Y
-de558de17b38,111,行銷推廣,二之間有限公司,海豚刑警《羽球大報社》,1100000,海豚刑警,low,before_title_mark,,,Y
+de558de17b38,111,行銷推廣,二之間有限公司,海豚刑警《羽球大報社》,1100000,海豚刑警,medium,known_artist_in_case,,,
 de558de17b38,111,行銷推廣,偶爾偉大工作室,傷心欲絕2022行銷計畫,2200000,,none,,,,
-de558de17b38,111,行銷推廣,破鑼嗓子音樂有限公司,百合花 Lilium【沿路】行銷計劃,1200000,百合花 Lilium,low,before_title_mark,,,Y
-de558de17b38,111,行銷推廣,我害你聽音樂有限公司,Limi壞壞寶貝B計畫,800000,,none,,,,
-de558de17b38,111,行銷推廣,銀翼文創有限公司,恐龍的皮《METAsaurus》,950000,恐龍的皮,low,before_title_mark,,,Y
+de558de17b38,111,行銷推廣,破鑼嗓子音樂有限公司,百合花 Lilium【沿路】行銷計劃,1200000,百合花 Lilium,medium,known_artist_in_case,,,
+de558de17b38,111,行銷推廣,我害你聽音樂有限公司,Limi壞壞寶貝B計畫,800000,Limi,medium,known_artist_in_case,,,
+de558de17b38,111,行銷推廣,銀翼文創有限公司,恐龍的皮《METAsaurus》,950000,恐龍的皮 The Dinosaur’s Skin,medium,known_artist_in_case,,,
 de558de17b38,111,行銷推廣,湯與海音樂有限公司,亞洲推廣暨環島之途深耕計畫,2100000,,none,,,,
-de558de17b38,111,行銷推廣,賽蓮音樂有限公司,"蘇珮卿 ""You'll Live Forever In My Songs"" 英文專輯 台灣、美國、東南亞多元行銷計畫",1200000,"蘇珮卿 ""You'll Live Forever In My Songs",low,before_album_word,,,Y
-de558de17b38,111,行銷推廣,夢芝林有限公司,金曲新人？te壞特行銷推廣計畫,1000000,,none,,,,
+de558de17b38,111,行銷推廣,賽蓮音樂有限公司,"蘇珮卿 ""You'll Live Forever In My Songs"" 英文專輯 台灣、美國、東南亞多元行銷計畫",1200000,蘇珮卿,medium,known_artist_in_case,,,
+de558de17b38,111,行銷推廣,夢芝林有限公司,金曲新人？te壞特行銷推廣計畫,1000000,?te壞特,medium,known_artist_in_case,,,
 de558de17b38,111,行銷推廣,聲勢文創娛樂有限公司,吳汶芳新專輯《生存法則》 2022延年益壽行銷補助案,850000,吳汶芳,low,before_title_mark,,,Y
 de558de17b38,111,行銷推廣,奇洱文創有限公司,ASIAFREAKS群星系列演出,800000,,none,,,,
 6779e81c4d29,111,行銷推廣,物子巡演工作室,2022 Taiwanese Waves Homecoming 計畫,1000000,,none,,,,
@@ -943,29 +943,29 @@ c6204af514f7,111,人才培訓,社團法人台灣公益聯盟,111年流行音樂�
 4edf2f55ffc7,110,跨界合製,派樂黛唱片有限公司,派樂黛：台灣電子音樂場景,1000000,,none,not_artist_release,,,
 4edf2f55ffc7,110,跨界合製,滾石國際音樂股份有限公司,搖滾音樂劇How to be a rock star成功之路,5000000,,none,not_artist_release,,,
 4edf2f55ffc7,110,跨界合製,夕陽音樂產業有限公司,「夕陽小鎮」互動型虛擬音樂節,5000000,,none,not_artist_release,,,
-dcd7f1b6fffc,110,行銷推廣,添翼文創事業有限公司,Vast & Hazy 2021《文明》 行銷推廣計畫,500000,Vast & Hazy,low,before_title_mark,,,Y
-dcd7f1b6fffc,110,行銷推廣,十九兩音樂有限公司,《十九兩樂團：我能告訴你的故事》,600000,,none,,,,
-dcd7f1b6fffc,110,行銷推廣,兩座島有限公司,楊士弘《第一次當偶像就上手》,1050000,楊士弘,low,before_title_mark,,,Y
-dcd7f1b6fffc,110,行銷推廣,三十而立有限公司,春麵樂隊行銷計畫,1050000,,none,,,,
+dcd7f1b6fffc,110,行銷推廣,添翼文創事業有限公司,Vast & Hazy 2021《文明》 行銷推廣計畫,500000,Vast & Hazy,medium,known_artist_in_case,,,
+dcd7f1b6fffc,110,行銷推廣,十九兩音樂有限公司,《十九兩樂團：我能告訴你的故事》,600000,十九兩樂團,medium,known_artist_in_case,,,
+dcd7f1b6fffc,110,行銷推廣,兩座島有限公司,楊士弘《第一次當偶像就上手》,1050000,楊士弘 Midi Yang,medium,known_artist_in_case,,,
+dcd7f1b6fffc,110,行銷推廣,三十而立有限公司,春麵樂隊行銷計畫,1050000,春麵樂隊,medium,known_artist_in_case,,,
 dcd7f1b6fffc,110,行銷推廣,任意門娛樂股份有限公司,張伍台語驚悚饒舌專輯《黃昏》推廣計畫,1100000,張伍台語驚悚,low,before_title_mark,,,Y
-dcd7f1b6fffc,110,行銷推廣,這哪位音樂工作室,黃宇寒HAN-《虛空 現下》,666000,黃宇寒HAN,low,before_title_mark,,,Y
-dcd7f1b6fffc,110,行銷推廣,下港男兒工作室,血肉果汁機-黃金太子哥新專輯演唱會,1100000,血肉果汁機-黃金太子哥,low,before_album_word,,,Y
+dcd7f1b6fffc,110,行銷推廣,這哪位音樂工作室,黃宇寒HAN-《虛空 現下》,666000,黃宇寒HAN,medium,known_artist_in_case,,,
+dcd7f1b6fffc,110,行銷推廣,下港男兒工作室,血肉果汁機-黃金太子哥新專輯演唱會,1100000,血肉果汁機,medium,known_artist_in_case,,,
 dcd7f1b6fffc,110,行銷推廣,好哦工作室,《Pongso no Tao》陳建年首場大型演唱會,1050000,陳建年首場大型演唱會,low,after_title_mark,,,Y
 dcd7f1b6fffc,110,行銷推廣,小意思企業社,⼩意思大聯盟,1100000,,none,,,,
-dcd7f1b6fffc,110,行銷推廣,自然書寫音樂工作室,棲居在溪源之上：Cicada 深入中央山脈核心谷地計畫,680000,棲居在溪源之上,low,before_colon,,,Y
-dcd7f1b6fffc,110,行銷推廣,二之間有限公司,DSPS 「意識的迷霧」七週年演唱會行銷計畫,1050000,DSPS,low,before_title_mark,,,Y
-dcd7f1b6fffc,110,行銷推廣,愛民如子有限公司,I Mean Us 《 AURASPHERE 》專輯行銷推廣計畫,750000,I Mean Us,low,before_title_mark,,,Y
+dcd7f1b6fffc,110,行銷推廣,自然書寫音樂工作室,棲居在溪源之上：Cicada 深入中央山脈核心谷地計畫,680000,Cicada,medium,known_artist_in_case,,,
+dcd7f1b6fffc,110,行銷推廣,二之間有限公司,DSPS 「意識的迷霧」七週年演唱會行銷計畫,1050000,DSPS,medium,known_artist_in_case,,,
+dcd7f1b6fffc,110,行銷推廣,愛民如子有限公司,I Mean Us 《 AURASPHERE 》專輯行銷推廣計畫,750000,I Mean Us,medium,known_artist_in_case,,,
 dcd7f1b6fffc,110,行銷推廣,海口味有限公司,拍謝少年《歹勢好勢》行銷企劃案,2415000,拍謝少年,low,before_title_mark,,,Y
 dcd7f1b6fffc,110,行銷推廣,小白兔橘子有限公司,緩緩樂團東亞開發暨歐美佈局音樂推廣企劃,784000,,none,,,,
-dcd7f1b6fffc,110,行銷推廣,火氣音樂股份有限公司,2021 鄭宜農行銷企劃,1153000,,none,,,,
-dcd7f1b6fffc,110,行銷推廣,火玄火包股份有限公司,「美秀集團『多色寶山大王』巡迴計劃案,2300000,美秀集團『多色寶山大王,low,quoted_name,,,Y
-dcd7f1b6fffc,110,行銷推廣,三十九號貝殼公寓工作室,洪佩瑜 2021 首張個人專輯行銷計畫,1150000,洪佩瑜,low,before_album_word,,,Y
-dcd7f1b6fffc,110,行銷推廣,銀翼文創有限公司,Crispy脆樂團 《尋找恐龍的皮》,1008000,Crispy脆樂團,low,before_title_mark,,,Y
-dcd7f1b6fffc,110,行銷推廣,鯨詠堂,荷爾蒙少年 HormoneBoys《美好年代：2000 The Belle Époque 》EP發片巡迴暨行銷計畫,1135000,荷爾蒙少年 HormoneBoys,low,before_title_mark,,,Y
+dcd7f1b6fffc,110,行銷推廣,火氣音樂股份有限公司,2021 鄭宜農行銷企劃,1153000,鄭宜農,medium,known_artist_in_case,,,
+dcd7f1b6fffc,110,行銷推廣,火玄火包股份有限公司,「美秀集團『多色寶山大王』巡迴計劃案,2300000,美秀集團,medium,known_artist_in_case,,,
+dcd7f1b6fffc,110,行銷推廣,三十九號貝殼公寓工作室,洪佩瑜 2021 首張個人專輯行銷計畫,1150000,洪佩瑜,medium,known_artist_in_case,,,
+dcd7f1b6fffc,110,行銷推廣,銀翼文創有限公司,Crispy脆樂團 《尋找恐龍的皮》,1008000,Crispy脆樂團,medium,known_artist_in_case（另有：恐龍的皮 The Dinosaur’s Skin）,,,Y
+dcd7f1b6fffc,110,行銷推廣,鯨詠堂,荷爾蒙少年 HormoneBoys《美好年代：2000 The Belle Époque 》EP發片巡迴暨行銷計畫,1135000,荷爾蒙少年 Hormone Boys,medium,known_artist_in_case,,,
 dcd7f1b6fffc,110,行銷推廣,合作藝文有限公司,大象體操12小時馬拉松演出全球OMO行銷計畫,2200000,,none,,,,
 dcd7f1b6fffc,110,行銷推廣,流聲映樂工作室,活得像自己的名字,1157000,,none,,,,
 dcd7f1b6fffc,110,行銷推廣,吳蓓雅工作室有限公司,「成功的人𤆬路tshuā-lōo 行銷計畫」,906000,,none,,,,
-dcd7f1b6fffc,110,行銷推廣,湯與海音樂有限公司,淺堤2021進擊行銷計畫,1775000,,none,,,,
+dcd7f1b6fffc,110,行銷推廣,湯與海音樂有限公司,淺堤2021進擊行銷計畫,1775000,淺堤,medium,known_artist_in_case,,,
 dcd7f1b6fffc,110,行銷推廣,漂流尋聲製作,逆游的年代-來自比西里岸的海女,589000,,none,,,,
 84c48ed29be4,110,行銷推廣,浮現音樂藝文有限公司,2021城市巨响,1200000,,none,,,,
 84c48ed29be4,110,行銷推廣,街聲股份有限公司,Park Park Carnival 街頭原創音樂嘉年華,1800000,,none,,,,
@@ -1000,7 +1000,7 @@ dcd7f1b6fffc,110,行銷推廣,漂流尋聲製作,逆游的年代-來自比西里
 7fbfe3270eea,110,製作發行-錄製升級,顏社企業有限公司,DJ MR. GIN第一張全創作專輯【格】,1800000,DJ MR. GIN,medium,before_title_mark,,,
 7fbfe3270eea,110,製作發行-錄製升級,夢芝林有限公司,？te壞特第二張創作音樂專輯,1200000,？te壞特,medium,before_album_word,,,
 7fbfe3270eea,110,製作發行-錄製升級,首奧股份有限公司,Starr Chen – The Demo跨界專輯製作,1100000,Starr Chen,medium,before_dash,,,
-7fbfe3270eea,110,製作發行-錄製升級,靛藍音程工作室,靛藍小孩II,1200000,,none,,,,
+7fbfe3270eea,110,製作發行-錄製升級,靛藍音程工作室,靛藍小孩II,1200000,靛藍小孩 Indigo Soul Children,medium,known_artist_in_case,,,
 7fbfe3270eea,110,製作發行-錄製升級,派樂黛唱片有限公司,派樂黛G8 二元對立,1300000,,none,,,,
 7fbfe3270eea,110,製作發行-錄製升級,好哦工作室,Marz23『最美的風景』 專輯企畫,1276800,Marz23,medium,before_title_mark,,,
 7fbfe3270eea,110,製作發行-錄製升級,風潮音樂國際股份有限公司,吳金黛《大地留聲》概念專輯,1300000,吳金黛,medium,before_title_mark,,,
@@ -1008,7 +1008,7 @@ dcd7f1b6fffc,110,行銷推廣,漂流尋聲製作,逆游的年代-來自比西里
 7fbfe3270eea,110,製作發行-錄製升級,風潮音樂國際股份有限公司,吳金黛《大地留聲》概念專輯,1300000,吳金黛,medium,before_title_mark,,Y,
 7fbfe3270eea,110,製作發行-錄製升級,好哦工作室,Marz23『最美的風景』 專輯企畫,1276800,Marz23,medium,before_title_mark,,Y,
 7fbfe3270eea,110,製作發行-錄製升級,派樂黛唱片有限公司,派樂黛G8 二元對立,1300000,,none,,,Y,
-7fbfe3270eea,110,製作發行-錄製升級,靛藍音程工作室,靛藍小孩II,1200000,,none,,,Y,
+7fbfe3270eea,110,製作發行-錄製升級,靛藍音程工作室,靛藍小孩II,1200000,靛藍小孩 Indigo Soul Children,medium,known_artist_in_case,,Y,
 7fbfe3270eea,110,製作發行-錄製升級,首奧股份有限公司,Starr Chen – The Demo跨界專輯製作,1100000,Starr Chen,medium,before_dash,,Y,
 7fbfe3270eea,110,製作發行-錄製升級,夢芝林有限公司,？te壞特第二張創作音樂專輯,1200000,？te壞特,medium,before_album_word,,Y,
 7fbfe3270eea,110,製作發行-錄製升級,顏社企業有限公司,DJ MR. GIN第一張全創作專輯【格】,1800000,DJ MR. GIN,medium,before_title_mark,,Y,
@@ -1029,7 +1029,7 @@ dcd7f1b6fffc,110,行銷推廣,漂流尋聲製作,逆游的年代-來自比西里
 9353147c7b46,110,本土語言專輯,琴星企業社,《簡單不簡單》專輯企劃,1300000,《簡單不簡單》,medium,before_album_word,,,
 9353147c7b46,110,本土語言專輯,春和景鳴音樂工作室,龔德首張專輯製作計畫,1500000,龔德,medium,before_album_word,,,
 9353147c7b46,110,本土語言專輯,玩音樂工作室,光明的出口,1300000,,none,,,,
-9353147c7b46,110,本土語言專輯,搖滾童謠音樂有限公司,搖滾童謠2 快樂時客,1300000,,none,,,,
+9353147c7b46,110,本土語言專輯,搖滾童謠音樂有限公司,搖滾童謠2 快樂時客,1300000,搖滾童謠,medium,known_artist_in_case,,,
 9353147c7b46,110,本土語言專輯,混血兒娛樂工作室,台式Trap先驅-臭屁嬰仔,1295000,,none,,,,
 9353147c7b46,110,本土語言專輯,聲達科技音樂有限公司,110年 本土語言流行音樂專輯製作發行補助案 林沛蕎「Chill幻」創作專輯製作發行企畫書,1300000,林沛蕎,medium,before_title_mark,,,
 9353147c7b46,110,本土語言專輯,這虎音樂有限公司,邵大倫《出一支喙》專輯,1200000,邵大倫,medium,before_title_mark,,,
@@ -1160,7 +1160,7 @@ efb5f93bbcaf,110,人才培訓,海島青年藝術製作有限公司,種下一棵�
 167a40e25b7c,110,星品牌經紀,夕陽音樂產業有限公司,110年流行音樂星品牌經紀國際發展計畫補助案- 夕陽無限好聽─七吋單曲黑膠國際連線計畫(第一期款),8000000,夕陽無限好聽─七吋,low,before_album_word,,,Y
 167a40e25b7c,110,星品牌經紀,種子音樂有限公司,110年流行音樂星品牌經紀國際發展計畫補助案- 用音樂與世界共振(第一期款),8000000,,none,,,,
 167a40e25b7c,110,星品牌經紀,新樂園音樂有限公司,110年流行音樂星品牌經紀國際發展計畫補助案-國際華語音樂新浪潮,8000000,,none,,,,
-167a40e25b7c,110,星品牌經紀,爵士寶貝有限公司,110年流行音樂星品牌經紀國際發展計畫補助案-9m88全方位藝能發展計畫(第一期款),8000000,,none,,,,
+167a40e25b7c,110,星品牌經紀,爵士寶貝有限公司,110年流行音樂星品牌經紀國際發展計畫補助案-9m88全方位藝能發展計畫(第一期款),8000000,9m88,medium,known_artist_in_case,,,
 71a69ab281a3,109,新媒體節目,金星娛樂事業股份有限公司,為你唱情歌,4200000,,none,not_artist_release,,,
 71a69ab281a3,109,新媒體節目,夢田影像股份有限公司,滾動的詩Like a Rolling Poem,2500000,,none,not_artist_release,,,
 71a69ab281a3,109,新媒體節目,玉成街錄音室有限公司,CINEMAPHONIC,1200000,,none,not_artist_release,,,
@@ -1205,23 +1205,23 @@ a4e87ad9959c,109,跨界合製,阿洛無限有限公司,《Sasela’an氣息》�
 a4e87ad9959c,109,跨界合製,派譜有限公司,瞎槓LIVE HOUSE,1500000,,none,not_artist_release,,,
 a4e87ad9959c,109,跨界合製,大地風有限公司,「『WeWord字我訂造:流行歌詞及其創造的』新媒體展覽」,3500000,,none,not_artist_release,,,
 a4e87ad9959c,109,跨界合製,牡蠣音樂有限公司,〈外婆橋〉安溥單曲跨界發行計畫,2000000,,none,not_artist_release,,,
-92b103fbe15c,109,行銷推廣,內山小文化事業有限公司,109年流行音樂產業行銷推廣補助案第一類「黃子軒與山平快《上鄉》專輯行銷補助案」,1170000,黃子軒與山平快,low,before_title_mark,,,Y
+92b103fbe15c,109,行銷推廣,內山小文化事業有限公司,109年流行音樂產業行銷推廣補助案第一類「黃子軒與山平快《上鄉》專輯行銷補助案」,1170000,黃子軒與山平快,medium,known_artist_in_case,,,
 92b103fbe15c,109,行銷推廣,切音樂電影有限公司,109年流行音樂產業行銷推廣補助案第一類「吳晟詩歌3-他還年輕/四季歌舞亞洲巡演」,1100000,,none,,,,
-92b103fbe15c,109,行銷推廣,火氣音樂股份有限公司,109年流行音樂產業行銷推廣補助案第一類「傳達給每一個你 鄭宜農2020年度行銷計畫」,2500000,,none,,,,
-92b103fbe15c,109,行銷推廣,不利自己工作室,109年流行音樂產業行銷推廣補助案第一類「尋找山神：五五身2020走入山林計畫」,732550,尋找山神,low,before_colon,,,Y
-92b103fbe15c,109,行銷推廣,冰鳥工作室,109年流行音樂產業行銷推廣補助案第一類「守夜人：團體枕療計畫Ⅱ部曲-夢的解析」,1161790,守夜人,low,before_colon,,,Y
+92b103fbe15c,109,行銷推廣,火氣音樂股份有限公司,109年流行音樂產業行銷推廣補助案第一類「傳達給每一個你 鄭宜農2020年度行銷計畫」,2500000,鄭宜農,medium,known_artist_in_case,,,
+92b103fbe15c,109,行銷推廣,不利自己工作室,109年流行音樂產業行銷推廣補助案第一類「尋找山神：五五身2020走入山林計畫」,732550,五五身樂團,medium,known_artist_in_case,,,
+92b103fbe15c,109,行銷推廣,冰鳥工作室,109年流行音樂產業行銷推廣補助案第一類「守夜人：團體枕療計畫Ⅱ部曲-夢的解析」,1161790,Night Keepers 守夜人樂團,medium,known_artist_in_case,,,
 92b103fbe15c,109,行銷推廣,融聲創意有限公司,109年流行音樂產業行銷推廣補助案第一類「捕夢人」,1100000,,none,,,,
 92b103fbe15c,109,行銷推廣,歪的音樂有限公司,109年流行音樂產業行銷推廣補助案第一類「Pun X Love大冒險」,2450000,,none,,,,
 92b103fbe15c,109,行銷推廣,好痛音樂事業有限公司,109年流行音樂產業行銷推廣補助案第一類「愛客樂iColor「揹包。客」整合行銷計畫」,1600000,愛客樂iColor「揹包。客,low,quoted_name,,,Y
-92b103fbe15c,109,行銷推廣,高速精神工作室,109年流行音樂產業行銷推廣補助案第一類「The Fur.美洲暨亞洲音樂推廣計畫」,1900000,,none,,,,
-92b103fbe15c,109,行銷推廣,合作藝文有限公司,109年流行音樂產業行銷推廣補助案第一類「淺堤「不完整的村莊」行銷計畫」,1500000,淺堤「不完整的村莊,low,quoted_name,,,Y
+92b103fbe15c,109,行銷推廣,高速精神工作室,109年流行音樂產業行銷推廣補助案第一類「The Fur.美洲暨亞洲音樂推廣計畫」,1900000,The Fur.,medium,known_artist_in_case,,,
+92b103fbe15c,109,行銷推廣,合作藝文有限公司,109年流行音樂產業行銷推廣補助案第一類「淺堤「不完整的村莊」行銷計畫」,1500000,淺堤,medium,known_artist_in_case,,,
 92b103fbe15c,109,行銷推廣,有貓音樂有限公司,109年流行音樂產業行銷推廣補助案第一類「四枝筆2020年度亞洲行銷策略-第一階段」,1200000,,none,,,,
-92b103fbe15c,109,行銷推廣,任意門娛樂股份有限公司,109年流行音樂產業行銷推廣補助案第一類「G5SH華語流行電音國際推廣計畫」,1200000,,none,,,,
+92b103fbe15c,109,行銷推廣,任意門娛樂股份有限公司,109年流行音樂產業行銷推廣補助案第一類「G5SH華語流行電音國際推廣計畫」,1200000,G5SH,medium,known_artist_in_case,,,
 92b103fbe15c,109,行銷推廣,風潮音樂國際股份有限公司,109年流行音樂產業行銷推廣補助案第一類「如果青春沒有終點，安妮朵拉永無計畫」,780000,,none,,,,
 92b103fbe15c,109,行銷推廣,那屋瓦文化有限公司,109年流行音樂產業行銷推廣補助案第一類「ABAO阿爆(阿仍仍)2020『Mother Tongue母親的舌頭』台日巡迴演出計畫」,1200000,ABAO阿爆(阿仍仍,low,before_title_mark,,,Y
-92b103fbe15c,109,行銷推廣,銀翼文創有限公司,109年流行音樂產業行銷推廣補助案第一類「Crispy脆樂團十週年亞洲巡迴計畫《十個十年後我在黑暗的盡頭等你》」,1200000,Crispy脆樂團十週年亞洲巡迴計畫,low,before_title_mark,,,Y
+92b103fbe15c,109,行銷推廣,銀翼文創有限公司,109年流行音樂產業行銷推廣補助案第一類「Crispy脆樂團十週年亞洲巡迴計畫《十個十年後我在黑暗的盡頭等你》」,1200000,Crispy脆樂團,medium,known_artist_in_case,,,
 92b103fbe15c,109,行銷推廣,共勉之企業號有限公司,109年流行音樂產業行銷推廣補助案第一類「88BALAZ 25th ANNIVERSARY亞洲巡演大計劃」,1200000,,none,,,,
-92b103fbe15c,109,行銷推廣,尋人啟事樂團工作室,109年流行音樂產業行銷推廣補助案第一類「尋人啟事首張全創作專輯《Dear Adult》行銷企劃」,1200000,尋人啟事,low,before_title_mark,,,Y
+92b103fbe15c,109,行銷推廣,尋人啟事樂團工作室,109年流行音樂產業行銷推廣補助案第一類「尋人啟事首張全創作專輯《Dear Adult》行銷企劃」,1200000,尋人啟事樂團,medium,known_artist_in_case,,,
 2148438ba67a,109,製作發行-創作樂團,Acid Marie 微酸瑪莉,流行音樂製作發行補助(創作樂團類),700000,Acid Marie 微酸瑪莉,high,band_name_field,,,
 2148438ba67a,109,製作發行-創作樂團,Osean樂團,流行音樂製作發行補助(創作樂團類),700000,Osean樂團,high,band_name_field,,,
 2148438ba67a,109,製作發行-創作樂團,Endtrocity暴行終止,流行音樂製作發行補助(創作樂團類),700000,Endtrocity暴行終止,high,band_name_field,,,
@@ -1334,7 +1334,7 @@ f698544937ab,109,本土語言專輯,鋐宇樂器有限公司,曹雅雯－Chill�
 f698544937ab,109,本土語言專輯,吳蓓雅工作室有限公司,PiA吳蓓雅首張台語創作專輯「成功的人」,1300000,PiA吳蓓雅,medium,before_title_mark,,,
 f698544937ab,109,本土語言專輯,動脈音樂文化傳播有限公司,何芸娜首張創作客語專輯《在哪位》,2000000,何芸娜,medium,before_title_mark,,,
 f698544937ab,109,本土語言專輯,下港男兒工作室,血肉果汁機：黃金太子哥 Golden Taizu Bros,1200000,血肉果汁機,medium,before_colon,,,
-f698544937ab,109,本土語言專輯,無限美好文創娛樂有限公司,吉那罐子楊淑喻 小吉的路,1200000,,none,,,,
+f698544937ab,109,本土語言專輯,無限美好文創娛樂有限公司,吉那罐子楊淑喻 小吉的路,1200000,吉那罐子樂團,medium,known_artist_in_case,,,
 f698544937ab,109,本土語言專輯,嵐天音樂,109年本土語言流行音樂專輯製作發行補助案,900000,,none,,,,
 f698544937ab,109,本土語言專輯,山畝音樂文化工作室,人文、歌謠、觀音山,800000,,none,,,,
 d83549e25a77,109,赴國外參與國際活動,林信廷,參與美國錄音室Corner Store Studio秋季錄音室研習,72260,林信廷,medium,individual_applicant,,,Y
@@ -1385,10 +1385,10 @@ cc6ef229b534,109,新媒體節目,量子娛樂製作股份有限公司,2020聲林
 3e5488b770d2,109,赴國外參與國際活動,藤音樂工作室,108年流行音樂拓展東南亞市場計劃-菲律賓,9100,,none,,,,
 3e5488b770d2,109,赴國外參與國際活動,立夏有限公司,108年流行音樂拓展東南亞市場計劃-菲律賓,9100,,none,,,,
 3e5488b770d2,109,赴國外參與國際活動,傻塔克音樂娛樂股份有限公司,108年流行音樂拓展東南亞市場計劃-菲律賓,9100,,none,,,,
-3e5488b770d2,109,赴國外參與國際活動,黃子軒樂團,黃子軒與山平快樂團赴日本《小豆島音樂節》演出,147176,黃子軒與山平快樂團赴日本,low,before_title_mark,,,Y
+3e5488b770d2,109,赴國外參與國際活動,黃子軒樂團,黃子軒與山平快樂團赴日本《小豆島音樂節》演出,147176,黃子軒與山平快,medium,known_artist_in_case,,,
 3e5488b770d2,109,赴國外參與國際活動,桐響爵士樂團,2019中洲爵士音樂節,98709,,none,,,,
 3e5488b770d2,109,赴國外參與國際活動,堂堂正正藝文工作室,韓國慶州GreenPlugged音樂節演出,212378,,none,,,,
-3e5488b770d2,109,赴國外參與國際活動,I Mean Us,I Mean Us赴新加坡參與Music Matters Live音樂節,160874,,none,,,,
+3e5488b770d2,109,赴國外參與國際活動,I Mean Us,I Mean Us赴新加坡參與Music Matters Live音樂節,160874,I Mean Us,medium,known_artist_in_case,,,
 3e5488b770d2,109,赴國外參與國際活動,河岸留言音樂製造有限公司,TAIWAN TO GLASTO,1341054,,none,,,,
 d57948ab9202,108,新媒體節目,台灣葡萄子傳媒科技股份有限公司,造音少年第二季,5000000,,none,not_artist_release,Y,,
 d57948ab9202,108,新媒體節目,好哦工作室,頤原介吉他,1990000,,none,not_artist_release,Y,,
@@ -1404,8 +1404,8 @@ d57948ab9202,108,新媒體節目,阿洛無限有限公司,《我們交換了！�
 0c0ea6c5c28c,108,人才培訓,108年流行音樂人才培訓補助案「演唱會舞台工程師培育計畫」第一學年,南臺學校財團法人南臺科技大學,1180000,,none,not_artist_release,,,
 0c0ea6c5c28c,108,人才培訓,108年流行音樂人才培訓補助案「流行音樂跨影音創作學分學程」第一學年,崑山科技大學,1200000,,none,not_artist_release,,,
 0c0ea6c5c28c,108,人才培訓,108年流行音樂人才培訓補助案「流行音樂專業人才養成學程－創作、製作人培訓」第一學年,國立臺南藝術大學,2000000,,none,not_artist_release,,,
-eae57385d768,108,赴國外參與國際活動,好球娛樂有限公司,血肉果汁機赴美國參與美國獨立音樂獎頒獎典禮,629600,,none,,Y,,
-eae57385d768,108,赴國外參與國際活動,下港男兒工作室,美秀集團、陳信豪赴美國紐約參加《全美獨立音樂獎頒獎典禮》,700295,美秀集團、陳信豪赴美國紐約參加,low,before_title_mark,Y,,Y
+eae57385d768,108,赴國外參與國際活動,好球娛樂有限公司,血肉果汁機赴美國參與美國獨立音樂獎頒獎典禮,629600,血肉果汁機,medium,known_artist_in_case,Y,,
+eae57385d768,108,赴國外參與國際活動,下港男兒工作室,美秀集團、陳信豪赴美國紐約參加《全美獨立音樂獎頒獎典禮》,700295,美秀集團,medium,known_artist_in_case,Y,,
 86de6ea4bf04,108,本土語言專輯,安樂茂思國際事業有限公司,,1300000,,none,,,,
 86de6ea4bf04,108,本土語言專輯,新式有限公司,,1200000,,none,,,,
 86de6ea4bf04,108,本土語言專輯,創銘實業股份有限公司,,1300000,,none,,,,
@@ -1543,15 +1543,15 @@ ab9edcc6e58a,108,製作發行-影視原創,完美聲音有限公司,《花咲了
 0e371dc2e94c,108,製作發行-創作樂團,陳以恆,流行音樂製作發行補助(創作樂團類),150000,陳以恆,high,band_name_field,,,
 9e9b0407969f,108,行銷推廣,小白馬音樂工作室,108年流行音樂產業行銷推廣補助案第一類：風,400000,,none,,Y,,
 9e9b0407969f,108,行銷推廣,冰鳥工作室,108年流行音樂產業行銷推廣補助案第一類：我睡不著-團體枕聊計畫,890000,,none,,Y,,
-9e9b0407969f,108,行銷推廣,子皿有限公司,108年流行音樂產業行銷推廣補助案第一類：2019落差草原WWWW《盤》世界巡演計畫,1000000,2019落差草原WWWW,low,before_title_mark,Y,,Y
-9e9b0407969f,108,行銷推廣,明天的歌有限公司,108年流行音樂產業行銷推廣補助案第一類：椅子樂團2019《Lemonada》亞洲巡迴計畫,1500000,椅子樂團2019,low,before_title_mark,Y,,Y
-9e9b0407969f,108,行銷推廣,米大創意有限公司,108年流行音樂產業行銷推廣補助案第一類：Suming舒米恩2019年度新專輯行銷推廣計畫,2500000,Suming舒米恩2019年度,low,before_album_word,Y,,Y
+9e9b0407969f,108,行銷推廣,子皿有限公司,108年流行音樂產業行銷推廣補助案第一類：2019落差草原WWWW《盤》世界巡演計畫,1000000,落差草原WWWW,medium,known_artist_in_case,Y,,
+9e9b0407969f,108,行銷推廣,明天的歌有限公司,108年流行音樂產業行銷推廣補助案第一類：椅子樂團2019《Lemonada》亞洲巡迴計畫,1500000,椅子樂團,medium,known_artist_in_case,Y,,
+9e9b0407969f,108,行銷推廣,米大創意有限公司,108年流行音樂產業行銷推廣補助案第一類：Suming舒米恩2019年度新專輯行銷推廣計畫,2500000,Suming舒米恩,medium,known_artist_in_case,Y,,
 9e9b0407969f,108,行銷推廣,未卜娛樂有限公司,"108年流行音樂產業行銷推廣補助案第一類：Mary See the Future《Dream,Reality,Happiness and Death》",1200000,Mary See the Future,low,before_title_mark,Y,,Y
-9e9b0407969f,108,行銷推廣,覺醒藝術策展有限公司,108年流行音樂產業行銷推廣補助案第一類：美秀集團亞洲巡迴,360000,,none,,Y,,
+9e9b0407969f,108,行銷推廣,覺醒藝術策展有限公司,108年流行音樂產業行銷推廣補助案第一類：美秀集團亞洲巡迴,360000,美秀集團,medium,known_artist_in_case,Y,,
 9e9b0407969f,108,行銷推廣,合作藝文有限公司,108年流行音樂產業行銷推廣補助案第一類：大象體操「登陸歐洲暨亞洲策略聯盟」計畫,2000000,大象體操,low,before_title_mark,Y,,Y
 9e9b0407969f,108,行銷推廣,小島大歌影音工作室,108年流行音樂產業行銷推廣補助案第一類：小島大歌南島專輯發佈-四大洲巡演及國際宣傳計畫,2500000,小島大歌南島,low,before_album_word,Y,,Y
-9e9b0407969f,108,行銷推廣,壞鄰居有限公司,108年流行音樂產業行銷推廣補助案第一類：老王樂隊2019年《吾日三省吾身》行銷計畫,1000000,老王樂隊2019年,low,before_title_mark,Y,,Y
-9e9b0407969f,108,行銷推廣,好用功有限公司,108年流行音樂產業行銷推廣補助案第一類：甜約翰2019年《城市的浪漫運作》行銷計畫,1500000,甜約翰2019年,low,before_title_mark,Y,,Y
+9e9b0407969f,108,行銷推廣,壞鄰居有限公司,108年流行音樂產業行銷推廣補助案第一類：老王樂隊2019年《吾日三省吾身》行銷計畫,1000000,老王樂隊,medium,known_artist_in_case,Y,,
+9e9b0407969f,108,行銷推廣,好用功有限公司,108年流行音樂產業行銷推廣補助案第一類：甜約翰2019年《城市的浪漫運作》行銷計畫,1500000,甜約翰 Sweet John,medium,known_artist_in_case,Y,,
 9e9b0407969f,108,行銷推廣,夕陽音樂產業有限公司,108年流行音樂產業行銷推廣補助案第一類：落日飛車2019巡迴「出差」BUSINESS TRIP TOUR行銷補助案,2500000,落日飛車2019巡迴,low,before_title_mark,Y,,Y
 9b6b12048465,108,行銷推廣,火氣音樂股份有限公司,108年流行音樂產業行銷推廣補助「第二類」申請案-火球祭FIREBALL Fest.（第1、2期款）,3000000,,none,,Y,,
 9b6b12048465,108,行銷推廣,祈菩行文化事業有限公司,108年流行音樂產業行銷推廣補助「第二類」申請案-第二屆愛之日常音樂節（第1、2期款）,2200000,,none,,Y,,
@@ -1571,7 +1571,7 @@ ab9edcc6e58a,108,製作發行-影視原創,完美聲音有限公司,《花咲了
 56614f889e39,108,赴國外參與國際活動,客氣什麼文化事業有限公司,流行音樂拓展東南亞市場計畫(泰國),24600,,none,,Y,,
 56614f889e39,108,赴國外參與國際活動,河岸留言音樂製造有限公司,流行音樂拓展東南亞市場計畫(泰國),24600,,none,,Y,,
 56614f889e39,108,赴國外參與國際活動,台灣音樂紀錄社,流行音樂拓展東南亞市場計畫(泰國),25000,,none,,Y,,
-56614f889e39,108,赴國外參與國際活動,The Fur.樂團,The Fur.樂團受邀參加泰國曼谷第五屆Cat Expo音樂祭,129786,,none,,Y,,
+56614f889e39,108,赴國外參與國際活動,The Fur.樂團,The Fur.樂團受邀參加泰國曼谷第五屆Cat Expo音樂祭,129786,The Fur.,medium,known_artist_in_case,Y,,
 e8e3bbd51848,108,赴國外參與國際活動,程杰,程杰「法國Mix With The Masters大師班」,173976,程杰,low,before_title_mark,Y,,Y
 e8e3bbd51848,108,赴國外參與國際活動,黃文萱,黃文萱「法國Mix With The Masters大師班」,173606,黃文萱,low,before_title_mark,Y,,Y
 e8e3bbd51848,108,赴國外參與國際活動,好有感覺音樂事業有限公司,好有感覺音樂事業有限公司與Chord & Major聯合參展 2018 AV Show 香港高級視聽展,110500,,none,,Y,,
@@ -1592,10 +1592,10 @@ e8e3bbd51848,108,赴國外參與國際活動,客氣什麼文化事業有限公�
 e8e3bbd51848,108,赴國外參與國際活動,她的文化事業有限公司,流行音樂拓展東南亞市場計畫(馬來西亞),13500,,none,,Y,,
 e8e3bbd51848,108,赴國外參與國際活動,艾拓邦有限公司,流行音樂拓展東南亞市場計畫(馬來西亞),13500,,none,,Y,,
 e8e3bbd51848,108,赴國外參與國際活動,破繭而出樂團,破繭而出樂團-印尼Hammersonic 2018音樂節,124638,,none,,Y,,
-e8e3bbd51848,108,赴國外參與國際活動,下港男兒工作室,美秀集團赴日本《小豆島音樂祭》演出,154856,美秀集團赴日本,low,before_title_mark,Y,,Y
-e8e3bbd51848,108,赴國外參與國際活動,下港男兒工作室,美秀集團赴日本宣傳首張專輯《電火王》,150536,美秀集團赴日本宣傳,low,before_title_mark,Y,,Y
+e8e3bbd51848,108,赴國外參與國際活動,下港男兒工作室,美秀集團赴日本《小豆島音樂祭》演出,154856,美秀集團,medium,known_artist_in_case,Y,,
+e8e3bbd51848,108,赴國外參與國際活動,下港男兒工作室,美秀集團赴日本宣傳首張專輯《電火王》,150536,美秀集團,medium,known_artist_in_case,Y,,
 a4fb80a70730,107,新媒體節目,一氣有限公司,造音少年(原名:#SWAG網路音樂節目),5000000,,none,not_artist_release,Y,,
-a4fb80a70730,107,新媒體節目,當若科技藝術股份有限公司,繪聲造影:林強+黃心健擴增實境與機械手臂電子聲響演出(原名:虛實電子音樂演唱會),10000000,,none,not_artist_release,Y,,
+a4fb80a70730,107,新媒體節目,當若科技藝術股份有限公司,繪聲造影:林強+黃心健擴增實境與機械手臂電子聲響演出(原名:虛實電子音樂演唱會),10000000,林強 & guests,medium,known_artist_in_case,Y,,Y
 a4fb80a70730,107,新媒體節目,願境網訊股份有限公司,龍虎門音樂計畫-全線嘻哈,1802220,,none,not_artist_release,Y,,
 a4fb80a70730,107,新媒體節目,隨身遊戲股份有限公司,麥卡貝網路電視【新一季學生天團瘋音樂】,3000000,,none,not_artist_release,Y,,
 a4fb80a70730,107,新媒體節目,十全媒體娛樂行銷股份有限公司,平民巨星,20000000,,none,not_artist_release,Y,,

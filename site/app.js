@@ -212,6 +212,29 @@ function openGrant(id) {
   $('detail').showModal();
 }
 
+// 藝人頁的一筆補助：誰申請、錢可以用在哪、評估表寫的成果
+function planItem(g) {
+  const ev = g.eval;
+  const st = ev && STATUS[ev.status];
+  const prog = state.programs?.[g.program];
+  const use = ev?.use || prog?.conditions || '';
+  const rows = [
+    ['申請者', esc(g.applicant) + (g.artistFromCase ? ' <span class="small">（藝人名從案名比對）</span>' : '')],
+    [ev?.use ? '經費用途' : '補助內容', use ? esc(use) : '<span class="small">沒有資料</span>'],
+    ['成果', ev?.benefit ? esc(ev.benefit) : `<span class="small">${ev ? '評估表沒有寫' : '沒有對到效益評估表'}</span>`],
+  ];
+  return `<div class="plan">
+    <button class="plan-head" data-id="${g.id}">
+      <span class="chip">${g.year} 年</span><span class="chip">${esc(g.program)}</span>
+      ${st ? `<span class="chip ${st[1]}">${st[0]}</span>` : ''}
+      ${g.flags.includes('待人工確認') ? '<span class="chip warn">待人工確認</span>' : ''}
+      <span class="plan-name">${esc(g.case)}</span>
+      <span class="amt">${fmt(g.amount)} 元</span>
+    </button>
+    <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  </div>`;
+}
+
 function route() {
   const m = location.hash.match(/^#artist\/(.+)$/);
   const a = m && state.artists.get(decodeURIComponent(m[1]));
@@ -231,11 +254,8 @@ function route() {
       </div>
     </div>
     <h2>補助紀錄</h2>
-    <table><thead><tr><th>年度</th><th>類別</th><th>作品／案名</th><th>進度</th><th class="num">金額</th></tr></thead><tbody>
-    ${gs.map((g) => `<tr class="click" data-id="${g.id}"><td>${g.year}</td><td>${esc(g.program)}</td>
-      <td>${g.work ? `《${esc(g.work)}》` : esc(g.case)}</td><td>${g.eval ? (STATUS[g.eval.status]?.[0] || '') : '<span class="small">無評估表</span>'}</td>
-      <td class="num">${fmt(g.amount)}</td></tr>`).join('')}
-    </tbody></table>
+    <p class="small">補助撥給申請的公司或團體，用來執行這位藝人的計畫（製作、行銷、巡演、出國等），不等於藝人個人的收入。</p>
+    <div class="plans">${gs.map(planItem).join('')}</div>
     <h2>演出</h2>
     ${a.shows.length ? `<table><thead><tr><th>時間</th><th>縣市</th><th>場館</th><th>演出</th></tr></thead><tbody>
       ${a.shows.map((s) => `<tr><td>${esc(s.start.slice(0, 10))}</td><td>${esc(s.city)}</td><td>${esc(s.venue)}</td>

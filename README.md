@@ -78,7 +78,7 @@ node crawl-shows.mjs            # 加 --debug 另存 iNDIEVOX 原始頁面
 | 檔案 | 內容 |
 | --- | --- |
 | `awards.csv` | 107–115 年影視局流行音樂補助名單，1,697 筆 |
-| `artist_map.csv`、`artist_summary.csv` | 申請者對應到藝人，以及每位藝人的補助總額 |
+| `artist_map.csv`、`artist_summary.csv` | 申請者對應到藝人，以及每位藝人的補助總額。申請者是經紀或唱片公司時，會用其他案子已確認的藝人名去比對案名（`method` 為 `known_artist_in_case`，信心度 medium；新媒體節目、跨界合製與對到多位藝人的另標 `needs_review`） |
 | `eval_table.csv` | 從效益評估表 PDF 解析出的欄位 |
 | `festival_grants.csv` | 行銷推廣補助中的國內音樂祭與舉辦縣市 |
 
