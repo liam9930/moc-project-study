@@ -3,6 +3,7 @@
 輸出：
   site/data/grants.json   每一筆補助案（含作品、發行、效益說明、試聽搜尋連結）
   site/data/artists.json  每位藝人：補助總額、案子清單、演出場次
+  site/data/tenders.json  音樂相關的政府標案（採購），和補助分開，不算進補助總額
 
 執行：python3 scripts/build_site_data.py
 """
@@ -242,8 +243,23 @@ json.dump(grants, open(OUT / 'grants.json', 'w', encoding='utf-8'), ensure_ascii
 json.dump(sorted(artists.values(), key=lambda a: -a['total']), open(OUT / 'artists.json', 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 
+# ---- 標案（政府採購）：另一個檔案，網站上和補助分開呈現 ----
+tenders = []
+tp = D / 'tenders' / 'tenders.csv'
+for r in (read(tp) if tp.exists() else []):
+    y = int(r['year']) if r['year'].isdigit() else None
+    tenders.append({
+        'id': len(tenders), 'year': y, 'adYear': y + 1911 if y else None,
+        'date': r['announceDate'], 'awardDate': r['awardDate'], 'org': r['org'], 'caseNo': r['caseNo'],
+        'name': r['tenderName'], 'way': r['tenderWay'], 'amount': num(r['amount']),
+        'winners': [w for w in r['winners'].split(';') if w], 'proctrg': r['proctrg'],
+        'location': r['location'], 'url': r['sourceUrl'],
+    })
+json.dump(tenders, open(OUT / 'tenders.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
 with_eval = sum('eval' in g for g in grants)
 with_work = sum(bool(g['work']) for g in grants)
 released = sum(bool(g.get('eval', {}).get('release')) for g in grants)
 print(f'補助案 {len(grants)} 筆，對到效益評估表 {with_eval}，有作品名 {with_work}，有發行年月 {released}')
+print(f'標案 {len(tenders)} 筆，決標金額合計 {sum(t["amount"] for t in tenders):,} 元（不算進補助）')
 print(f'藝人 {len(artists)} 位，有演出紀錄 {sum(bool(a["shows"]) for a in artists.values())} 位')

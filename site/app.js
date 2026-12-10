@@ -238,9 +238,16 @@ function planItem(g) {
 function route() {
   const m = location.hash.match(/^#artist\/(.+)$/);
   const a = m && state.artists.get(decodeURIComponent(m[1]));
+  const tenders = location.hash === '#tenders';
   if ($('detail').open) $('detail').close();
-  $('list-view').hidden = !!a;
+  $('list-view').hidden = !!a || tenders;
   $('artist-view').hidden = !a;
+  $('tender-view').hidden = !tenders;
+  // 上方的補助統計只在補助頁顯示，避免和標案金額混在一起
+  $('stats').hidden = $('funder-note').hidden = tenders;
+  if (tenders) { $('tab-grants').removeAttribute('aria-current'); $('tab-tenders').setAttribute('aria-current', 'page'); }
+  else { $('tab-tenders').removeAttribute('aria-current'); $('tab-grants').setAttribute('aria-current', 'page'); }
+  if (tenders) { initTenders(); return; }
   if (!a) return;
   const gs = a.grants.map((id) => state.byId.get(id)).sort((x, y) => y.year - x.year);
   $('artist-view').innerHTML = `
@@ -262,6 +269,59 @@ function route() {
       <td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></td></tr>`).join('')}
     </tbody></table>` : '<p class="small">目前沒有抓到 KKTIX／iNDIEVOX 上的售票演出。不代表沒有演出，可能是用其他平台售票或不售票。</p>'}`;
   window.scrollTo(0, 0);
+}
+
+// ---- 標案（政府採購）：和補助分開，第一次切過來才載入 ----
+const tstate = { list: null, filtered: [], shown: PAGE, loading: null };
+
+function initTenders() {
+  if (tstate.loading) return tstate.loading;
+  tstate.loading = fetch('data/tenders.json').then((r) => r.json()).then((list) => {
+    tstate.list = list;
+    const years = [...new Set(list.map((t) => t.year))].filter(Boolean).sort((a, b) => b - a);
+    $('tyear').innerHTML += years.map((y) => `<option value="${y}">${y} 年（${y + 1911}）</option>`).join('');
+    for (const id of ['tq', 'tyear', 'tsort']) $(id).addEventListener('input', () => { tstate.shown = PAGE; applyTenders(); });
+    $('tmore').addEventListener('click', () => { tstate.shown += PAGE; renderTenders(); });
+    $('tbody').addEventListener('click', (e) => {
+      const w = e.target.closest('button.win');
+      if (!w) return;
+      $('tq').value = w.textContent; tstate.shown = PAGE; applyTenders();
+    });
+    applyTenders();
+  }).catch(() => { $('tcount').textContent = '標案資料載入失敗，請重新整理。'; });
+  return tstate.loading;
+}
+
+function applyTenders() {
+  const q = $('tq').value.trim().toLowerCase();
+  const year = +$('tyear').value || null;
+  const byYear = tstate.list.filter((t) => !year || t.year === year);
+  const total = byYear.reduce((s, t) => s + t.amount, 0);
+  const ys = byYear.map((t) => t.year).filter(Boolean);
+  const label = year ? `${year} 年（${year + 1911}）` : ys.length ? `${Math.min(...ys)}–${Math.max(...ys)} 年` : '';
+  $('tstats').innerHTML = [
+    [money(total), `${label}決標金額合計`],
+    [fmt(byYear.length), '標案'],
+    [fmt(new Set(byYear.map((t) => t.org)).size), '機關'],
+  ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
+  const list = byYear.filter((t) => !q || [t.name, t.org, ...t.winners].some((s) => s.toLowerCase().includes(q)));
+  const sort = $('tsort').value;
+  list.sort(sort === 'date' ? (a, b) => b.date.localeCompare(a.date) || b.amount - a.amount
+    : sort === 'amount-asc' ? (a, b) => a.amount - b.amount : (a, b) => b.amount - a.amount);
+  tstate.filtered = list;
+  $('tcount').textContent = `下方列出 ${fmt(list.length)} 筆，合計 ${money(list.reduce((s, t) => s + t.amount, 0))}`;
+  renderTenders();
+}
+
+function renderTenders() {
+  $('tbody').innerHTML = tstate.filtered.slice(0, tstate.shown).map((t) => `<tr>
+    <td>${esc(t.date)}</td>
+    <td>${esc(t.org)}</td>
+    <td><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a>${t.location ? `<div class="small">${esc(t.location)}</div>` : ''}</td>
+    <td>${t.winners.length ? t.winners.map((w) => `<button type="button" class="win" title="只看這家廠商">${esc(w)}</button>`).join('<br>') : '<span class="small">未抓到</span>'}</td>
+    <td class="num">${fmt(t.amount)} 元</td>
+  </tr>`).join('');
+  $('tmore').hidden = tstate.filtered.length <= tstate.shown;
 }
 
 init();

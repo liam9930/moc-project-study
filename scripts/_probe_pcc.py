@@ -1,8 +1,8 @@
-import csv, collections
-rows=list(csv.DictReader(open('data/tenders/tenders.csv',encoding='utf-8')))
-print('N',len(rows),'sum',sum(int(r['amount']) for r in rows))
-print('nowinner',sum(not r['winners'] for r in rows))
-print(collections.Counter(r['proctrg'] for r in rows).most_common(15))
-for r in sorted(rows,key=lambda r:-int(r['amount']))[:40]: print('TOP',r['amount'],r['org'],'|',r['tenderName'],'|',r['winners'],'|',r['proctrg'])
-import random; random.seed(1)
-for r in random.sample(rows,min(60,len(rows))): print('RND',r['amount'],r['org'],'|',r['tenderName'],'|',r['winners'],'|',r['proctrg'],'|',r['keyword'])
+import sys, re; sys.path.insert(0,'scripts')
+import crawl_tenders as c
+tot,rows=c.search('演唱','2025/01/01','2025/12/31',1)
+for r in rows[:4]:
+    t=c.get(f'{c.BASE}/prkms/urlSelector/common/atm?pk={r["pk"]}')
+    print('=====',r['tenderName'],len(t), c.detail.__name__)
+    for m in list(re.finditer(r'suppName|得標廠商|標的分類|履約地點',t))[:14]:
+        print('  CTX',m.group(0),'|',re.sub(r'\s+',' ',t[m.start()-120:m.start()+220]))
