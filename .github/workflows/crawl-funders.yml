@@ -43,6 +43,10 @@ jobs:
           python3 scripts/crawl_kaohsiung.py
         continue-on-error: true
 
+      - name: 客家委員會（季報表，音樂關鍵字，PDF）
+        run: python3 scripts/crawl_hakka.py
+        continue-on-error: true
+
       - name: 有變動才 commit
         run: |
           git config user.name  "github-actions[bot]"
