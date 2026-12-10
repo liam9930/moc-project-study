@@ -57,6 +57,15 @@ NOT_MUSIC_WORDS = ('鶯歌', '鼓山', '詩歌', '鼓勵', '鼓舞', '嘴鼓', '
 # 「班」只認這幾種，不然西班牙、大師班、職人專班也會被算進來
 COMMUNITY_RE = re.compile(r'研習|(歌謠|歌唱|山歌|合唱|才藝|長青|樂齡|成長|學習|社區)班|講座|宣導|健行|淨山|關懷|聯誼|長青|樂齡')
 COMMUNITY_PROGRAM = '社區歌謠研習與聯誼活動（季報表）'
+# 命中社區規則的案子裡，專業培訓（北管八音研習、詞曲創作研習、人才培訓）和樂團自己辦的研習、講座另成一類；
+# 樂團辦的其他活動（「登山健行音樂會」「樂齡音樂同樂會」）是演出，回到一般類別。
+# 社區的歌謠班、歌唱班、媽媽教室就算寫「培訓」也還是社區類，除非教的是八音、北管
+PRO_RE = re.compile(r'人才|八音|北管|詞曲|作曲|創作')
+ENSEMBLE_RE = re.compile(r'樂團|樂隊|樂集|樂坊|合唱團|國樂|管樂|交響')
+TEACH_RE = re.compile(r'研習|培訓|傳習|師資|班|講座|工坊|營')
+CLASS_RE = re.compile(r'(歌謠|歌唱|山歌|合唱|才藝|長青|樂齡|成長|學習|社區|研習)班|媽媽教室')
+TRAINING_PROGRAM = '音樂人才培訓與樂團研習（季報表）'
+GENERAL_PROGRAM = '補助民間團體及個人（季報表）'
 # 沒命中 MUSIC_RE、但可能是音樂的字，列進 review.csv
 REVIEW_RE = re.compile(r'唱|曲|謠|調|聲|音|樂|鼓|笛|琴|弦|嗩吶|胡')
 REVIEW_NOISE = ('快樂', '歡樂', '樂齡', '樂活', '安樂', '康樂', '語音', '音標', '發音', '拼音', '影音', '音訊', '聲明',
@@ -91,6 +100,19 @@ def needs_review(r):
     for w in REVIEW_NOISE + NOT_MUSIC_WORDS:
         t = t.replace(w, '')
     return bool(REVIEW_RE.search(t)) and not NOT_MUSIC_RE.search(r['what'])
+
+
+def program_of(r):
+    what, who = r['what'], r['who']
+    if not COMMUNITY_RE.search(what):
+        return GENERAL_PROGRAM
+    if CLASS_RE.search(what) and not re.search(r'八音|北管', what):
+        return COMMUNITY_PROGRAM
+    if (PRO_RE.search(what) or ENSEMBLE_RE.search(who)) and TEACH_RE.search(what):
+        return TRAINING_PROGRAM
+    if ENSEMBLE_RE.search(who):
+        return GENERAL_PROGRAM
+    return COMMUNITY_PROGRAM
 
 
 def dedupe(rows):
@@ -225,7 +247,7 @@ def main():
             print(f"{d['title']}：{len(rows)} 筆，音樂關鍵字 {len(music)} 筆", flush=True)
             for r in music:
                 out.append({'funder': '客家委員會', 'funderUnit': '', 'year': year, 'round': rnd,
-                            'program': COMMUNITY_PROGRAM if COMMUNITY_RE.search(r['what']) else '補助民間團體及個人（季報表）', 'basis': '客家委員會補助情形季報表',
+                            'program': program_of(r), 'basis': '客家委員會補助情形季報表',
                             'applicant': r['who'], 'caseName': r['what'], 'amount': r['amount'],
                             'note': r['date'], 'matchedBy': 'keyword', 'announcement': d['title'], 'sourceUrl': u})
 
