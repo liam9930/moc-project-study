@@ -42,11 +42,13 @@ def cn_year(s):
 
 OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
-MUSIC_RE = re.compile(r'音樂|歌|樂團|樂隊|專輯|演唱|八音|合唱|管樂|弦樂|國樂|樂集|樂曲|唱片|詞曲|作曲|樂器|吟唱|MV|演奏')
+MUSIC_RE = re.compile(r'音樂|歌|樂團|樂隊|專輯|演唱|八音|合唱|管樂|弦樂|國樂|樂集|樂曲|唱片|詞曲|作曲|樂器|吟唱|MV|演奏|鼓|music',
+                      re.IGNORECASE)
 # 名稱有音樂字眼、但其實是硬體工程（紀念館裝修、音樂公園景觀、山歌步道等）的不算
 NOT_MUSIC_RE = re.compile(r'工程|規劃設計|裝修|修繕|景觀|營造|建置|設置計畫|興建|整建|步道|公園')
-# 字裡有「歌」但不是音樂的詞：地名鶯歌、宗教的詩歌
-NOT_MUSIC_WORDS = ('鶯歌', '詩歌')
+# 有關鍵字但不是音樂的詞：地名鶯歌、鼓山，宗教的詩歌，鼓勵、鼓舞，
+# 客語「打嘴鼓」（聊天，客語推廣活動），原民會的鼓睦德工坊（數位轉型案）
+NOT_MUSIC_WORDS = ('鶯歌', '鼓山', '詩歌', '鼓勵', '鼓舞', '嘴鼓', '鼓睦德')
 # 社區歌謠班、研習、聯誼這類活動：保留，但歸成另一個類別，網站上可以分開看
 # 「班」只認這幾種，不然西班牙、大師班、職人專班也會被算進來
 COMMUNITY_RE = re.compile(r'研習|(歌謠|歌唱|山歌|合唱|才藝|長青|樂齡|成長|學習|社區)班|講座|宣導|健行|淨山|關懷|聯誼|長青|樂齡')
@@ -73,7 +75,7 @@ def is_music(r):
 
 def needs_review(r):
     t = r['what']
-    for w in REVIEW_NOISE:
+    for w in REVIEW_NOISE + NOT_MUSIC_WORDS:
         t = t.replace(w, '')
     return bool(REVIEW_RE.search(t)) and not NOT_MUSIC_RE.search(r['what'])
 
