@@ -5,6 +5,7 @@
 → data/funders/kaohsiung-culture/grants.csv 與 report.csv。
 PDF 快取在 data/funders/kaohsiung-culture/raw/（不進版控）。需要 pdfplumber。
 程式讀不了的 PDF（掃描檔、沒有格線的表格）人工抄錄在 manual.csv，遇到同一個 PDF 時改用那裡的資料。
+「活化流行音樂創作展演空間試辦計畫」不在藝文補助公告列表裡，人工整理在 live_venues.csv，每次照原樣併入。
 
 --dump 印出抽到的表格，用來調整解析規則。
 """
@@ -204,6 +205,17 @@ def main():
                             'basis': basis, 'applicant': unjustify(r['applicant'], True), 'caseName': unjustify(r['caseName']),
                             'amount': r['amount'], 'note': r['date'], 'matchedBy': 'category',
                             'announcement': title, 'sourceUrl': u})
+
+    lpath = os.path.join(OUT, 'live_venues.csv')
+    if os.path.exists(lpath):
+        with open(lpath, newline='', encoding='utf-8-sig') as f:
+            live = list(csv.DictReader(f))
+        out += live
+        for u in dict.fromkeys(r['sourceUrl'] for r in live):
+            m = [r for r in live if r['sourceUrl'] == u]
+            report.append({'title': m[0]['announcement'], 'pdf': u, 'rows': len(m), 'music': len(m),
+                           'note': '人工整理（live_venues.csv）'})
+        print(f'活化流行音樂創作展演空間試辦計畫：人工整理 {len(live)} 筆', flush=True)
 
     with open(os.path.join(OUT, 'grants.csv'), 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.DictWriter(f, COLS, quoting=csv.QUOTE_ALL)
