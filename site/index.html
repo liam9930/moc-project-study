@@ -53,10 +53,10 @@
 
   <section id="tender-view" hidden>
     <h1>音樂相關的政府標案</h1>
-    <p class="note">標案是政府花錢「買服務」：委託廠商辦演唱會、音樂節、跨年晚會、宣傳活動等，錢付給得標廠商。這和補助不同（補助是政府出錢支持申請者自己的計畫），所以分開列出，<b>不算進補助總額</b>。</p>
+    <p class="note">標案是政府花錢「買服務」：委託廠商辦演唱會、音樂節、跨年晚會、宣傳活動等，錢付給得標廠商。這和補助不同（補助是政府出錢支持申請者自己的計畫），所以分開列出，<b>不算進補助總額</b>。點標案名稱可以到政府電子採購網看原公告，得標廠商寫在那裡。</p>
     <div class="stats" id="tstats"></div>
     <form class="filters" onsubmit="return false">
-      <input type="search" id="tq" placeholder="搜尋標案名稱、機關、得標廠商" aria-label="搜尋標案">
+      <input type="search" id="tq" placeholder="搜尋標案名稱、機關" aria-label="搜尋標案">
       <select id="tyear" aria-label="年度"><option value="">所有年度</option></select>
       <select id="tsort" aria-label="排序">
         <option value="amount">金額高到低</option>
@@ -66,7 +66,7 @@
     </form>
     <p class="result-count" id="tcount"></p>
     <div class="table-wrap"><table class="tenders">
-      <thead><tr><th>決標公告</th><th>機關</th><th>標案名稱</th><th>得標廠商</th><th class="num">決標金額</th></tr></thead>
+      <thead><tr><th>決標公告</th><th>機關</th><th>標案名稱</th><th>招標方式</th><th class="num">決標金額</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
     <button class="more" id="tmore" hidden>顯示更多</button>

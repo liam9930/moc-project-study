@@ -250,10 +250,8 @@ for r in (read(tp) if tp.exists() else []):
     y = int(r['year']) if r['year'].isdigit() else None
     tenders.append({
         'id': len(tenders), 'year': y, 'adYear': y + 1911 if y else None,
-        'date': r['announceDate'], 'awardDate': r['awardDate'], 'org': r['org'], 'caseNo': r['caseNo'],
-        'name': r['tenderName'], 'way': r['tenderWay'], 'amount': num(r['amount']),
-        'winners': [w for w in r['winners'].split(';') if w], 'proctrg': r['proctrg'],
-        'location': r['location'], 'url': r['sourceUrl'],
+        'date': r['announceDate'], 'org': r['org'], 'caseNo': r['caseNo'],
+        'name': r['tenderName'], 'way': r['tenderWay'], 'amount': num(r['amount']), 'url': r['sourceUrl'],
     })
 json.dump(tenders, open(OUT / 'tenders.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 

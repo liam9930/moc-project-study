@@ -1,11 +1,18 @@
 name: probe-pcc
-# 暫時：測試標案爬蟲，合併前刪掉
+# 暫時：第一次補齊 107 年起的標案，合併前刪掉
 on:
   push:
     branches: ['claude/tenders-*']
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/_probe_pcc.py
+      - run: python3 scripts/crawl_tenders.py --from 107
+      - run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/tenders && git commit -m "data: 政府標案 107 年起" && git push

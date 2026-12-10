@@ -282,11 +282,6 @@ function initTenders() {
     $('tyear').innerHTML += years.map((y) => `<option value="${y}">${y} 年（${y + 1911}）</option>`).join('');
     for (const id of ['tq', 'tyear', 'tsort']) $(id).addEventListener('input', () => { tstate.shown = PAGE; applyTenders(); });
     $('tmore').addEventListener('click', () => { tstate.shown += PAGE; renderTenders(); });
-    $('tbody').addEventListener('click', (e) => {
-      const w = e.target.closest('button.win');
-      if (!w) return;
-      $('tq').value = w.textContent; tstate.shown = PAGE; applyTenders();
-    });
     applyTenders();
   }).catch(() => { $('tcount').textContent = '標案資料載入失敗，請重新整理。'; });
   return tstate.loading;
@@ -302,9 +297,9 @@ function applyTenders() {
   $('tstats').innerHTML = [
     [money(total), `${label}決標金額合計`],
     [fmt(byYear.length), '標案'],
-    [fmt(new Set(byYear.map((t) => t.org)).size), '機關'],
+    [fmt(new Set(byYear.map((t) => t.org)).size), '發包機關'],
   ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
-  const list = byYear.filter((t) => !q || [t.name, t.org, ...t.winners].some((s) => s.toLowerCase().includes(q)));
+  const list = byYear.filter((t) => !q || [t.name, t.org, t.caseNo].some((s) => s.toLowerCase().includes(q)));
   const sort = $('tsort').value;
   list.sort(sort === 'date' ? (a, b) => b.date.localeCompare(a.date) || b.amount - a.amount
     : sort === 'amount-asc' ? (a, b) => a.amount - b.amount : (a, b) => b.amount - a.amount);
@@ -317,8 +312,8 @@ function renderTenders() {
   $('tbody').innerHTML = tstate.filtered.slice(0, tstate.shown).map((t) => `<tr>
     <td>${esc(t.date)}</td>
     <td>${esc(t.org)}</td>
-    <td><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a>${t.location ? `<div class="small">${esc(t.location)}</div>` : ''}</td>
-    <td>${t.winners.length ? t.winners.map((w) => `<button type="button" class="win" title="只看這家廠商">${esc(w)}</button>`).join('<br>') : '<span class="small">未抓到</span>'}</td>
+    <td><a href="${esc(t.url)}" target="_blank" rel="noopener" title="到採購網看原公告（含得標廠商）">${esc(t.name)}</a></td>
+    <td class="small">${esc(t.way)}</td>
     <td class="num">${fmt(t.amount)} 元</td>
   </tr>`).join('');
   $('tmore').hidden = tstate.filtered.length <= tstate.shown;
