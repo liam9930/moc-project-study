@@ -18,7 +18,7 @@ node download-attachments.mjs --only 效益評估
 python3 scripts/build_artist_aliases.py   # artist_map.csv → data/awards/artist_aliases.json
 python3 scripts/fetch_music_awards.py     # 金曲獎、金音創作獎入圍名單（中文維基百科）→ data/music_awards/nominees.csv
 python3 scripts/compare_music_awards.py   # 受補助藝人 × 金曲／金音入圍 → data/music_awards/summary.md 等
-python3 scripts/compare_funders_awards.py # 金曲／金音入圍者 × 影視局、國藝會、客委會、原民會 → funders_summary.md 等
+python3 scripts/compare_funders_awards.py # 金曲／金音入圍者 × 各補助單位（影視局、文化部其他司處、國藝會、客委會、原民會、新竹）→ funders_summary.md 等
 ```
 
 `scripts/build_artists.py`、`fest.py`、`parse2.py` 用寫死的相對路徑讀 `awards.csv` 或 `zip/eval_unique/*.pdf`，是一次性的整理腳本，要在放那些檔案的目錄執行（`build_artists.py` 可以傳 CSV 路徑當參數）。`parse2.py` 需要 `pdfplumber`。
