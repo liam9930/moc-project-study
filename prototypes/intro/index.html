@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稅金歌單開場動畫</title>
+<meta name="claude:search" content="一個音樂網站的開場動畫雛型：點一下發光的硬幣，硬幣投進投幣口，數字跳到 11 元，背景響起合成的旋律，接著硬幣碎成光點，飛散成一面藝人卡片牆。卡片列出受政府流行音樂補助的藝人，以及每位國民按比例分攤的金額。像點唱機投幣的互動開場。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 劇場式、有點調皮，像午夜點唱機
+   IDEA: 投幣點唱機，投下你的 11 元，音樂就響起
+   PICTURE: 一枚發光的黃銅硬幣與投幣口，最後碎成光點，變成歌單牆
+   COLOUR and TYPE: 酒紅夜色、黃銅、珊瑚紅點綴；Noto Sans TC 配 Archivo Black 數字
+   LAYOUT: 開場全螢幕置中，主畫面是標題列加上自動排列的卡片牆 */
+:root{color-scheme:dark;--bg:#1f0b18;--bg2:#2e1124;--ink:#f6e9ef;--dim:#c9a9b9;--brass:#f1cd74;--brass2:#a97a26;--hot:#ff5d4a;--card:#2a1020}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.num{font-family:"Archivo Black","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+
+/* 開場 */
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,#3a1430,var(--bg) 75%);transition:opacity .8s ease}
+#intro.gone{opacity:0;pointer-events:none}
+.stage{display:grid;justify-items:center;gap:22px;text-align:center;padding:24px;width:min(560px,100%)}
+.lead{margin:0;font-size:clamp(20px,4.2vw,28px);font-weight:700;line-height:1.35;text-wrap:balance}
+.hint{margin:0;color:var(--dim);font-size:15px;transition:opacity .4s}
+.machine{position:relative;width:200px;height:230px;display:grid;justify-items:center}
+#coin{position:relative;width:132px;height:132px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 35% 30%,#fff6d0 0 8%,var(--brass) 30%,var(--brass2) 78%,#6d4a12);box-shadow:inset 0 0 0 7px rgba(255,240,190,.35),inset 0 -8px 18px rgba(80,40,0,.45),0 14px 40px rgba(241,205,116,.28);display:grid;place-items:center;animation:float 2.6s ease-in-out infinite;z-index:2}
+#coin span{font-size:48px;color:#6d4512;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+#coin::before,#coin::after,.ring{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--brass);opacity:0;animation:ring 2.4s ease-out infinite;pointer-events:none}
+#coin::after{animation-delay:.8s}.ring{animation-delay:1.6s}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes ring{0%{transform:scale(.95);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+.slot{position:absolute;bottom:22px;width:150px;height:14px;border-radius:7px;background:#0d0409;box-shadow:inset 0 3px 6px #000,0 1px 0 rgba(255,255,255,.08)}
+.slot.lit{box-shadow:inset 0 3px 6px #000,0 0 26px 6px rgba(255,93,74,.7);transition:box-shadow .2s}
+#coin.drop{animation:drop .9s cubic-bezier(.5,-.4,.7,1) forwards}
+#coin.drop::before,#coin.drop::after,#coin.drop .ring{display:none}
+@keyframes drop{0%{transform:translateY(0)}30%{transform:translateY(-40px) rotateY(0)}100%{transform:translateY(92px) rotateY(80deg) scaleY(.15);opacity:0}}
+#count{position:absolute;inset:0;display:grid;place-items:center;align-content:center;opacity:0;transition:opacity .3s}
+#count b{font-size:clamp(84px,22vw,150px);line-height:1;color:var(--brass);text-shadow:0 0 40px rgba(241,205,116,.35)}
+#count small{font-size:20px;color:var(--ink);margin-top:4px}
+.show{opacity:1!important}
+#spot{min-height:96px;display:grid;align-content:center;gap:4px}
+#spot .who{font-size:clamp(26px,6vw,38px);font-weight:900;line-height:1.1;opacity:0;transform:translateY(10px);transition:.45s}
+#spot .what{color:var(--dim);opacity:0;transition:.45s .1s}
+#spot .what b{color:var(--hot);font-family:"Archivo Black",sans-serif;font-weight:400}
+#spot.on .who,#spot.on .what{opacity:1;transform:none}
+#skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;background:none;border:1px solid rgba(246,233,239,.25);border-radius:22px;padding:9px 18px;min-height:44px;font-size:14px;color:var(--dim)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:11;pointer-events:none}
+
+/* 主畫面 */
+header{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 20px}
+h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.08;font-weight:900;text-wrap:balance}
+h1 .num{color:var(--brass);font-weight:400}
+.sub{margin:10px 0 0;color:var(--dim);max-width:62ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools button{background:var(--card);border:1px solid rgba(246,233,239,.16);border-radius:24px;padding:10px 18px;min-height:44px;font-size:15px}
+.tools button[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+#wall{list-style:none;margin:0 auto;padding:8px max(5vw,16px) 40px;max-width:1240px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:14px}
+.card{position:relative;background:linear-gradient(160deg,#36152b,var(--card));border:1px solid rgba(246,233,239,.09);border-radius:14px;padding:16px 16px 14px;display:grid;gap:6px;opacity:0;transform:scale(.92);transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.card.in{opacity:1;transform:none}
+.card h2{margin:0;font-size:18px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.card .pp{font-size:28px;color:var(--brass);line-height:1.1;white-space:nowrap}
+.card .pp small{font:700 14px "Noto Sans TC",sans-serif;color:var(--dim);margin-left:4px}
+.card .meta{font-size:13px;color:var(--dim);white-space:nowrap}
+.card .play{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(246,233,239,.2);display:grid;place-items:center;color:var(--dim);font-size:12px}
+.card h2{padding-right:40px}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--dim);font-size:13px}
+@media(max-width:600px){.machine{transform:scale(.85)}header{align-items:start}}
+@media(prefers-reduced-motion:reduce){#coin,#coin::before,#coin::after,.ring{animation:none}.card{transition:opacity .3s;transform:none}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="開場">
+  <button id="skip" type="button">跳過開場</button>
+  <div class="stage">
+    <p class="lead" id="lead">你今年繳的稅裡，<br>大約有 11 元給了流行音樂</p>
+    <div class="machine">
+      <button id="coin" type="button" aria-label="投下硬幣，開始播放"><span class="num">元</span><i class="ring"></i></button>
+      <div id="count"><b class="num" id="n">0</b><small>元</small></div>
+      <div class="slot" id="slot"></div>
+    </div>
+    <p class="hint" id="hint">點一下硬幣，聽聽看你的錢做出了什麼（會有聲音）</p>
+    <div id="spot" aria-live="polite"><div class="who"></div><div class="what"></div></div>
+  </div>
+</div>
+<canvas id="fx" hidden></canvas>
+
+<header>
+  <div>
+    <h1>你的 <span class="num">11</span> 元，做出了這些音樂</h1>
+    <p class="sub">文化部影視及流行音樂產業局 107–115 年的補助，按全國人口換算成每個人分攤的金額。</p>
+  </div>
+  <div class="tools">
+    <button id="mute" type="button" aria-pressed="false">關掉聲音</button>
+    <button id="replay" type="button">重播開場</button>
+  </div>
+</header>
+<ul id="wall"></ul>
+<footer>雛型說明：只列補助總額前 48 位藝人；試聽還沒接上，背景旋律是瀏覽器即時合成的。每人分攤＝補助總額 ÷ 2,330 萬人，稅收並非專款專用，這是按比例換算的金額。「每年約 11 元」＝九年補助約 23.6 億 ÷ 9 ÷ 2,330 萬人。</footer>
+
+<script>
+{
+const POP=23300000;
+const RAW=[["淺堤",12275000,109,115],["美秀集團",11665687,108,114],["血肉果汁機",10929600,108,115],["林強 & guests",10700000,107,108],["9m88",10300000,108,110],["黃宣",8780000,109,111],["康士坦的變化球",8700000,109,113],["Suming舒米恩",6336700,107,112],["雷擎",6300000,109,115],["鄭宜農",6053000,108,112],["Crispy脆樂團",4908000,108,111],["恐龍的皮 The Dinosaur's Skin",4900000,110,115],["LINION",4300000,108,115],["孫盛希",4200000,109,115],["Cicada",3980000,110,114],["老王樂隊",3800000,107,112],["蘇珮卿",3700000,110,114],["許哲珮",3500000,107,114],["Skyline 天際線融合爵士樂團",3473578,113,115],["春麵樂隊",3350000,108,113],["我是機車少女",3346665,108,115],["吉那罐子樂團",3300000,107,114],["呂允",3300000,114,114],["洪佩瑜",3150000,110,111],["椅子樂團",3117022,108,115],["周自從 自從彼時陣",3000000,110,113],["Night Keepers 守夜人樂團",2961790,108,114],["當代電影大師",2850000,108,114],["聲子蟲樂團",2800000,113,115],["薛詒丹",2750000,108,113],["The Fur.",2729786,108,109],["A_Root同根生",2700000,113,115],["青虫aoi",2600000,111,115],["GIGO",2600000,111,115],["黃珮舒",2600000,108,114],["蘇明淵",2600000,112,114],["許含光",2600000,109,114],["搖滾童謠",2600000,108,110],["Mong Tong 夢東",2523750,112,113],["楊肅浩",2500000,108,115],["邱舒",2500000,110,114],["Limi",2500000,110,112],["戴曉君",2400000,108,115],["wannasleep",2350000,113,113],["KAXA",2300000,115,115],["Gummy B",2300000,114,114],["LAWA",2300000,114,114],["陳永淘",2300000,108,113]];
+const A=RAW.map(([name,total,y1,y2])=>({name,total,pp:total/POP,yrs:y1===y2?y1+' 年':y1+'–'+y2+' 年'}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtPP=v=>v.toFixed(2);
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+$('wall').innerHTML=A.map(a=>`<li class="card"><span class="play" aria-hidden="true">▶</span><h2>${esc(a.name)}</h2><div class="pp num">${fmtPP(a.pp)}<small>元／每人</small></div><div class="meta">補助 ${Math.round(a.total/10000).toLocaleString()} 萬元・${a.yrs}</div></li>`).join('');
+const cards=[...document.querySelectorAll('.card')];
+
+/* 聲音：全部用 Web Audio 即時合成 */
+let ctx=null,master=null,muted=false,loop=null;
+function audio(){
+  if(ctx)return ctx;
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=muted?0:1;master.connect(ctx.destination)}catch(e){ctx=null}
+  return ctx;
+}
+function tone(f,t,d,v,type='sine',dest=master){
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(dest);o.start(t);o.stop(t+d+.05);
+}
+function ding(){if(!audio())return;const t=ctx.currentTime+.02;tone(1568,t,.9,.22);tone(3136,t,.5,.06);tone(2093,t+.11,1.3,.2);tone(4186,t+.11,.6,.05)}
+function clink(){if(!audio())return;const t=ctx.currentTime;tone(880,t,.12,.08,'triangle')}
+function startMusic(){
+  if(!audio()||loop)return;
+  const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=300;f.Q.value=4;
+  const bus=ctx.createGain();bus.gain.value=0;f.connect(bus).connect(master);
+  const t0=ctx.currentTime;bus.gain.linearRampToValueAtTime(.55,t0+2.5);f.frequency.exponentialRampToValueAtTime(2600,t0+4);
+  const chords=[[220,277.2,329.6,440],[196,246.9,293.7,392],[174.6,220,261.6,349.2],[196,246.9,329.6,392]];
+  const step=.24;let i=0,next=t0+.05;
+  loop=setInterval(()=>{
+    while(next<ctx.currentTime+.6){
+      const c=chords[Math.floor(i/16)%4],k=i%16;
+      tone(c[[0,1,2,3,2,1][k%6]]*2,next,.5,.09,'triangle',f);
+      if(k%8===0)tone(c[0]/2,next,1.8,.18,'sine',f);
+      i++;next+=step;
+    }
+  },150);
+  loop.bus=bus;
+}
+function setMute(m){muted=m;$('mute').setAttribute('aria-pressed',m);$('mute').textContent=m?'打開聲音':'關掉聲音';if(master)master.gain.setTargetAtTime(m?0:1,ctx.currentTime,.05)}
+$('mute').onclick=()=>{audio();setMute(!muted);if(!muted)startMusic()};
+
+/* 數字跳動 */
+function countTo(el,to,ms){return new Promise(r=>{const t0=performance.now();let last=-1;(function f(now){const p=Math.min(1,(now-t0)/ms),v=Math.round(to*(1-Math.pow(1-p,3)));if(v!==last){el.textContent=v;last=v;if(v>0)clink()}p<1?requestAnimationFrame(f):r()})(t0)})}
+
+/* 硬幣碎成光點，飛向每張卡片 */
+function burst(){return new Promise(r=>{
+  const cv=$('fx');cv.hidden=false;const dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const cx=innerWidth/2,cy=innerHeight*.45;
+  const vis=cards.map((c,i)=>({c,i,r:c.getBoundingClientRect()})).filter(o=>o.r.top<innerHeight+40);
+  const P=[];
+  vis.forEach((o,ci)=>{for(let k=0;k<7;k++){const a=Math.random()*Math.PI*2,s=40+Math.random()*120;
+    P.push({x:cx,y:cy,mx:cx+Math.cos(a)*s,my:cy+Math.sin(a)*s,tx:o.r.left+o.r.width*(.2+Math.random()*.6),ty:o.r.top+o.r.height*(.2+Math.random()*.6),d:ci*35+Math.random()*120,ci,sz:1.5+Math.random()*2.5})}});
+  const T=1300,t0=performance.now(),landed=new Set();
+  (function f(now){
+    g.clearRect(0,0,innerWidth,innerHeight);let alive=false;
+    for(const p of P){
+      const t=Math.max(0,Math.min(1,(now-t0-p.d)/T));if(t<1)alive=true;
+      const e=t<.35?1-Math.pow(1-t/.35,2):1,u=t<.35?0:Math.pow((t-.35)/.65,2.2);
+      const x=(cx+(p.mx-cx)*e)*(1-u)+p.tx*u,y=(cy+(p.my-cy)*e)*(1-u)+p.ty*u;
+      g.globalAlpha=1-u*.6;g.fillStyle=p.ci%5===0?'#ff5d4a':'#f1cd74';g.beginPath();g.arc(x,y,p.sz*(1-u*.5),0,7);g.fill();
+      if(t>=1&&!landed.has(p.ci)){landed.add(p.ci);vis[p.ci].c.classList.add('in')}
+    }
+    if(alive)requestAnimationFrame(f);else{cv.hidden=true;r()}
+  })(t0);
+})}
+
+let running=false,skipped=false;
+function finish(){
+  skipped=true;$('intro').classList.add('gone');$('fx').hidden=true;
+  cards.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),reduce?0:Math.min(i,24)*25));
+  try{localStorage.setItem('taxPlaylistIntroSeen','1')}catch(e){}
+}
+async function play(){
+  if(running)return;running=true;skipped=false;
+  audio();if(ctx&&ctx.state==='suspended')ctx.resume();
+  const coin=$('coin'),hint=$('hint');
+  hint.style.opacity=0;
+  if(!reduce){coin.classList.add('drop');await wait(640)}
+  $('slot').classList.add('lit');ding();coin.style.visibility='hidden';
+  await wait(reduce?100:350);if(skipped)return;
+  $('count').classList.add('show');$('lead').textContent='這是你今年分攤的金額';
+  await countTo($('n'),11,reduce?10:1100);if(skipped)return;
+  startMusic();
+  const spot=$('spot'),picks=[A[0],A[6],A[13]];
+  for(const a of picks){
+    spot.querySelector('.who').textContent=a.name;
+    spot.querySelector('.what').innerHTML=`每個臺灣人為他們出了 <b>${fmtPP(a.pp)}</b> 元`;
+    spot.classList.add('on');await wait(reduce?900:1500);if(skipped)return;
+    spot.classList.remove('on');await wait(350);if(skipped)return;
+  }
+  $('lead').textContent='還有更多……';$('count').classList.remove('show');
+  if(reduce){finish();return}
+  $('intro').classList.add('gone');await burst();finish();
+}
+function reset(){
+  running=false;skipped=false;
+  cards.forEach(c=>c.classList.remove('in'));
+  const coin=$('coin');coin.classList.remove('drop');coin.style.visibility='';
+  $('slot').classList.remove('lit');$('count').classList.remove('show');$('n').textContent='0';
+  $('lead').innerHTML='你今年繳的稅裡，<br>大約有 11 元給了流行音樂';$('hint').style.opacity=1;$('spot').classList.remove('on');
+  $('intro').classList.remove('gone');scrollTo(0,0);coin.focus();
+}
+$('coin').onclick=play;
+$('skip').onclick=()=>{audio();finish()};
+$('replay').onclick=reset;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('intro').classList.contains('gone'))finish()});
+let seen=false;try{seen=localStorage.getItem('taxPlaylistIntroSeen')==='1'}catch(e){}
+if(seen){$('intro').classList.add('gone');cards.forEach(c=>c.classList.add('in'))}else $('coin').focus();
+}
+</script>
+</body>
+</html>
