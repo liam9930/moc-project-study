@@ -45,8 +45,8 @@ export function CoinIntro({
     // 開發模式下 React 會掛載 → 卸載 → 再掛載一次，卸載時設成 true，這裡要改回來
     cancelled.current = false;
     sounds.current = {
-      coin: new Howl({ src: ["/sounds/coin.wav"], volume: 0.6 }),
-      tick: new Howl({ src: ["/sounds/tick.wav"], volume: 0.3 }),
+      coin: new Howl({ src: [`${process.env.NEXT_PUBLIC_BASE_PATH}/sounds/coin.wav`], volume: 0.6 }),
+      tick: new Howl({ src: [`${process.env.NEXT_PUBLIC_BASE_PATH}/sounds/tick.wav`], volume: 0.3 }),
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && skip();
     window.addEventListener("keydown", onKey);
