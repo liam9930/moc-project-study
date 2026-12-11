@@ -68,6 +68,14 @@ def parse_pdf(path):
 OWN_AGENCIES = ('原住民族文化發展中心',)
 
 
+def empty_report(path):
+    """特別預算的報表有時整季沒有補助，表格只有表頭，內容寫「無」或「(無)」"""
+    import pdfplumber
+    with pdfplumber.open(path) as pdf:
+        text = '\n'.join(p.extract_text() or '' for p in pdf.pages)
+    return bool(re.search(r'^\s*(\d+\s*)?[(（]?無[)）]?\s*$', text, re.M))
+
+
 def is_music(r):
     # 「影視音樂文化創意產業補助」的名稱裡有音樂，但電視節目、影片不算
     if hk.NOT_MUSIC_RE.search(r['what']) or r['who'] in OWN_AGENCIES:
@@ -131,7 +139,7 @@ def main():
                 continue
             music = [r for r in rows if is_music(r)]
             report.append({'title': title, 'file': fname, 'rows': len(rows), 'music': len(music),
-                           'note': '' if rows else '沒有可讀的表格'})
+                           'note': '' if rows else '本期無補助' if empty_report(path) else '沒有可讀的表格'})
             print(f'{title} {fname}：{len(rows)} 筆，音樂關鍵字 {len(music)} 筆', flush=True)
             for r in music:
                 out.append({'funder': '原住民族委員會', 'funderUnit': '', 'year': year, 'round': rnd,
