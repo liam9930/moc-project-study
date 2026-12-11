@@ -117,4 +117,5 @@
 - [x] 三個專案提案（本資料夾）
 - [x] 專案 1 開場動畫雛型（`prototypes/intro/index.html`，純 HTML，之後改寫成 Next 的 `<CoinIntro />` 元件）
 - [ ] 確認技術架構
-- [ ] 階段 1：流程草圖
+- [x] 專案 1 階段 1：流程草圖（[01-tax-playlist-flow.md](01-tax-playlist-flow.md)，文末有待決定事項）
+- [ ] 專案 1 階段 2：功能初版
