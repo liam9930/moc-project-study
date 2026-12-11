@@ -13,6 +13,7 @@
 | --- | --- | --- |
 | 文化部影視及流行音樂產業局（流行音樂產業組） | [文化部獎補助資訊網](https://grants.moc.gov.tw/Web/)獲補助名單公告、效益評估表 | `crawl-awards.mjs` |
 | 文化部影視及流行音樂發展司 | 同上，只留流行音樂、金曲相關公告 | `crawl-awards.mjs --unit 306` |
+| 文化部藝術發展司、人文及出版司、文化交流司，國立傳統藝術中心 | 同上，逐案挑音樂（分類加關鍵字） | `crawl-awards.mjs --unit 53/35/37/47`、`scripts/build_moc_units.py` |
 | 國家文化藝術基金會 | [補助名單查詢](https://www.ncafroc.org.tw/search_founding_list.html) | `scripts/crawl_tenders.py` | 查政府電子採購網的決標公告，標案名稱含「音樂」「演唱」「樂團」的勞務採購 | `data/tenders/tenders.csv` |
 | `crawl-ncaf.mjs` |
 | 客家委員會 | [獎補助結果](https://www.hakka.gov.tw/chhakka/app/data/list?id=326)每季補助情形公告（PDF，關鍵字挑音樂） | `scripts/crawl_hakka.py` |
@@ -36,7 +37,7 @@
 
 | 檔案 | 做什麼 | 輸出 |
 | --- | --- | --- |
-| `crawl-awards.mjs` | 抓文化部獎補助資訊網的「獲獎補助名單」公告（預設影視局流行音樂產業組，`--unit 49`） | `data/announcements.json`、`data/awards.csv` |
+| `crawl-awards.mjs` | 抓文化部獎補助資訊網的「獲獎補助名單」公告（預設影視局流行音樂產業組，`--unit 49`）。`--list` 只抓列表、輸出公告標題，用來挑 `--match` | `data/announcements.json`、`data/awards.csv` |
 | `download-attachments.mjs` | 下載公告附件，例如效益評估表（`--only 效益評估`） | `data/attachments/` |
 | `scripts/crawl_kaohsiung.py` | 抓高雄市文化局表演藝術補助一覽表（PDF）中的音樂類與大港開唱 | `data/funders/kaohsiung-culture/grants.csv`、`report.csv` |
 | `scripts/crawl_hakka.py` | 抓客委會每季補助情形公告（PDF），用關鍵字挑出音樂相關 | `data/funders/hakka/grants.csv`、`report.csv`、`review.csv` |
@@ -106,6 +107,10 @@ cd site && python3 -m http.server
 
 - `ncaf/`：國藝會（`crawl-ncaf.mjs`）
 - `moc-306/`：文化部影視及流行音樂發展司（`crawl-awards.mjs --unit 306 --out data/funders/moc-306 --match ...`），只留標題有「流行音樂」或「金曲」、不含駐村的公告
+- `moc-53/`、`moc-47/`、`moc-35/`、`moc-37/`：文化部藝術發展司、國立傳統藝術中心、人文及出版司、文化交流司（`--match` 見 `.github/workflows/crawl-funders.yml`）。這些單位的公告混有大量非音樂案子，標題先排除駐村、視覺藝術、文學、漫畫等，再由 `scripts/build_moc_units.py` 逐案挑出音樂寫成 `grants.csv`（各公告共幾案、收幾案看 `report.csv`）：
+  - 傳藝中心「傳統音樂」類別、族群音樂／原住民族音樂調查推廣專案整類收；「傳統戲劇」類別與戲曲專案不收。
+  - 其他看案名與申請者的音樂字眼（沿用客委會的字表，加上傳統樂種、樂器、團名常見字）。戲曲團體或戲曲案（歌仔戲、布袋戲、京崑、亂彈等）要有「音樂會、樂團、演奏」這類明確字眼才收；音樂劇照收。
+  - 107–108 年部分公告在網站上申請者與案名欄位填反，依內容對調回來，`note` 有註明。部分傳藝中心公告網站上兩欄都是案名，申請者留空。
 - `kaohsiung-culture/`：高雄市政府文化局（`scripts/crawl_kaohsiung.py`，需要 `pdfplumber`）。藝文補助公告裡「表演藝術類獲補助一覽表」PDF 的音樂類段落，加上「2012–2019 大港開唱補助經費列表」。每份 PDF 抽到幾筆看 `report.csv`，目前涵蓋 99–115 年。早期 PDF 的「樂」「年」是 CJK 相容字，字中間也常被對齊排版塞空格，解析時會換回一般的字、拿掉空格。100 年第 1 期（掃描檔）與第 3 期（表格沒有格線）程式讀不了，人工抄錄在 `manual.csv`，爬蟲遇到這兩份 PDF 時改用那裡的資料。101 年以前的 PDF 最後有「音樂類 X 萬元（N 件）」的說明，有印的期別都和抽到的筆數、金額核對過。
 
   「活化流行音樂創作展演空間試辦計畫」（補助 live house、音樂餐廳每月的樂手演出費）不在藝文補助公告列表裡，文化局網站也搜尋不到。目前找到 104 年第二期、105 年第一期、106 年第二期、108 年兩期與 115 年的審核結果（共 49 筆），人工整理在 `live_venues.csv`；其中 105 年第一期與 108 年第二期是依 `PhotoData/PIC{民國日期}[_N].pdf` 的檔名規則逐日試出來的。審核結果只寫「每月最高補助額度」，金額記為「每月上限 × 月數」，網站上標成「金額為核定上限，實際撥款依核銷」。104 年第一期、105 年第二、三期、106 年第一期、107 年、109 年的名單還沒找到（檔名試過各期可能公告日期的平日，後綴到 `_3`）。

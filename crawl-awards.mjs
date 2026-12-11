@@ -7,6 +7,7 @@
 //   node crawl-awards.mjs --unit 306 --out data/funders/moc-306 --match '流行音樂|金曲'
 //     --out   輸出資料夾（預設 ./data）
 //     --match 只抓標題符合這個正規式的公告（其他單位的公告常混有非音樂的案子）
+//     --list  只抓列表、把公告標題寫進 <out>/list.csv 後結束（挑 --match 用）
 //
 // 輸出（./data/）：
 //   announcements.json  每則公告：標題、條款、單位、日期、各區塊總額、案件、評審、附件
@@ -21,7 +22,7 @@ import { pathToFileURL } from 'node:url';
 const BASE = 'https://grants.moc.gov.tw/Web/';
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, arr) => {
-    if (a.startsWith('--')) acc.push([a.slice(2), arr[i + 1]]);
+    if (a.startsWith('--') && a !== '--list') acc.push([a.slice(2), arr[i + 1]]);
     return acc;
   }, []),
 );
@@ -30,6 +31,7 @@ const DELAY = Number(args.delay ?? 1500); // 每次請求間隔，請對公家�
 const PER_SIZE = 10;
 const OUT = path.resolve(args.out ?? 'data');
 const MATCH = args.match ? new RegExp(args.match) : null;
+const LIST_ONLY = process.argv.includes('--list');
 const RAW = path.join(OUT, 'raw');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -233,6 +235,14 @@ async function main() {
     await sleep(DELAY);
   }
   if (Number.isFinite(total) && items.length !== total) console.warn(`⚠ 列表筆數 ${items.length} 與網站顯示的 ${total} 不一致`);
+  if (LIST_ONLY) {
+    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const cols = ['publishDate', 'category', 'title', 'agency', 'type'];
+    const out = [cols.join(','), ...items.map((x) => cols.map((c) => esc(x[c])).join(','))];
+    await writeFile(path.join(OUT, 'list.csv'), '\ufeff' + out.join('\n'));
+    console.log(`列表 ${items.length} 則 → ${path.join(OUT, 'list.csv')}`);
+    return;
+  }
   if (MATCH) {
     const before = items.length;
     items.splice(0, items.length, ...items.filter((x) => MATCH.test(x.title)));
