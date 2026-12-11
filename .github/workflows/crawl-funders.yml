@@ -67,11 +67,15 @@ jobs:
           python3 scripts/crawl_taipei.py
         continue-on-error: true
 
+      - name: 政府標案（採購網決標公告，音樂關鍵字；只重查今年與去年）
+        run: python3 scripts/crawl_tenders.py --from $(( $(TZ=Asia/Taipei date +%Y) - 1912 ))
+        continue-on-error: true
+
       - name: 有變動才 commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/funders
+          git add data/funders data/tenders
           if git diff --cached --quiet; then
             echo "沒有新資料"
           else
