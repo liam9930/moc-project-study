@@ -17,14 +17,42 @@ export default function AboutPage() {
       </p>
       <h1 className="mt-6 text-4xl font-black">算法與資料來源</h1>
 
-      <h2>每人每年約 {Math.round(s.perPersonPerYear)} 元怎麼算</h2>
+      <h2>每個人出了多少怎麼算</h2>
       <p>
-        {FUNDER}在 {s.firstYear}–{s.lastYear} 年公告的流行音樂補助共 {s.total.toLocaleString("zh-TW")} 元（約
-        {formatAmount(s.total)}元）。除以 {YEAR_COUNT} 年，再除以全國人口約 {(POPULATION / 1e4).toLocaleString("zh-TW")}{" "}
-        萬人，每人每年約 {formatPerPerson(s.perPersonPerYear)} 元；{YEAR_COUNT} 年合計約 {Math.round(s.perPersonAll)} 元。
+        把{FUNDER}當年公告的流行音樂補助總額，除以全國人口約 {(POPULATION / 1e4).toLocaleString("zh-TW")} 萬人。藝人卡片上的金額也是同樣的算法：該藝人那一年拿到的補助 ÷ 全國人口。
       </p>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full text-sm tabular-nums">
+          <thead>
+            <tr className="border-b text-left text-muted-foreground">
+              <th className="py-2 font-normal">年份</th>
+              <th className="py-2 text-right font-normal">補助總額</th>
+              <th className="py-2 text-right font-normal">每人</th>
+              <th className="py-2 text-right font-normal">對得到藝人</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.years.map((y) => (
+              <tr key={y.year} className="border-b">
+                <td className="py-2">
+                  {y.ad}（民國 {y.year}）
+                </td>
+                <td className="py-2 text-right">{formatAmount(y.total)}元</td>
+                <td className="py-2 text-right">{formatPerPerson(y.perPerson)} 元</td>
+                <td className="py-2 text-right">{formatPerPerson(y.matchedPerPerson)} 元</td>
+              </tr>
+            ))}
+            <tr className="font-bold">
+              <td className="py-2">{YEAR_COUNT} 年合計</td>
+              <td className="py-2 text-right">{formatAmount(s.total)}元</td>
+              <td className="py-2 text-right">{formatPerPerson(s.perPersonAll)} 元</td>
+              <td className="py-2 text-right">{formatPerPerson(s.matchedPerPersonAll)} 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
-        每位藝人卡片上的「每人分攤」＝該藝人這幾年拿到的補助總額 ÷ 全國人口。
+        「對得到藝人」是補助案能對應到特定藝人的部分，也就是歌單牆上的藝人。其餘的錢給了行銷推廣、人才培訓、國際活動等案子，申請者多半是公司，案名沒有寫藝人，所以沒辦法放進歌單牆。
       </p>
       <p>
         <b>這是按比例換算的金額。</b>稅收不是專款專用，你繳的稅並沒有真的指定一部分給哪位藝人；這裡只是把補助的規模換成每個人比較有感覺的數字。人口目前用約數，之後會換成內政部的正式數字。

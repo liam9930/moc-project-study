@@ -4,26 +4,38 @@ import { useEffect, useRef, useState } from "react";
 import { Howl } from "howler";
 import confetti from "canvas-confetti";
 import { animate, motion, useReducedMotion } from "motion/react";
-import { NtCoin } from "@/components/nt-coin";
+import { NtCoin, type Coin } from "@/components/nt-coin";
 import { formatPerPerson } from "@/lib/format";
 import type { ArtistSummary } from "@/lib/types";
+import { perPersonIn } from "@/lib/wall";
 
 type Phase = "idle" | "dropping" | "showcase" | "leaving";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const DROP_MS = 650;
 
-/** 每年金額拆成新臺幣硬幣：11 元 → 一枚 10 元、一枚 1 元。 */
-function toCoins(amount: number): (10 | 1)[] {
-  return [...Array(Math.floor(amount / 10)).fill(10), ...Array(amount % 10).fill(1)];
+/** 金額拆成新臺幣硬幣，面額大的優先：11 元 → 10＋1，19 元 → 10＋5＋1＋1＋1＋1。 */
+function toCoins(amount: number): Coin[] {
+  const out: Coin[] = [];
+  let left = amount;
+  for (const d of [50, 10, 5, 1] as const) {
+    while (left >= d) {
+      out.push(d);
+      left -= d;
+    }
+  }
+  return out;
 }
 
 /** 投幣開場：點硬幣 → 10 元、1 元依序投進去，數字跳到每年金額 → 輪流展示藝人 → 碎成光點，進歌單牆。 */
 export function CoinIntro({
+  adYear,
   perYear,
   featured,
   onDone,
 }: {
+  /** 西元年 */
+  adYear: number;
   perYear: number;
   featured: ArtistSummary[];
   onDone: () => void;
@@ -75,7 +87,7 @@ export function CoinIntro({
       total += coins[i];
       let last = from;
       await animate(from, total, {
-        duration: reduce ? 0 : coins[i] === 10 ? 0.9 : 0.35,
+        duration: reduce ? 0 : coins[i] >= 10 ? 0.9 : 0.35,
         ease: "easeOut",
         onUpdate: (v) => {
           const n = Math.round(v);
@@ -115,7 +127,7 @@ export function CoinIntro({
 
   const lead =
     phase === "idle"
-      ? `你今年繳的稅裡，大約有 ${perYear} 元給了流行音樂`
+      ? `${adYear} 年，你繳的稅裡大約有 ${perYear} 元給了流行音樂`
       : phase === "dropping"
         ? "這是你每年分攤的金額"
         : "做出了這些音樂……";
@@ -213,8 +225,8 @@ export function CoinIntro({
             <motion.div key={current.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
               <div className="text-3xl font-black sm:text-4xl">{current.name}</div>
               <div className="mt-1 text-[#c9a9b9]">
-                每個臺灣人為他們出了{" "}
-                <b className="text-lg text-[#ff5d4a] tabular-nums">{formatPerPerson(current.perPerson)}</b> 元
+                {adYear} 年，每個人為他們出了{" "}
+                <b className="text-lg text-[#ff5d4a] tabular-nums">{formatPerPerson(perPersonIn(current, adYear - 1911))}</b> 元
               </div>
             </motion.div>
           )}
@@ -225,7 +237,7 @@ export function CoinIntro({
 }
 
 /** 第 i 枚硬幣要往左右移多少，才會對準置中的投幣口。 */
-function slotOffset(coins: (10 | 1)[], i: number): number {
+function slotOffset(coins: Coin[], i: number): number {
   const GAP = 16;
   const widths = coins.map((v) => NtCoin.size(v));
   const total = widths.reduce((s, w) => s + w, 0) + GAP * (coins.length - 1);

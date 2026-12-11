@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { ArtistCard } from "@/components/artist-card";
-import { MixDialog } from "@/components/mix-dialog";
+import { MoneySplit } from "@/components/money-split";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatAmount, formatPerPerson, shortProgram } from "@/lib/format";
 import type { ArtistSummary, SiteStats } from "@/lib/types";
-import { applyQuery, makeSearcher, parseQuery, SORT_LABELS, toSearch, type SortKey, type WallQuery } from "@/lib/wall";
+import { amountIn, applyQuery, makeSearcher, parseQuery, SORT_LABELS, toSearch, type SortKey, type WallQuery } from "@/lib/wall";
 
 const PAGE = 48;
 
@@ -33,12 +34,25 @@ export function Wall({
   const [shown, setShown] = useState(PAGE);
 
   const search = useMemo(() => makeSearcher(list), [list]);
-  const years = useMemo(() => [...new Set(list.flatMap((a) => a.years))].sort((a, b) => b - a), [list]);
   const programs = useMemo(() => {
     const c = new Map<string, number>();
     list.forEach((a) => a.programs.forEach((p) => c.set(p, (c.get(p) ?? 0) + 1)));
     return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p);
   }, [list]);
+
+  // 這一年（或九年合計）的錢怎麼分
+  const split = useMemo(() => {
+    const ys = query.year === null ? stats.years : stats.years.filter((y) => y.year === query.year);
+    const other = new Map<string, number>();
+    ys.forEach((y) => y.other.forEach((o) => other.set(o.program, (other.get(o.program) ?? 0) + o.amount)));
+    return {
+      perPerson: ys.reduce((s, y) => s + y.perPerson, 0),
+      total: ys.reduce((s, y) => s + y.total, 0),
+      matched: ys.reduce((s, y) => s + y.matched, 0),
+      artistCount: list.filter((a) => (query.year === null ? true : a.byYear[query.year])).length,
+      other: [...other.entries()].sort((a, b) => b[1] - a[1]).map(([program, amount]) => ({ program, amount })),
+    };
+  }, [query.year, stats.years, list]);
 
   const results = useMemo(() => applyQuery(list, query, search, seed), [list, query, search, seed]);
 
@@ -55,28 +69,50 @@ export function Wall({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 只跟著輸入變
   }, [text]);
 
-  const filtered = query.q || query.year || query.program || query.nominated;
-  const perYear = Math.round(stats.perPersonPerYear);
+  const filtered = query.q || query.program || query.nominated;
+  const yearLabel = query.year === null ? `${stats.firstYear + 1911}–${stats.lastYear + 1911} 年` : `${query.year + 1911} 年`;
   const selectCls = "h-11 rounded-lg border bg-background px-3 text-base sm:h-9 sm:text-sm";
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 pt-10 pb-6 sm:pt-14">
-        <div className="max-w-2xl">
-          <h1 className="text-3xl leading-tight font-black text-balance sm:text-5xl">
-            你每年出的 {perYear} 元，做出了這些音樂
+      <nav aria-label="年份" className="-mx-4 flex gap-1 overflow-x-auto px-4 pt-6 sm:mx-0 sm:px-0">
+        {[...stats.years].reverse().map((y) => (
+          <Button
+            key={y.year}
+            size="sm"
+            variant={query.year === y.year ? "default" : "ghost"}
+            aria-pressed={query.year === y.year}
+            onClick={() => update({ year: y.year })}
+            className="shrink-0 tabular-nums"
+          >
+            {y.ad}
+          </Button>
+        ))}
+        <Button
+          size="sm"
+          variant={query.year === null ? "default" : "ghost"}
+          aria-pressed={query.year === null}
+          onClick={() => update({ year: null })}
+          className="shrink-0"
+        >
+          九年合計
+        </Button>
+      </nav>
+
+      <header className="grid gap-4 pt-8 pb-6 sm:pt-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h1 className="max-w-3xl text-3xl leading-tight font-black text-balance sm:text-5xl">
+            {yearLabel}，影視局補助流行音樂 {formatAmount(split.total)}元
           </h1>
-          <p className="mt-3 text-muted-foreground">
-            影視局 {stats.firstYear}–{stats.lastYear} 年的流行音樂補助共 {formatAmount(stats.total)}元，
-            平均每人每年約 {perYear} 元。卡片上是每位藝人這幾年拿到的補助，換算成每人分攤的金額。
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <MixDialog list={list} budget={perYear} />
           <Button variant="outline" size="lg" onClick={onReplay}>
             重播開場
           </Button>
         </div>
+        <p className="max-w-2xl text-muted-foreground">
+          按全國人口換算，每人約 {formatPerPerson(split.perPerson)} 元。卡片上是每組藝人{query.year === null ? "歷年" : "這一年"}拿到的補助。
+          <Link href="/about" className="underline">怎麼算的？</Link>
+        </p>
+        <MoneySplit total={split.total} matched={split.matched} artistCount={split.artistCount} other={split.other} />
       </header>
 
       <section aria-label="篩選" className="flex flex-wrap items-center gap-2 border-y py-4">
@@ -88,19 +124,6 @@ export function Wall({
           aria-label="搜尋藝人或作品"
           className="h-11 w-full text-base sm:h-9 sm:w-56 sm:text-sm"
         />
-        <select
-          aria-label="年份"
-          className={selectCls}
-          value={query.year ?? ""}
-          onChange={(e) => update({ year: e.target.value ? Number(e.target.value) : null })}
-        >
-          <option value="">全部年份</option>
-          {years.map((y) => (
-            <option key={y} value={y}>
-              {y} 年
-            </option>
-          ))}
-        </select>
         <select
           aria-label="補助類型"
           className={selectCls}
@@ -142,18 +165,18 @@ export function Wall({
       </section>
 
       <p className="py-4 text-sm text-muted-foreground" aria-live="polite">
-        {results.length} 位藝人，每人合計分攤 {formatPerPerson(results.reduce((s, a) => s + a.perPerson, 0))} 元
+        {results.length} 組藝人，合計 {formatAmount(results.reduce((s, a) => s + amountIn(a, query.year), 0))}元
         {filtered && (
-          <Button variant="link" size="sm" onClick={() => (setText(""), update({ q: "", year: null, program: null, nominated: false }))}>
+          <Button variant="link" size="sm" onClick={() => (setText(""), update({ q: "", program: null, nominated: false }))}>
             清除篩選
           </Button>
         )}
       </p>
 
       {results.length === 0 ? (
-        <p className="py-16 text-center text-muted-foreground">沒有符合的藝人，試試清除篩選。</p>
+        <p className="py-16 text-center text-muted-foreground">沒有符合的藝人，試試清除篩選或換一個年份。</p>
       ) : (
-        <ul key={reveal} className="grid grid-cols-[repeat(auto-fill,minmax(min(220px,100%),1fr))] gap-3">
+        <ul key={`${reveal}-${query.year}`} className="grid grid-cols-[repeat(auto-fill,minmax(min(220px,100%),1fr))] gap-3">
           {results.slice(0, shown).map((a, i) => (
             <motion.li
               key={a.id}
@@ -161,7 +184,7 @@ export function Wall({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ delay: i < PAGE ? i * 0.025 : 0, type: "spring", bounce: 0.35 }}
             >
-              <ArtistCard a={a} />
+              <ArtistCard a={a} year={query.year} />
             </motion.li>
           ))}
         </ul>
@@ -170,7 +193,7 @@ export function Wall({
       {shown < results.length && (
         <div className="py-8 text-center">
           <Button variant="outline" size="lg" onClick={() => setShown((s) => s + PAGE)}>
-            顯示更多（還有 {results.length - shown} 位）
+            顯示更多（還有 {results.length - shown} 組）
           </Button>
         </div>
       )}

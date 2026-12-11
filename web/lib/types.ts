@@ -17,6 +17,28 @@ export type ArtistSummary = {
   nominated: boolean;
   /** 得過金曲或金音 */
   won: boolean;
+  /** 各年度（民國）拿到的補助金額 */
+  byYear: Record<number, number>;
+  /** 各年度最新一筆有作品名稱的補助的作品 */
+  workByYear: Record<number, string>;
+};
+
+/** 某一年的補助概況。 */
+export type YearStat = {
+  /** 民國年 */
+  year: number;
+  /** 西元年 */
+  ad: number;
+  total: number;
+  /** 每人分攤（元） */
+  perPerson: number;
+  /** 對得到藝人的部分（元） */
+  matched: number;
+  /** 對得到藝人的部分，每人分攤（元） */
+  matchedPerPerson: number;
+  artistCount: number;
+  /** 對不到藝人的部分，依補助類型，金額（元）由大到小 */
+  other: { program: string; amount: number }[];
 };
 
 export type SiteStats = {
@@ -29,6 +51,11 @@ export type SiteStats = {
   artistCount: number;
   firstYear: number;
   lastYear: number;
+  /** 九年合計中，對得到藝人的部分（元） */
+  matchedAll: number;
+  /** 九年合計中，對得到藝人的部分，每人分攤（元） */
+  matchedPerPersonAll: number;
+  years: YearStat[];
 };
 
 export type GrantRow = {

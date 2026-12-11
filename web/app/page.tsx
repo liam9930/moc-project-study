@@ -1,10 +1,14 @@
 import { Home } from "@/components/home";
-import { FEATURED } from "@/lib/constants";
+import { FEATURED_COUNT, LAST_YEAR } from "@/lib/constants";
 import { getArtistList, getStats } from "@/lib/data";
 
 export default function Page() {
   const list = getArtistList();
   const stats = getStats();
-  const featured = FEATURED.map((n) => list.find((a) => a.name === n)).filter((a) => a !== undefined);
+  // 開場展示最新一年補助金額最高的幾位
+  const featured = [...list]
+    .filter((a) => a.byYear[LAST_YEAR])
+    .sort((a, b) => b.byYear[LAST_YEAR] - a.byYear[LAST_YEAR])
+    .slice(0, FEATURED_COUNT);
   return <Home list={list} stats={stats} featured={featured} />;
 }

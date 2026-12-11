@@ -12,8 +12,11 @@ export const FIRST_YEAR = 107;
 export const LAST_YEAR = 115;
 export const YEAR_COUNT = LAST_YEAR - FIRST_YEAR + 1;
 
-/** 開場輪流展示的藝人（固定挑選）。 */
-export const FEATURED = ["美秀集團", "淺堤", "9m88"];
+/** 開場輪流展示幾位藝人：取最新年度補助金額最高的前幾位。 */
+export const FEATURED_COUNT = 3;
+
+/** 民國年 → 西元年 */
+export const toAD = (rocYear: number) => rocYear + 1911;
 
 export const REPO_URL = "https://github.com/liam9930/moc-project-study";
 export const ISSUE_URL = `${REPO_URL}/issues/new`;

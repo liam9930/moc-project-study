@@ -19,6 +19,7 @@ export function Home({
   stats: SiteStats;
   featured: ArtistSummary[];
 }) {
+  const latest = stats.years[stats.years.length - 1];
   const [intro, setIntro] = useState<IntroState>("checking");
   // 每次開場結束就換一個值，讓卡片重新播一次進場動畫
   const [reveal, setReveal] = useState(0);
@@ -47,7 +48,8 @@ export function Home({
       <AnimatePresence>
         {intro === "show" && (
           <CoinIntro
-            perYear={Math.round(stats.perPersonPerYear)}
+            adYear={latest.ad}
+            perYear={Math.round(latest.perPerson)}
             featured={featured}
             onDone={finishIntro}
           />

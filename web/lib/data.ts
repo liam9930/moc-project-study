@@ -4,7 +4,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { FIRST_YEAR, FUNDER, LAST_YEAR, POPULATION, YEAR_COUNT } from "./constants";
+import { FIRST_YEAR, FUNDER, LAST_YEAR, POPULATION, toAD, YEAR_COUNT } from "./constants";
 import type {
   ArtistDetail,
   ArtistSummary,
@@ -13,6 +13,7 @@ import type {
   OtherFunding,
   Show,
   SiteStats,
+  YearStat,
 } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "..", "site", "data");
@@ -58,7 +59,10 @@ function build(): Built {
   const mocTotal = grants.filter(isMoc).reduce((s, g) => s + g.amount, 0);
 
   const details = new Map<string, Omit<ArtistDetail, "similar">>();
+  // 有對到藝人的補助（grants.json 的索引），用來算「對不到藝人」的部分
+  const matched = new Set<number>();
   for (const a of artists) {
+    a.grants.forEach((i) => isMoc(grants[i]) && matched.add(i));
     const own = a.grants.map((i) => grants[i]);
     const moc = own.filter(isMoc).sort((x, y) => y.year - x.year || y.amount - x.amount);
     if (moc.length === 0) continue;
@@ -76,6 +80,13 @@ function build(): Built {
       other.set(g.funder, o);
     }
 
+    const byYear: Record<number, number> = {};
+    const workByYear: Record<number, string> = {};
+    for (const g of moc) {
+      byYear[g.year] = (byYear[g.year] ?? 0) + g.amount;
+      if (g.work && !workByYear[g.year]) workByYear[g.year] = g.work;
+    }
+
     const id = artistId(a.name);
     details.set(id, {
       id,
@@ -87,6 +98,8 @@ function build(): Built {
       work: moc.find((g) => g.work)?.work || null,
       nominated: noms.length > 0,
       won: noms.some((n) => n.winner),
+      byYear,
+      workByYear,
       grants: moc.map(
         (g): GrantRow => ({
           year: g.year,
@@ -106,6 +119,33 @@ function build(): Built {
   }
 
   const list: ArtistSummary[] = [...details.values()].map(toSummary);
+
+  const years: YearStat[] = [];
+  for (let y = FIRST_YEAR; y <= LAST_YEAR; y++) {
+    let total = 0;
+    let matchedTotal = 0;
+    const other = new Map<string, number>();
+    grants.forEach((g, i) => {
+      if (!isMoc(g) || g.year !== y) return;
+      total += g.amount;
+      if (matched.has(i)) matchedTotal += g.amount;
+      else other.set(g.program, (other.get(g.program) ?? 0) + g.amount);
+    });
+    years.push({
+      year: y,
+      ad: toAD(y),
+      total,
+      perPerson: total / POPULATION,
+      matched: matchedTotal,
+      matchedPerPerson: matchedTotal / POPULATION,
+      artistCount: list.filter((a) => a.byYear[y]).length,
+      other: [...other.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([program, amount]) => ({ program, amount })),
+    });
+  }
+  const matchedAll = [...matched].reduce((s, i) => s + grants[i].amount, 0);
+
   cache = {
     stats: {
       total: mocTotal,
@@ -114,6 +154,9 @@ function build(): Built {
       artistCount: list.length,
       firstYear: FIRST_YEAR,
       lastYear: LAST_YEAR,
+      matchedAll,
+      matchedPerPersonAll: matchedAll / POPULATION,
+      years,
     },
     list,
     details,
@@ -122,8 +165,8 @@ function build(): Built {
 }
 
 function toSummary(d: Omit<ArtistDetail, "similar">): ArtistSummary {
-  const { id, name, total, perPerson, years, programs, work, nominated, won } = d;
-  return { id, name, total, perPerson, years, programs, work, nominated, won };
+  const { id, name, total, perPerson, years, programs, work, nominated, won, byYear, workByYear } = d;
+  return { id, name, total, perPerson, years, programs, work, nominated, won, byYear, workByYear };
 }
 
 export function getStats(): SiteStats {

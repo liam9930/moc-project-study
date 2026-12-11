@@ -1,11 +1,13 @@
-// 歌單牆的篩選、排序與「用 N 元組歌單」。純函式，不碰畫面。
+// 歌單牆的篩選與排序。純函式，不碰畫面。
 import Fuse from "fuse.js";
+import { LAST_YEAR, POPULATION, toAD } from "./constants";
 import type { ArtistSummary } from "./types";
 
-export type SortKey = "default" | "perPerson" | "latest" | "random";
+export type SortKey = "default" | "amount" | "random";
 
 export type WallQuery = {
   q: string;
+  /** 民國年；null 表示九年合計 */
   year: number | null;
   program: string | null;
   nominated: boolean;
@@ -14,17 +16,18 @@ export type WallQuery = {
 
 export const SORT_LABELS: Record<SortKey, string> = {
   default: "有作品的優先",
-  perPerson: "每人金額",
-  latest: "最新",
+  amount: "金額",
   random: "隨機",
 };
 
+/** 網址上的年份用西元（?year=2026），沒寫就是最新一年，?year=all 是九年合計。 */
 export function parseQuery(p: URLSearchParams): WallQuery {
   const sort = p.get("sort") as SortKey | null;
-  const year = Number(p.get("year"));
+  const y = p.get("year");
+  const ad = Number(y);
   return {
     q: p.get("q") ?? "",
-    year: Number.isInteger(year) && year > 0 ? year : null,
+    year: y === "all" ? null : Number.isInteger(ad) && ad > 1911 ? ad - 1911 : LAST_YEAR,
     program: p.get("program"),
     nominated: p.get("nom") === "1",
     sort: sort && sort in SORT_LABELS ? sort : "default",
@@ -33,13 +36,28 @@ export function parseQuery(p: URLSearchParams): WallQuery {
 
 export function toSearch(q: WallQuery): string {
   const p = new URLSearchParams();
+  if (q.year === null) p.set("year", "all");
+  else if (q.year !== LAST_YEAR) p.set("year", String(toAD(q.year)));
   if (q.q) p.set("q", q.q);
-  if (q.year) p.set("year", String(q.year));
   if (q.program) p.set("program", q.program);
   if (q.nominated) p.set("nom", "1");
   if (q.sort !== "default") p.set("sort", q.sort);
   const s = p.toString();
   return s ? `?${s}` : "";
+}
+
+/** 藝人在這一年（或九年合計）拿到的補助。 */
+export function amountIn(a: ArtistSummary, year: number | null): number {
+  return year === null ? a.total : (a.byYear[year] ?? 0);
+}
+
+export function perPersonIn(a: ArtistSummary, year: number | null): number {
+  return amountIn(a, year) / POPULATION;
+}
+
+/** 這一年的代表作品；沒有就用最新的。 */
+export function workIn(a: ArtistSummary, year: number | null): string | null {
+  return (year !== null && a.workByYear[year]) || a.work;
 }
 
 export function makeSearcher(list: ArtistSummary[]) {
@@ -68,32 +86,18 @@ export function applyQuery(
   const hits = q.q.trim() ? search(q.q.trim()) : null;
   const out = list.filter(
     (a) =>
+      amountIn(a, q.year) > 0 &&
       (!hits || hits.has(a.id)) &&
-      (!q.year || a.years.includes(q.year)) &&
       (!q.program || a.programs.includes(q.program)) &&
       (!q.nominated || a.nominated),
   );
+  const amt = (a: ArtistSummary) => amountIn(a, q.year);
   switch (q.sort) {
-    case "perPerson":
-      return out.sort((a, b) => b.total - a.total);
-    case "latest":
-      return out.sort((a, b) => b.years[b.years.length - 1] - a.years[a.years.length - 1] || b.total - a.total);
+    case "amount":
+      return out.sort((a, b) => amt(b) - amt(a));
     case "random":
       return shuffle(out, seed);
     default:
-      return out.sort((a, b) => Number(!!b.work) - Number(!!a.work) || b.total - a.total);
+      return out.sort((a, b) => Number(!!workIn(b, q.year)) - Number(!!workIn(a, q.year)) || amt(b) - amt(a));
   }
-}
-
-/** 隨機挑藝人，每人分攤金額加總不超過 budget 元。 */
-export function makeMix(list: ArtistSummary[], budget: number, seed: number): ArtistSummary[] {
-  const picked: ArtistSummary[] = [];
-  let sum = 0;
-  for (const a of shuffle(list, seed)) {
-    if (sum + a.perPerson <= budget) {
-      picked.push(a);
-      sum += a.perPerson;
-    }
-  }
-  return picked.sort((a, b) => b.total - a.total);
 }
