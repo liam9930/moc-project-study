@@ -14,6 +14,10 @@ pnpm lint
 node scripts/make-sounds.mjs   # 重新合成開場音效（public/sounds/），只有改音色時才需要
 ```
 
+## 部署
+
+合併進 main 後由 `../.github/workflows/pages.yml` 自動 build 並發布到 GitHub Pages 的 `/web/` 底下（https://liam9930.github.io/moc-project-study/web/），舊版 `site/` 仍在根目錄。子路徑由環境變數 `BASE_PATH` 傳給 `next.config.ts`；本機要模擬可以 `BASE_PATH=/moc-project-study/web pnpm build`。
+
 ## 資料
 
 build 時讀 `../site/data/*.json`（由 `../scripts/build_site_data.py` 產生），不需要另外準備。要更新資料就先重跑那支腳本，再 build。

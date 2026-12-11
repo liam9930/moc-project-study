@@ -1,10 +1,10 @@
 name: pages
 
-# 把 site/ 發布到 GitHub Pages。資料在發布前重新產生，所以每日爬蟲有新演出時網站也會跟著更新。
+# 把 site/（舊版）與 web/（新版稅金歌單，放在 /web/ 底下）發布到 GitHub Pages。資料在發布前重新產生，所以每日爬蟲有新演出時網站也會跟著更新。
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'data/**', 'scripts/build_site_data.py', '.github/workflows/pages.yml']
+    paths: ['site/**', 'web/**', 'data/**', 'scripts/build_site_data.py', '.github/workflows/pages.yml']
   workflow_run:
     # 爬蟲用 GITHUB_TOKEN 推的 commit 不會觸發 push 事件，所以另外接在爬蟲跑完之後
     workflows: [crawl-shows, crawl-funders]
@@ -37,6 +37,29 @@ jobs:
         run: python3 scripts/build_site_data.py
 
       - uses: actions/configure-pages@v6
+        id: pages
+
+      # 新版網站（Next.js 靜態輸出）。它讀上一步產生的 site/data/*.json，
+      # 輸出後放進 site/web/，和舊版一起發布：舊版在根目錄，新版在 /web/
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: 建置新版網站
+        working-directory: web
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          rm -rf ../site/web
+          cp -r out ../site/web
 
       - uses: actions/upload-pages-artifact@v5
         with:
