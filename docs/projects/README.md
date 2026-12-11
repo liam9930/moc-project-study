@@ -23,7 +23,7 @@
 - **標出處**：每個金額都能點回原始公告。
 - **技術**：用 Next.js 做（見下方「技術架構」），輸出成靜態網站，不加後端。資料仍由現有的 Python／Node 腳本預先產生成 JSON。
 
-## 技術架構（提案，待確認）
+## 技術架構
 
 - 在 repo 新增 `web/` 放 Next.js（App Router），設定 `output: 'export'` 輸出成靜態網站，可以放在 GitHub Pages 或 Vercel。
 - 三個專案是同一個網站的三個區塊：`/`（稅金歌單）、`/quiz`（有補助嗎？）、`/county`（縣市音樂帳本）。三個區塊共用藝人頁 `/artist/[name]`。
@@ -43,10 +43,10 @@
 
 | 用途 | 候選 | 用在 |
 |---|---|---|
-| 樣式 | Tailwind CSS v4：`tailwindcss` ＋ `@tailwindcss/postcss`（`create-next-app --tailwind` 的預設設定） | 全部 |
-| UI 元件（按鈕、對話框、分頁、下拉選單） | shadcn/ui（底層是 Radix） | 全部 |
+| 樣式 | Tailwind CSS v4：`tailwindcss` ＋ `@tailwindcss/turbopack`（Next.js 16 用 Turbopack 打包時的官方設定；只有改用 webpack 才需要 `@tailwindcss/postcss`） | 全部 |
+| UI 元件（按鈕、對話框、分頁、下拉選單） | shadcn/ui（目前預設底層是 Base UI） | 全部 |
 | 動畫 | Motion（原 Framer Motion） | 開場、卡片進場、猜謎揭曉 |
-| 粒子效果 | tsParticles | 開場的硬幣碎成光點 |
+| 粒子效果 | canvas-confetti（比 tsParticles 輕，一次性的爆開效果夠用） | 開場結束的光點 |
 | 音效 | Howler.js；要合成旋律再考慮 Tone.js | 開場、試聽 |
 | 圖表 | Recharts 或 visx | 藝人時間軸、縣市趨勢 |
 | 地圖 | react-simple-maps（縣市分層設色）；需要縮放、底圖時改用 MapLibre GL | 專案 3 |
@@ -116,6 +116,7 @@
 
 - [x] 三個專案提案（本資料夾）
 - [x] 專案 1 開場動畫雛型（`prototypes/intro/index.html`，純 HTML，之後改寫成 Next 的 `<CoinIntro />` 元件）
-- [ ] 確認技術架構
+- [x] 確認技術架構
 - [x] 專案 1 階段 1：流程草圖（[01-tax-playlist-flow.md](01-tax-playlist-flow.md)，文末有待決定事項）
-- [ ] 專案 1 階段 2：功能初版
+- [x] 專案 1 階段 2：功能初版（`web/`）
+- [ ] 專案 1 階段 3：試用
