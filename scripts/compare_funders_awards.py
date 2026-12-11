@@ -24,13 +24,14 @@ compare_music_awards.py 是從影視局的受補助藝人出發（靠 artist_map
 - funder_matches.csv：每一筆「入圍者 × 補助案」
 - nominees_funding.csv：每位入圍者的入圍／得獎年與各單位補助金額
 - funders_summary.md：統計
+- funders_summary.json：同樣的統計，加上每位入圍者的入圍紀錄與對到的補助案，給 build_site_data.py 放上網站
 
 限制：同名不同人會誤判，確認過的放進 EXCLUDE / FALSE_CONTEXT / ROW_VETO；
 原民會有「某某等15人」這種彙總列，個別受補助者看不到，會低估。
 新北市文化局的個人申請者名字遮了一字（林○光），比不到。
 影視司的票券實名制補助給演唱會主辦單位，案名有藝人名就算該藝人，雖然錢不是給藝人本人。
 """
-import csv, re, sys, collections, unicodedata
+import csv, json, re, sys, collections, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -153,7 +154,8 @@ def build_entities():
                 al |= set(make_aliases(x))
             if al:
                 ents.append({'name': main, 'aliases': al,
-                             'noms': [(r['award'], int(r['year']), bool(r['winner']), r['category'])]})
+                             'noms': [(r['award'], int(r['year']), bool(r['winner']), r['category'])],
+                             'works': {(r['award'], int(r['year']), r['category']): r['work'] or r['nominee']}})
     # 有共同別名（忽略大小寫、空白）就合併
     par = list(range(len(ents)))
 
@@ -188,7 +190,8 @@ def build_entities():
         names = collections.Counter(e['name'] for e in g)
         out.append({'name': names.most_common(1)[0][0],
                     'aliases': sorted({a for e in g for a in e['aliases']}, key=lambda a: (-len(a), a)),
-                    'noms': sorted({n for e in g for n in e['noms']})})
+                    'noms': sorted({n for e in g for n in e['noms']}),
+                    'works': {k: v for e in g for k, v in e['works'].items()}})
     return out
 
 
@@ -251,6 +254,7 @@ def main():
                 continue
             where = '申請者' if matcher(a)(g['applicant']) else '案名'
             matches.append({'nominee': e['name'], 'alias': a, 'where': where, **g})
+            e.setdefault('grants', []).append(g)
             f = e['funded'][g['funder']]
             f[0] += g['amount']; f[1] += 1; f[2].add(g['year'])
             grant_hit[gi].add(e['name'])
@@ -339,6 +343,29 @@ def main():
         cells = [f'{e["cols"][x]:,}' if x in e['cols'] else '—' for x in COLS]
         L.append(f'| {e["name"]} | {awd(e, "金曲獎")} | {awd(e, "金音創作獎")} | ' + ' | '.join(cells) + ' |')
     (OUTDIR / 'funders_summary.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
+
+    # ---- 給網站的 JSON ----
+    J = {'cols': COLS, 'funders': {x: FUNDERS[x][1] for x in fnames}, 'groups': [], 'byFunder': [], 'nominees': []}
+    for label, es in groups:
+        J['groups'].append({'label': label, 'n': len(es),
+                            'cols': {x: sum(1 for e in es if x in e['cols']) for x in COLS},
+                            'any': sum(1 for e in es if e['cols']),
+                            'other': sum(1 for e in es if set(e['cols']) - {'影視局'})})
+    for x in fnames:
+        idx = [i for i, g in enumerate(grants) if g['funder'] == x]
+        hit = [i for i in idx if i in grant_hit]
+        J['byFunder'].append({'funder': x, 'col': FUNDERS[x][1], 'grants': len(idx),
+                              'amount': sum(grants[i]['amount'] for i in idx),
+                              'hit': len(hit), 'hitAmount': sum(grants[i]['amount'] for i in hit)})
+    for e in sorted(ents, key=lambda e: e['name']):
+        J['nominees'].append({
+            'name': e['name'],
+            'noms': [{'award': a, 'year': y, 'winner': w, 'category': c, 'work': e['works'].get((a, y, c), '')}
+                     for a, y, w, c in e['noms']],
+            'grants': [{k: g[k] for k in ('funder', 'year', 'program', 'applicant', 'caseName', 'amount')}
+                       for g in sorted(e.get('grants', []), key=lambda g: (g['year'], g['funder'], g['caseName']))],
+        })
+    (OUTDIR / 'funders_summary.json').write_text(json.dumps(J, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print('\n'.join(L[:25]))
 
 

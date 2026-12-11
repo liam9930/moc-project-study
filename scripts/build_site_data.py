@@ -4,6 +4,7 @@
   site/data/grants.json   每一筆補助案（含作品、發行、效益說明、試聽搜尋連結）
   site/data/artists.json  每位藝人：補助總額、案子清單、演出場次
   site/data/tenders.json  音樂相關的政府標案（採購），和補助分開，不算進補助總額
+  site/data/awards.json   受補助藝人與金曲獎、金音創作獎的重疊（data/music_awards/ 的比對結果）
 
 執行：python3 scripts/build_site_data.py
 """
@@ -255,9 +256,49 @@ for r in (read(tp) if tp.exists() else []):
     })
 json.dump(tenders, open(OUT / 'tenders.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
+# ---- 金曲獎、金音創作獎（compare_music_awards.py、compare_funders_awards.py 的結果）----
+# 比對腳本讀的是原始名單（影視局 107–108 年申請者、案名欄位錯置），所以用「年度＋金額＋{申請者, 案名}」不分順序對回網站的補助 id；
+# 年度容許差一年
+MA = D / 'music_awards'
+award_stats = None
+if (MA / 'funders_summary.json').exists() and (MA / 'summary.json').exists():
+    fs = json.load(open(MA / 'funders_summary.json', encoding='utf-8'))
+    grant_key = collections.defaultdict(list)
+    for g in grants:
+        if '網站重複列' not in g['flags']:
+            grant_key[(g['year'], g['amount'], frozenset((norm(g['applicant']), norm(g['case']))))].append(g['id'])
+    nominees, unmatched = [], 0
+    for n in fs['nominees']:
+        ids, extra = [], []
+        for x in n['grants']:
+            pair = frozenset((norm(x['applicant']), norm(x['caseName'])))
+            # 赴國外參與國際活動：標題寫計畫年度，artist_map 記公告那一年，會差一年
+            hit = next((grant_key[k] for dy in (0, 1, -1) if (k := (x['year'] + dy, x['amount'], pair)) in grant_key), None)
+            if hit:
+                ids += [i for i in hit if i not in ids]
+            else:
+                extra.append(x)
+                unmatched += 1
+        # 入圍者對到的補助裡，網站上已標了藝人的，取最常見的那位當連結
+        names = collections.Counter(grants[i]['artist'] for i in ids if grants[i]['artist'])
+        nominees.append({'name': n['name'], 'noms': n['noms'], 'grants': ids, 'otherGrants': extra,
+                         'artist': names.most_common(1)[0][0] if names else ''})
+    for i, n in enumerate(nominees):
+        if n['artist'] in artists:
+            artists[n['artist']].setdefault('nominees', []).append(i)
+    award_stats = {'moc': json.load(open(MA / 'summary.json', encoding='utf-8')),
+                   'cols': fs['cols'], 'groups': fs['groups'], 'byFunder': fs['byFunder'], 'nominees': nominees}
+    json.dump(award_stats, open(OUT / 'awards.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(sorted(artists.values(), key=lambda a: -a['total']), open(OUT / 'artists.json', 'w', encoding='utf-8'),
+              ensure_ascii=False, separators=(',', ':'))
+
 with_eval = sum('eval' in g for g in grants)
 with_work = sum(bool(g['work']) for g in grants)
 released = sum(bool(g.get('eval', {}).get('release')) for g in grants)
 print(f'補助案 {len(grants)} 筆，對到效益評估表 {with_eval}，有作品名 {with_work}，有發行年月 {released}')
 print(f'標案 {len(tenders)} 筆，決標金額合計 {sum(t["amount"] for t in tenders):,} 元（不算進補助）')
 print(f'藝人 {len(artists)} 位，有演出紀錄 {sum(bool(a["shows"]) for a in artists.values())} 位')
+if award_stats:
+    ns = award_stats['nominees']
+    print(f'金曲／金音入圍者 {len(ns)} 位，對到補助 {sum(bool(n["grants"] or n["otherGrants"]) for n in ns)} 位，'
+          f'連到藝人頁 {sum(bool(n["artist"]) for n in ns)} 位；補助案對不回網站的 {unmatched} 筆')
