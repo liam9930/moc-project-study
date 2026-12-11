@@ -14,6 +14,7 @@
     <nav class="tabs" aria-label="資料類型">
       <a href="#" id="tab-grants" aria-current="page">補助</a>
       <a href="#tenders" id="tab-tenders">標案（政府採購）</a>
+      <a href="#awards" id="tab-awards">金曲／金音</a>
     </nav>
     <p class="lede">政府用稅金補助音樂的錢，每一筆給了誰、多少錢、做出什麼作品。這裡不下結論，聽聽看，自己判斷。</p>
     <div class="stats" id="stats"></div>
@@ -71,6 +72,52 @@
     </table></div>
     <button class="more" id="tmore" hidden>顯示更多</button>
   </section>
+
+  <section id="award-view" hidden>
+    <h1>拿補助的人，和金曲獎、金音創作獎的入圍者重疊多少？</h1>
+    <p class="note">把 107–115 年的補助名單，和同期金曲獎（第 29–37 屆，流行音樂的演唱類、演奏類）、金音創作獎（第 9–17 屆）的入圍與得獎名單對照。名單用名字比對，可能有漏或誤判；重疊不代表因果，有些補助本來就限定得過獎的藝人申請。</p>
+    <div class="stats" id="astats"></div>
+
+    <h2>從拿補助的人看</h2>
+    <p class="small" id="moc-note"></p>
+    <div class="table-wrap"><table id="moc-overlap"></table></div>
+    <h3>補助拿越多，越常入圍嗎？</h3>
+    <div class="table-wrap"><table id="moc-rank"></table></div>
+
+    <h2>從入圍者看：拿過哪些單位的補助</h2>
+    <p class="small">以不重複的入圍者（人或團）計。影視局以外的單位沒有藝人對應，是拿入圍者的名字去比申請者與案名。「文化部其他司處」是影視司、藝發司、傳藝中心、人文司、交流司；影視司主要是票券實名制，錢給演唱會主辦單位，案名寫了藝人名就算到該藝人。</p>
+    <div class="table-wrap"><table id="nom-groups"></table></div>
+    <h3>各單位的音樂補助，有多少給了入圍者</h3>
+    <p class="small">各單位收進來的範圍不同（國藝會、藝發司、各縣市文化局多為古典、傳統音樂與社區團體），比例要搭配單位性質看。</p>
+    <div class="table-wrap"><table id="by-funder"></table></div>
+
+    <h2>入圍者</h2>
+    <form class="filters" onsubmit="return false">
+      <input type="search" id="nq" placeholder="搜尋入圍者" aria-label="搜尋入圍者">
+      <select id="naward" aria-label="獎項">
+        <option value="">金曲獎與金音創作獎</option>
+        <option value="金曲獎">只看金曲獎</option>
+        <option value="金音創作獎">只看金音創作獎</option>
+      </select>
+      <select id="nfunded" aria-label="補助">
+        <option value="">全部入圍者</option>
+        <option value="yes" selected>拿過補助的</option>
+        <option value="no">沒對到補助的</option>
+      </select>
+      <label class="check"><input type="checkbox" id="nwin"> 只看得獎者</label>
+      <select id="nsort" aria-label="排序">
+        <option value="amount">補助金額高到低</option>
+        <option value="noms">入圍次數多到少</option>
+        <option value="name">名稱</option>
+      </select>
+    </form>
+    <p class="result-count" id="ncount"></p>
+    <div class="table-wrap"><table class="nominees">
+      <thead><tr><th>入圍者</th><th>金曲獎</th><th>金音創作獎</th><th>拿過補助的單位</th><th class="num">補助合計</th></tr></thead>
+      <tbody id="nbody"></tbody>
+    </table></div>
+    <button class="more" id="nmore" hidden>顯示更多</button>
+  </section>
 </main>
 
 <dialog id="detail"></dialog>
@@ -86,6 +133,7 @@
     <li>高雄市政府文化局：<a href="https://khcc.kcg.gov.tw/" target="_blank" rel="noopener">藝文補助公告</a>中表演藝術類補助一覽表的音樂類，與大港開唱補助經費</li>
   </ul>
   <p>資料來源（標案）：<a href="https://web.pcc.gov.tw/prkms/tender/common/agent/indexTenderAgent" target="_blank" rel="noopener">政府電子採購網</a>決標公告，107 年起標案名稱含「音樂」「演唱」「樂團」的勞務採購；名稱有工程、印製、清潔、維護等字樣的不收。只靠名稱判斷，可能有漏或誤收；金額是決標金額，不一定等於最後實付。</p>
+  <p>資料來源（金曲獎、金音創作獎）：中文維基百科各屆頁面的入圍暨得獎名單（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 4.0</a>）。</p>
   <p>演出資料來自 KKTIX、iNDIEVOX，只涵蓋有在這兩個平台售票的場次。</p>
   <p>注意：補助是按「案」核定，通常一案是一張專輯或 EP，不是單曲。藝人名稱是從申請者與案名推出來的，可能有誤；試聽連結是搜尋頁，不保證找到的就是該作品。效益評估表只有文化部影視局的案子才有，115 年的尚未公布；客委會、原民會的案子是用關鍵字從季報表挑出來的，可能有漏或誤收。</p>
   <p><a href="https://github.com/liam9930/moc-project-study" target="_blank" rel="noopener">原始資料與程式碼</a></p>

@@ -1,0 +1,78 @@
+{
+ "artists": 621,
+ "amount": 725642333,
+ "overlap": [
+  {
+   "award": "金曲獎",
+   "nominated": 138,
+   "won": 44,
+   "nominatedAmount": 308291843,
+   "wonAmount": 104935058
+  },
+  {
+   "award": "金音創作獎",
+   "nominated": 148,
+   "won": 59,
+   "nominatedAmount": 296876562,
+   "wonAmount": 140997760
+  },
+  {
+   "award": "任一",
+   "nominated": 201,
+   "won": 85,
+   "nominatedAmount": 393268245,
+   "wonAmount": 194525482
+  },
+  {
+   "award": "兩者都",
+   "nominated": 85,
+   "won": 18,
+   "nominatedAmount": 211900160,
+   "wonAmount": 51407336
+  }
+ ],
+ "rank": [
+  {
+   "top": 20,
+   "gma": 16,
+   "gima": 17,
+   "any": 20,
+   "won": 10
+  },
+  {
+   "top": 50,
+   "gma": 36,
+   "gima": 31,
+   "any": 41,
+   "won": 23
+  },
+  {
+   "top": 100,
+   "gma": 58,
+   "gima": 51,
+   "any": 71,
+   "won": 38
+  },
+  {
+   "top": null,
+   "gma": 138,
+   "gima": 148,
+   "any": 201,
+   "won": 85
+  }
+ ],
+ "timing": [
+  {
+   "award": "金曲獎",
+   "fundedFirst": 83,
+   "sameYear": 17,
+   "nominatedFirst": 38
+  },
+  {
+   "award": "金音創作獎",
+   "fundedFirst": 78,
+   "sameYear": 24,
+   "nominatedFirst": 46
+  }
+ ]
+}

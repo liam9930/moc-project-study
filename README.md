@@ -173,7 +173,7 @@ cd site && python3 -m http.server
 
 ```
 python3 scripts/fetch_music_awards.py     # 抓名單 → nominees.csv（--refresh 重新下載）
-python3 scripts/compare_music_awards.py   # 比對 → funded_matches.csv、funded_artists_awards.csv、summary.md
+python3 scripts/compare_music_awards.py   # 比對 → funded_matches.csv、funded_artists_awards.csv、summary.md、summary.json
 ```
 
 - 範圍對齊補助的 107–115 年：金曲獎第 29–37 屆、金音創作獎第 9–17 屆。名單來自中文維基百科各屆頁面的「入圍暨得獎名單」，原始 wikitext 快取在 `data/raw/music_awards/`（不進版控）。得獎看表格裡的黃色圓點標記。
@@ -185,7 +185,7 @@ python3 scripts/compare_music_awards.py   # 比對 → funded_matches.csv、fund
 另一個方向：入圍者拿過哪些單位的補助（影視局、文化部其他司處、國藝會、客委會、原民會，以及臺北、新北、新竹、臺中（新聞局、文化局）、臺南、高雄、花蓮的地方政府）。
 
 ```
-python3 scripts/compare_funders_awards.py   # → funder_matches.csv、nominees_funding.csv、funders_summary.md
+python3 scripts/compare_funders_awards.py   # → funder_matches.csv、nominees_funding.csv、funders_summary.md、funders_summary.json
 ```
 
 - 影視局以外的名單只有申請者與案名，沒有藝人對應，所以反過來拿每位入圍者的名字去比申請者與案名；影視局也用同一方法算一次，各單位才能並列（數字和 `summary.md` 不完全相同）。文化部的影視司、藝發司、傳藝中心、人文司、交流司在總表合成一欄，八個地方政府單位（臺中有新聞局、文化局兩個）也合成一欄，逐單位的數字另列。補助年度限 107–115 年。影視司主要是票券實名制，錢給演唱會主辦單位，案名寫了藝人名才算到該藝人。
@@ -199,6 +199,7 @@ python3 scripts/compare_funders_awards.py   # → funder_matches.csv、nominees_
 
 - `grants.json`：每筆補助案，附上對到的效益評估（進度、作品名、曲數、發行年月、效益說明）與試聽搜尋連結。評估表用「同年度＋同申請者（或藝人）＋類別相符＋案名最像」配對；早期評估表的金額是單期款，所以金額只當加分。115 年的案子還沒有評估表。
 - `tenders.json`：音樂相關標案，網站「標案」分頁用，和 `grants.json` 分開。
+- `awards.json`：網站「金曲／金音」分頁用，來自 `data/music_awards/` 的 `summary.json` 與 `funders_summary.json`（比對腳本的產出，改了比對規則要先重跑兩支比對腳本）。每位入圍者對到的補助案用「年度＋金額＋{申請者, 案名}」對回 `grants.json` 的 id（不分欄位順序，因為影視局 107–108 年有欄位錯置；年度容許差一年，因為「赴國外參與國際活動」在 `artist_map.csv` 記的是公告年）。入圍者的補助裡已標了藝人的，就連到該藝人頁，`artists.json` 的 `nominees` 是回指的入圍者索引。
 - `artists.json`：每位藝人（和 `artist_summary.csv` 同一套規則，只算 high / medium）的補助總額、案子與演出。
 - 試聽連結是 Spotify／StreetVoice／YouTube 的搜尋頁，不是確認過的專輯頁。
 

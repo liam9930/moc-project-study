@@ -14,6 +14,7 @@
 - funded_matches.csv：每一筆「受補助藝人 × 入圍列」
 - funded_artists_awards.csv：每位受補助藝人（已合併重複條目）的補助金額與入圍、得獎年份
 - summary.md：重疊比例的統計
+- summary.json：同樣的統計，給 build_site_data.py 放上網站
 
 限制：只比影視局流行音樂補助；對不到藝人的案子（公司營運、人才培訓等）不在內；
 靠字串比對，EXCLUDE 是人工確認過會誤判的別名，發現新的誤判就加進去重跑。
@@ -154,10 +155,13 @@ def main():
             '兩者都': lambda p: {'nom': p['金曲獎']['nom'] if p['金曲獎']['nom'] and p['金音創作獎']['nom'] else [],
                               'win': p['金曲獎']['win'] if p['金曲獎']['win'] and p['金音創作獎']['win'] else []},
         }[name]
+    J = {'artists': N, 'amount': total, 'overlap': [], 'rank': [], 'timing': []}
     for name in ['金曲獎', '金音創作獎', '任一', '兩者都']:
         c = cond(name)
         nom = [p for p in people if c(p)['nom']]
         win = [p for p in people if c(p)['win']]
+        J['overlap'].append({'award': name, 'nominated': len(nom), 'won': len(win),
+                             'nominatedAmount': sum(p['amount'] for p in nom), 'wonAmount': sum(p['amount'] for p in win)})
         L.append(f'| {name} | {len(nom)}（{pct(len(nom), N)}） | {len(win)}（{pct(len(win), N)}） | '
                  f'{pct(sum(p["amount"] for p in nom), total)} | {pct(sum(p["amount"] for p in win), total)} |')
 
@@ -165,6 +169,9 @@ def main():
     anyc = cond('任一')
     for k in (20, 50, 100, N):  # N = 全部
         t = people[:k]
+        J['rank'].append({'top': None if k == N else k, 'gma': sum(1 for p in t if p['金曲獎']['nom']),
+                          'gima': sum(1 for p in t if p['金音創作獎']['nom']),
+                          'any': sum(1 for p in t if anyc(p)['nom']), 'won': sum(1 for p in t if anyc(p)['win'])})
         L.append(f"| {'全部' if k == N else f'前 {k} 名'} |" + f' {sum(1 for p in t if p["金曲獎"]["nom"])} | {sum(1 for p in t if p["金音創作獎"]["nom"])} | '
                  f'{sum(1 for p in t if anyc(p)["nom"])} | {sum(1 for p in t if anyc(p)["win"])} |')
 
@@ -177,6 +184,7 @@ def main():
                 a, b = p['fundYears'][0], p[aw]['nom'][0]
                 c['先補助' if a < b else '同年' if a == b else '先入圍'] += 1
         L.append(f'| {aw} | {c["先補助"]} | {c["同年"]} | {c["先入圍"]} |')
+        J['timing'].append({'award': aw, 'fundedFirst': c['先補助'], 'sameYear': c['同年'], 'nominatedFirst': c['先入圍']})
 
     # 反方向：入圍者裡有多少拿過補助
     L += ['', '## 入圍者裡有多少拿過補助', '',
@@ -215,6 +223,7 @@ def main():
     for p in top:
         L.append(f'| {p["artist"]} | {p["amount"]:,} | {" ".join(map(str, p["fundYears"]))} | {fmt(p["金曲獎"])} | {fmt(p["金音創作獎"])} |')
     (OUTDIR / 'summary.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
+    (OUTDIR / 'summary.json').write_text(json.dumps(J, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('\n'.join(L[:30]))
 
 
