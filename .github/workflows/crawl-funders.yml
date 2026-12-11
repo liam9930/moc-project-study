@@ -33,9 +33,31 @@ jobs:
         run: node crawl-awards.mjs --unit 306 --out data/funders/moc-306 --match '^(?!.*駐村).*(流行音樂|金曲)'
         continue-on-error: true
 
+      # 以下四個單位的公告混有大量非音樂案子，先用標題排除駐村、視覺藝術、文學、漫畫等，
+      # 再由 scripts/build_moc_units.py 逐案挑出音樂（grants.csv）
+      - name: 文化部藝術發展司（表演藝術相關公告）
+        run: node crawl-awards.mjs --unit 53 --out data/funders/moc-53 --match '^(?!.*(駐村|視覺藝術|科技藝術|藝術村|藝術研究|藝術展會|國際展覽|5G|倉儲|場館升級|地方文化特色)).*(表演藝術|品牌團隊|扶植青年|國家語言|台語|偏鄉巡演|藝術節慶|演藝團隊進駐|藝文振興|急難|藝術入校|藝術扎根|文化體驗|拓展文化交流|大陸巡演)'
+        continue-on-error: true
+
+      - name: 國立傳統藝術中心（全部公告）
+        run: node crawl-awards.mjs --unit 47 --out data/funders/moc-47
+        continue-on-error: true
+
+      - name: 文化部人文及出版司（語言、台語相關公告）
+        run: node crawl-awards.mjs --unit 35 --out data/funders/moc-35 --match '語言|台語|本土語'
+        continue-on-error: true
+
+      - name: 文化部文化交流司（文化交流補助，不含新聞傳播交流）
+        run: node crawl-awards.mjs --unit 37 --out data/funders/moc-37 --match '^(?!.*(新聞|傳播)).*(交流|文化園丁)'
+        continue-on-error: true
+
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+
+      - name: 文化部其他司處與傳藝中心：逐案挑出音樂
+        run: python3 scripts/build_moc_units.py
+        continue-on-error: true
 
       - name: 高雄市政府文化局（表演藝術補助音樂類、大港開唱，PDF）
         run: |
