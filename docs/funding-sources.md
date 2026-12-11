@@ -76,7 +76,7 @@
 | 新北市 | 文化局「補助經費」頁。檔名寫「新北市政府」，內容只有文化局主管的部分 | PDF | 季 | 108Q1–115Q3，已做成 `scripts/crawl_ntpc_culture.py`（2026-12-11） |
 | 桃園市 | 主計處 `dbas.tycg.gov.tw/News.aspx?n=12188&sms=15045`，全市的表 | ODS／XLSX／PDF | 半年、全年 | 93–115。99 年起收，已做成 `scripts/crawl_tycg_culture.py`（2026-12-11）。網站要帶 gzip 才不會卡住。data.gov.tw 的 161993 只有觀光旅遊局 |
 | 新竹縣 | 主計處 `accounting.hsinchu.gov.tw/News.aspx?n=791&sms=9097` | 待確認 | 半年、全年 | 112–115 |
-| 彰化縣 | 主計處 `chcg.gov.tw/DTO/accounting/07other/other01_con.aspx?topsn=3367&data_id=14765` | PDF | 半年、全年 | 108–115 |
+| 彰化縣 | 主計處 `chcg.gov.tw/DTO/accounting/07other/other01_con.aspx?topsn=3367&data_id=14765` | 93–105 年 ODS，106 年起 PDF | 半年、全年 | 93–115，已做成 `scripts/crawl_chcg_culture.py`（2026-12-11） |
 | 南投縣 | 主計處 `nantou.gov.tw/big5/bureau/download.php?dptid=376480000AU230000&cid=1254` | 待確認 | 季（1–3 月到 1–12 月累計），含上年度保留款 | 112–115 |
 | 嘉義市 | 主計處 `account.chiayi.gov.tw/News.aspx?n=114&sms=9054` | XLSX | 半年、全年 | 110–115。111 年以前總預算和各基金分開放 |
 | 嘉義縣 | 主計處 `accounting.cyhg.gov.tw`，有檔案清單 API `OpenData.aspx?SN=9823FDDC1781537C`（CSV） | PDF | 半年、全年 | 到 115 上半年；起始年待確認。TLS 要降到 `SECLEVEL=0` 才連得上 |
@@ -126,7 +126,7 @@
 5. 縣市文化局：臺北、高雄、臺南、新竹市、花蓮已收。剩下的縣市見「其餘縣市」一節，建議順序：
    1. ~~臺中~~（已做，`scripts/crawl_taichung_culture.py`）；
    2. ~~新北~~（已做，`scripts/crawl_ntpc_culture.py`）、~~桃園~~（已做，`scripts/crawl_tycg_culture.py`）；
-   3. ~~苗栗~~（已做，`scripts/crawl_miaoli_culture.py`）、彰化、嘉義市（XLSX）、基隆（ODS）；
+   3. ~~苗栗~~（已做，`scripts/crawl_miaoli_culture.py`）、~~彰化~~（已做，`scripts/crawl_chcg_culture.py`）、嘉義市（XLSX）、基隆（ODS）；
    4. 其他用 PDF 的縣市；
    5. 雲林、澎湖、連江補查。
 
