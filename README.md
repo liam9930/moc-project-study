@@ -28,6 +28,8 @@
 
 標案（政府採購，和補助分開，不算進補助總額）：[政府電子採購網](https://web.pcc.gov.tw/prkms/tender/common/agent/indexTenderAgent)決標公告，`scripts/crawl_tenders.py`。
 
+獎項：金曲獎（流行音樂作品類）、金音創作獎的入圍與得獎名單，來自中文維基百科（CC BY-SA 4.0，`scripts/fetch_music_awards.py`），用來比對受補助藝人。
+
 演出：KKTIX、iNDIEVOX（`crawl-shows.mjs`）。常態演出場所：臺北市文化局「臺北非常Live!」、台北爵士音樂節公告等（人工整理）。座標：臺北市門牌位置數值資料、OpenStreetMap Nominatim（© OpenStreetMap contributors）。
 
 ## 爬蟲
@@ -134,6 +136,21 @@ cd site && python3 -m http.server
 - 得標廠商只在明細頁，但明細頁連看幾筆就會跳出驗證碼（防大量查詢），所以不抓，網站上連到原公告。查詢頁若也出現驗證碼，爬蟲會停下，沒查完的年度沿用舊資料。
 - 只靠名稱判斷，學校的音樂比賽、校際交流、社區音樂會等也會收進來；名稱沒有這些字的音樂活動（例如只寫「跨年晚會」）會漏掉。
 - `crawl-funders.yml` 每週重查今年與去年；要重抓全部時跑 `python3 scripts/crawl_tenders.py --from 107`。
+
+## 金曲獎、金音創作獎（`data/music_awards/`）
+
+看受補助的藝人和金曲獎、金音創作獎的入圍者、得獎者重疊多少。
+
+```
+python3 scripts/fetch_music_awards.py     # 抓名單 → nominees.csv（--refresh 重新下載）
+python3 scripts/compare_music_awards.py   # 比對 → funded_matches.csv、funded_artists_awards.csv、summary.md
+```
+
+- 範圍對齊補助的 107–115 年：金曲獎第 29–37 屆、金音創作獎第 9–17 屆。名單來自中文維基百科各屆頁面的「入圍暨得獎名單」，原始 wikitext 快取在 `data/raw/music_awards/`（不進版控）。得獎看表格裡的黃色圓點標記。
+- `nominees.csv`：每一列是一個入圍，欄位為獎項、屆、民國年、組別、獎項名稱、是否得獎、入圍者、入圍作品、其他署名（演唱、演奏者、收錄專輯等）。報名單位與頒獎嘉賓不收。
+- 比對只用影視局流行音樂補助裡對得到藝人的案子（`artist_aliases.json`），別名互相包含的條目（「楊肅浩」「家內事 楊肅浩」）會合併成同一人。金曲獎只算演唱類與演奏類；個人獎（作曲、編曲、製作人）只看入圍者本人，出版獎（專輯、歌手、樂團）才看署名欄的演唱者。作品名稱不比對，「feat. 某某」的客串也不算入圍。
+- 字串比對會誤判：確認過的誤判別名放在 `compare_music_awards.py` 的 `EXCLUDE`，「別人名字裡剛好含有這個別名」的情況放在 `FALSE_CONTEXT`，加了之後重跑。
+- 結果看 `summary.md`。
 
 ## 網站資料（`site/data/`）
 
