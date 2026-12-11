@@ -71,7 +71,7 @@ def load_people():
         groups[find(i)].append(a)
     people = []
     for g in groups.values():
-        aliases = sorted({x for a in g for x in a['aliases'] if len(x) >= 2 and x not in EXCLUDE}, key=len, reverse=True)
+        aliases = sorted({x for a in g for x in a['aliases'] if len(x) >= 2 and x not in EXCLUDE}, key=lambda a: (-len(a), a))
         people.append({
             'artist': min((a['artist'] for a in g), key=len),
             'entries': ' / '.join(sorted({a['artist'] for a in g})),
@@ -126,7 +126,7 @@ def main():
         w.writeheader()
         w.writerows(matches)
 
-    people.sort(key=lambda p: -p['amount'])
+    people.sort(key=lambda p: (-p['amount'], p['artist']))
     with open(OUTDIR / 'funded_artists_awards.csv', 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f)
         w.writerow(['artist', 'entries', 'totalAmount', 'fundYears',
@@ -210,7 +210,7 @@ def main():
         L.append(f'| 金音創作獎・{cat}（列） | {f_}/{len(rr)}（{pct(f_, len(rr))}） | {fw}/{sum(1 for r in rr if r["winner"])} |')
 
     L += ['', '## 入圍最多的受補助藝人', '', '| 藝人 | 補助金額 | 補助年度 | 金曲入圍／得獎年 | 金音入圍／得獎年 |', '|---|---|---|---|---|']
-    top = sorted((p for p in people if anyc(p)['nom']), key=lambda p: -(p['金曲獎']['rows'] + p['金音創作獎']['rows']))[:30]
+    top = sorted((p for p in people if anyc(p)['nom']), key=lambda p: (-(p['金曲獎']['rows'] + p['金音創作獎']['rows']), p['artist']))[:30]
     fmt = lambda d: (' '.join(map(str, d['nom'])) + (f'／得獎 {" ".join(map(str, d["win"]))}' if d['win'] else '')) or '—'
     for p in top:
         L.append(f'| {p["artist"]} | {p["amount"]:,} | {" ".join(map(str, p["fundYears"]))} | {fmt(p["金曲獎"])} | {fmt(p["金音創作獎"])} |')

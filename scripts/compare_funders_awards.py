@@ -1,0 +1,302 @@
+"""從入圍者這邊比：金曲獎、金音創作獎的入圍者，有多少拿過各單位的音樂補助。
+
+    python3 scripts/fetch_music_awards.py      # 先產生 data/music_awards/nominees.csv
+    python3 scripts/compare_funders_awards.py
+
+compare_music_awards.py 是從影視局的受補助藝人出發（靠 artist_map 推出的藝人）；
+國藝會、客委會、原民會的名單只有「申請者＋案名」，沒有藝人對應，所以這裡反過來，
+拿每位入圍者的名字去比各單位補助的申請者與案名。影視局也用同一套方法算一次，四個單位才能並列。
+
+入圍者怎麼取名字：
+- 金曲獎只看演唱類、演奏類。個人獎（作曲、編曲、製作人…）取入圍者；出版獎的入圍者若是專輯名（《…》），
+  改取署名欄的演唱者、演奏者。
+- 括號裡只有一個名字的當本名（「鶴 The Crane（林泰羽）」），列了多人的是團員，不拿來比。
+- 別名規則沿用 build_artist_aliases.py 的 aliases()（中英文拆開、太短太常見的不收）。
+- 有共同別名的入圍者合併成同一位（「Suming 舒米恩」「舒米恩・魯碧」）；別名包含另一位的別名（至少 3 字）
+  也合併（「羅思容」「羅思容與孤毛頭樂團」）。
+
+補助年度限 107–115 年，和獎項範圍一致。
+
+輸出到 data/music_awards/：
+- funder_matches.csv：每一筆「入圍者 × 補助案」
+- nominees_funding.csv：每位入圍者的入圍／得獎年與各單位補助金額
+- funders_summary.md：統計
+
+限制：同名不同人會誤判，確認過的放進 EXCLUDE / FALSE_CONTEXT；
+原民會有「某某等15人」這種彙總列，個別受補助者看不到，會低估。
+"""
+import csv, re, sys, collections, unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+from build_artist_aliases import aliases as make_aliases  # noqa: E402
+
+NOMINEES = ROOT / 'data/music_awards/nominees.csv'
+OUTDIR = ROOT / 'data/music_awards'
+YEARS = range(107, 116)
+FUNDERS = {
+    '影視局': ROOT / 'data/awards/awards.csv',
+    '國藝會': ROOT / 'data/funders/ncaf/grants.csv',
+    '客委會': ROOT / 'data/funders/hakka/grants.csv',
+    '原民會': ROOT / 'data/funders/cip/grants.csv',
+}
+# 會比中別的東西的入圍者別名（人工確認過）：一般英文字、嵌在別的詞裡的短名、和劇目同名的專輯名
+EXCLUDE = {'Friends', 'Peter', 'Sarah', 'Slow', 'SHOU', 'small',
+           '小米',      # 小米收穫祭
+           '頑童',      # 《頑童與魔法》、頑童音樂製作
+           '馬克',      # 查馬克．法拉屋樂
+           '十七',      # 第十七屆
+           '遠行',      # 十萬八千公里的遠行
+           '家和萬事興',  # 戲曲劇目
+           }
+# 別名出現在這些字串裡時不算：別的團體、活動或同名的人
+FALSE_CONTEXT = {
+    'JADE': ['Jade Music'],          # 加拿大 Jade Music Fest
+    'Bazaar': ['Bazaar REC'],        # 黃子軒樂團的計畫名
+    'Musa': ['MUSA 奔放'],
+    'TRASH': ['Pink Trash'],
+    '康康': ['康康康'],
+    '張三': ['張三李四'],
+    '陳冠宇': ['陳冠宇室內樂團'],     # 古典鋼琴家，不是金曲入圍的陳冠宇
+    '戴曉君': ['戴曉君獨唱音樂會'],   # 筠聲合唱團的聲樂家
+}
+FEAT = re.compile(r'\b(?:feat|ft)\b\.?.*', re.I)
+
+
+def split_names(cell):
+    """一格入圍者／署名 → 名字清單。回傳 [(主名, [本名…])]。"""
+    out = []
+    cell = FEAT.sub('', cell)
+    # 先把括號內容抽出來，避免括號裡的「、」被當成分隔
+    parts, depth, buf = [], 0, ''
+    for ch in cell:
+        if ch in '(（【':
+            depth += 1
+        elif ch in ')）】':
+            depth = max(0, depth - 1)
+        if depth == 0 and ch in '、／/，,；&＆+':
+            parts.append(buf); buf = ''
+        else:
+            buf += ch
+    parts.append(buf)
+    for p in parts:
+        p = p.strip()
+        for q in re.split(r'\s+[xX×]\s+|\s+and\s+', p):
+            q = q.strip()
+            if not q or q.startswith(('《', '〈', '「')) or '{{' in q:
+                continue
+            inner = re.findall(r'[(（]([^()（）]*)[)）]', q)
+            main = re.sub(r'[(（][^()（）]*[)）]', '', q).strip()
+            real = [x.strip() for x in inner if x.strip() and not re.search(r'[、,，]', x)]
+            if main:
+                out.append((main, real))
+    return out
+
+
+def nominee_names(r):
+    if r['award'] == '金曲獎':
+        if not re.search(r'演唱類|演奏類', r['group']):
+            return []
+        if '個人獎' in r['group'] or not r['nominee'].startswith('《'):
+            return split_names(r['nominee'])
+        names = []
+        for c in r['credits'].split('；'):
+            if not c.startswith('《'):
+                names += split_names(c)
+        return names
+    return split_names(r['nominee'])
+
+
+def norm(s):
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', s)).lower()
+
+
+def build_entities():
+    rows = list(csv.DictReader(open(NOMINEES, encoding='utf-8-sig')))
+    ents = []  # {name, aliases:set, noms:[(award, year, winner, category)]}
+    for r in rows:
+        for main, real in nominee_names(r):
+            al = set(make_aliases(main))
+            for x in real:
+                al |= set(make_aliases(x))
+            al = {a for a in al if a not in EXCLUDE}
+            if al:
+                ents.append({'name': main, 'aliases': al,
+                             'noms': [(r['award'], int(r['year']), bool(r['winner']), r['category'])]})
+    # 有共同別名（忽略大小寫、空白）就合併
+    par = list(range(len(ents)))
+
+    def find(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    owner = {}
+    for i, e in enumerate(ents):
+        for a in e['aliases']:
+            k = norm(a)
+            if k in owner:
+                par[find(i)] = find(owner[k])
+            else:
+                owner[k] = i
+    # 別名包含另一位的別名（至少 3 字）也算同一位：「羅思容」「羅思容與孤毛頭樂團」、「陳穎達」「陳穎達四重奏」
+    keys = sorted(owner, key=len)
+    for k in keys:
+        if len(k) < 3:
+            continue
+        for k2 in keys:
+            if len(k2) > len(k) and k in k2:
+                par[find(owner[k2])] = find(owner[k])
+    groups = collections.defaultdict(list)
+    for i, e in enumerate(ents):
+        groups[find(i)].append(e)
+    out = []
+    for g in groups.values():
+        names = collections.Counter(e['name'] for e in g)
+        out.append({'name': names.most_common(1)[0][0],
+                    'aliases': sorted({a for e in g for a in e['aliases']}, key=lambda a: (-len(a), a)),
+                    'noms': sorted({n for e in g for n in e['noms']})})
+    return out
+
+
+def matcher(alias):
+    bad = FALSE_CONTEXT.get(alias, [])
+    if re.fullmatch(r'[A-Za-z0-9 .\'&+_-]+', alias):
+        rx = re.compile(r'(?<![^\W\d_])' + re.escape(alias) + r'(?![^\W\d_])', re.I)
+        test = rx.search
+    else:
+        test = lambda s: alias in s
+
+    def m(s):
+        for b in bad:
+            s = s.replace(b, ' ')
+        return test(s)
+    return m
+
+
+def load_grants():
+    out, seen = [], set()
+    for funder, path in FUNDERS.items():
+        for r in csv.DictReader(open(path, encoding='utf-8-sig')):
+            if funder == '影視局':
+                y = re.match(r'(\d+)年', r['title'])
+                year = int(y.group(1)) if y else 0
+                program = re.sub(r'^\d+年\s*', '', r['pointName']).replace('「', '').replace('」', '').strip()
+            else:
+                year, program = int(r['year'] or 0), r['program']
+            if year not in YEARS:
+                continue
+            key = (funder, year, r['applicant'].strip(), r['caseName'].strip(), r['amount'])
+            if funder == '影視局' and key in seen:  # 獎補助資訊網本身有重複列
+                continue
+            seen.add(key)
+            out.append({'funder': funder, 'year': year, 'program': program, 'applicant': r['applicant'].strip(),
+                        'caseName': r['caseName'].strip(), 'amount': int(float(r['amount'] or 0))})
+    return out
+
+
+def pct(a, b):
+    return f'{a / b:.1%}' if b else '—'
+
+
+def main():
+    ents = build_entities()
+    grants = load_grants()
+    for e in ents:
+        e['match'] = [(a, matcher(a)) for a in e['aliases']]
+    matches = []
+    grant_hit = collections.defaultdict(set)  # grant index → 入圍者
+    for e in ents:
+        e['funded'] = collections.defaultdict(lambda: [0, 0, set()])
+        for gi, g in enumerate(grants):
+            text = g['applicant'] + ' | ' + g['caseName']
+            a = next((a for a, m in e['match'] if m(text)), None)
+            if not a:
+                continue
+            where = '申請者' if matcher(a)(g['applicant']) else '案名'
+            matches.append({'nominee': e['name'], 'alias': a, 'where': where, **g})
+            f = e['funded'][g['funder']]
+            f[0] += g['amount']; f[1] += 1; f[2].add(g['year'])
+            grant_hit[gi].add(e['name'])
+
+    with open(OUTDIR / 'funder_matches.csv', 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['nominee', 'alias', 'where', 'funder', 'year', 'program', 'applicant', 'caseName', 'amount'])
+        w.writeheader()
+        w.writerows(sorted(matches, key=lambda m: (m['nominee'], m['funder'], m['year'])))
+
+    fnames = list(FUNDERS)
+    j = lambda xs: ' '.join(map(str, sorted(xs)))
+    with open(OUTDIR / 'nominees_funding.csv', 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['nominee', 'aliases', '金曲入圍年', '金曲得獎年', '金音入圍年', '金音得獎年'] +
+                   [f'{x}{k}' for x in fnames for k in ('金額', '筆數', '年度')])
+        for e in sorted(ents, key=lambda e: (-sum(v[0] for v in e['funded'].values()), e['name'])):
+            ys = lambda aw, win=False: j({y for a, y, wn, _ in e['noms'] if a == aw and (wn or not win)})
+            row = [e['name'], ' / '.join(e['aliases']), ys('金曲獎'), ys('金曲獎', True), ys('金音創作獎'), ys('金音創作獎', True)]
+            for x in fnames:
+                v = e['funded'].get(x, [0, 0, set()])
+                row += [v[0] or '', v[1] or '', j(v[2])]
+            w.writerow(row)
+
+    # ---- 統計 ----
+    L = ['# 金曲獎、金音創作獎入圍者拿過哪些單位的補助', '',
+         '由 `scripts/compare_funders_awards.py` 產生，不要手改。入圍者：金曲獎第 29–37 屆（演唱類、演奏類）、'
+         '金音創作獎第 9–17 屆，名單來源為中文維基百科（CC BY-SA 4.0）。補助：107–115 年；'
+         '用入圍者名字比對補助的申請者與案名，影視局也用同一方法，所以數字和 `summary.md`（從影視局藝人出發）不完全一樣。', '']
+    def subset(award=None, cat=None, win=False):
+        return [e for e in ents if any((award is None or a == award) and (cat is None or re.search(cat, c)) and (wn or not win)
+                                       for a, _, wn, c in e['noms'])]
+    groups = [('金曲獎・全部入圍者', subset('金曲獎')), ('金曲獎・得獎者', subset('金曲獎', win=True)),
+              ('金曲獎・歌手（華語）', subset('金曲獎', r'華語|國語')),
+              ('金曲獎・歌手（台語）', subset('金曲獎', r'台語|臺語')),
+              ('金曲獎・歌手（客語）', subset('金曲獎', r'客語')),
+              ('金曲獎・歌手（原住民語）', subset('金曲獎', r'原住民')),
+              ('金曲獎・樂團／組合', subset('金曲獎', r'樂團|組合')), ('金曲獎・新人', subset('金曲獎', r'新人')),
+              ('金音獎・全部入圍者', subset('金音創作獎')), ('金音獎・得獎者', subset('金音創作獎', win=True)),
+              ('兩獎合計・入圍者', subset()), ('兩獎合計・得獎者', subset(win=True))]
+    L += ['## 入圍者拿過各單位補助的比例', '', '以不重複的入圍者（人或團）計。', '',
+          '| 入圍者 | 人數 | ' + ' | '.join(fnames) + ' | 任一單位 | 影視局以外 |', '|---' * (len(fnames) + 4) + '|']
+    for label, es in groups:
+        n = len(es)
+        cells = [f'{sum(1 for e in es if x in e["funded"])}（{pct(sum(1 for e in es if x in e["funded"]), n)}）' for x in fnames]
+        anyf = sum(1 for e in es if e['funded'])
+        other = sum(1 for e in es if set(e['funded']) - {'影視局'})
+        L.append(f'| {label} | {n} | ' + ' | '.join(cells) + f' | {anyf}（{pct(anyf, n)}） | {other}（{pct(other, n)}） |')
+
+    L += ['', '## 各單位的音樂補助有多少給了入圍者', '',
+          '補助案的申請者或案名對得到入圍者就算。各單位抓進來的範圍不同（國藝會包含古典、傳統音樂；客委會包含社區歌謠班），'
+          '所以占比的意義不一樣，比較時要看下面的計畫別。', '',
+          '| 單位 | 補助筆數 | 補助金額 | 對到入圍者的筆數 | 對到入圍者的金額 | 金額占比 |', '|---|---|---|---|---|---|']
+    for x in fnames:
+        idx = [i for i, g in enumerate(grants) if g['funder'] == x]
+        tot = sum(grants[i]['amount'] for i in idx)
+        hit = [i for i in idx if i in grant_hit]
+        amt = sum(grants[i]['amount'] for i in hit)
+        L.append(f'| {x} | {len(idx):,} | {tot:,} | {len(hit):,} | {amt:,} | {pct(amt, tot)} |')
+
+    L += ['', '### 依計畫', '', '只列對到入圍者的計畫。', '', '| 單位 | 計畫 | 筆數 | 對到入圍者 | 金額占比 |', '|---|---|---|---|---|']
+    byp = collections.defaultdict(lambda: [0, 0, 0, 0])
+    for i, g in enumerate(grants):
+        b = byp[(g['funder'], g['program'])]
+        b[0] += 1; b[2] += g['amount']
+        if i in grant_hit:
+            b[1] += 1; b[3] += g['amount']
+    for (x, p), (n, h, t, a) in sorted(byp.items(), key=lambda kv: (fnames.index(kv[0][0]), -kv[1][3])):
+        if h:
+            L.append(f'| {x} | {p} | {n} | {h} | {pct(a, t)} |')
+
+    L += ['', '## 拿過最多單位補助的入圍者', '', '| 入圍者 | 金曲入圍／得獎 | 金音入圍／得獎 | ' + ' | '.join(fnames) + ' |', '|---' * (len(fnames) + 3) + '|']
+    def awd(e, aw):
+        ys = sorted({y for a, y, _, _ in e['noms'] if a == aw}); ws = sorted({y for a, y, w, _ in e['noms'] if a == aw and w})
+        return (' '.join(map(str, ys)) + (f'／得獎 {" ".join(map(str, ws))}' if ws else '')) or '—'
+    top = sorted((e for e in ents if e['funded']), key=lambda e: (-len(e['funded']), -sum(v[0] for v in e['funded'].values()), e['name']))[:30]
+    for e in top:
+        cells = [f'{e["funded"][x][0]:,}' if x in e['funded'] else '—' for x in fnames]
+        L.append(f'| {e["name"]} | {awd(e, "金曲獎")} | {awd(e, "金音創作獎")} | ' + ' | '.join(cells) + ' |')
+    (OUTDIR / 'funders_summary.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
+    print('\n'.join(L[:25]))
+
+
+if __name__ == '__main__':
+    main()
