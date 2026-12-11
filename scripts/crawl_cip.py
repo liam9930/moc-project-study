@@ -18,6 +18,23 @@ BASE = 'https://www.cip.gov.tw/zh-tw/news/data-list/A0B9313839EF53DE/'
 LIST = BASE + 'index.html?cumid=A0B9313839EF53DE&currentPage={p}'
 OUT = 'data/funders/cip'
 
+# 「補助團體私人情形報表」列表只有 111 年以後。更早的報表網站上找不到列表，用搜尋找到的網址直接抓。
+# 報表是當年累計，每年只用年底那份；109 年只找到上半年。
+OLDER = [
+    ('108', '全年', '108年補(捐)助民間團體及個人情形表（全年）',
+     'https://www.cip.gov.tw/data/news/document/202009/1601445367538-1.pdf?s=207413C1EF7E32CF&c=0655D014FBDC049A684586829013D40E&fn=029A2FA7DA7C267C1EF690C9D3C462E755ABB3FDA4F26994D0D9FF0F486E0D44FA1E0E69F5AC5DE9'),
+    ('108', '全年', '108年原住民族綜合發展基金補(捐)助經費報告表',
+     'https://www.cip.gov.tw/data/news/document/202007/1593758130199-1.pdf?s=A56BE1D42C7370C5&c=DACE85A1AB1599D6C95DE3486125ABC9&fn=F138FB3497C8E8AB7D36739A1BA5E1891860AC025EE0B1FA247C45B47E6D2585F75A78F4FA7F629FB1F927AE0241DC4B66209F2E3BDFE360B6944F88F702C29BDD0A5C66B0AC31ED657E6BAB0720463539CAD05EBD2BE8DA'),
+    ('109', '上半年', '109年補(捐)助民間團體及個人情形表（1–6 月）',
+     'https://www.cip.gov.tw/data/news/document/202009/1601445225785-1.pdf?s=9E58FC862408D2AD&c=0655D014FBDC049A397722E7371DD52E&fn=029A2FA7DA7C267C078BA153622DB89EF4418BE37563DD350539F1F28B2EF54755346407E1788140DD32C0DEFDBABD10'),
+    ('110', '第4季', '110年度公務預算對民間團體及個人補(捐)助經費彙總表（截至第4季）',
+     'https://www.cip.gov.tw/data/news/202205/T-83615341.pdf?s=A787DCABFA8F9C12&c=8DCAF7C8701B33DBAFE1876DF1CD651A&fn=029A2FA7DA7C267C7B9D17E75B92F79D52B61E3397A76B92ACFFAF67E78F3EAA'),
+    ('110', '第4季', '110年度原住民族綜合發展基金預算對民間團體及個人補(捐)助經費彙總表（截至第4季）',
+     'https://www.cip.gov.tw/data/news/202205/T-69368010.pdf?s=CA23E760C2EDB401&c=8DCAF7C8701B33DB4BAF575346F093C8&fn=7B9D17E75B92F79D52B61E3397A76B92B6CAECA1F391F67E02D1DE3DCEB210BC'),
+    ('110', '第4季', '110年度紓困振興特別預算對民間團體及個人補(捐)助經費彙總表（截至第4季）',
+     'https://www.cip.gov.tw/data/news/202211/T-69981894.pdf?s=87C1CB2CCDE4F55B&c=F05028842A6763956AFA55F11C4AC1E6&fn=029A2FA7DA7C267C2E5840EA8087797153AA0E839A522CF052B61E3397A76B92ACFFAF67E78F3EAA'),
+]
+
 
 def parse_pdf(path):
     """欄位名稱各季不同：事項／用途／計畫名稱、對象／受補助單位、金額。"""
@@ -29,7 +46,7 @@ def parse_pdf(path):
                 for raw in t:
                     cells = [(c or '').replace('\n', '').strip() for c in raw]
                     what = next((i for i, c in enumerate(cells) if re.search(r'事項|用途|計畫名稱|補助項目', c)), None)
-                    who = next((i for i, c in enumerate(cells) if re.search(r'對象|受補助(單位|者)|申請單位', c) and '縣' not in c), None)
+                    who = next((i for i, c in enumerate(cells) if re.search(r'對象|受補[（(]?捐?[)）]?助(單位|者)|申請單位', c) and '縣' not in c), None)
                     amt = next((i for i, c in enumerate(cells) if '金額' in c), None)
                     if what is not None and who is not None and amt is not None:
                         hdr = {'what': what, 'who': who, 'amt': amt,
@@ -40,15 +57,23 @@ def parse_pdf(path):
                     a = re.sub(r'[^\d]', '', cells[hdr['amt']])
                     if not a:
                         continue
-                    rows.append({'what': cells[hdr['what']], 'who': cells[hdr['who']], 'amount': int(a),
+                    # 108 年的表有些對象欄寫成「補助○○協會」
+                    who = re.sub(r'^補助(?=\S{4})', '', cells[hdr['who']])
+                    rows.append({'what': cells[hdr['what']], 'who': who, 'amount': int(a),
                                  'date': cells[hdr['date']] if hdr['date'] is not None and hdr['date'] < len(cells) else ''})
     return rows
 
 
 def is_music(r):
     # 「影視音樂文化創意產業補助」的名稱裡有音樂，但電視節目、影片不算
+    if hk.NOT_MUSIC_RE.search(r['what']):
+        return False
     text = hk.music_text(r).replace('影視音樂', '影視')
-    return bool(hk.MUSIC_RE.search(text)) and not hk.NOT_MUSIC_RE.search(r['what'])
+    what = r['what']
+    for w in hk.EXTRA_NOT:
+        what = what.replace(w, '')
+    # 客委會看 review.csv 補的字（樂舞、說唱、傳唱、樂器等）也適用：原住民樂舞是歌舞一體的展演
+    return bool(hk.MUSIC_RE.search(text) or hk.EXTRA_WHAT_RE.search(what) or hk.EXTRA_WHO_RE.search(r['who']))
 
 
 def program_of(what):
@@ -56,6 +81,8 @@ def program_of(what):
         return '推展原住民族音樂產業補助'
     if '音樂產業人才' in what:
         return '原住民族音樂產業人才培育'
+    if '影視音樂文化創意產業補助' in what:  # 110 年以前「音樂產業補助」的前身
+        return '推展原住民族影視音樂文化創意產業補助'
     return '補助民間團體及個人（季報表）'
 
 
@@ -73,15 +100,21 @@ def main():
             break
     print(f'原民會：{len(docs)} 則季報', flush=True)
 
-    out, report = [], []
+    jobs = []  # (公告標題, 年度, 期別, [(PDF 網址, 檔名)])
     for url, title in docs:
         h = hk.get(url)
         pdfs = list(dict.fromkeys(html.unescape(u) for u in re.findall(r'href="(https://www\.cip\.gov\.tw/data/news/[^"]+\.pdf[^"]*)"', h)))
         names = dict(re.findall(r'href="(https://www\.cip\.gov\.tw/data/news/[^"]+\.pdf[^"]*)"[^>]*>\s*([^<]+?)\s*<', h))
         ym = re.match(r'(\d{3})年度第(\d)季', title)
         year, rnd = (ym.group(1), f'第{ym.group(2)}季') if ym else ('', '')
-        for u in pdfs:
-            fname = html.unescape(names.get(html.escape(u), '') or names.get(u, '')) or os.path.basename(urllib.parse.urlparse(u).path)
+        jobs.append((title, year, rnd, [(u, html.unescape(names.get(html.escape(u), '') or names.get(u, '')) or
+                                          os.path.basename(urllib.parse.urlparse(u).path)) for u in pdfs]))
+    for year, rnd, title, u in OLDER:
+        jobs.append((title, year, rnd, [(u, os.path.basename(urllib.parse.urlparse(u).path))]))
+
+    out, report = [], []
+    for title, year, rnd, pdfs in jobs:
+        for u, fname in pdfs:
             path = os.path.join(OUT, 'raw', f'{title}-{os.path.basename(urllib.parse.urlparse(u).path)}')
             os.makedirs(os.path.dirname(path), exist_ok=True)
             if not os.path.exists(path):
