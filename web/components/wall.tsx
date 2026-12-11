@@ -6,21 +6,24 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { ArtistCard } from "@/components/artist-card";
 import { MoneySplit } from "@/components/money-split";
+import { OtherRecipients } from "@/components/other-recipients";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { formatAmount, formatPerPerson, shortProgram } from "@/lib/format";
-import type { ArtistSummary, SiteStats } from "@/lib/types";
+import { formatAmount, shortProgram } from "@/lib/format";
+import type { ArtistSummary, OtherGrant, SiteStats } from "@/lib/types";
 import { amountIn, applyQuery, makeSearcher, parseQuery, SORT_LABELS, toSearch, type SortKey, type WallQuery } from "@/lib/wall";
 
 const PAGE = 48;
 
 export function Wall({
   list,
+  others,
   stats,
   reveal,
   onReplay,
 }: {
   list: ArtistSummary[];
+  others: OtherGrant[];
   stats: SiteStats;
   reveal: number;
   onReplay: () => void;
@@ -46,13 +49,15 @@ export function Wall({
     const other = new Map<string, number>();
     ys.forEach((y) => y.other.forEach((o) => other.set(o.program, (other.get(o.program) ?? 0) + o.amount)));
     return {
-      perPerson: ys.reduce((s, y) => s + y.perPerson, 0),
       total: ys.reduce((s, y) => s + y.total, 0),
       matched: ys.reduce((s, y) => s + y.matched, 0),
+      grantCount:
+        others.filter((g) => query.year === null || g.year === query.year).length +
+        list.reduce((s, a) => s + (query.year === null ? a.grantCount : (a.grantsByYear[query.year] ?? 0)), 0),
       artistCount: list.filter((a) => (query.year === null ? true : a.byYear[query.year])).length,
       other: [...other.entries()].sort((a, b) => b[1] - a[1]).map(([program, amount]) => ({ program, amount })),
     };
-  }, [query.year, stats.years, list]);
+  }, [query.year, stats.years, list, others]);
 
   const results = useMemo(() => applyQuery(list, query, search, seed), [list, query, search, seed]);
 
@@ -102,15 +107,15 @@ export function Wall({
       <header className="grid gap-4 pt-8 pb-6 sm:pt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h1 className="max-w-3xl text-3xl leading-tight font-black text-balance sm:text-5xl">
-            {yearLabel}，影視局補助流行音樂 {formatAmount(split.total)}元
+            {yearLabel}，影視局花了 {formatAmount(split.total)}元補助流行音樂
           </h1>
           <Button variant="outline" size="lg" onClick={onReplay}>
             重播開場
           </Button>
         </div>
         <p className="max-w-2xl text-muted-foreground">
-          按全國人口換算，每人約 {formatPerPerson(split.perPerson)} 元。卡片上是每組藝人{query.year === null ? "歷年" : "這一年"}拿到的補助。
-          <Link href="/about" className="underline">怎麼算的？</Link>
+          {query.year === null ? "這九年" : "這一年"}共 {split.grantCount} 筆補助。下面先列出對得到藝人的部分，其餘的在最下方「其他受補助者」。
+          <Link href="/about" className="underline">資料從哪裡來？</Link>
         </p>
         <MoneySplit total={split.total} matched={split.matched} artistCount={split.artistCount} other={split.other} />
       </header>
@@ -176,7 +181,7 @@ export function Wall({
       {results.length === 0 ? (
         <p className="py-16 text-center text-muted-foreground">沒有符合的藝人，試試清除篩選或換一個年份。</p>
       ) : (
-        <ul key={`${reveal}-${query.year}`} className="grid grid-cols-[repeat(auto-fill,minmax(min(220px,100%),1fr))] gap-3">
+        <ul id="artist-wall" key={`${reveal}-${query.year}`} className="grid grid-cols-[repeat(auto-fill,minmax(min(220px,100%),1fr))] gap-3">
           {results.slice(0, shown).map((a, i) => (
             <motion.li
               key={a.id}
@@ -197,6 +202,8 @@ export function Wall({
           </Button>
         </div>
       )}
+
+      <OtherRecipients grants={others} year={query.year} />
     </main>
   );
 }

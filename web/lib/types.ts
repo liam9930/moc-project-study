@@ -21,6 +21,10 @@ export type ArtistSummary = {
   byYear: Record<number, number>;
   /** 各年度最新一筆有作品名稱的補助的作品 */
   workByYear: Record<number, string>;
+  /** 補助筆數 */
+  grantCount: number;
+  /** 各年度的補助筆數 */
+  grantsByYear: Record<number, number>;
 };
 
 /** 某一年的補助概況。 */
@@ -39,6 +43,15 @@ export type YearStat = {
   artistCount: number;
   /** 對不到藝人的部分，依補助類型，金額（元）由大到小 */
   other: { program: string; amount: number }[];
+};
+
+/** 沒有對到特定藝人的補助，歌單牆下方「其他受補助者」用。 */
+export type OtherGrant = {
+  year: number;
+  applicant: string;
+  program: string;
+  caseName: string;
+  amount: number;
 };
 
 export type SiteStats = {

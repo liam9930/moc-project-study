@@ -12,6 +12,7 @@ import type {
   Nomination,
   OtherFunding,
   Show,
+  OtherGrant,
   SiteStats,
   YearStat,
 } from "./types";
@@ -44,6 +45,7 @@ export function artistId(name: string): string {
 type Built = {
   stats: SiteStats;
   list: ArtistSummary[];
+  others: OtherGrant[];
   details: Map<string, Omit<ArtistDetail, "similar">>;
 };
 
@@ -82,7 +84,9 @@ function build(): Built {
 
     const byYear: Record<number, number> = {};
     const workByYear: Record<number, string> = {};
+    const grantsByYear: Record<number, number> = {};
     for (const g of moc) {
+      grantsByYear[g.year] = (grantsByYear[g.year] ?? 0) + 1;
       byYear[g.year] = (byYear[g.year] ?? 0) + g.amount;
       if (g.work && !workByYear[g.year]) workByYear[g.year] = g.work;
     }
@@ -100,6 +104,8 @@ function build(): Built {
       won: noms.some((n) => n.winner),
       byYear,
       workByYear,
+      grantCount: moc.length,
+      grantsByYear,
       grants: moc.map(
         (g): GrantRow => ({
           year: g.year,
@@ -145,6 +151,9 @@ function build(): Built {
     });
   }
   const matchedAll = [...matched].reduce((s, i) => s + grants[i].amount, 0);
+  const others: OtherGrant[] = grants
+    .filter((g, i) => isMoc(g) && !matched.has(i))
+    .map((g) => ({ year: g.year, applicant: g.applicant, program: g.program, caseName: g.case, amount: g.amount }));
 
   cache = {
     stats: {
@@ -159,14 +168,15 @@ function build(): Built {
       years,
     },
     list,
+    others,
     details,
   };
   return cache;
 }
 
 function toSummary(d: Omit<ArtistDetail, "similar">): ArtistSummary {
-  const { id, name, total, perPerson, years, programs, work, nominated, won, byYear, workByYear } = d;
-  return { id, name, total, perPerson, years, programs, work, nominated, won, byYear, workByYear };
+  const { id, name, total, perPerson, years, programs, work, nominated, won, byYear, workByYear, grantCount, grantsByYear } = d;
+  return { id, name, total, perPerson, years, programs, work, nominated, won, byYear, workByYear, grantCount, grantsByYear };
 }
 
 export function getStats(): SiteStats {
@@ -175,6 +185,10 @@ export function getStats(): SiteStats {
 
 export function getArtistList(): ArtistSummary[] {
   return build().list;
+}
+
+export function getOtherGrants(): OtherGrant[] {
+  return build().others;
 }
 
 export function getArtistIds(): string[] {

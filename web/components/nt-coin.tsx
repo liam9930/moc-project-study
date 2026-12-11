@@ -13,11 +13,12 @@ const STYLE = {
   1: { size: 86, light: "#fff0bf", mid: "#d9ad52", dark: "#8f6a22", ink: "#6b4c12", reeded: false },
 } as const;
 
-export function NtCoin({ value }: { value: Coin }) {
+export function NtCoin({ value, scale = 1 }: { value: Coin; scale?: number }) {
   const s = STYLE[value];
+  const px = s.size * scale;
   const id = useId();
   return (
-    <svg width={s.size} height={s.size} viewBox="0 0 100 100" aria-label={`新臺幣 ${value} 元硬幣`} role="img">
+    <svg width={px} height={px} viewBox="0 0 100 100" aria-label={`新臺幣 ${value} 元硬幣`} role="img">
       <defs>
         <radialGradient id={`${id}-face`} cx="35%" cy="30%" r="75%">
           <stop offset="0" stopColor={s.light} />
@@ -26,7 +27,7 @@ export function NtCoin({ value }: { value: Coin }) {
         </radialGradient>
       </defs>
       <circle cx="50" cy="50" r="49" fill={s.dark} />
-      {/* 10 元的齒邊 */}
+      {/* 齒邊 */}
       {s.reeded && <circle cx="50" cy="50" r="47.5" fill="none" stroke={s.light} strokeWidth="3" strokeDasharray="1.2 1.2" opacity="0.7" />}
       <circle cx="50" cy="50" r="45" fill={`url(#${id}-face)`} />
       <circle cx="50" cy="50" r="38" fill="none" stroke={s.ink} strokeWidth="1.2" opacity="0.35" />

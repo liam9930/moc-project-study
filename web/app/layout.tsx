@@ -12,7 +12,7 @@ const notoSans = Noto_Sans_TC({
 
 export const metadata: Metadata = {
   title: { default: "稅金歌單", template: "%s｜稅金歌單" },
-  description: "你繳的稅裡，有一小部分變成了流行音樂補助。看看這些錢做出了哪些音樂。",
+  description: "影視局每年花了多少錢補助流行音樂、給了誰、做出了哪些音樂。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

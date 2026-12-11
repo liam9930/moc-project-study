@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import { CoinIntro } from "@/components/coin-intro";
 import { Wall } from "@/components/wall";
-import type { ArtistSummary, SiteStats } from "@/lib/types";
+import type { ArtistSummary, OtherGrant, SiteStats } from "@/lib/types";
 
 const SEEN_KEY = "taxPlaylist.introSeen";
 
@@ -12,10 +12,12 @@ type IntroState = "checking" | "show" | "done";
 
 export function Home({
   list,
+  others,
   stats,
   featured,
 }: {
   list: ArtistSummary[];
+  others: OtherGrant[];
   stats: SiteStats;
   featured: ArtistSummary[];
 }) {
@@ -48,15 +50,15 @@ export function Home({
       <AnimatePresence>
         {intro === "show" && (
           <CoinIntro
-            adYear={latest.ad}
-            perYear={Math.round(latest.perPerson)}
+            year={latest.year}
+            total={latest.total}
             featured={featured}
             onDone={finishIntro}
           />
         )}
       </AnimatePresence>
       <Suspense fallback={<p className="p-10 text-muted-foreground">載入歌單中……</p>}>
-        <Wall list={list} stats={stats} reveal={reveal} onReplay={() => setIntro("show")} />
+        <Wall list={list} others={others} stats={stats} reveal={reveal} onReplay={() => setIntro("show")} />
       </Suspense>
     </MotionConfig>
   );

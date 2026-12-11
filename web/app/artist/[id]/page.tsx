@@ -5,7 +5,7 @@ import { ArtistCard } from "@/components/artist-card";
 import { Badge } from "@/components/ui/badge";
 import { FUNDER_SHORT, ISSUE_URL } from "@/lib/constants";
 import { getArtist, getArtistIds } from "@/lib/data";
-import { formatAmount, formatPerPerson, formatYears, listenLinks, shortProgram } from "@/lib/format";
+import { formatAmount, formatYears, listenLinks, shortProgram } from "@/lib/format";
 
 export const dynamicParams = false;
 
@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/artist/[id]">): Promise<Metadata> {
   const a = getArtist((await params).id);
-  return a ? { title: a.name, description: `${a.name}拿到的流行音樂補助，換算成每人 ${formatPerPerson(a.perPerson)} 元。` } : {};
+  return a ? { title: a.name, description: `${a.name}歷年拿到的流行音樂補助共 ${formatAmount(a.total)}元。` } : {};
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -42,10 +42,10 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
       <header className="py-8">
         <h1 className="text-4xl leading-tight font-black [overflow-wrap:anywhere] sm:text-5xl">{a.name}</h1>
         <p className="mt-3 text-lg">
-          每個臺灣人為他們出了 <b className="text-2xl tabular-nums">{formatPerPerson(a.perPerson)}</b> 元
+          {FUNDER_SHORT}歷年補助共 <b className="text-2xl tabular-nums">{formatAmount(a.total)}元</b>
         </p>
         <p className="mt-1 text-muted-foreground">
-          {FUNDER_SHORT}補助共 {formatAmount(a.total)}元・{a.grants.length} 筆・{formatYears(a.years)}
+          {a.grants.length} 筆・{formatYears(a.years.map((y) => y + 1911))}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           {listenLinks(a.name).map((l) => (
@@ -66,7 +66,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
         <ol className="grid gap-3">
           {a.grants.map((g, i) => (
             <li key={i} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] gap-x-3 gap-y-1 rounded-lg border p-3">
-              <span className="font-bold tabular-nums">{g.year}</span>
+              <span className="font-bold tabular-nums">{g.year + 1911}</span>
               <div>
                 <p className="font-medium">{shortProgram(g.program)}</p>
                 {g.work && <p className="text-sm">作品：《{g.work}》</p>}
