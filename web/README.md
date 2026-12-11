@@ -4,13 +4,13 @@
 
 ## 指令
 
-在 `web/` 目錄下：
+套件管理用 pnpm。在 `web/` 目錄下：
 
 ```
-npm install
-npm run dev     # 開發，http://localhost:3000
-npm run build   # 產生靜態網站到 out/
-npm run lint
+pnpm install
+pnpm dev        # 開發，http://localhost:3000
+pnpm build      # 產生靜態網站到 out/
+pnpm lint
 node scripts/make-sounds.mjs   # 重新合成開場音效（public/sounds/），只有改音色時才需要
 ```
 
@@ -20,9 +20,9 @@ build 時讀 `../site/data/*.json`（由 `../scripts/build_site_data.py` 產生�
 
 ## 結構
 
-- `lib/`：資料與邏輯。`data.ts` 讀資料並算每人分攤（只在 build 時執行），`wall.ts` 是歌單牆的篩選、排序、組歌單，`constants.ts` 是人口數等換算常數。設計改版時這一層不動。
+- `lib/`：資料與邏輯。`data.ts` 讀資料並整理每年、每位藝人的金額（只在 build 時執行），`wall.ts` 是歌單牆的年份、篩選與排序，`constants.ts` 是年度範圍等常數。設計改版時這一層不動。
 - `components/`、`app/`：畫面。設計稿出來後重做這一層。
-- `components/ui/`：shadcn/ui 產生的元件，用 `npx shadcn@latest add <name>` 新增。
+- `components/ui/`：shadcn/ui 產生的元件，用 `pnpm dlx shadcn@latest add <name>` 新增。
 
 ## 套件
 
