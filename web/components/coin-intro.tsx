@@ -42,6 +42,8 @@ export function CoinIntro({
   const slot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // 開發模式下 React 會掛載 → 卸載 → 再掛載一次，卸載時設成 true，這裡要改回來
+    cancelled.current = false;
     sounds.current = {
       coin: new Howl({ src: ["/sounds/coin.wav"], volume: 0.6 }),
       tick: new Howl({ src: ["/sounds/tick.wav"], volume: 0.3 }),
