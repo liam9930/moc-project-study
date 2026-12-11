@@ -64,9 +64,13 @@ def parse_pdf(path):
     return rows
 
 
+# 原民會自己的附屬機關不算補助民間（108 年基金報表是「補助其他政府機關或團體私人」，會列到它們）
+OWN_AGENCIES = ('原住民族文化發展中心',)
+
+
 def is_music(r):
     # 「影視音樂文化創意產業補助」的名稱裡有音樂，但電視節目、影片不算
-    if hk.NOT_MUSIC_RE.search(r['what']):
+    if hk.NOT_MUSIC_RE.search(r['what']) or r['who'] in OWN_AGENCIES:
         return False
     text = hk.music_text(r).replace('影視音樂', '影視')
     what = r['what']
