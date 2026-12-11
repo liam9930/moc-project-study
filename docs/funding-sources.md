@@ -72,7 +72,7 @@
 | 縣市 | 公開單位與頁面 | 格式 | 期別 | 已確認的年份 |
 | --- | --- | --- | --- | --- |
 | 臺中市 | 文化局會計室，`culture.taichung.gov.tw/2078541/Lpsimplelist`（支付或接受補助） | PDF（105 年是 XLSX） | 季 | 105–115，已做成 `scripts/crawl_taichung_culture.py`（2026-12-11） |
-| 苗栗縣 | 文化觀光局，`mlc.gov.tw/form/Details.aspx?Parser=2,10,123,,,,240` | XLS／ODS／PDF | 全年 | 103–112；頁面上沒有 113 年以後 |
+| 苗栗縣 | 文化觀光局 `mlc.gov.tw/form/Details.aspx?Parser=2,10,123,,,,240`（103–112 年）；縣府主計處 `miaoli.gov.tw/News.aspx?n=331&sms=9483`（全縣，100–115 年） | XLS／ODS／XLSX／PDF | 全年；縣府是上下半年 | 103–115，已做成 `scripts/crawl_miaoli_culture.py`（2026-12-11） |
 | 新北市 | 文化局「補助經費」頁。檔名寫「新北市政府」，內容只有文化局主管的部分 | PDF | 季 | 108Q1–115Q3，已做成 `scripts/crawl_ntpc_culture.py`（2026-12-11） |
 | 桃園市 | 主計處 `dbas.tycg.gov.tw/News.aspx?n=12188&sms=15045`，全市的表 | ODS／XLSX／PDF | 半年、全年 | 93–115。99 年起收，已做成 `scripts/crawl_tycg_culture.py`（2026-12-11）。網站要帶 gzip 才不會卡住。data.gov.tw 的 161993 只有觀光旅遊局 |
 | 新竹縣 | 主計處 `accounting.hsinchu.gov.tw/News.aspx?n=791&sms=9097` | 待確認 | 半年、全年 | 112–115 |
@@ -126,7 +126,7 @@
 5. 縣市文化局：臺北、高雄、臺南、新竹市、花蓮已收。剩下的縣市見「其餘縣市」一節，建議順序：
    1. ~~臺中~~（已做，`scripts/crawl_taichung_culture.py`）；
    2. ~~新北~~（已做，`scripts/crawl_ntpc_culture.py`）、~~桃園~~（已做，`scripts/crawl_tycg_culture.py`）；
-   3. 苗栗（試算表，好做）、彰化、嘉義市（XLSX）、基隆（ODS）；
+   3. ~~苗栗~~（已做，`scripts/crawl_miaoli_culture.py`）、彰化、嘉義市（XLSX）、基隆（ODS）；
    4. 其他用 PDF 的縣市；
    5. 雲林、澎湖、連江補查。
 

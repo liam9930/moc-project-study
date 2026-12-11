@@ -24,6 +24,7 @@
 | `scripts/crawl_taichung_culture.py` | 抓臺中市文化局會計室的對民間團體補(捐)助經費明細表（PDF／XLSX 季報），用關鍵字挑出音樂相關 | `data/funders/taichung-culture/grants.csv`、`report.csv`、`review.csv` |
 | `scripts/crawl_ntpc_culture.py` | 抓新北市文化局的對民間團體補(捐)助經費明細表（PDF 季報），用關鍵字挑出音樂相關 | `data/funders/ntpc-culture/grants.csv`、`report.csv`、`review.csv` |
 | `scripts/crawl_tycg_culture.py` | 抓桃園市主計處的對民間團體補(捐)助經費明細表（全市，ODS），留文化局與所屬機關，用關鍵字挑出音樂相關 | `data/funders/tycg-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_miaoli_culture.py` | 抓苗栗縣的對民間團體補(捐)助經費明細表（縣府全縣表與文化觀光局自己的表，ODS／XLSX），用關鍵字挑出音樂相關 | `data/funders/miaoli-culture/grants.csv`、`report.csv`、`review.csv` |
 | `scripts/crawl_taipei.py` | 抓臺北市文化局藝文補助結果公告（PDF）中的音樂類、傳統音樂類，兩岸／國際文化交流的音樂類型，以及年度演藝團隊的音樂組 | `data/funders/taipei-culture/grants.csv`、`report.csv` |
 | 臺中市政府新聞局 | [流行音樂補助歷年核定結果](https://www.news.taichung.gov.tw/14786/14864/1519161/1519171/1519173/1519567/post)（PDF） | 手動整理 |
 | 高雄市政府文化局 | [藝文補助公告](https://khcc.kcg.gov.tw/)的表演藝術類補助一覽表（PDF）、大港開唱補助經費 | `scripts/crawl_kaohsiung.py` |
@@ -33,6 +34,7 @@
 | 臺中市政府文化局 | [支付或接受補助(捐贈)](https://www.culture.taichung.gov.tw/2078541/Lpsimplelist)的會計室對民間團體補(捐)助經費明細表（季報，105 年起，關鍵字挑音樂） | `scripts/crawl_taichung_culture.py` |
 | 新北市政府文化局 | [補助經費](https://www.culture.ntpc.gov.tw/xmdoc/cont?xsmsid=0h298338928991295480)的對民間團體補(捐)助經費明細表（PDF 季報，108 年起，關鍵字挑音樂） | `scripts/crawl_ntpc_culture.py` |
 | 桃園市政府文化局 | 主計處[補(捐)助民間團體經費明細表](https://dbas.tycg.gov.tw/News.aspx?n=12188&sms=15045)（全市，ODS，99 年起，按主辦機關留文化局，關鍵字挑音樂） | `scripts/crawl_tycg_culture.py` |
+| 苗栗縣政府文化觀光局 | 縣府[民間團體補捐助](https://www.miaoli.gov.tw/News.aspx?n=331&sms=9483)的全縣明細表、文化觀光局[支付或接受之補助](https://www.mlc.gov.tw/form/Details.aspx?Parser=2,10,123,,,,240)的明細表（ODS／XLSX，103 年起，關鍵字挑音樂） | `scripts/crawl_miaoli_culture.py` |
 | 臺北市政府文化局 | [最新消息](https://culture.gov.taipei/News.aspx?n=63F36AA6E434AD08&sms=78D644F2755ACCAA)的藝文補助結果公告（PDF，107 年起，音樂類與傳統音樂類）、年度演藝團隊徵選結果 | `scripts/crawl_taipei.py` |
 
 標案（政府採購，和補助分開，不算進補助總額）：[政府電子採購網](https://web.pcc.gov.tw/prkms/tender/common/agent/indexTenderAgent)決標公告，`scripts/crawl_tenders.py`。
@@ -157,6 +159,15 @@ cd site && python3 -m http.server
   - **另外排除的誤判**：影視製作案（電影、紀錄片）、美術和文藝團體的作品專輯、龍獅鼓藝、九歌兒童劇團、雲門《九歌》、芭蕾舞團、歌仔戲班。
   - **市立國樂團**：財團法人桃園市文化基金會代管的桃園市國樂團，營運與樂器費 107 年起每年 2,800 萬–4,300 萬。這筆不是對外補助，`program` 另標「桃園市國樂團營運（經財團法人桃園市文化基金會）」。
   - **結果**：其他的音樂補助每年約 90–1,600 萬，有管樂嘉年華、臺灣國際打擊樂節、FireBall Fest 火球祭（108 年 500 萬）、唸歌、客家山歌。
+- `miaoli-culture/`：苗栗縣政府文化觀光局（`scripts/crawl_miaoli_culture.py`，不需要額外套件）。
+  - **兩個來源**：
+    - 縣府主計處公開的全縣表，上下半年各一份，105 年起，用「主辦機關」欄位留文化觀光局的列；
+    - 文化觀光局自己的全年表，103–112 年，網站上沒有 113 年以後。
+  - **選用順序**：每年優先用縣府的下半年表（全年累計），縣府沒有可讀的 ODS／XLSX（103–106、109、110 年是舊 XLS 或 PDF）時改用文化觀光局的表。
+  - **交叉核對**：111 年兩邊完全一致（98 筆、5,087 萬），112 年只差 4 萬。
+  - **合計核對**：縣府的表在每個補助對象後面多一列「<對象> 合計」，要跳過才不會重複計算。全縣表沒有文化觀光局的小計，無法核對合計；文化觀光局的表都核對了，只有 106 年差 8 萬。
+  - **排除**：陶藝特展「土地之歌」、相聲。
+  - **結果**：每年約 70–340 萬，常見的有聯合民族管弦樂團、貓裏樂集國樂團、苗栗縣陶笛協會、苗栗陳家班北管八音團、苗栗縣管樂團。
 - `taipei-culture/`：臺北市政府文化局（`scripts/crawl_taipei.py`，需要 `pdfplumber`）。文化局「支付或接受之補助」的季報 104 年以後只剩文創發展科，表演藝術的補助改從「最新消息」裡的補助結果公告抓，107 年起：
   - 常態藝文補助（一年兩期）：PDF 依類別分段，只留「音樂類」「傳統音樂類」（`matchedBy=category`）。標題有時畫在表格的前幾列裡，有時同一頁先接續上一類、再開始下一類，所以每個表格各自看它上方到表頭列之間的文字決定類別。每個類別的序號應該是 1..N 連號，抽到的筆數和序號不合會寫在 `report.csv`；目前每一期都連號。「營運扶植」子表的序號另外從 1 起算，記在 `note`。
   - 「兩岸/國際文化交流」（出國）補助（一年四期）：只留「類型」含「音樂」的（音樂、傳統音樂），交流國家記在 `note`。
