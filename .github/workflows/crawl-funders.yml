@@ -83,6 +83,12 @@ jobs:
           python3 scripts/crawl_hualien.py
         continue-on-error: true
 
+      - name: 新竹市文化局（民間團體獎補助報表，音樂關鍵字，PDF）
+        run: |
+          pip install pdfplumber
+          python3 scripts/crawl_hsinchu.py
+        continue-on-error: true
+
       - name: 臺北市政府文化局（藝文補助結果公告音樂類、演藝團隊音樂組，PDF）
         run: |
           pip install pdfplumber
