@@ -21,7 +21,7 @@ python3 scripts/compare_music_awards.py   # 受補助藝人 × 金曲／金音�
 python3 scripts/compare_funders_awards.py # 金曲／金音入圍者 × 各補助單位（影視局、文化部其他司處、國藝會、客委會、原民會、八個地方政府單位）→ funders_summary.md 等
 ```
 
-網站新版在 `web/`（Next.js 靜態輸出，專案提案與開發流程見 `docs/projects/`）。只有 `web/` 裝套件，用 pnpm（在 `web/` 裡 `pnpm install`、`pnpm build`），它在 build 時讀 `site/data/*.json`；上面的資料腳本仍然不裝套件。`web/` 的 Next.js 版本有不少新改動，寫程式前先讀 `web/node_modules/next/dist/docs/` 對應的文件。
+網站新版在 `web/`（Next.js 靜態輸出，專案提案與開發流程見 `docs/projects/`）。只有 `web/` 裝套件，用 pnpm（在 `web/` 裡 `pnpm install`、`pnpm build`），它在 build 時讀 `site/data/*.json`；上面的資料腳本仍然不裝套件。`.github/workflows/pages.yml` 會把舊版 `site/` 發布在 GitHub Pages 根目錄、`web/` 的輸出放在 `/web/` 底下一起發布（用環境變數 `BASE_PATH` 設子路徑），所以 `public/` 檔案的路徑要接上 `process.env.NEXT_PUBLIC_BASE_PATH`。`web/` 的 Next.js 版本有不少新改動，寫程式前先讀 `web/node_modules/next/dist/docs/` 對應的文件。
 
 `scripts/build_artists.py`、`fest.py`、`parse2.py` 用寫死的相對路徑讀 `awards.csv` 或 `zip/eval_unique/*.pdf`，是一次性的整理腳本，要在放那些檔案的目錄執行（`build_artists.py` 可以傳 CSV 路徑當參數）。`parse2.py` 需要 `pdfplumber`。
 

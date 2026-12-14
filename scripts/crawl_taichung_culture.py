@@ -17,8 +17,6 @@ import os
 import re
 import sys
 import urllib.parse
-import zipfile
-import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(__file__))
 import crawl_tainan as tn  # noqa: E402
@@ -68,42 +66,9 @@ def listing():
     return files
 
 
-def xlsx_rows(path):
-    """XLSX 每個工作表的每一列（標準函式庫解 XML，合併儲存格只保留左上角的值）。"""
-    ns = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
-    z = zipfile.ZipFile(path)
-    shared = []
-    if 'xl/sharedStrings.xml' in z.namelist():
-        for si in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('m:si', ns):
-            shared.append(''.join(t.text or '' for t in si.iter('{%s}t' % ns['m'])))
-    out = []
-    for n in sorted(x for x in z.namelist() if re.fullmatch(r'xl/worksheets/sheet\d+\.xml', x)):
-        for row in ET.fromstring(z.read(n)).iter('{%s}row' % ns['m']):
-            cells = {}
-            for c in row.findall('m:c', ns):
-                col = re.match(r'[A-Z]+', c.get('r')).group()
-                idx = 0
-                for ch in col:
-                    idx = idx * 26 + ord(ch) - 64
-                v = c.find('m:v', ns)
-                if c.get('t') == 's' and v is not None:
-                    val = shared[int(v.text)]
-                elif c.get('t') == 'inlineStr':
-                    val = ''.join(t.text or '' for t in c.iter('{%s}t' % ns['m']))
-                else:
-                    val = v.text if v is not None else ''
-                cells[idx - 1] = (val or '').strip()
-            if cells:
-                r = [''] * (max(cells) + 1)
-                for i, v in cells.items():
-                    r[i] = v
-                out.append(r)
-    return out
-
-
 def parse(path):
     if path.lower().endswith('.xlsx'):
-        rows = xlsx_rows(path)
+        rows = tn.xlsx_rows(path)
         return tn.parse_rows(rows, '\n'.join(' '.join(r) for r in rows[:8]))
     import pdfplumber
     rows, text = [], ''
