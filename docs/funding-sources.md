@@ -78,12 +78,12 @@
 | 新竹縣 | 主計處 `accounting.hsinchu.gov.tw/News.aspx?n=791&sms=9097` | 待確認 | 半年、全年 | 112–115 |
 | 彰化縣 | 主計處 `chcg.gov.tw/DTO/accounting/07other/other01_con.aspx?topsn=3367&data_id=14765` | 93–105 年 ODS，106 年起 PDF | 半年、全年 | 93–115，已做成 `scripts/crawl_chcg_culture.py`（2026-12-11） |
 | 南投縣 | 主計處 `nantou.gov.tw/big5/bureau/download.php?dptid=376480000AU230000&cid=1254` | 待確認 | 季（1–3 月到 1–12 月累計），含上年度保留款 | 112–115 |
-| 嘉義市 | 主計處 `account.chiayi.gov.tw/News.aspx?n=114&sms=9054` | XLSX | 半年、全年 | 110–115。111 年以前總預算和各基金分開放 |
+| 嘉義市 | 主計處 `account.chiayi.gov.tw/News.aspx?n=114&sms=9054` | ODS／XLSX | 半年、全年 | 總預算 105–115。111 年以前總預算和各基金分開放。網站擋非瀏覽器的 User-Agent（轉址後回 400），先跳過（2026-12-14） |
 | 嘉義縣 | 主計處 `accounting.cyhg.gov.tw`，有檔案清單 API `OpenData.aspx?SN=9823FDDC1781537C`（CSV） | PDF | 半年、全年 | 到 115 上半年；起始年待確認。TLS 要降到 `SECLEVEL=0` 才連得上 |
 | 屏東縣 | 縣府資訊公開「對民間團體補捐助明細」 | ODS／PDF／XLS（XLS 達 18MB） | 待確認 | 待確認 |
 | 宜蘭縣 | 主計處 `bgacst.e-land.gov.tw/News.aspx?n=10512&sms=13868` | 待確認 | 105–107 是季，108 起是全年 | 105–115 |
 | 臺東縣 | 縣府 `taitung.gov.tw/News.aspx?n=13376&sms=12666` | 待確認 | 半年、全年 | 112–115 |
-| 基隆市 | 主計處 `klcg.gov.tw/tw/accounting/2402.html` | ODS | 半年 | 110 下半年–115 上半年 |
+| 基隆市 | 主計處 `klcg.gov.tw/tw/accounting/2402.html` | ODS | 半年（下半年報是全年累計） | 110 下半年–115 上半年，已做成 `scripts/crawl_klcg_culture.py`（2026-12-14） |
 | 金門縣 | 主計處 `kmasd.kinmen.gov.tw/News.aspx?n=B6856F73E65319F2&sms=A2C62D68901B977C` | 待確認 | 半年、全年 | 110–115 |
 | 雲林縣 | 縣府網站對這臺電腦一律回 403 | — | — | 沒查到 |
 | 澎湖縣 | 文化局只有 105–112 年「宮廟小法傳習計畫」受補助名單 | — | — | 縣府主計處還沒查（data.gov.tw 上只有鄉公所的表） |
@@ -126,7 +126,7 @@
 5. 縣市文化局：臺北、高雄、臺南、新竹市、花蓮已收。剩下的縣市見「其餘縣市」一節，建議順序：
    1. ~~臺中~~（已做，`scripts/crawl_taichung_culture.py`）；
    2. ~~新北~~（已做，`scripts/crawl_ntpc_culture.py`）、~~桃園~~（已做，`scripts/crawl_tycg_culture.py`）；
-   3. ~~苗栗~~（已做，`scripts/crawl_miaoli_culture.py`）、~~彰化~~（已做，`scripts/crawl_chcg_culture.py`）、嘉義市（XLSX）、基隆（ODS）；
+   3. ~~苗栗~~（已做，`scripts/crawl_miaoli_culture.py`）、~~彰化~~（已做，`scripts/crawl_chcg_culture.py`）、~~基隆~~（已做，`scripts/crawl_klcg_culture.py`）；嘉義市網站擋爬蟲的 User-Agent，先跳過；
    4. 其他用 PDF 的縣市；
    5. 雲林、澎湖、連江補查。
 
