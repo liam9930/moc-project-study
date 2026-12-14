@@ -20,9 +20,9 @@ export function formatYears(years: number[]): string {
   return a === b ? `${a} 年` : `${a}–${b} 年`;
 }
 
-/** 補助類型去掉「製作發行-」前綴，讓標籤短一點。 */
+/** 補助類型去掉「製作發行-」前綴與「（季報表）」等來源註記，讓標籤短一點。 */
 export function shortProgram(p: string): string {
-  return p.replace(/^製作發行-/, "");
+  return p.replace(/^製作發行-/, "").replace(/（(季報表|補助明細表)）$/, "");
 }
 
 /** 外部試聽：各平台的搜尋頁（還沒有精確的藝人連結）。 */

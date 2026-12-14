@@ -39,10 +39,12 @@ export function MoneySplit({
         ))}
       </div>
       <figcaption className="mt-3 grid gap-1 text-sm">
-        <p>
-          <span className="mr-2 inline-block size-3 rounded-sm bg-[#d9472f] align-middle" />
-          <b>{formatAmount(matched)}元</b>給了下面這 {artistCount} 組藝人
-        </p>
+        {matched > 0 && (
+          <p>
+            <span className="mr-2 inline-block size-3 rounded-sm bg-[#d9472f] align-middle" />
+            <b>{formatAmount(matched)}元</b>給了下面這 {artistCount} 組藝人
+          </p>
+        )}
         <p className="text-muted-foreground">
           <span className="mr-2 inline-block size-3 rounded-sm bg-foreground/30 align-middle" />
           {formatAmount(total - matched)}元給了沒有對到特定藝人的案子：

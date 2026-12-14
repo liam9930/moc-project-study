@@ -4,15 +4,17 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { FIRST_YEAR, FUNDER, LAST_YEAR, POPULATION, toAD, YEAR_COUNT } from "./constants";
+import { FIRST_YEAR, FUNDERS, LAST_YEAR, toAD, type FunderKey } from "./constants";
 import type {
   ArtistDetail,
   ArtistSummary,
+  Cell,
+  FunderStat,
   GrantRow,
   Nomination,
   OtherFunding,
-  Show,
   OtherGrant,
+  Show,
   SiteStats,
   YearStat,
 } from "./types";
@@ -20,7 +22,7 @@ import type {
 const DATA_DIR = path.join(process.cwd(), "..", "site", "data");
 
 type RawGrant = {
-  year: number;
+  year: number | null;
   funder: string;
   program: string;
   applicant: string;
@@ -42,12 +44,17 @@ export function artistId(name: string): string {
   return createHash("sha1").update(name).digest("hex").slice(0, 10);
 }
 
-type Built = {
-  stats: SiteStats;
-  list: ArtistSummary[];
-  others: OtherGrant[];
-  details: Map<string, Omit<ArtistDetail, "similar">>;
-};
+const KEY_BY_NAME = new Map<string, FunderKey>(FUNDERS.map((f) => [f.full, f.key]));
+const SHORT_BY_NAME = new Map<string, string>(FUNDERS.map((f) => [f.full, f.name]));
+
+/** 這筆補助在網站的範圍內嗎：是可切換的單位，而且在年度範圍內。 */
+function scopeKey(g: RawGrant): FunderKey | null {
+  const k = KEY_BY_NAME.get(g.funder);
+  return k && g.year !== null && g.year >= FIRST_YEAR && g.year <= LAST_YEAR ? k : null;
+}
+
+type Detail = Omit<ArtistDetail, "similar">;
+type Built = { stats: SiteStats; list: ArtistSummary[]; others: OtherGrant[]; details: Map<string, Detail> };
 
 let cache: Built | null = null;
 
@@ -57,58 +64,54 @@ function build(): Built {
   const artists = readJson<RawArtist[]>("artists.json");
   const nominees = readJson<{ nominees: RawNominee[] }>("awards.json").nominees;
 
-  const isMoc = (g: RawGrant) => g.funder === FUNDER;
-  const mocTotal = grants.filter(isMoc).reduce((s, g) => s + g.amount, 0);
-
-  const details = new Map<string, Omit<ArtistDetail, "similar">>();
   // 有對到藝人的補助（grants.json 的索引），用來算「對不到藝人」的部分
   const matched = new Set<number>();
+  const details = new Map<string, Detail>();
+
   for (const a of artists) {
-    a.grants.forEach((i) => isMoc(grants[i]) && matched.add(i));
-    const own = a.grants.map((i) => grants[i]);
-    const moc = own.filter(isMoc).sort((x, y) => y.year - x.year || y.amount - x.amount);
-    if (moc.length === 0) continue;
+    const own = a.grants.map((i) => ({ i, g: grants[i], k: scopeKey(grants[i]) }));
+    const scoped = own
+      .filter((x) => x.k)
+      .sort((x, y) => (y.g.year ?? 0) - (x.g.year ?? 0) || y.g.amount - x.g.amount);
+    if (scoped.length === 0) continue;
+    scoped.forEach((x) => matched.add(x.i));
 
-    const total = moc.reduce((s, g) => s + g.amount, 0);
-    const noms = (a.nominees ?? [])
-      .flatMap((i) => nominees[i]?.noms ?? [])
-      .sort((x, y) => y.year - x.year);
+    const cells = new Map<string, Cell>();
+    for (const { g, k } of scoped) {
+      const key = `${k}-${g.year}`;
+      const c = cells.get(key) ?? { funder: k!, year: g.year!, amount: 0, count: 0, programs: [], work: null };
+      c.amount += g.amount;
+      c.count += 1;
+      if (!c.programs.includes(g.program)) c.programs.push(g.program);
+      if (!c.work && g.work) c.work = g.work;
+      cells.set(key, c);
+    }
 
+    const noms = (a.nominees ?? []).flatMap((i) => nominees[i]?.noms ?? []).sort((x, y) => y.year - x.year);
+
+    // 網站範圍以外的單位（國藝會、文化部其他司處、地方文化局……）
     const other = new Map<string, OtherFunding>();
-    for (const g of own.filter((g) => !isMoc(g))) {
+    for (const { g } of own.filter((x) => !x.k && !KEY_BY_NAME.has(x.g.funder))) {
       const o = other.get(g.funder) ?? { funder: g.funder, amount: 0, count: 0 };
       o.amount += g.amount;
       o.count += 1;
       other.set(g.funder, o);
     }
 
-    const byYear: Record<number, number> = {};
-    const workByYear: Record<number, string> = {};
-    const grantsByYear: Record<number, number> = {};
-    for (const g of moc) {
-      grantsByYear[g.year] = (grantsByYear[g.year] ?? 0) + 1;
-      byYear[g.year] = (byYear[g.year] ?? 0) + g.amount;
-      if (g.work && !workByYear[g.year]) workByYear[g.year] = g.work;
-    }
-
     const id = artistId(a.name);
     details.set(id, {
       id,
       name: a.name,
-      total,
-      perPerson: total / POPULATION,
-      years: [...new Set(moc.map((g) => g.year))].sort((x, y) => x - y),
-      programs: [...new Set(moc.map((g) => g.program))],
-      work: moc.find((g) => g.work)?.work || null,
+      total: scoped.reduce((s, x) => s + x.g.amount, 0),
+      years: [...new Set(scoped.map((x) => x.g.year!))].sort((x, y) => x - y),
+      work: scoped.find((x) => x.g.work)?.g.work || null,
       nominated: noms.length > 0,
       won: noms.some((n) => n.winner),
-      byYear,
-      workByYear,
-      grantCount: moc.length,
-      grantsByYear,
-      grants: moc.map(
-        (g): GrantRow => ({
-          year: g.year,
+      cells: [...cells.values()],
+      grants: scoped.map(
+        ({ g }): GrantRow => ({
+          funder: SHORT_BY_NAME.get(g.funder) ?? g.funder,
+          year: g.year!,
           program: g.program,
           amount: g.amount,
           applicant: g.applicant,
@@ -126,57 +129,54 @@ function build(): Built {
 
   const list: ArtistSummary[] = [...details.values()].map(toSummary);
 
-  const years: YearStat[] = [];
-  for (let y = FIRST_YEAR; y <= LAST_YEAR; y++) {
-    let total = 0;
-    let matchedTotal = 0;
-    const other = new Map<string, number>();
-    grants.forEach((g, i) => {
-      if (!isMoc(g) || g.year !== y) return;
-      total += g.amount;
-      if (matched.has(i)) matchedTotal += g.amount;
-      else other.set(g.program, (other.get(g.program) ?? 0) + g.amount);
-    });
-    years.push({
-      year: y,
-      ad: toAD(y),
-      total,
-      perPerson: total / POPULATION,
-      matched: matchedTotal,
-      matchedPerPerson: matchedTotal / POPULATION,
-      artistCount: list.filter((a) => a.byYear[y]).length,
-      other: [...other.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .map(([program, amount]) => ({ program, amount })),
-    });
-  }
-  const matchedAll = [...matched].reduce((s, i) => s + grants[i].amount, 0);
-  const others: OtherGrant[] = grants
-    .filter((g, i) => isMoc(g) && !matched.has(i))
-    .map((g) => ({ year: g.year, applicant: g.applicant, program: g.program, caseName: g.case, amount: g.amount }));
-
-  cache = {
-    stats: {
-      total: mocTotal,
-      perPersonPerYear: mocTotal / YEAR_COUNT / POPULATION,
-      perPersonAll: mocTotal / POPULATION,
-      artistCount: list.length,
-      firstYear: FIRST_YEAR,
-      lastYear: LAST_YEAR,
-      matchedAll,
-      matchedPerPersonAll: matchedAll / POPULATION,
+  const others: OtherGrant[] = [];
+  const funders: FunderStat[] = FUNDERS.map((f) => {
+    const years: YearStat[] = [];
+    for (let y = FIRST_YEAR; y <= LAST_YEAR; y++) {
+      let total = 0;
+      let matchedTotal = 0;
+      let grantCount = 0;
+      const other = new Map<string, number>();
+      grants.forEach((g, i) => {
+        if (scopeKey(g) !== f.key || g.year !== y) return;
+        total += g.amount;
+        grantCount += 1;
+        if (matched.has(i)) {
+          matchedTotal += g.amount;
+        } else {
+          other.set(g.program, (other.get(g.program) ?? 0) + g.amount);
+          others.push({ funder: f.key, year: y, applicant: g.applicant, program: g.program, caseName: g.case, amount: g.amount });
+        }
+      });
+      years.push({
+        year: y,
+        ad: toAD(y),
+        total,
+        grantCount,
+        matched: matchedTotal,
+        artistCount: list.filter((a) => a.cells.some((c) => c.funder === f.key && c.year === y)).length,
+        other: [...other.entries()].sort((a, b) => b[1] - a[1]).map(([program, amount]) => ({ program, amount })),
+      });
+    }
+    return {
+      key: f.key,
+      name: f.name,
+      full: f.full,
+      subject: f.subject,
+      total: years.reduce((s, y) => s + y.total, 0),
+      matched: years.reduce((s, y) => s + y.matched, 0),
+      artistCount: list.filter((a) => a.cells.some((c) => c.funder === f.key)).length,
       years,
-    },
-    list,
-    others,
-    details,
-  };
+    };
+  });
+
+  cache = { stats: { firstYear: FIRST_YEAR, lastYear: LAST_YEAR, funders }, list, others, details };
   return cache;
 }
 
-function toSummary(d: Omit<ArtistDetail, "similar">): ArtistSummary {
-  const { id, name, total, perPerson, years, programs, work, nominated, won, byYear, workByYear, grantCount, grantsByYear } = d;
-  return { id, name, total, perPerson, years, programs, work, nominated, won, byYear, workByYear, grantCount, grantsByYear };
+function toSummary(d: Detail): ArtistSummary {
+  const { id, name, total, years, work, nominated, won, cells } = d;
+  return { id, name, total, years, work, nominated, won, cells };
 }
 
 export function getStats(): SiteStats {
@@ -196,11 +196,11 @@ export function getArtistIds(): string[] {
 }
 
 /** 相似的藝人：主要補助類型相同、年度有重疊，金額最接近的 4 位。 */
-function similarTo(d: Omit<ArtistDetail, "similar">, list: ArtistSummary[]): ArtistSummary[] {
+function similarTo(d: Detail, list: ArtistSummary[]): ArtistSummary[] {
   const main = d.grants[0]?.program;
   const years = new Set(d.years);
   return list
-    .filter((o) => o.id !== d.id && o.programs.includes(main) && o.years.some((y) => years.has(y)))
+    .filter((o) => o.id !== d.id && o.cells.some((c) => c.programs.includes(main) && years.has(c.year)))
     .sort((x, y) => Math.abs(x.total - d.total) - Math.abs(y.total - d.total))
     .slice(0, 4);
 }

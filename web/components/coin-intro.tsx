@@ -210,7 +210,7 @@ export function CoinIntro({
               <div className="text-3xl font-black sm:text-4xl">{current.name}</div>
               <div className="mt-1 text-[#c9a9b9]">
                 {ad} 年拿到{" "}
-                <b className="text-lg text-[#ff5d4a] tabular-nums">{formatAmount(amountIn(current, year))}元</b>
+                <b className="text-lg text-[#ff5d4a] tabular-nums">{formatAmount(amountIn(current, { funder: "moc", year }))}元</b>
               </div>
             </motion.div>
           )}

@@ -21,7 +21,9 @@ export function Home({
   stats: SiteStats;
   featured: ArtistSummary[];
 }) {
-  const latest = stats.years[stats.years.length - 1];
+  // 開場用影視局最新一年
+  const moc = stats.funders.find((f) => f.key === "moc")!;
+  const latest = moc.years[moc.years.length - 1];
   const [intro, setIntro] = useState<IntroState>("checking");
   // 每次開場結束就換一個值，讓卡片重新播一次進場動畫
   const [reveal, setReveal] = useState(0);

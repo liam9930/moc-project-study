@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtistCard } from "@/components/artist-card";
 import { Badge } from "@/components/ui/badge";
-import { FUNDER_SHORT, ISSUE_URL } from "@/lib/constants";
+import { ISSUE_URL } from "@/lib/constants";
 import { getArtist, getArtistIds } from "@/lib/data";
 import { formatAmount, formatYears, listenLinks, shortProgram } from "@/lib/format";
 
@@ -42,10 +42,13 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
       <header className="py-8">
         <h1 className="text-4xl leading-tight font-black [overflow-wrap:anywhere] sm:text-5xl">{a.name}</h1>
         <p className="mt-3 text-lg">
-          {FUNDER_SHORT}歷年補助共 <b className="text-2xl tabular-nums">{formatAmount(a.total)}元</b>
+          歷年補助共 <b className="text-2xl tabular-nums">{formatAmount(a.total)}元</b>
         </p>
         <p className="mt-1 text-muted-foreground">
-          {a.grants.length} 筆・{formatYears(a.years.map((y) => y + 1911))}
+          {a.grants.length} 筆・{formatYears(a.years.map((y) => y + 1911))}・
+          {[...new Set(a.grants.map((g) => g.funder))]
+            .map((f) => `${f} ${formatAmount(a.grants.filter((g) => g.funder === f).reduce((s, g) => s + g.amount, 0))}元`)
+            .join("、")}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           {listenLinks(a.name).map((l) => (
@@ -68,7 +71,9 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
             <li key={i} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] gap-x-3 gap-y-1 rounded-lg border p-3">
               <span className="font-bold tabular-nums">{g.year + 1911}</span>
               <div>
-                <p className="font-medium">{shortProgram(g.program)}</p>
+                <p className="font-medium">
+                  {g.funder}・{shortProgram(g.program)}
+                </p>
                 {g.work && <p className="text-sm">作品：《{g.work}》</p>}
                 <p className="text-sm text-muted-foreground">案名：{g.caseName}</p>
                 {g.applicant !== a.name && <p className="text-sm text-muted-foreground">申請者：{g.applicant}</p>}
@@ -100,7 +105,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
       )}
 
       {a.otherFunding.length > 0 && (
-        <Section title="也拿過的補助">
+        <Section title="其他單位的補助">
           <ul className="grid gap-1">
             {a.otherFunding.map((o) => (
               <li key={o.funder} className="flex justify-between gap-4">
@@ -111,7 +116,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-muted-foreground">這部分不算進上面的每人分攤金額。</p>
+          <p className="mt-3 text-sm text-muted-foreground">這些單位還沒放進網站的單位切換，不算進上面的總額。</p>
         </Section>
       )}
 

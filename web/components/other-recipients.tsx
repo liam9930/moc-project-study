@@ -3,25 +3,25 @@
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { formatAmount, shortProgram } from "@/lib/format";
+import { funderInfo } from "@/lib/constants";
 import type { OtherGrant } from "@/lib/types";
 
 const PAGE = 20;
 
-/** 沒有對到特定藝人的補助，依申請者合計：錢給了哪些公司、單位或個人。 */
-export function OtherRecipients({ grants, year }: { grants: OtherGrant[]; year: number | null }) {
+/** 沒有對到特定藝人的補助，依申請者合計：錢給了哪些公司、單位或個人。grants 已經篩成目前的範圍（單位、年份）。 */
+export function OtherRecipients({ grants }: { grants: OtherGrant[] }) {
   const [shown, setShown] = useState(PAGE);
 
   const rows = useMemo(() => {
     const by = new Map<string, { applicant: string; amount: number; items: OtherGrant[] }>();
     for (const g of grants) {
-      if (year !== null && g.year !== year) continue;
       const r = by.get(g.applicant) ?? { applicant: g.applicant, amount: 0, items: [] };
       r.amount += g.amount;
       r.items.push(g);
       by.set(g.applicant, r);
     }
     return [...by.values()].sort((a, b) => b.amount - a.amount);
-  }, [grants, year]);
+  }, [grants]);
 
   if (rows.length === 0) return null;
   const total = rows.reduce((s, r) => s + r.amount, 0);
@@ -32,7 +32,7 @@ export function OtherRecipients({ grants, year }: { grants: OtherGrant[]; year: 
         其他受補助者
       </h2>
       <p className="mt-2 text-muted-foreground">
-        這些補助沒有對到特定藝人，多半是公司或團體申請的行銷、培訓、節目等案子。共 {rows.length} 個申請者，合計 {formatAmount(total)}元。
+        這些補助沒有對到特定藝人，申請者多半是公司、團體或個人。共 {rows.length} 個申請者，合計 {formatAmount(total)}元。
       </p>
       <ol className="mt-5 divide-y border-y">
         {rows.slice(0, shown).map((r) => (
@@ -52,7 +52,9 @@ export function OtherRecipients({ grants, year }: { grants: OtherGrant[]; year: 
                     <span className="shrink-0 text-muted-foreground tabular-nums">{g.year + 1911}</span>
                     <span className="min-w-0 flex-1">
                       {g.caseName}
-                      <span className="text-muted-foreground">（{shortProgram(g.program)}）</span>
+                      <span className="text-muted-foreground">
+                        （{funderInfo(g.funder).name}・{shortProgram(g.program)}）
+                      </span>
                     </span>
                     <span className="shrink-0 whitespace-nowrap tabular-nums">{formatAmount(g.amount)}元</span>
                   </li>
