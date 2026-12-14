@@ -237,7 +237,7 @@ export function buildTime(): string {
 
 /**
  * build 之後的演出，依時間排序。同一場（同一個網址）掛在好幾位藝人底下時合成一筆；
- * 名稱互相包含的（同一組樂團的兩種寫法，例如「體熊專科」和「體熊專科。Major in Body Bear」）只留短的。
+ * 名稱互相包含的（同一組藝人的兩種寫法，例如「體熊專科」和「體熊專科。Major in Body Bear」）只留短的。
  */
 export function getUpcomingShows(): UpcomingShow[] {
   const now = buildTime();

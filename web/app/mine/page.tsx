@@ -5,7 +5,7 @@ import { getArtistLite, getUpcomingShows } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "我的",
-  description: "你聽過哪些受補助的臺灣樂團、它們拿了多少，分享你的稅金歌單。",
+  description: "你聽過哪些受補助的臺灣藝人、它們拿了多少，分享你的稅金歌單。",
 };
 
 export default function MinePage() {

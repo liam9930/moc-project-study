@@ -5,10 +5,10 @@ import { amountIn } from "@/lib/wall";
 
 export const metadata: Metadata = {
   title: "帳本",
-  description: "各單位每年花了多少錢補助音樂、依補助項目怎麼分、拿最多的是哪些樂團。",
+  description: "各單位每年花了多少錢補助音樂、依補助項目怎麼分、拿最多的是哪些藝人。",
 };
 
-/** 每個單位、每一年列幾組拿最多的樂團。 */
+/** 每個單位、每一年列幾組拿最多的藝人。 */
 const TOP_COUNT = 6;
 
 export default function LedgerPage() {

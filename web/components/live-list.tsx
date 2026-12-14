@@ -55,7 +55,7 @@ export function LiveList({ shows }: { shows: UpcomingShow[] }) {
       </div>
 
       {list.length === 0 ? (
-        <p className="py-16 text-center text-dim">目前沒有抓到受補助樂團的近期演出。</p>
+        <p className="py-16 text-center text-dim">目前沒有抓到受補助藝人的近期演出。</p>
       ) : (
         <ol className="grid grid-cols-1 gap-x-3.5 lg:grid-cols-2" aria-live="polite">
           {list.map((s, i) => {

@@ -14,7 +14,7 @@ const inter = Inter({ variable: "--font-inter", weight: ["500", "600"], subsets:
 
 export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s｜${SITE_NAME}` },
-  description: "你繳的稅，補助了這些臺灣樂團。錢已經付了，聽聽看它做出了什麼，喜歡就去現場。",
+  description: "你繳的稅，補助了這些臺灣藝人。錢已經付了，聽聽看它做出了什麼，喜歡就去現場。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </a>
           </nav>
           <p className="mt-3 text-xs">
-            金額來自各單位的補助公告。每人金額按人口比例換算，稅金不是專款專用。樂團圖片是依名字自動產生的示意圖。
+            金額來自各單位的補助公告。每人金額按人口比例換算，稅金不是專款專用。藝人圖片是依名字自動產生的示意圖。
           </p>
         </footer>
         <TabBar />

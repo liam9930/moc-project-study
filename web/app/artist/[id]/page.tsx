@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,8 +39,9 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
 
   return (
     <>
+      <ViewTransition name={`art-${a.id}`} share="morph" default="none">
       <section className="relative mx-0 mt-0 h-[26rem] overflow-hidden md:mx-5 md:mt-5 md:h-[22.5rem] md:rounded-[2rem]" style={{ background: artBackground(a.name) }}>
-        <p aria-hidden className="absolute -right-8 -bottom-20 font-serif text-[18rem] leading-none font-black text-white/14 md:right-10 md:-bottom-28 md:text-[27rem]">
+        <p aria-hidden className="rise rise-2 absolute -right-8 -bottom-20 font-serif text-[18rem] leading-none font-black text-white/14 md:right-10 md:-bottom-28 md:text-[27rem]">
           {artGlyph(a.name)}
         </p>
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-b from-transparent to-night/90" />
@@ -47,11 +49,11 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           <div className="min-w-0">
             <p className="kicker text-moon">
               <Link href="/radio" className="hover:underline">
-                ← 電台
+                ← 名冊
               </Link>
               {tag && <span>　{tag}</span>}
             </p>
-            <h1 className="mt-1.5 font-serif text-5xl leading-[1.08] font-black tracking-[-0.02em] [overflow-wrap:anywhere] md:text-[5.75rem] md:leading-none md:tracking-[-0.03em]">
+            <h1 className="rise rise-1 mt-1.5 font-serif text-5xl leading-[1.08] font-black tracking-[-0.02em] [overflow-wrap:anywhere] md:text-[5.75rem] md:leading-none md:tracking-[-0.03em]">
               {a.name}
             </h1>
           </div>
@@ -61,6 +63,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           </div>
         </div>
       </section>
+      </ViewTransition>
 
       <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-6 md:px-10">
         <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
@@ -77,7 +80,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
             <Kicker>作品與稅單</Kicker>
             <ol>
               {a.grants.map((g, i) => (
-                <li key={i} className="border-b border-paper/16 py-3.5">
+                <li key={i} className="reveal border-b border-paper/16 py-3.5">
                   <div className="flex items-baseline gap-3">
                     <span className="font-display text-[1.625rem] text-grad">{toAD(g.year)}</span>
                     <p className="min-w-0 flex-1 font-serif text-[1.0625rem] font-bold [overflow-wrap:anywhere]">
@@ -141,7 +144,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           )}
 
           <p className="text-xs text-dim">
-            金額來自各單位的補助公告，案子對應到哪組樂團是用名稱比對推出來的，可能出錯。每人金額按人口比例換算，稅金不是專款專用。
+            金額來自各單位的補助公告，案子對應到哪組藝人是用名稱比對推出來的，可能出錯。每人金額按人口比例換算，稅金不是專款專用。
             資料有誤？
             <a href={ISSUE_URL} className="ml-1 font-bold text-apricot hover:underline">
               回報錯誤
@@ -187,7 +190,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
               <Kicker>也是你付過錢的</Kicker>
               <ul className="mt-2.5 grid grid-cols-3 gap-3">
                 {a.similar.slice(0, 3).map((s) => (
-                  <li key={s.id} className="relative min-w-0">
+                  <li key={s.id} className="card relative min-w-0">
                     <BandArt name={s.name} className="aspect-square w-full rounded-[1.125rem]" glyphClass="text-[5.5rem] -right-1.5 -bottom-4" />
                     <Link href={`/artist/${s.id}`} className="mt-1.5 block truncate font-serif text-sm font-bold after:absolute after:inset-0 hover:text-apricot">
                       {s.name}

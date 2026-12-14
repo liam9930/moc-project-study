@@ -5,8 +5,8 @@ import { formatAmount, shortCity, showDate } from "@/lib/format";
 import type { UpcomingShow } from "@/lib/types";
 
 /**
- * 演出票根：日期、示意圖、樂團、場地、大家出了多少、買票。
- * 「大家出了」是這組樂團在網站範圍內歷年拿到的補助總額。
+ * 演出票根：日期、示意圖、藝人、場地、大家出了多少、買票。
+ * 「大家出了」是這組藝人在網站範圍內歷年拿到的補助總額。
  */
 export function TicketStub({ show, showArtists = true, className }: { show: UpcomingShow; showArtists?: boolean; className?: string }) {
   const d = showDate(show.start);
@@ -14,12 +14,12 @@ export function TicketStub({ show, showArtists = true, className }: { show: Upco
   return (
     <div
       className={cn(
-        "glass grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-3 rounded-[1.25rem] p-3 sm:gap-3.5",
+        "ticket card reveal glass grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-3 rounded-[1.25rem] p-3 sm:gap-3.5",
         showArtists && "sm:grid-cols-[4.5rem_auto_minmax(0,1fr)_auto]",
         className,
       )}
     >
-      <p className="border-r-[1.5px] border-dashed border-paper/45 pr-2.5 text-center leading-none">
+      <p className="ticket-perf border-r-[1.5px] border-dashed border-paper/45 pr-2.5 text-center leading-none">
         <span className="block font-display text-[1.625rem] tabular-nums sm:text-3xl">{d.md}</span>
         <span className="mt-1 block text-[0.6875rem] font-bold text-soft">
           {d.weekday} {d.time}
@@ -50,7 +50,7 @@ export function TicketStub({ show, showArtists = true, className }: { show: Upco
         href={show.url}
         target="_blank"
         rel="noreferrer"
-        className="bg-grad inline-flex min-h-11 items-center rounded-full px-4 text-sm font-bold text-white"
+        className="ticket-buy shine bg-grad inline-flex min-h-11 items-center rounded-full px-4 text-sm font-bold text-white"
       >
         買票<span className="sr-only">：{show.title}（另開售票頁）</span>
       </a>
