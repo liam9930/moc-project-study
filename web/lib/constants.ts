@@ -24,11 +24,17 @@ export const FIRST_YEAR = 107;
 export const LAST_YEAR = 115;
 export const YEAR_COUNT = LAST_YEAR - FIRST_YEAR + 1;
 
-/** 開場輪流展示幾位藝人：取最新年度影視局補助金額最高的前幾位。 */
-export const FEATURED_COUNT = 3;
 
 /** 民國年 → 西元年 */
 export const toAD = (rocYear: number) => rocYear + 1911;
+
+/**
+ * 換算「平均每人出了多少」用的人口：內政部戶籍人口，2024 年底約 2,340 萬人。
+ * 稅金不是專款專用，這只是按人口比例換算，讓金額比較好想像。
+ */
+export const POPULATION = 23_400_000;
+
+export const SITE_NAME = "臺灣稅金歌單";
 
 export const REPO_URL = "https://github.com/liam9930/moc-project-study";
 export const ISSUE_URL = `${REPO_URL}/issues/new`;

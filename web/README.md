@@ -1,6 +1,6 @@
-# 稅金歌單（web）
+# 臺灣稅金歌單（web）
 
-專案 1「稅金歌單」的網站，Next.js（App Router）靜態輸出。規格與流程見 `../docs/projects/`。
+專案 1「稅金歌單」的網站，Next.js（App Router）靜態輸出。規格與流程見 `../docs/projects/`，視覺是設計稿的「D 極光雜誌」。
 
 ## 指令
 
@@ -11,7 +11,6 @@ pnpm install
 pnpm dev        # 開發，http://localhost:3000
 pnpm build      # 產生靜態網站到 out/
 pnpm lint
-node scripts/make-sounds.mjs   # 重新合成開場音效（public/sounds/），只有改音色時才需要
 ```
 
 ## 資料
@@ -20,10 +19,13 @@ build 時讀 `../site/data/*.json`（由 `../scripts/build_site_data.py` 產生�
 
 ## 結構
 
-- `lib/`：資料與邏輯。`data.ts` 讀資料並整理每年、每位藝人的金額（只在 build 時執行），`wall.ts` 是歌單牆的年份、篩選與排序，`constants.ts` 是年度範圍等常數。設計改版時這一層不動。
-- `components/`、`app/`：畫面。設計稿出來後重做這一層。
+- `lib/`：資料與邏輯。`data.ts` 讀資料並整理每年、每位藝人的金額與近期演出（只在 build 時執行），`wall.ts` 是電台的篩選與排序，`constants.ts` 是年度範圍、人口等常數，`art.ts` 依名字產生樂團的示意圖配色，`listen-store.ts` 是「聽過了」「追蹤演出」「正在聽」（只存在瀏覽器的 localStorage）。
+- `app/`：頁面。`/` 首頁（本期目錄與封面故事）、`/radio` 電台（全部樂團，依補助類型分台）、`/live` 現場、`/mine` 我的、`/ledger` 帳本、`/artist/[id]` 藝人頁、`/about` 算法與資料來源。
+- `components/`：畫面元件。`site-chrome.tsx` 是刊頭、手機底部選單、播放列；`toc-row.tsx`、`ticket-stub.tsx`、`stat-strip.tsx` 是目錄列、票根、數字列。
 - `components/ui/`：shadcn/ui 產生的元件，用 `pnpm dlx shadcn@latest add <name>` 新增。
+
+還沒有站內播放器：「聽聽看」另開 Spotify 搜尋，同時記成「正在聽」。樂團圖片沒有照片授權，先用自動配色的示意圖。
 
 ## 套件
 
-Tailwind CSS v4（`@tailwindcss/turbopack`）、shadcn/ui（Base UI）、Motion、Howler.js、canvas-confetti、Fuse.js。
+Tailwind CSS v4（`@tailwindcss/turbopack`）、shadcn/ui（Base UI）、Fuse.js、lucide-react。字型用 `next/font/google` 自架：思源宋體、思源黑體、Anton、Inter。

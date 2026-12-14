@@ -1,0 +1,161 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Aurora } from "@/components/aurora";
+import { BandArt } from "@/components/band-art";
+import { StatStrip } from "@/components/stat-strip";
+import { TicketStub } from "@/components/ticket-stub";
+import { TocRow } from "@/components/toc-row";
+import { LAST_YEAR, SITE_NAME, toAD } from "@/lib/constants";
+import { amountParts, formatAmount, perPerson } from "@/lib/format";
+import { listenActions, useListen } from "@/lib/listen-store";
+import type { ArtistLite, UpcomingShow } from "@/lib/types";
+
+/**
+ * 我的：聽過哪些、這些樂團拿了多少、追蹤的演出、分享。
+ * 網址帶 ?ids= 時是別人分享來的歌單，先列那份。
+ */
+export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[] }) {
+  const { heard, follow } = useListen();
+  const params = useSearchParams();
+  const [copied, setCopied] = useState(false);
+  const byId = useMemo(() => new Map(list.map((a) => [a.id, a])), [list]);
+
+  const mine = heard.map((id) => byId.get(id)).filter((a): a is ArtistLite => !!a);
+  const shared = (params.get("ids") ?? "")
+    .split(",")
+    .map((id) => byId.get(id))
+    .filter((a): a is ArtistLite => !!a);
+  const total = mine.reduce((s, a) => s + a.total, 0);
+  const followed = shows.filter((s) => s.artists.some((a) => follow.includes(a.id)));
+  const pct = list.length ? (mine.length / list.length) * 100 : 0;
+
+  async function share() {
+    const url = `${location.origin}/mine?ids=${mine.map((a) => a.id).join(",")}`;
+    try {
+      if (navigator.share) await navigator.share({ title: `我的${SITE_NAME}`, url });
+      else await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {}
+  }
+
+  return (
+    <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-5 md:px-10 md:pt-7">
+      <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
+        {shared.length > 0 && (
+          <section className="glass rounded-[1.75rem] p-5">
+            <p className="kicker text-grad">朋友分享的稅金歌單</p>
+            <h2 className="mt-1 font-serif text-2xl font-black">朋友聽了這 {shared.length} 組，你也聽聽看</h2>
+            <ol className="mt-2 grid grid-cols-1 gap-x-8 lg:grid-cols-2">
+              {shared.map((a) => (
+                <li key={a.id}>
+                  <TocRow id={a.id} name={a.name} work={a.work} amount={a.total} />
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        <section>
+          <p className="kicker text-grad">你的 {toAD(LAST_YEAR)} 稅單</p>
+          <h1 className="mt-1.5 font-serif text-[2.75rem] leading-[1.14] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
+            稅已經繳了，
+            <br className="lg:hidden" />
+            你聽了 <span className="font-display text-[3.4rem] text-grad lg:text-8xl">{mine.length}</span> 組。
+          </h1>
+          <div className="mt-4 h-1.5 rounded-full bg-white/14">
+            <div className="bg-grad h-full min-w-2 rounded-full" style={{ width: `${pct}%` }} />
+          </div>
+          <p className="mt-1.5 flex justify-between text-xs text-dim sm:text-[0.8125rem]">
+            <span>
+              {mine.length} / {list.length} 組臺灣樂團
+            </span>
+            <span>還有 {list.length - mine.length} 組沒聽</span>
+          </p>
+        </section>
+
+        <StatStrip
+          stats={[
+            { ...amountParts(total), label: "你聽過的樂團，歷年補助合計" },
+            { value: perPerson(total), unit: "元", label: "按人口比例換算，你出了", grad: true },
+          ]}
+        />
+
+        <section>
+          <h2 className="kicker mb-1 text-soft">聽過了</h2>
+          {mine.length === 0 ? (
+            <p className="py-6 text-dim">
+              還沒有。到
+              <Link href="/radio" className="mx-1 font-bold text-apricot hover:underline">
+                電台
+              </Link>
+              挑一組，聽完按「聽過了」，就會記在這裡。
+            </p>
+          ) : (
+            <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-x-3.5 gap-y-4">
+              {mine.map((a) => (
+                <li key={a.id} className="relative min-w-0">
+                  <BandArt name={a.name} className="aspect-square w-full rounded-[1.25rem]" glyphClass="text-[6.5rem] -right-1.5 -bottom-5" />
+                  <Link href={`/artist/${a.id}`} className="mt-2 block truncate font-serif text-[0.9375rem] font-bold after:absolute after:inset-0 hover:text-apricot">
+                    {a.name}
+                  </Link>
+                  <p className="truncate text-xs text-apricot">{formatAmount(a.total)}元</p>
+                  <button
+                    type="button"
+                    onClick={() => listenActions.toggleHeard(a.id)}
+                    className="relative z-10 mt-0.5 min-h-8 text-xs text-dim hover:text-paper"
+                  >
+                    移除<span className="sr-only"> {a.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </main>
+
+      <aside className="flex flex-[1_1_360px] flex-col gap-5 lg:max-w-[440px]">
+        <h2 className="kicker text-soft">分享預覽</h2>
+        <div className="bg-aurora relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/14">
+          <Aurora />
+          <div className="absolute inset-x-5.5 top-4.5 flex justify-between border-b border-paper/45 pb-2.5 text-xs font-bold">
+            <span className="font-serif text-[0.9375rem] font-black">{SITE_NAME}</span>
+            <span className="font-en tracking-[0.14em]">MY {toAD(LAST_YEAR)}</span>
+          </div>
+          <div className="absolute inset-x-5.5 bottom-5.5">
+            <p className="text-[0.8125rem] text-[#e6daf0]">我的 {toAD(LAST_YEAR)} 稅單，已經聽了</p>
+            <p className="font-display text-[7.5rem] leading-[0.95]">
+              {mine.length}
+              <span className="font-serif text-3xl font-black"> 組</span>
+            </p>
+            <p className="mt-2 truncate border-t border-paper/45 pt-2.5 font-serif font-bold">
+              {mine.length ? `${mine.slice(0, 3).map((a) => a.name).join("、")}${mine.length > 3 ? "⋯⋯" : ""}` : "還沒開始聽"}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          disabled={mine.length === 0}
+          onClick={share}
+          className="bg-grad min-h-13.5 rounded-full font-bold text-white disabled:opacity-40"
+        >
+          {copied ? "已複製連結 ✓" : "分享我的稅金歌單"}
+        </button>
+        <p className="text-xs text-dim" aria-live="polite">
+          紀錄只存在你的瀏覽器，不用登入。分享連結只帶樂團清單。
+        </p>
+
+        <section>
+          <h2 className="kicker text-soft">追蹤的現場</h2>
+          {followed.length === 0 ? (
+            <p className="mt-2 text-sm text-dim">在樂團頁按「追蹤演出」，近期演出會列在這裡。</p>
+          ) : (
+            followed.map((s) => <TicketStub key={s.url} show={s} className="mt-2.5" />)
+          )}
+        </section>
+      </aside>
+    </div>
+  );
+}

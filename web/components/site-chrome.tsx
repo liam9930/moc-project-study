@@ -1,0 +1,186 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Search, X } from "lucide-react";
+import { cn } from "cn";
+import { MoonMark } from "@/components/moon-mark";
+import { HeardCount } from "@/components/listen-controls";
+import { SITE_NAME } from "@/lib/constants";
+import { listenActions, useListen } from "@/lib/listen-store";
+import { listenLinks } from "@/lib/format";
+
+const NAV = [
+  { href: "/", name: "首頁" },
+  { href: "/radio", name: "電台" },
+  { href: "/live", name: "現場" },
+  { href: "/mine", name: "我的" },
+  { href: "/ledger", name: "帳本" },
+] as const;
+
+function useActive() {
+  const path = usePathname();
+  return (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
+}
+
+/** 刊頭：大螢幕有選單與搜尋，手機只有名字與期號（選單在底部）。 */
+export function SiteHeader({ issue }: { issue: string }) {
+  const active = useActive();
+  return (
+    <header className="border-b border-paper/35">
+      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3 md:px-10 md:py-3.5">
+        <Link href="/" className="flex items-center gap-2.5 font-serif text-xl font-black md:gap-3 md:text-[1.75rem]">
+          <MoonMark id="mark-head" className="size-7 md:size-10" />
+          {SITE_NAME}
+        </Link>
+        <nav aria-label="主選單" className="hidden flex-wrap gap-1 md:flex">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              aria-current={active(n.href) ? "page" : undefined}
+              className={cn(
+                "flex min-h-11 items-center px-3 font-bold",
+                active(n.href) ? "text-paper shadow-[inset_0_-3px_0_#ff7a45]" : "text-dim hover:text-paper",
+              )}
+            >
+              {n.name}
+            </Link>
+          ))}
+        </nav>
+        <p className="ml-auto font-en text-[0.6875rem] font-semibold tracking-[0.14em] text-soft md:text-xs">{issue}</p>
+        <form action="/radio" role="search" className="hidden w-72 items-center gap-2 rounded-full border border-white/14 bg-white/5 py-1 pr-1 pl-3.5 lg:flex">
+          <Search className="size-4 text-dim" aria-hidden />
+          <input
+            type="search"
+            name="q"
+            aria-label="搜尋樂團或作品"
+            placeholder="搜尋樂團、作品"
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-dim"
+          />
+          <button type="submit" className="bg-grad min-h-10 rounded-full px-4 text-[0.8125rem] font-bold text-white">
+            搜尋
+          </button>
+        </form>
+      </div>
+    </header>
+  );
+}
+
+/** 手機底部選單。 */
+export function TabBar() {
+  const active = useActive();
+  return (
+    <nav
+      aria-label="主選單"
+      className="fixed inset-x-3 bottom-3.5 z-40 grid grid-cols-5 rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
+    >
+      {NAV.map((n) => (
+        <Link
+          key={n.href}
+          href={n.href}
+          aria-current={active(n.href) ? "page" : undefined}
+          className={cn(
+            "grid min-h-13 place-items-center rounded-full text-sm",
+            active(n.href) ? "bg-grad font-bold text-white" : "font-medium text-dim",
+          )}
+        >
+          {n.name}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/**
+ * 播放列：還沒有站內播放器，這裡記著「正在聽」的是誰，提供去各平台聽、記成聽過了。
+ * 大螢幕固定在底部；手機在選單上方，只有正在聽時才出現。
+ */
+export function PlayerBar({ total }: { total: number }) {
+  const { now, heard } = useListen();
+  const isHeard = now ? heard.includes(now.id) : false;
+  return (
+    <>
+      <div className="fixed inset-x-5 bottom-5 z-40 hidden items-center gap-6 rounded-full border border-white/10 bg-[#1e1624]/90 py-2.5 pr-6 pl-3 backdrop-blur-md md:flex">
+        {now ? (
+          <>
+            <Link href={`/artist/${now.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+              <MoonMark id="mark-player" className="size-11 shrink-0" />
+              <span className="min-w-0 leading-snug">
+                <b className="block truncate font-serif">{now.name}</b>
+                <span className="block truncate text-[0.8125rem] text-dim">{now.work ? `《${now.work}》` : "正在聽"}</span>
+              </span>
+            </Link>
+            <span className="flex items-center gap-2">
+              {listenLinks(now.name).map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center rounded-full border border-white/16 px-3.5 text-[0.8125rem] font-bold hover:bg-white/10"
+                >
+                  {l.label}
+                  <span className="sr-only">（另開分頁）</span>
+                </a>
+              ))}
+              <button
+                type="button"
+                aria-pressed={isHeard}
+                onClick={() => listenActions.toggleHeard(now.id)}
+                className={cn(
+                  "inline-flex min-h-10 items-center rounded-full border px-4 text-[0.8125rem] font-bold",
+                  isHeard ? "bg-grad border-transparent" : "border-white/30 bg-white/10 hover:bg-white/16",
+                )}
+              >
+                {isHeard ? "已聽過 ✓" : "聽過了"}
+              </button>
+            </span>
+          </>
+        ) : (
+          <p className="flex flex-1 items-center gap-3 text-sm text-dim">
+            <MoonMark id="mark-player" className="size-11 shrink-0" />
+            還沒開始聽。挑一組：
+            <Link href="/radio?sort=random" className="font-bold text-apricot hover:underline">
+              隨機一組
+            </Link>
+          </p>
+        )}
+        <p className="shrink-0 text-[0.8125rem] text-dim">
+          已聽 <b className="font-display text-lg text-white">
+            <HeardCount />
+          </b>{" "}
+          / {total} 組
+        </p>
+      </div>
+
+      {now && (
+        <div className="fixed inset-x-3 bottom-[5.25rem] z-40 flex items-center gap-2 rounded-full border border-white/12 bg-[#2a1d33]/95 py-1.5 pr-1.5 pl-4 backdrop-blur-md md:hidden">
+          <Link href={`/artist/${now.id}`} className="min-w-0 flex-1 truncate text-sm">
+            <span className="text-dim">正在聽　</span>
+            <b className="font-serif">{now.name}</b>
+          </Link>
+          <button
+            type="button"
+            aria-pressed={isHeard}
+            onClick={() => listenActions.toggleHeard(now.id)}
+            className={cn(
+              "inline-flex min-h-10 shrink-0 items-center rounded-full border px-3.5 text-[0.8125rem] font-bold",
+              isHeard ? "bg-grad border-transparent" : "border-white/30 bg-white/10",
+            )}
+          >
+            {isHeard ? "已聽過 ✓" : "聽過了"}
+          </button>
+          <button
+            type="button"
+            aria-label="收起正在聽"
+            onClick={listenActions.stop}
+            className="grid size-10 shrink-0 place-items-center rounded-full text-dim"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
+      )}
+    </>
+  );
+}

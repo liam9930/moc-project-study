@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArtistCard } from "@/components/artist-card";
-import { Badge } from "@/components/ui/badge";
-import { ISSUE_URL } from "@/lib/constants";
-import { getArtist, getArtistIds } from "@/lib/data";
-import { formatAmount, formatYears, listenLinks, shortProgram } from "@/lib/format";
+import { BandArt } from "@/components/band-art";
+import { FollowButton, HeardButton, ListenButton } from "@/components/listen-controls";
+import { StatStrip } from "@/components/stat-strip";
+import { TicketStub } from "@/components/ticket-stub";
+import { ISSUE_URL, toAD } from "@/lib/constants";
+import { artBackground, artGlyph } from "@/lib/art";
+import { buildTime, getArtist, getArtistIds } from "@/lib/data";
+import { amountParts, formatAmount, formatYears, listenLinks, perPerson, shortProgram } from "@/lib/format";
 
 export const dynamicParams = false;
 
@@ -15,141 +18,188 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/artist/[id]">): Promise<Metadata> {
   const a = getArtist((await params).id);
-  return a ? { title: a.name, description: `${a.name}歷年拿到的流行音樂補助共 ${formatAmount(a.total)}元。` } : {};
+  return a ? { title: a.name, description: `${a.name}歷年拿到的音樂補助共 ${formatAmount(a.total)}元。聽聽看你的稅做出了什麼。` } : {};
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="border-t py-8">
-      <h2 className="mb-4 text-xl font-bold">{title}</h2>
-      {children}
-    </section>
-  );
+function Kicker({ children }: { children: React.ReactNode }) {
+  return <h2 className="kicker mb-1 text-soft">{children}</h2>;
 }
 
 export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) {
   const a = getArtist((await params).id);
   if (!a) notFound();
 
+  const now = buildTime();
+  const upcoming = a.shows.filter((s) => s.start >= now).sort((x, y) => x.start.localeCompare(y.start));
+  const pastCount = a.shows.length - upcoming.length;
+  const maxGrant = Math.max(...a.grants.map((g) => g.amount));
+  const tag = a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍過" : null;
+  const work = a.work;
+
   return (
-    <main className="mx-auto max-w-4xl px-4 sm:px-6">
-      <p className="pt-8">
-        <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
-          ← 回歌單牆
-        </Link>
-      </p>
-
-      <header className="py-8">
-        <h1 className="text-4xl leading-tight font-black [overflow-wrap:anywhere] sm:text-5xl">{a.name}</h1>
-        <p className="mt-3 text-lg">
-          歷年補助共 <b className="text-2xl tabular-nums">{formatAmount(a.total)}元</b>
+    <>
+      <section className="relative mx-0 mt-0 h-[26rem] overflow-hidden md:mx-5 md:mt-5 md:h-[22.5rem] md:rounded-[2rem]" style={{ background: artBackground(a.name) }}>
+        <p aria-hidden className="absolute -right-8 -bottom-20 font-serif text-[18rem] leading-none font-black text-white/14 md:right-10 md:-bottom-28 md:text-[27rem]">
+          {artGlyph(a.name)}
         </p>
-        <p className="mt-1 text-muted-foreground">
-          {a.grants.length} 筆・{formatYears(a.years.map((y) => y + 1911))}・
-          {[...new Set(a.grants.map((g) => g.funder))]
-            .map((f) => `${f} ${formatAmount(a.grants.filter((g) => g.funder === f).reduce((s, g) => s + g.amount, 0))}元`)
-            .join("、")}
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {listenLinks(a.name).map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:bg-muted"
-            >
-              在 {l.label} 搜尋 ↗
-            </a>
-          ))}
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-b from-transparent to-night/90" />
+        <div className="absolute inset-x-5 bottom-5 flex flex-wrap items-end justify-between gap-5 md:inset-x-9 md:bottom-7">
+          <div className="min-w-0">
+            <p className="kicker text-moon">
+              <Link href="/radio" className="hover:underline">
+                ← 電台
+              </Link>
+              {tag && <span>　{tag}</span>}
+            </p>
+            <h1 className="mt-1.5 font-serif text-5xl leading-[1.08] font-black tracking-[-0.02em] [overflow-wrap:anywhere] md:text-[5.75rem] md:leading-none md:tracking-[-0.03em]">
+              {a.name}
+            </h1>
+          </div>
+          <div className="flex w-full gap-2.5 md:w-auto">
+            <ListenButton artist={{ id: a.id, name: a.name, work }} className="flex-1 md:min-w-36" />
+            <HeardButton id={a.id} name={a.name} className="flex-1 md:min-w-36" />
+          </div>
         </div>
-      </header>
+      </section>
 
-      <Section title="補助時間軸">
-        <ol className="grid gap-3">
-          {a.grants.map((g, i) => (
-            <li key={i} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] gap-x-3 gap-y-1 rounded-lg border p-3">
-              <span className="font-bold tabular-nums">{g.year + 1911}</span>
-              <div>
-                <p className="font-medium">
-                  {g.funder}・{shortProgram(g.program)}
-                </p>
-                {g.work && <p className="text-sm">作品：《{g.work}》</p>}
-                <p className="text-sm text-muted-foreground">案名：{g.caseName}</p>
-                {g.applicant !== a.name && <p className="text-sm text-muted-foreground">申請者：{g.applicant}</p>}
-                <p className="text-xs text-muted-foreground">
-                  出處：{g.announcement}（{g.publishDate}）
-                </p>
-              </div>
-              <span className="text-right font-bold whitespace-nowrap tabular-nums">{formatAmount(g.amount)}元</span>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-6 md:px-10">
+        <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
+          <StatStrip
+            stats={[
+              { ...amountParts(a.total), label: "累計補助", grad: true },
+              { value: a.grants.length, unit: "筆", label: formatYears(a.years.map(toAD)) },
+              { value: perPerson(a.total), unit: "元", label: "平均每人出了" },
+              { value: upcoming.length, unit: "場", label: "近期演出" },
+            ]}
+          />
 
-      {a.nominations.length > 0 && (
-        <Section title="金曲／金音紀錄">
-          <ul className="grid gap-2">
-            {a.nominations.map((n, i) => (
-              <li key={i} className="flex flex-wrap items-baseline gap-x-2">
-                <span className="tabular-nums">{n.year}</span>
-                <span>
-                  {n.award}・{n.category}
-                </span>
-                {n.work && <span className="text-muted-foreground">{n.work}</span>}
-                <Badge variant={n.winner ? "default" : "secondary"}>{n.winner ? "得獎" : "入圍"}</Badge>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+          <section>
+            <Kicker>作品與稅單</Kicker>
+            <ol>
+              {a.grants.map((g, i) => (
+                <li key={i} className="border-b border-paper/16 py-3.5">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-display text-[1.625rem] text-grad">{toAD(g.year)}</span>
+                    <p className="min-w-0 flex-1 font-serif text-[1.0625rem] font-bold [overflow-wrap:anywhere]">
+                      {g.work ? `《${g.work}》` : g.caseName}
+                    </p>
+                  </div>
+                  <div className="mt-2 flex items-center gap-3">
+                    <div className="h-2 flex-1 rounded-full bg-white/8">
+                      <div className="bg-grad h-full min-w-1.5 rounded-full" style={{ width: `${(g.amount / maxGrant) * 100}%` }} />
+                    </div>
+                    <span className="font-display tabular-nums">NT${g.amount.toLocaleString("zh-TW")}</span>
+                  </div>
+                  <p className="mt-1 flex flex-wrap justify-between gap-x-4 text-xs text-dim">
+                    <span>
+                      {g.funder}・{shortProgram(g.program)}
+                      {g.applicant !== a.name && `・申請者：${g.applicant}`}
+                    </span>
+                    <span>每人約 {perPerson(g.amount)} 元</span>
+                  </p>
+                  <p className="mt-0.5 text-[0.6875rem] text-dim/80">
+                    出處：{g.announcement}（{g.publishDate}）
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-      {a.otherFunding.length > 0 && (
-        <Section title="其他單位的補助">
-          <ul className="grid gap-1">
-            {a.otherFunding.map((o) => (
-              <li key={o.funder} className="flex justify-between gap-4">
-                <span>{o.funder}</span>
-                <span className="whitespace-nowrap tabular-nums">
-                  {formatAmount(o.amount)}元・{o.count} 筆
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-muted-foreground">這些單位還沒放進網站的單位切換，不算進上面的總額。</p>
-        </Section>
-      )}
+          {a.nominations.length > 0 && (
+            <section>
+              <Kicker>金曲／金音紀錄</Kicker>
+              <ul>
+                {a.nominations.map((n, i) => (
+                  <li key={i} className="flex flex-wrap items-baseline gap-x-3 border-b border-paper/12 py-2 text-sm">
+                    <span className="font-display text-base">{n.year}</span>
+                    <span>
+                      {n.award}・{n.category}
+                    </span>
+                    {n.work && <span className="text-dim">{n.work}</span>}
+                    <span className={n.winner ? "font-bold text-apricot" : "text-dim"}>{n.winner ? "得獎" : "入圍"}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-      {a.shows.length > 0 && (
-        <Section title="演出紀錄">
-          <ul className="grid gap-2">
-            {a.shows.slice(0, 20).map((s) => (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noreferrer" className="hover:underline">
-                  <span className="tabular-nums">{s.start.slice(0, 10)}</span>　{s.venue}（{s.city}）・{s.title} ↗
+          {a.otherFunding.length > 0 && (
+            <section>
+              <Kicker>其他單位的補助</Kicker>
+              <ul>
+                {a.otherFunding.map((o) => (
+                  <li key={o.funder} className="flex justify-between gap-4 border-b border-paper/12 py-2 text-sm">
+                    <span>{o.funder}</span>
+                    <span className="whitespace-nowrap tabular-nums">
+                      {formatAmount(o.amount)}元・{o.count} 筆
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-dim">這些單位還沒放進網站的單位切換，不算進上面的累計。</p>
+            </section>
+          )}
+
+          <p className="text-xs text-dim">
+            金額來自各單位的補助公告，案子對應到哪組樂團是用名稱比對推出來的，可能出錯。每人金額按人口比例換算，稅金不是專款專用。
+            資料有誤？
+            <a href={ISSUE_URL} className="ml-1 font-bold text-apricot hover:underline">
+              回報錯誤
+            </a>
+          </p>
+        </main>
+
+        <aside className="flex flex-[1_1_360px] flex-col gap-6 lg:max-w-[440px]">
+          <section>
+            <Kicker>近期演出</Kicker>
+            {upcoming.length === 0 ? (
+              <p className="mt-2 text-sm text-dim">
+                目前沒有抓到售票演出{pastCount > 0 && `（過去有 ${pastCount} 場紀錄）`}。追蹤之後，有新演出會列在「我的」。
+              </p>
+            ) : (
+              upcoming.slice(0, 6).map((s) => (
+                <TicketStub key={s.url} show={{ ...s, artists: [{ id: a.id, name: a.name, total: a.total }] }} showArtists={false} className="mt-2.5" />
+              ))
+            )}
+            <FollowButton id={a.id} name={a.name} className="mt-3 w-full" />
+          </section>
+
+          <section>
+            <Kicker>去哪裡聽</Kicker>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {listenLinks(a.name).map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/16 px-4 text-sm font-bold hover:bg-white/10"
+                >
+                  {l.label} 搜尋<span className="sr-only">（另開分頁）</span>
                 </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-muted-foreground">只涵蓋 KKTIX 與 iNDIEVOX 上的售票演出。</p>
-        </Section>
-      )}
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-dim">還沒對到各平台的藝人頁，先連到搜尋結果。</p>
+          </section>
 
-      {a.similar.length > 0 && (
-        <Section title="相似的藝人">
-          <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(200px,100%),1fr))] gap-3">
-            {a.similar.map((s) => (
-              <li key={s.id}>
-                <ArtistCard a={s} />
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      <p className="border-t py-6 text-sm text-muted-foreground">
-        資料有誤？<a href={ISSUE_URL} className="underline">回報錯誤</a>
-      </p>
-    </main>
+          {a.similar.length > 0 && (
+            <section>
+              <Kicker>也是你付過錢的</Kicker>
+              <ul className="mt-2.5 grid grid-cols-3 gap-3">
+                {a.similar.slice(0, 3).map((s) => (
+                  <li key={s.id} className="relative min-w-0">
+                    <BandArt name={s.name} className="aspect-square w-full rounded-[1.125rem]" glyphClass="text-[5.5rem] -right-1.5 -bottom-4" />
+                    <Link href={`/artist/${s.id}`} className="mt-1.5 block truncate font-serif text-sm font-bold after:absolute after:inset-0 hover:text-apricot">
+                      {s.name}
+                    </Link>
+                    <span className="text-xs text-apricot">{formatAmount(s.total)}元</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </aside>
+      </div>
+    </>
   );
 }

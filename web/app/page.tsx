@@ -1,16 +1,134 @@
-import { Home } from "@/components/home";
-import { FEATURED_COUNT, LAST_YEAR } from "@/lib/constants";
-import { getArtistList, getOtherGrants, getStats } from "@/lib/data";
-import { amountIn } from "@/lib/wall";
+import Link from "next/link";
+import { Aurora } from "@/components/aurora";
+import { HeardButton, HeardCount, ListenButton } from "@/components/listen-controls";
+import { StatStrip } from "@/components/stat-strip";
+import { TicketStub } from "@/components/ticket-stub";
+import { TocRow } from "@/components/toc-row";
+import { DEFAULT_FUNDER, LAST_YEAR, funderInfo, toAD } from "@/lib/constants";
+import { getArtistList, getStats, getUpcomingShows } from "@/lib/data";
+import { amountParts, formatAmount, perPerson, shortProgram } from "@/lib/format";
+import type { UpcomingShow } from "@/lib/types";
+import { amountIn, cellsIn, workIn } from "@/lib/wall";
 
-export default function Page() {
+/** 目錄列幾組（封面故事之外）。 */
+const TOC_COUNT = 12;
+
+export default function HomePage() {
   const list = getArtistList();
   const stats = getStats();
-  // 開場展示最新一年補助金額最高的幾位
-  const scope = { funder: "moc", year: LAST_YEAR } as const;
-  const featured = [...list]
-    .filter((a) => amountIn(a, scope) > 0)
-    .sort((a, b) => amountIn(b, scope) - amountIn(a, scope))
-    .slice(0, FEATURED_COUNT);
-  return <Home list={list} others={getOtherGrants()} stats={stats} featured={featured} />;
+  const shows = getUpcomingShows();
+  const funder = funderInfo(DEFAULT_FUNDER);
+  const latest = stats.funders.find((f) => f.key === DEFAULT_FUNDER)!.years.at(-1)!;
+  const scope = { funder: DEFAULT_FUNDER, year: LAST_YEAR } as const;
+
+  // 本期：最新一年影視局補助、有作品名稱的，依金額排
+  const picks = list
+    .filter((a) => amountIn(a, scope) > 0 && workIn(a, scope))
+    .sort((a, b) => amountIn(b, scope) - amountIn(a, scope));
+  const cover = picks[0];
+  const toc = picks.slice(1, TOC_COUNT + 1);
+  const coverAmount = amountIn(cover, scope);
+  const coverWork = workIn(cover, scope)!;
+  const coverProgram = cellsIn(cover, scope)[0]?.programs[0];
+  const coverShow = shows.find((s) => s.artists.some((a) => a.id === cover.id));
+  // 每組樂團最近的一場
+  const showSoon = new Map<string, UpcomingShow>();
+  for (const s of shows) for (const a of s.artists) if (!showSoon.has(a.id)) showSoon.set(a.id, s);
+
+  return (
+    <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-5 md:px-10 md:pt-7">
+      <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
+        <section>
+          <p className="kicker text-grad">本期特輯・你的稅單</p>
+          <h1 className="mt-1.5 font-serif text-[3.25rem] leading-[1.08] font-black tracking-[-0.02em] sm:text-7xl lg:text-[5.75rem] lg:leading-[1.02] lg:tracking-[-0.03em]">
+            你繳的稅，
+            <br />
+            正在<span className="text-grad">發聲</span>。
+          </h1>
+          <p className="mt-4 max-w-xl text-soft">
+            {toAD(LAST_YEAR)} 年，{funder.full}花了 {formatAmount(latest.total)}元補助{funder.subject}。錢已經付了，聽聽看它做出了什麼。
+          </p>
+        </section>
+
+        <StatStrip
+          stats={[
+            { ...amountParts(latest.total), label: `${toAD(LAST_YEAR)} 年${funder.name}補助` },
+            { value: latest.artistCount, label: "組拿到補助" },
+            { value: list.length, label: "組歷年受補助" },
+            { value: <HeardCount />, unit: "組", label: "你聽過的", grad: true },
+          ]}
+        />
+
+        <section>
+          <div className="mb-1 flex items-baseline justify-between">
+            <h2 className="kicker text-soft">本期目錄</h2>
+            <Link href="/radio" className="text-[0.8125rem] font-bold text-apricot hover:underline">
+              全部 {list.length} 組
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
+            {toc.map((a, i) => {
+              const s = showSoon.get(a.id);
+              const cell = cellsIn(a, scope)[0];
+              return (
+                <TocRow
+                  key={a.id}
+                  no={String(i + 2).padStart(2, "0")}
+                  id={a.id}
+                  name={a.name}
+                  work={workIn(a, scope)}
+                  note={s ? `${s.start.slice(5, 10).replace("-", "/")} ${s.venue}` : a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : cell ? shortProgram(cell.programs[0]) : undefined}
+                  amount={amountIn(a, scope)}
+                />
+              );
+            })}
+          </div>
+        </section>
+      </main>
+
+      {/* 封面故事：本期補助最多、有作品名稱的一組 */}
+      <aside className="bg-aurora relative flex min-h-[42rem] flex-[1_1_380px] flex-col overflow-hidden rounded-[2rem] border border-white/12 lg:max-w-[460px]">
+        <Aurora />
+        <div className="relative flex justify-between border-b border-paper/40 px-5.5 py-4 text-xs font-bold tracking-[0.16em]">
+          <span>封面故事</span>
+          <span className="font-en">01 / {picks.length}</span>
+        </div>
+        <div className="relative h-64 px-5.5">
+          <p aria-hidden className="outline-text absolute top-8 left-4 font-display text-[9rem] leading-none">
+            01
+          </p>
+          <p className="relative pt-3.5 text-xs font-bold tracking-[0.2em]">
+            {cover.name}・{toAD(LAST_YEAR)}
+          </p>
+          <h2 className="absolute right-5.5 bottom-0 left-5.5 text-right font-serif text-5xl leading-tight font-black [overflow-wrap:anywhere] [text-shadow:0_4px_30px_rgba(7,5,10,.5)] sm:text-6xl">
+            {coverWork}
+          </h2>
+        </div>
+        <div className="relative mx-5.5 mt-4">
+          <StatStrip
+            size="md"
+            stats={[
+              { ...amountParts(coverAmount), label: "這張作品的稅單", grad: true },
+              { value: perPerson(coverAmount), unit: "元", label: "平均每人出了", grad: true },
+            ]}
+          />
+          {coverProgram && <p className="mt-2 text-xs text-soft">補助項目：{shortProgram(coverProgram)}</p>}
+        </div>
+        <div className="relative flex flex-wrap gap-2.5 px-5.5 pt-5">
+          <ListenButton artist={{ id: cover.id, name: cover.name, work: coverWork }} className="flex-1" />
+          <HeardButton id={cover.id} name={cover.name} className="flex-1" />
+        </div>
+        <p className="relative px-5.5 pt-3 text-sm">
+          <Link href={`/artist/${cover.id}`} className="font-bold text-apricot hover:underline">
+            看 {cover.name} 的完整稅單 →
+          </Link>
+        </p>
+        {coverShow && (
+          <div className="relative mt-auto p-5.5">
+            <TicketStub show={coverShow} showArtists={false} />
+          </div>
+        )}
+      </aside>
+    </div>
+  );
 }

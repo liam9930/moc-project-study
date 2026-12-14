@@ -7,6 +7,7 @@ import path from "node:path";
 import { FIRST_YEAR, FUNDERS, LAST_YEAR, toAD, type FunderKey } from "./constants";
 import type {
   ArtistDetail,
+  ArtistLite,
   ArtistSummary,
   Cell,
   FunderStat,
@@ -16,6 +17,7 @@ import type {
   OtherGrant,
   Show,
   SiteStats,
+  UpcomingShow,
   YearStat,
 } from "./types";
 
@@ -137,10 +139,12 @@ function build(): Built {
       let matchedTotal = 0;
       let grantCount = 0;
       const other = new Map<string, number>();
+      const programs = new Map<string, number>();
       grants.forEach((g, i) => {
         if (scopeKey(g) !== f.key || g.year !== y) return;
         total += g.amount;
         grantCount += 1;
+        programs.set(g.program, (programs.get(g.program) ?? 0) + g.amount);
         if (matched.has(i)) {
           matchedTotal += g.amount;
         } else {
@@ -156,6 +160,7 @@ function build(): Built {
         matched: matchedTotal,
         artistCount: list.filter((a) => a.cells.some((c) => c.funder === f.key && c.year === y)).length,
         other: [...other.entries()].sort((a, b) => b[1] - a[1]).map(([program, amount]) => ({ program, amount })),
+        programs: [...programs.entries()].sort((a, b) => b[1] - a[1]).map(([program, amount]) => ({ program, amount })),
       });
     }
     return {
@@ -209,4 +214,47 @@ export function getArtist(id: string): ArtistDetail | null {
   const { details, list } = build();
   const d = details.get(id);
   return d ? { ...d, similar: similarTo(d, list) } : null;
+}
+
+export function getArtistLite(): ArtistLite[] {
+  return build().list.map(({ id, name, work, total }) => ({ id, name, work, total }));
+}
+
+/** build 當下的臺北時間，格式和演出的 start 相同（YYYY-MM-DD HH:mm），可以直接比字串。 */
+export function buildTime(): string {
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Taipei",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  })
+    .format(new Date())
+    .slice(0, 16);
+}
+
+/**
+ * build 之後的演出，依時間排序。同一場（同一個網址）掛在好幾位藝人底下時合成一筆；
+ * 名稱互相包含的（同一組樂團的兩種寫法，例如「體熊專科」和「體熊專科。Major in Body Bear」）只留短的。
+ */
+export function getUpcomingShows(): UpcomingShow[] {
+  const now = buildTime();
+  const byUrl = new Map<string, UpcomingShow>();
+  for (const d of build().details.values()) {
+    for (const s of d.shows) {
+      if (s.start < now) continue;
+      const u = byUrl.get(s.url) ?? { ...s, artists: [] };
+      u.artists.push({ id: d.id, name: d.name, total: d.total });
+      byUrl.set(s.url, u);
+    }
+  }
+  return [...byUrl.values()]
+    .map((u) => {
+      const sorted = [...u.artists].sort((a, b) => a.name.length - b.name.length);
+      const kept = sorted.filter((a, i) => !sorted.slice(0, i).some((b) => a.name.includes(b.name)));
+      return { ...u, artists: kept.sort((a, b) => b.total - a.total) };
+    })
+    .sort((a, b) => a.start.localeCompare(b.start));
 }

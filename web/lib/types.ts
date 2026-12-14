@@ -43,6 +43,8 @@ export type YearStat = {
   artistCount: number;
   /** 對不到藝人的部分，依補助類型，金額（元）由大到小 */
   other: { program: string; amount: number }[];
+  /** 全部補助依補助類型，金額（元）由大到小 */
+  programs: { program: string; amount: number }[];
 };
 
 export type FunderStat = {
@@ -109,3 +111,11 @@ export type ArtistDetail = ArtistSummary & {
   otherFunding: OtherFunding[];
   similar: ArtistSummary[];
 };
+
+/** 近期演出：同一場（同一個網址）的受補助藝人合在一起。 */
+export type UpcomingShow = Show & {
+  artists: { id: string; name: string; total: number }[];
+};
+
+/** 「我的」頁用的精簡藝人資料。 */
+export type ArtistLite = { id: string; name: string; work: string | null; total: number };
