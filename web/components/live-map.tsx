@@ -1,0 +1,203 @@
+"use client";
+
+import Link from "next/link";
+import { cn } from "cn";
+import { ListenButton } from "@/components/listen-controls";
+import { formatAmount, perPerson, shortCity, showDate } from "@/lib/format";
+import type { MapVenue, UpcomingShow } from "@/lib/types";
+
+/** 臺灣本島輪廓，和 lib/data.ts 的 project() 同一套座標（viewBox 0 0 340 640）。 */
+const TAIWAN =
+  "M264 18 L295 43 L324 68 L310 97 L313 144 L290 198 L274 252 L254 333 L238 396 L201 468 L164 522 L152 576 L147 626 L126 621 L116 558 L82 522 L52 493 L33 441 L21 405 L28 342 L44 288 L70 234 L93 189 L126 140 L156 99 L180 63 L221 43 L246 23Z";
+const W = 340;
+const H = 640;
+const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+
+/** 地圖上的一個亮點：同一個位置的場館合在一起（例如臺北流行音樂中心裡的 SUB LIVE 與 Legacy TERA）。 */
+type Spot = { key: string; venues: string[]; city: string; x: number; y: number; shows: UpcomingShow[] };
+
+/**
+ * 臺灣現場地圖：灰點是收錄的售票場館，亮點是有受補助藝人近期演出的場館，兩週內的是橘色。
+ * 地圖只是輔助，所有操作在旁邊的演出列表都做得到；所以亮點只接滑鼠／觸控，不進 Tab 順序。
+ */
+export function LiveMap({
+  venues,
+  shows,
+  city,
+  selected,
+  onSelect,
+  now,
+  className,
+}: {
+  venues: MapVenue[];
+  /** 還沒過的演出（不受城市篩選影響） */
+  shows: UpcomingShow[];
+  /** 目前篩選的城市（短名），null 是全部 */
+  city: string | null;
+  selected: UpcomingShow | null;
+  onSelect: (s: UpcomingShow) => void;
+  /** 臺北時間的現在，算「兩週內」用；還沒掛載時是 null */
+  now: string | null;
+  className?: string;
+}) {
+  const spots = new Map<string, Spot>();
+  for (const s of shows) {
+    if (!s.at) continue;
+    const key = `${s.at.x},${s.at.y}`;
+    const sp = spots.get(key) ?? { key, venues: [], city: shortCity(s.city), ...s.at, shows: [] };
+    sp.shows.push(s);
+    if (!sp.venues.includes(s.venue)) sp.venues.push(s.venue);
+    spots.set(key, sp);
+  }
+  const soon = now ? addDays(now, 14) : null;
+
+  // 每個城市一個標籤，放在該城市場館的中心旁邊
+  const cities = new Map<string, { n: number; x: number; y: number; k: number }>();
+  for (const sp of spots.values()) {
+    const c = cities.get(sp.city) ?? { n: 0, x: 0, y: 0, k: 0 };
+    c.n += sp.shows.length;
+    c.x += sp.x;
+    c.y += sp.y;
+    c.k += 1;
+    cities.set(sp.city, c);
+  }
+  const labels = [...cities.entries()].map(([name, c]) => ({ name, n: c.n, x: c.x / c.k, y: c.y / c.k }));
+  const summary = labels.length ? `地圖：${labels.map((l) => `${l.name} ${l.n} 場`).join("、")}` : "地圖：目前沒有演出";
+  const missing = shows.filter((s) => !s.at).length;
+
+  return (
+    <section
+      aria-label="臺灣現場地圖"
+      className={cn(
+        "relative flex flex-col overflow-hidden rounded-[2rem] border border-white/12",
+        "bg-[radial-gradient(80%_55%_at_70%_12%,#2a1b45_0%,#120a17_60%,#0b0710_100%)]",
+        className,
+      )}
+    >
+      <div className="mx-5 mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-paper/30 pb-3 text-xs">
+        <h2 className="font-bold tracking-[0.16em]">臺灣現場地圖</h2>
+        <p className="text-dim">
+          <span className="text-peach">●</span> 兩週內　<span className="text-lilac">●</span> 之後　<span className="opacity-60">●</span> 收錄的場館
+        </p>
+      </div>
+
+      {/* 地圖本體：固定比例的盒子，裡面的標籤和浮動票卡都用百分比對齊 SVG 座標 */}
+      <div className="relative mx-auto my-4 aspect-[340/640] h-[25rem] lg:my-6 lg:h-auto lg:min-h-0 lg:flex-1">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary} className="absolute inset-0 size-full overflow-visible">
+          <path d={TAIWAN} fill="rgb(138 127 201 / 12%)" stroke="rgb(233 214 255 / 45%)" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          {venues.map((v) => (
+            <circle key={v.name} cx={v.x} cy={v.y} r={2.2} fill="#b7a9c2" opacity={0.55} />
+          ))}
+          {[...spots.values()].map((sp) => {
+            const on = selected?.at?.x === sp.x && selected.at.y === sp.y;
+            const dim = city !== null && sp.city !== city;
+            const color = on ? "#ffd9a8" : soon && sp.shows[0].start < soon ? "#ff8a5c" : "#c08bff";
+            return (
+              <g key={sp.key} opacity={dim ? 0.2 : 1} onClick={() => onSelect(sp.shows[0])} className="cursor-pointer">
+                <title>{`${sp.venues.join("、")}：${sp.shows.length} 場`}</title>
+                {!dim && <circle className="map-ping" cx={sp.x} cy={sp.y} r={4} fill="none" stroke={color} strokeWidth={1.5} />}
+                <circle cx={sp.x} cy={sp.y} r={on ? 6 : 4} fill={color} style={{ filter: `drop-shadow(0 0 5px ${color})` }} />
+                {/* 點起來比較容易的透明大圈 */}
+                <circle cx={sp.x} cy={sp.y} r={12} fill="transparent" />
+              </g>
+            );
+          })}
+        </svg>
+
+        {labels.map((l) => (
+          <p
+            key={l.name}
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute -translate-y-1/2 text-xs whitespace-nowrap text-soft transition-opacity sm:text-[0.8125rem]",
+              city !== null && l.name !== city && "opacity-30",
+            )}
+            style={l.x > W / 2 ? { left: `calc(${pct(l.x, W)} + 1rem)`, top: pct(l.y - 14, H) } : { right: `calc(${pct(W - l.x, W)} + 1rem)`, top: pct(l.y, H) }}
+          >
+            {l.name} <span className="font-display">{l.n}</span> 場
+          </p>
+        ))}
+
+        {/* 大螢幕：票卡浮在場館旁邊 */}
+        {selected?.at && (
+          <ShowCard
+            show={selected}
+            className="absolute z-10 hidden w-64 lg:block"
+            style={{
+              top: `min(calc(${pct(selected.at.y, H)} + 1.25rem), calc(100% - 15.5rem))`,
+              // 東半邊（臺北、花東）靠地圖右緣往外推一點，才不會蓋住中部的點；西半邊放在點的右邊
+              ...(selected.at.x > W / 2 ? { right: "-1.5rem" } : { left: `calc(${pct(selected.at.x, W)} + 1.5rem)` }),
+            }}
+          />
+        )}
+      </div>
+
+      {/* 小螢幕：票卡停在地圖下方 */}
+      {selected && <ShowCard show={selected} compact className="mx-2.5 mb-2.5 lg:hidden" />}
+
+      {missing > 0 && (
+        <p className="mx-5 mb-4 text-xs text-dim lg:absolute lg:bottom-0 lg:left-0">還有 {missing} 場的場館沒有座標，只在列表裡。</p>
+      )}
+    </section>
+  );
+}
+
+function ShowCard({ show, compact = false, className, style }: { show: UpcomingShow; compact?: boolean; className?: string; style?: React.CSSProperties }) {
+  const d = showDate(show.start);
+  const total = show.artists.reduce((s, a) => s + a.total, 0);
+  const lead = show.artists[0];
+  return (
+    <div className={cn("rounded-[1.25rem] border border-white/20 bg-[rgb(30_22_36/95%)] p-3.5 shadow-[0_20px_50px_rgb(0_0_0/50%)]", className)} style={style}>
+      <div className={cn(compact && "grid grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-3")}>
+        {compact ? (
+          <p className="border-r-[1.5px] border-dashed border-paper/45 pr-2.5 text-center leading-none">
+            <span className="block font-display text-[1.625rem] tabular-nums">{d.md}</span>
+            <span className="mt-1 block text-[0.6875rem] font-bold text-soft">
+              {d.weekday} {d.time}
+            </span>
+          </p>
+        ) : (
+          <>
+            <p className="truncate text-[0.6875rem] font-bold tracking-[0.16em] text-apricot">{show.venue}</p>
+            <p className="mt-0.5 font-display text-3xl leading-none tabular-nums">
+              {d.md}
+              <span className="font-sans text-[0.8125rem] text-soft">
+                {" "}
+                {d.weekday} {d.time}
+              </span>
+            </p>
+          </>
+        )}
+        <div className="min-w-0">
+          <p className={cn("font-serif leading-snug font-black", compact ? "truncate text-base" : "mt-1.5 text-lg")}>
+            {show.artists.map((a, i) => (
+              <span key={a.id}>
+                {i > 0 && " × "}
+                <Link href={`/artist/${a.id}`} className="hover:text-apricot">
+                  {a.name}
+                </Link>
+              </span>
+            ))}
+          </p>
+          <p className={cn("text-xs text-dim", compact && "truncate")}>
+            {compact && `${show.venue}・`}大家出了 <b className="text-grad">{formatAmount(total)}元</b>
+            {!compact && `・平均每人 ${perPerson(total)} 元`}
+          </p>
+        </div>
+      </div>
+      <div className="mt-3 flex gap-2">
+        <a href={show.url} target="_blank" rel="noreferrer" className="shine press bg-grad inline-flex min-h-11 flex-1 items-center justify-center rounded-full text-sm font-bold text-white">
+          買票<span className="sr-only">：{show.title}（另開售票頁）</span>
+        </a>
+        {lead && <ListenButton artist={{ id: lead.id, name: lead.name, work: null }} label="先聽一首" className="min-h-11 flex-1 px-3 text-sm" />}
+      </div>
+    </div>
+  );
+}
+
+/** "YYYY-MM-DD HH:MM" 加幾天，格式不變（只拿來和 start 比大小）。 */
+function addDays(t: string, days: number): string {
+  const d = new Date(`${t.slice(0, 10)}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10) + t.slice(10);
+}

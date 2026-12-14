@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import { CountUp } from "@/components/count-up";
 
 export type Stat = {
   value: React.ReactNode;
@@ -25,7 +26,7 @@ export function StatStrip({ stats, className, size = "lg" }: { stats: Stat[]; cl
               s.grad && "text-grad",
             )}
           >
-            {s.value}
+            {typeof s.value === "string" || typeof s.value === "number" ? <CountUp value={String(s.value)} /> : s.value}
             {s.unit && <span className="ml-0.5 text-base sm:text-lg">{s.unit}</span>}
           </dd>
         </div>

@@ -15,8 +15,8 @@ export default function AboutPage() {
           ← 首頁
         </Link>
       </p>
-      <p className="kicker mt-6 text-grad">附錄</p>
-      <h1 className="mt-1.5 font-serif text-5xl font-black">算法與資料來源</h1>
+      <p className="rise kicker mt-6 text-grad">附錄</p>
+      <h1 className="rise rise-1 mt-1.5 font-serif text-5xl font-black">算法與資料來源</h1>
 
       <h2>每一年花了多少</h2>
       <p>各單位每年公告的音樂補助，分成對得到藝人的部分和其他受補助者。</p>
@@ -58,7 +58,7 @@ export default function AboutPage() {
         </div>
       ))}
       <p>
-        「對得到藝人」是補助案能對應到特定藝人的部分，也就是電台裡的樂團。其餘的錢在帳本裡算成「其他受補助者」。
+        「對得到藝人」是補助案能對應到特定藝人的部分，也就是名冊裡的藝人。其餘的錢在帳本裡算成「其他受補助者」。
       </p>
 
       <h2>平均每人出了多少</h2>
@@ -66,11 +66,11 @@ export default function AboutPage() {
         把金額除以 {(POPULATION / 1e4).toLocaleString("zh-TW")} 萬人（內政部戶籍人口，2024 年底）。這只是按人口比例換算，讓金額比較好想像：稅金不是專款專用，也不是每個人都繳一樣多的稅。
       </p>
 
-      <h2>樂團圖片</h2>
-      <p>網站上的樂團圖片不是照片，是依名字自動產生的示意圖：同一個名字永遠是同一組顏色與月亮位置，再壓上名字的第一個字。照片的使用授權還沒處理，所以先不放。</p>
+      <h2>藝人圖片</h2>
+      <p>網站上的藝人圖片不是照片，是依名字自動產生的示意圖：同一個名字永遠是同一組顏色與月亮位置，再壓上名字的第一個字。照片的使用授權還沒處理，所以先不放。</p>
 
       <h2>聽過了、追蹤演出</h2>
-      <p>只存在你這個瀏覽器的 localStorage，不用登入，網站不會收到。換瀏覽器或清除資料就會不見。分享歌單的連結只帶樂團清單。</p>
+      <p>只存在你這個瀏覽器的 localStorage，不用登入，網站不會收到。換瀏覽器或清除資料就會不見。分享歌單的連結只帶藝人清單。</p>
 
       <h2>資料範圍</h2>
       <ul>

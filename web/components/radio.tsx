@@ -14,7 +14,7 @@ import { amountIn, applyQuery, cellsIn, makeSearcher, parseQuery, SORT_LABELS, s
 const PAGE = 40;
 
 /**
- * 電台：全部受補助樂團的目錄。補助類型就是「台」，可以再依單位、年份、入圍、搜尋篩。
+ * 名冊：全部受補助藝人的目錄。先依補助類型分，可以再依單位、年份、入圍、搜尋篩。
  * 篩選條件都在網址上，可以直接分享。
  */
 export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats }) {
@@ -29,7 +29,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   const search = useMemo(() => makeSearcher(list), [list]);
   const scope = useMemo(() => ({ funder: query.funder, year: query.year }), [query.funder, query.year]);
 
-  // 這個單位有哪些「台」（補助類型），依藝人數排
+  // 這個單位有哪些補助類型，依藝人數排
   const stations = useMemo(() => {
     const c = new Map<string, number>();
     list.forEach((a) =>
@@ -64,9 +64,9 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
     <main className="mx-auto max-w-[90rem] px-5 pt-5 md:px-10 md:pt-7">
       <section className="flex flex-wrap items-end justify-between gap-5">
         <div>
-          <p className="kicker text-grad">電台・全部受補助樂團</p>
-          <h1 className="mt-1.5 font-serif text-5xl leading-[1.08] font-black tracking-[-0.02em] lg:text-7xl">
-            挑一台，<br className="sm:hidden" />
+          <p className="rise kicker text-grad">名冊・全部受補助藝人</p>
+          <h1 className="rise rise-1 mt-1.5 font-serif text-5xl leading-[1.08] font-black tracking-[-0.02em] lg:text-7xl">
+            挑一組，<br className="sm:hidden" />
             <span className="text-grad">聽聽看</span>。
           </h1>
         </div>
@@ -76,7 +76,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
             setSeed(Math.floor(Math.random() * 1e9));
             update({ sort: "random" });
           }}
-          className="bg-grad inline-flex min-h-13 items-center gap-2 rounded-full px-6 font-bold text-white"
+          className="shine press bg-grad inline-flex min-h-13 items-center gap-2 rounded-full px-6 font-bold text-white"
         >
           <Shuffle className="size-4" aria-hidden />
           隨機一組
@@ -85,7 +85,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
 
       <p className="mt-4 max-w-3xl text-soft">
         {split.total > 0
-          ? `${yearLabel}，${who}共 ${split.grantCount.toLocaleString("zh-TW")} 筆、${formatAmount(split.total)}元，對得到樂團的有 ${split.artistCount} 組。`
+          ? `${yearLabel}，${who}共 ${split.grantCount.toLocaleString("zh-TW")} 筆、${formatAmount(split.total)}元，對得到藝人的有 ${split.artistCount} 組。`
           : `${yearLabel}沒有${who}的補助資料。`}{" "}
         <Link href="/ledger" className="font-bold text-apricot hover:underline">
           看帳本
@@ -113,7 +113,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
             <option value="all">歷年合計</option>
           </select>
         </div>
-        <div role="group" aria-label="電台（補助類型）" className="-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
+        <div role="group" aria-label="補助類型" className="-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
           <Chip on={!query.program && !query.nominated} onClick={() => update({ program: null, nominated: false })}>
             全部
           </Chip>
@@ -131,8 +131,8 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
             type="search"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="搜尋樂團或作品"
-            aria-label="搜尋樂團或作品"
+            placeholder="搜尋藝人或作品"
+            aria-label="搜尋藝人或作品"
             className="min-h-11 w-full rounded-full border border-white/14 bg-white/5 px-4 text-base outline-none placeholder:text-dim sm:w-72 sm:text-sm"
           />
           <label className="flex items-center gap-2 text-sm text-soft">
@@ -171,13 +171,14 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
 
       {results.length === 0 ? (
         <p className="py-16 text-center text-dim">
-          {filtered ? "沒有符合的樂團，試試清除篩選或換一個年份。" : "這個範圍的補助都沒有對到特定樂團。"}
+          {filtered ? "沒有符合的藝人，試試清除篩選或換一個年份。" : "這個範圍的補助都沒有對到特定藝人。"}
         </p>
       ) : (
         <ol className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
           {results.slice(0, shown).map((a, i) => (
             <li key={a.id}>
               <TocRow
+                morph
                 no={String(i + 1).padStart(2, "0")}
                 id={a.id}
                 name={a.name}

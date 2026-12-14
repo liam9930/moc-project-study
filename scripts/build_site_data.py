@@ -5,6 +5,7 @@
   site/data/artists.json  每位藝人：補助總額、案子清單、演出場次
   site/data/tenders.json  音樂相關的政府標案（採購），和補助分開，不算進補助總額
   site/data/awards.json   受補助藝人與金曲獎、金音創作獎的重疊（data/music_awards/ 的比對結果）
+  site/data/venues.json   售票場館的座標（venues.json），現場頁的地圖用
 
 執行：python3 scripts/build_site_data.py
 """
@@ -243,6 +244,14 @@ for name, a in artists.items():
 json.dump(grants, open(OUT / 'grants.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(sorted(artists.values(), key=lambda a: -a['total']), open(OUT / 'artists.json', 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
+
+# ---- 場館座標：現場頁地圖用，以場館名稱對回演出 ----
+venues = [
+    {'name': v['name'], 'city': v.get('city', ''), 'lat': v['lat'], 'lng': v['lng']}
+    for v in json.load(open(ROOT / 'venues.json', encoding='utf-8'))
+    if v.get('lat') is not None and v.get('lng') is not None
+]
+json.dump(venues, open(OUT / 'venues.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # ---- 標案（政府採購）：另一個檔案，網站上和補助分開呈現 ----
 tenders = []

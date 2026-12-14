@@ -12,6 +12,8 @@ import type {
   Cell,
   FunderStat,
   GrantRow,
+  MapPoint,
+  MapVenue,
   Nomination,
   OtherFunding,
   OtherGrant,
@@ -237,15 +239,36 @@ export function buildTime(): string {
 
 /**
  * build 之後的演出，依時間排序。同一場（同一個網址）掛在好幾位藝人底下時合成一筆；
- * 名稱互相包含的（同一組樂團的兩種寫法，例如「體熊專科」和「體熊專科。Major in Body Bear」）只留短的。
+ * 名稱互相包含的（同一組藝人的兩種寫法，例如「體熊專科」和「體熊專科。Major in Body Bear」）只留短的。
  */
+/**
+ * 經緯度投影到現場地圖的座標（viewBox 0 0 340 640，和 live-map 的臺灣輪廓同一套）。
+ * 臺灣範圍小，用等距圓柱投影、經度乘 cos(緯度) ≈ 0.91 就夠了。
+ */
+function project(lat: number, lng: number): MapPoint {
+  const k = 180;
+  return { x: Math.round((lng - 119.95) * 0.91 * k * 10) / 10, y: Math.round((25.4 - lat) * k * 10) / 10 };
+}
+
+let venueCache: MapVenue[] | null = null;
+/** 有座標的售票場館（site/data/venues.json，由 build_site_data.py 從 venues.json 產生）。 */
+export function getMapVenues(): MapVenue[] {
+  venueCache ??= readJson<{ name: string; city: string; lat: number; lng: number }[]>("venues.json").map((v) => ({
+    name: v.name,
+    city: v.city,
+    ...project(v.lat, v.lng),
+  }));
+  return venueCache;
+}
+
 export function getUpcomingShows(): UpcomingShow[] {
   const now = buildTime();
+  const at = new Map(getMapVenues().map((v) => [v.name, { x: v.x, y: v.y }]));
   const byUrl = new Map<string, UpcomingShow>();
   for (const d of build().details.values()) {
     for (const s of d.shows) {
       if (s.start < now) continue;
-      const u = byUrl.get(s.url) ?? { ...s, artists: [] };
+      const u = byUrl.get(s.url) ?? { ...s, artists: [], at: at.get(s.venue) ?? null };
       u.artists.push({ id: d.id, name: d.name, total: d.total });
       byUrl.set(s.url, u);
     }

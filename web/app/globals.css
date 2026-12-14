@@ -138,3 +138,286 @@
     outline-offset: 2px;
   }
 }
+
+/* ───────── 動態 ─────────
+   語彙只有幾種：月亮升起、光帶流動、漸層掃過、票根拿起。
+   滑過的效果鍵盤移到（focus-within）時也一樣；「減少動態」的人全部停掉（檔案最後）。 */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 樂團小圖：月亮與首字 */
+.band-moon {
+  background: radial-gradient(circle, #fff4dc 0, #ffd9a8 15%, rgba(255, 200, 150, 0.3) 25%, transparent 50%);
+  transition:
+    transform 0.6s var(--ease-out),
+    filter 0.6s var(--ease-out);
+}
+.band-glyph {
+  transition:
+    transform 0.6s var(--ease-out),
+    color 0.6s var(--ease-out);
+}
+.card:hover .band-moon,
+.card:focus-within .band-moon {
+  transform: translate(-50%, -72%) scale(1.25);
+  filter: brightness(1.15);
+}
+.card:hover .band-glyph,
+.card:focus-within .band-glyph {
+  transform: translateY(-8%);
+  color: rgb(255 255 255 / 45%);
+}
+
+/* 漸層文字滑過時流動 */
+@utility grad-flow {
+  background: linear-gradient(90deg, #c08bff, #ff8a5c, #c08bff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.8s var(--ease-out);
+}
+.card:hover .grad-flow,
+.card:focus-within .grad-flow {
+  background-position: 100% 0;
+}
+
+/* 目錄列：浮起一層霧面光 */
+.toc-row::before {
+  content: "";
+  position: absolute;
+  inset: 2px -10px;
+  border-radius: 1.1rem;
+  background: linear-gradient(90deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 2%));
+  opacity: 0;
+  transform: scaleX(0.97);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+  pointer-events: none;
+}
+.toc-row:hover::before,
+.toc-row:focus-within::before {
+  opacity: 1;
+  transform: none;
+}
+
+/* 圓形播放鈕：填滿漸層、彈一下 */
+.play-btn {
+  transition:
+    transform 0.35s var(--ease-spring),
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.card:hover .play-btn,
+.play-btn:focus-visible {
+  transform: scale(1.12);
+  border-color: transparent;
+  background: linear-gradient(135deg, #8b5cf6, #ff7a45);
+}
+.play-btn:active {
+  transform: scale(0.94);
+}
+
+/* 票根：像被拿起來，虛線處亮出一道縫 */
+.ticket {
+  transition:
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    border-color 0.45s;
+  transform-origin: 50% 100%;
+}
+.ticket:hover,
+.ticket:focus-within {
+  transform: perspective(900px) rotateX(5deg) translateY(-3px);
+  box-shadow: 0 18px 40px -18px rgb(139 92 246 / 55%);
+  border-color: rgb(255 255 255 / 24%);
+}
+.ticket-perf {
+  transition: border-color 0.45s;
+}
+.ticket:hover .ticket-perf,
+.ticket:focus-within .ticket-perf {
+  border-color: #ffb28a;
+}
+.ticket-buy {
+  transition: transform 0.35s var(--ease-spring);
+}
+.ticket:hover .ticket-buy {
+  transform: translateX(3px) scale(1.05);
+}
+
+/* 按鈕：按下去縮一點；漸層鈕滑過時光掃過去 */
+.press {
+  transition: transform 0.25s var(--ease-spring);
+}
+.press:active {
+  transform: scale(0.96);
+}
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 35%) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+  pointer-events: none;
+}
+.shine:hover::after,
+.shine:focus-visible::after {
+  transform: translateX(120%);
+}
+
+/* 刊頭選單：底線從中間長出來 */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: #ff7a45;
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease-out);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* 「聽過了」：月亮光點散開 */
+@keyframes burst {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(-34px) scale(0.2);
+    opacity: 0;
+  }
+}
+.burst-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffd9a8;
+  box-shadow: 0 0 10px #ffd9a8;
+  animation: burst 0.7s var(--ease-out) both;
+  pointer-events: none;
+}
+
+/* 帳本長條：從底部長出來 */
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+.bar-grow {
+  transform-origin: 50% 100%;
+  animation: grow-up 0.9s var(--ease-out) both;
+}
+
+/* 進場：大標題從下面浮上來、模糊變清楚 */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.rise-1 {
+  --i: 1;
+}
+.rise-2 {
+  --i: 2;
+}
+.rise-3 {
+  --i: 3;
+}
+
+/* 捲進畫面時淡入上浮（瀏覽器支援捲動驅動動畫才有，不支援就直接顯示） */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+/* 現場地圖：有演出的場館一圈一圈亮開 */
+@keyframes map-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+.map-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.35;
+  animation: map-ping 2.4s var(--ease-out) infinite;
+}
+
+/* 換頁：樂團小圖放大成藝人頁的大圖 */
+::view-transition-group(.morph) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .map-ping {
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

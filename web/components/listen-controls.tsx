@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Check, Play } from "lucide-react";
 import { cn } from "cn";
 import { listenLinks } from "@/lib/format";
@@ -31,7 +32,7 @@ export function ListenButton({
         onClick={onClick}
         aria-label={`在 Spotify 聽 ${artist.name}（另開分頁）`}
         className={cn(
-          "relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-white/20 bg-white/8 text-paper transition-colors hover:bg-white/16",
+          "play-btn relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-white/20 bg-white/8 text-paper",
           className,
         )}
       >
@@ -46,7 +47,7 @@ export function ListenButton({
       rel="noreferrer"
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-white px-6 font-bold text-ink transition-opacity hover:opacity-90",
+        "press inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-white px-6 font-bold text-ink hover:shadow-[0_0_32px_rgba(255,217,168,.45)]",
         className,
       )}
     >
@@ -57,22 +58,39 @@ export function ListenButton({
   );
 }
 
+/** 按下「聽過了」時散開的月亮光點。key 換了就重播一次。 */
+function Burst() {
+  return (
+    <span aria-hidden>
+      {[0, 60, 120, 180, 240, 300].map((a) => (
+        <span key={a} className="burst-dot" style={{ "--a": `${a}deg` } as React.CSSProperties} />
+      ))}
+    </span>
+  );
+}
+
 /** 「聽過了」：記在瀏覽器裡，「我的」頁會列出來。 */
 export function HeardButton({ id, name, className }: { id: string; name: string; className?: string }) {
   const { heard } = useListen();
   const on = heard.includes(id);
+  // 只有自己按下去（變成聽過）才散光點，載入時本來就聽過的不散
+  const [pulse, setPulse] = useState(0);
   return (
     <button
       type="button"
       aria-pressed={on}
       aria-label={on ? `已聽過 ${name}，再按一次取消` : `把 ${name} 記成聽過了`}
-      onClick={() => listenActions.toggleHeard(id)}
+      onClick={() => {
+        if (!on) setPulse((p) => p + 1);
+        listenActions.toggleHeard(id);
+      }}
       className={cn(
-        "inline-flex min-h-13 items-center justify-center gap-2 rounded-full border px-6 font-bold text-white transition-colors",
+        "press relative inline-flex min-h-13 items-center justify-center gap-2 rounded-full border px-6 font-bold text-white transition-colors",
         on ? "bg-grad border-transparent" : "border-white/30 bg-white/10 hover:bg-white/16",
         className,
       )}
     >
+      {on && pulse > 0 && <Burst key={pulse} />}
       {on && <Check className="size-4" aria-hidden />}
       {on ? "已聽過" : "聽過了"}
     </button>
@@ -90,7 +108,7 @@ export function FollowButton({ id, name, className }: { id: string; name: string
       aria-label={on ? `已追蹤 ${name} 的演出，再按一次取消` : `追蹤 ${name} 的演出`}
       onClick={() => listenActions.toggleFollow(id)}
       className={cn(
-        "inline-flex min-h-13 items-center justify-center gap-2 rounded-full border px-6 font-bold text-white transition-colors",
+        "press inline-flex min-h-13 items-center justify-center gap-2 rounded-full border px-6 font-bold text-white transition-colors",
         on ? "bg-grad border-transparent" : "border-white/30 bg-white/10 hover:bg-white/16",
         className,
       )}

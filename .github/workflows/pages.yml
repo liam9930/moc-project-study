@@ -4,7 +4,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'web/**', 'data/**', 'scripts/build_site_data.py', '.github/workflows/pages.yml']
+    paths: ['site/**', 'web/**', 'data/**', 'venues.json', 'scripts/build_site_data.py', '.github/workflows/pages.yml']
   workflow_run:
     # 爬蟲用 GITHUB_TOKEN 推的 commit 不會觸發 push 事件，所以另外接在爬蟲跑完之後
     workflows: [crawl-shows, crawl-funders]

@@ -13,7 +13,7 @@ import { listenLinks } from "@/lib/format";
 
 const NAV = [
   { href: "/", name: "首頁" },
-  { href: "/radio", name: "電台" },
+  { href: "/radio", name: "名冊" },
   { href: "/live", name: "現場" },
   { href: "/mine", name: "我的" },
   { href: "/ledger", name: "帳本" },
@@ -40,10 +40,7 @@ export function SiteHeader({ issue }: { issue: string }) {
               key={n.href}
               href={n.href}
               aria-current={active(n.href) ? "page" : undefined}
-              className={cn(
-                "flex min-h-11 items-center px-3 font-bold",
-                active(n.href) ? "text-paper shadow-[inset_0_-3px_0_#ff7a45]" : "text-dim hover:text-paper",
-              )}
+              className={cn("nav-link flex min-h-11 items-center px-3 font-bold transition-colors", active(n.href) ? "text-paper" : "text-dim hover:text-paper")}
             >
               {n.name}
             </Link>
@@ -55,11 +52,11 @@ export function SiteHeader({ issue }: { issue: string }) {
           <input
             type="search"
             name="q"
-            aria-label="搜尋樂團或作品"
-            placeholder="搜尋樂團、作品"
+            aria-label="搜尋藝人或作品"
+            placeholder="搜尋藝人、作品"
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-dim"
           />
-          <button type="submit" className="bg-grad min-h-10 rounded-full px-4 text-[0.8125rem] font-bold text-white">
+          <button type="submit" className="shine press bg-grad min-h-10 rounded-full px-4 text-[0.8125rem] font-bold text-white">
             搜尋
           </button>
         </Form>
@@ -82,7 +79,7 @@ export function TabBar() {
           href={n.href}
           aria-current={active(n.href) ? "page" : undefined}
           className={cn(
-            "grid min-h-13 place-items-center rounded-full text-sm",
+            "press grid min-h-13 place-items-center rounded-full text-sm transition-colors",
             active(n.href) ? "bg-grad font-bold text-white" : "font-medium text-dim",
           )}
         >

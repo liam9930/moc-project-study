@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Aurora } from "@/components/aurora";
+import { AuroraScene } from "@/components/three/aurora-scene";
 import { BandArt } from "@/components/band-art";
 import { StatStrip } from "@/components/stat-strip";
 import { TicketStub } from "@/components/ticket-stub";
@@ -14,7 +14,7 @@ import { listenActions, useListen } from "@/lib/listen-store";
 import type { ArtistLite, UpcomingShow } from "@/lib/types";
 
 /**
- * 我的：聽過哪些、這些樂團拿了多少、追蹤的演出、分享。
+ * 我的：聽過哪些、這些藝人拿了多少、追蹤的演出、分享。
  * 網址帶 ?ids= 時是別人分享來的歌單，先列那份。
  */
 export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[] }) {
@@ -60,8 +60,8 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
         )}
 
         <section>
-          <p className="kicker text-grad">你的 {toAD(LAST_YEAR)} 稅單</p>
-          <h1 className="mt-1.5 font-serif text-[2.75rem] leading-[1.14] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
+          <p className="rise kicker text-grad">你的 {toAD(LAST_YEAR)} 稅金歌單</p>
+          <h1 className="rise rise-1 mt-1.5 font-serif text-[2.75rem] leading-[1.14] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
             稅已經繳了，
             <br className="lg:hidden" />
             你聽了 <span className="font-display text-[3.4rem] text-grad lg:text-8xl">{mine.length}</span> 組。
@@ -71,7 +71,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
           </div>
           <p className="mt-1.5 flex justify-between text-xs text-dim sm:text-[0.8125rem]">
             <span>
-              {mine.length} / {list.length} 組臺灣樂團
+              {mine.length} / {list.length} 組臺灣藝人
             </span>
             <span>還有 {list.length - mine.length} 組沒聽</span>
           </p>
@@ -79,7 +79,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
 
         <StatStrip
           stats={[
-            { ...amountParts(total), label: "你聽過的樂團，歷年補助合計" },
+            { ...amountParts(total), label: "你聽過的藝人，歷年補助合計" },
             { value: perPerson(total), unit: "元", label: "按人口比例換算，你出了", grad: true },
           ]}
         />
@@ -90,15 +90,15 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
             <p className="py-6 text-dim">
               還沒有。到
               <Link href="/radio" className="mx-1 font-bold text-apricot hover:underline">
-                電台
+                名冊
               </Link>
               挑一組，聽完按「聽過了」，就會記在這裡。
             </p>
           ) : (
             <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-x-3.5 gap-y-4">
               {mine.map((a) => (
-                <li key={a.id} className="relative min-w-0">
-                  <BandArt name={a.name} className="aspect-square w-full rounded-[1.25rem]" glyphClass="text-[6.5rem] -right-1.5 -bottom-5" />
+                <li key={a.id} className="card reveal relative min-w-0">
+                  <BandArt name={a.name} className="aspect-square w-full rounded-[1.25rem] transition-transform duration-500 group-hover:scale-[1.02]" glyphClass="text-[6.5rem] -right-1.5 -bottom-5" />
                   <Link href={`/artist/${a.id}`} className="mt-2 block truncate font-serif text-[0.9375rem] font-bold after:absolute after:inset-0 hover:text-apricot">
                     {a.name}
                   </Link>
@@ -120,13 +120,13 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
       <aside className="flex flex-[1_1_360px] flex-col gap-5 lg:max-w-[440px]">
         <h2 className="kicker text-soft">分享預覽</h2>
         <div className="bg-aurora relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/14">
-          <Aurora />
+          <AuroraScene />
           <div className="absolute inset-x-5.5 top-4.5 flex justify-between border-b border-paper/45 pb-2.5 text-xs font-bold">
             <span className="font-serif text-[0.9375rem] font-black">{SITE_NAME}</span>
             <span className="font-en tracking-[0.14em]">MY {toAD(LAST_YEAR)}</span>
           </div>
           <div className="absolute inset-x-5.5 bottom-5.5">
-            <p className="text-[0.8125rem] text-[#e6daf0]">我的 {toAD(LAST_YEAR)} 稅單，已經聽了</p>
+            <p className="text-[0.8125rem] text-[#e6daf0]">我的 {toAD(LAST_YEAR)} 稅金歌單，已經聽了</p>
             <p className="font-display text-[7.5rem] leading-[0.95]">
               {mine.length}
               <span className="font-serif text-3xl font-black"> 組</span>
@@ -140,18 +140,18 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
           type="button"
           disabled={mine.length === 0}
           onClick={share}
-          className="bg-grad min-h-13.5 rounded-full font-bold text-white disabled:opacity-40"
+          className="shine press bg-grad min-h-13.5 rounded-full font-bold text-white disabled:opacity-40"
         >
           {copied ? "已複製連結 ✓" : "分享我的稅金歌單"}
         </button>
         <p className="text-xs text-dim" aria-live="polite">
-          紀錄只存在你的瀏覽器，不用登入。分享連結只帶樂團清單。
+          紀錄只存在你的瀏覽器，不用登入。分享連結只帶藝人清單。
         </p>
 
         <section>
           <h2 className="kicker text-soft">追蹤的現場</h2>
           {followed.length === 0 ? (
-            <p className="mt-2 text-sm text-dim">在樂團頁按「追蹤演出」，近期演出會列在這裡。</p>
+            <p className="mt-2 text-sm text-dim">在藝人頁按「追蹤演出」，近期演出會列在這裡。</p>
           ) : (
             followed.map((s) => <TicketStub key={s.url} show={s} className="mt-2.5" />)
           )}

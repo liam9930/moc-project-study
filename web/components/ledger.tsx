@@ -15,7 +15,7 @@ export type TopArtist = { id: string; name: string; amount: number };
 const PROGRAM_ROWS = 7;
 
 /**
- * 帳本：每個單位每年花了多少（長條圖），選一年看錢怎麼分、拿最多的樂團。
+ * 帳本：每個單位每年花了多少（長條圖），選一年看錢怎麼分、拿最多的藝人。
  * 所有單位共用同一個刻度，小單位的長條就是比較短。
  */
 export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<string, TopArtist[]> }) {
@@ -38,8 +38,8 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
     <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-5 md:px-10 md:pt-7">
       <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
         <section>
-          <p className="kicker text-grad">帳本・補助去了哪裡</p>
-          <h1 className="mt-1.5 font-serif text-5xl leading-[1.12] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
+          <p className="rise kicker text-grad">帳本・補助去了哪裡</p>
+          <h1 className="rise rise-1 mt-1.5 font-serif text-5xl leading-[1.12] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
             這筆錢，<br className="lg:hidden" />
             花在<span className="text-grad">哪裡</span>。
           </h1>
@@ -90,8 +90,10 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
                   className="group relative flex h-full flex-col items-center justify-end pb-6"
                 >
                   <span
-                    className={cn("relative block w-[62%] rounded-t-[4px] transition-colors", i === yi ? "" : "bg-bar group-hover:bg-lilac")}
+                    key={fk}
+                    className={cn("bar-grow relative block w-[62%] rounded-t-[4px] transition-colors", i === yi ? "" : "bg-bar group-hover:bg-lilac")}
                     style={{
+                      animationDelay: `${i * 60}ms`,
                       height: `${(v.total / max) * 100}%`,
                       minHeight: v.total ? 2 : 0,
                       background: i === yi ? "linear-gradient(180deg, #ff8a5c, #c0567a)" : undefined,
@@ -147,7 +149,7 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
             <StatStrip
               size="md"
               stats={[
-                { ...amountParts(y.matched), label: "對得到樂團" },
+                { ...amountParts(y.matched), label: "對得到藝人" },
                 { ...amountParts(y.total - y.matched), label: "其他受補助者" },
                 { value: y.grantCount, unit: "筆", label: "補助案" },
               ]}
@@ -161,7 +163,7 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
                   <li key={p.program} className="grid min-h-8.5 grid-cols-[7.5rem_minmax(0,1fr)_4.5rem] items-center gap-2.5 sm:grid-cols-[8rem_minmax(0,1fr)_4.5rem]">
                     <span className="truncate text-[0.8125rem]">{shortProgram(p.program)}</span>
                     <span className="h-2.5 rounded-r-[4px] bg-white/6">
-                      <span className="block h-full rounded-r-[4px] bg-bar" style={{ width: `${(p.amount / pmax) * 100}%` }} />
+                      <span className="block h-full rounded-r-[4px] bg-bar transition-[width] duration-700 ease-out" style={{ width: `${(p.amount / pmax) * 100}%` }} />
                     </span>
                     <span className="text-right font-display text-sm tabular-nums">{formatAmount(p.amount)}</span>
                   </li>
@@ -170,10 +172,10 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
             </section>
             <section className="glass rounded-[1.75rem] px-5 pt-4.5 pb-3">
               <h2 className="kicker text-soft">
-                {y.ad} {f.name}・拿最多的樂團
+                {y.ad} {f.name}・拿最多的藝人
               </h2>
               {tops.length === 0 ? (
-                <p className="py-3 text-sm text-dim">這一年的補助都沒有對到特定樂團。</p>
+                <p className="py-3 text-sm text-dim">這一年的補助都沒有對到特定藝人。</p>
               ) : (
                 <ol>
                   {tops.map((a, i) => (
@@ -187,7 +189,7 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
                   ))}
                 </ol>
               )}
-              <p className="py-2 text-xs text-dim">只列對得到樂團的補助。公司、工作室申請的案子算在「其他受補助者」。</p>
+              <p className="py-2 text-xs text-dim">只列對得到藝人的補助。公司、工作室申請的案子算在「其他受補助者」。</p>
             </section>
           </>
         ) : (
