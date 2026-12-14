@@ -1,0 +1,206 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Shuffle } from "lucide-react";
+import { Chip } from "@/components/chip";
+import { TocRow } from "@/components/toc-row";
+import { ALL, FUNDERS, funderInfo, type FunderChoice } from "@/lib/constants";
+import { formatAmount, shortProgram } from "@/lib/format";
+import type { ArtistSummary, SiteStats } from "@/lib/types";
+import { amountIn, applyQuery, cellsIn, makeSearcher, parseQuery, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type WallQuery } from "@/lib/wall";
+
+const PAGE = 40;
+
+/**
+ * 電台：全部受補助樂團的目錄。補助類型就是「台」，可以再依單位、年份、入圍、搜尋篩。
+ * 篩選條件都在網址上，可以直接分享。
+ */
+export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats }) {
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const query = useMemo(() => parseQuery(params), [params]);
+  const [text, setText] = useState(query.q);
+  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
+  const [shown, setShown] = useState(PAGE);
+
+  const search = useMemo(() => makeSearcher(list), [list]);
+  const scope = useMemo(() => ({ funder: query.funder, year: query.year }), [query.funder, query.year]);
+
+  // 這個單位有哪些「台」（補助類型），依藝人數排
+  const stations = useMemo(() => {
+    const c = new Map<string, number>();
+    list.forEach((a) =>
+      cellsIn(a, { funder: scope.funder, year: null }).forEach((cell) => cell.programs.forEach((p) => c.set(p, (c.get(p) ?? 0) + 1))),
+    );
+    return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p);
+  }, [list, scope.funder]);
+
+  const split = useMemo(() => splitIn(stats.funders, list, scope), [stats.funders, list, scope]);
+  const results = useMemo(() => applyQuery(list, query, search, seed), [list, query, search, seed]);
+
+  function update(patch: Partial<WallQuery>) {
+    router.replace(`${pathname}${toSearch({ ...query, ...patch })}`, { scroll: false });
+    setShown(PAGE);
+  }
+
+  // 搜尋框輸入停 250ms 才更新網址
+  useEffect(() => {
+    if (text === query.q) return;
+    const t = setTimeout(() => update({ q: text }), 250);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 只跟著輸入變
+  }, [text]);
+
+  const filtered = query.q || query.program || query.nominated;
+  const who = query.funder === ALL ? "各單位" : funderInfo(query.funder).name;
+  const yearLabel = query.year === null ? `${stats.firstYear + 1911}–${stats.lastYear + 1911} 年` : `${query.year + 1911} 年`;
+  const years = Array.from({ length: stats.lastYear - stats.firstYear + 1 }, (_, i) => stats.lastYear - i);
+  const selectCls = "min-h-11 rounded-full border border-white/14 bg-white/6 px-4 text-sm font-bold text-paper";
+
+  return (
+    <main className="mx-auto max-w-[90rem] px-5 pt-5 md:px-10 md:pt-7">
+      <section className="flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p className="kicker text-grad">電台・全部受補助樂團</p>
+          <h1 className="mt-1.5 font-serif text-5xl leading-[1.08] font-black tracking-[-0.02em] lg:text-7xl">
+            挑一台，<br className="sm:hidden" />
+            <span className="text-grad">聽聽看</span>。
+          </h1>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setSeed(Math.floor(Math.random() * 1e9));
+            update({ sort: "random" });
+          }}
+          className="bg-grad inline-flex min-h-13 items-center gap-2 rounded-full px-6 font-bold text-white"
+        >
+          <Shuffle className="size-4" aria-hidden />
+          隨機一組
+        </button>
+      </section>
+
+      <p className="mt-4 max-w-3xl text-soft">
+        {split.total > 0
+          ? `${yearLabel}，${who}共 ${split.grantCount.toLocaleString("zh-TW")} 筆、${formatAmount(split.total)}元，對得到樂團的有 ${split.artistCount} 組。`
+          : `${yearLabel}沒有${who}的補助資料。`}{" "}
+        <Link href="/ledger" className="font-bold text-apricot hover:underline">
+          看帳本
+        </Link>
+      </p>
+
+      <div className="mt-6 grid gap-3 border-y border-paper/20 py-4">
+        <div role="group" aria-label="補助單位" className="-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
+          {[...FUNDERS.map((f) => ({ key: f.key as FunderChoice, name: f.name })), { key: ALL as FunderChoice, name: "全部單位" }].map((f) => (
+            <Chip key={f.key} on={query.funder === f.key} onClick={() => update({ funder: f.key, program: null })}>
+              {f.name}
+            </Chip>
+          ))}
+          <select
+            aria-label="年份"
+            className={selectCls}
+            value={query.year === null ? "all" : String(query.year)}
+            onChange={(e) => update({ year: e.target.value === "all" ? null : Number(e.target.value) })}
+          >
+            {years.map((y) => (
+              <option key={y} value={y}>
+                {y + 1911} 年
+              </option>
+            ))}
+            <option value="all">歷年合計</option>
+          </select>
+        </div>
+        <div role="group" aria-label="電台（補助類型）" className="-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
+          <Chip on={!query.program && !query.nominated} onClick={() => update({ program: null, nominated: false })}>
+            全部
+          </Chip>
+          <Chip on={query.nominated} onClick={() => update({ nominated: !query.nominated })}>
+            金曲／金音入圍
+          </Chip>
+          {stations.map((p) => (
+            <Chip key={p} on={query.program === p} onClick={() => update({ program: query.program === p ? null : p })}>
+              {shortProgram(p)}
+            </Chip>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <input
+            type="search"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="搜尋樂團或作品"
+            aria-label="搜尋樂團或作品"
+            className="min-h-11 w-full rounded-full border border-white/14 bg-white/5 px-4 text-base outline-none placeholder:text-dim sm:w-72 sm:text-sm"
+          />
+          <label className="flex items-center gap-2 text-sm text-soft">
+            排序
+            <select
+              className={selectCls}
+              value={query.sort}
+              onChange={(e) => {
+                const k = e.target.value as SortKey;
+                if (k === "random") setSeed(Math.floor(Math.random() * 1e9));
+                update({ sort: k });
+              }}
+            >
+              {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
+                <option key={k} value={k}>
+                  {SORT_LABELS[k]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <p className="py-4 text-sm text-dim" aria-live="polite">
+        {results.length} 組，合計 {formatAmount(results.reduce((s, a) => s + amountIn(a, scope), 0))}元
+        {filtered && (
+          <button
+            type="button"
+            className="ml-3 font-bold text-apricot hover:underline"
+            onClick={() => (setText(""), update({ q: "", program: null, nominated: false }))}
+          >
+            清除篩選
+          </button>
+        )}
+      </p>
+
+      {results.length === 0 ? (
+        <p className="py-16 text-center text-dim">
+          {filtered ? "沒有符合的樂團，試試清除篩選或換一個年份。" : "這個範圍的補助都沒有對到特定樂團。"}
+        </p>
+      ) : (
+        <ol className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
+          {results.slice(0, shown).map((a, i) => (
+            <li key={a.id}>
+              <TocRow
+                no={String(i + 1).padStart(2, "0")}
+                id={a.id}
+                name={a.name}
+                work={workIn(a, scope)}
+                note={a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : undefined}
+                amount={amountIn(a, scope)}
+              />
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {shown < results.length && (
+        <div className="py-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShown((s) => s + PAGE)}
+            className="inline-flex min-h-13 items-center rounded-full border border-white/30 bg-white/10 px-6 font-bold hover:bg-white/16"
+          >
+            再多一些（還有 {results.length - shown} 組）
+          </button>
+        </div>
+      )}
+    </main>
+  );
+}

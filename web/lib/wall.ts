@@ -1,14 +1,15 @@
 // 歌單牆的篩選與排序。純函式，不碰畫面。
 import Fuse from "fuse.js";
-import { LAST_YEAR, POPULATION, toAD } from "./constants";
-import type { ArtistSummary } from "./types";
+import { ALL, DEFAULT_FUNDER, FUNDERS, LAST_YEAR, toAD, type FunderChoice } from "./constants";
+import type { ArtistSummary, Cell, FunderStat, OtherGrant } from "./types";
 
 export type SortKey = "default" | "amount" | "random";
 
-export type WallQuery = {
+/** 看的範圍：哪個單位（或全部）、哪一年（null 是九年合計）。 */
+export type Scope = { funder: FunderChoice; year: number | null };
+
+export type WallQuery = Scope & {
   q: string;
-  /** 民國年；null 表示九年合計 */
-  year: number | null;
   program: string | null;
   nominated: boolean;
   sort: SortKey;
@@ -20,14 +21,18 @@ export const SORT_LABELS: Record<SortKey, string> = {
   random: "隨機",
 };
 
-/** 網址上的年份用西元（?year=2026），沒寫就是最新一年，?year=all 是九年合計。 */
+const FUNDER_KEYS = new Set<string>([...FUNDERS.map((f) => f.key), ALL]);
+
+/** 網址：?funder=hakka（沒寫是影視局，all 是全部），?year=2026（沒寫是最新一年，all 是九年合計）。 */
 export function parseQuery(p: URLSearchParams): WallQuery {
   const sort = p.get("sort") as SortKey | null;
+  const f = p.get("funder");
   const y = p.get("year");
   const ad = Number(y);
   return {
-    q: p.get("q") ?? "",
+    funder: f && FUNDER_KEYS.has(f) ? (f as FunderChoice) : DEFAULT_FUNDER,
     year: y === "all" ? null : Number.isInteger(ad) && ad > 1911 ? ad - 1911 : LAST_YEAR,
+    q: p.get("q") ?? "",
     program: p.get("program"),
     nominated: p.get("nom") === "1",
     sort: sort && sort in SORT_LABELS ? sort : "default",
@@ -36,6 +41,7 @@ export function parseQuery(p: URLSearchParams): WallQuery {
 
 export function toSearch(q: WallQuery): string {
   const p = new URLSearchParams();
+  if (q.funder !== DEFAULT_FUNDER) p.set("funder", q.funder);
   if (q.year === null) p.set("year", "all");
   else if (q.year !== LAST_YEAR) p.set("year", String(toAD(q.year)));
   if (q.q) p.set("q", q.q);
@@ -46,18 +52,42 @@ export function toSearch(q: WallQuery): string {
   return s ? `?${s}` : "";
 }
 
-/** 藝人在這一年（或九年合計）拿到的補助。 */
-export function amountIn(a: ArtistSummary, year: number | null): number {
-  return year === null ? a.total : (a.byYear[year] ?? 0);
+const inScope = (s: Scope) => (c: { funder: string; year: number }) =>
+  (s.funder === ALL || c.funder === s.funder) && (s.year === null || c.year === s.year);
+
+/** 藝人在這個範圍裡的補助格子。 */
+export function cellsIn(a: ArtistSummary, s: Scope): Cell[] {
+  return a.cells.filter(inScope(s));
 }
 
-export function perPersonIn(a: ArtistSummary, year: number | null): number {
-  return amountIn(a, year) / POPULATION;
+export function amountIn(a: ArtistSummary, s: Scope): number {
+  return cellsIn(a, s).reduce((sum, c) => sum + c.amount, 0);
 }
 
-/** 這一年的代表作品；沒有就用最新的。 */
-export function workIn(a: ArtistSummary, year: number | null): string | null {
-  return (year !== null && a.workByYear[year]) || a.work;
+/** 這個範圍裡的代表作品；沒有就用最新的。 */
+export function workIn(a: ArtistSummary, s: Scope): string | null {
+  const cs = cellsIn(a, s).sort((x, y) => y.year - x.year);
+  return cs.find((c) => c.work)?.work ?? a.work;
+}
+
+export function othersIn(grants: OtherGrant[], s: Scope): OtherGrant[] {
+  return grants.filter(inScope(s));
+}
+
+/** 這個範圍的錢怎麼分：總額、對得到藝人的、其他依類型。 */
+export function splitIn(funders: FunderStat[], list: ArtistSummary[], s: Scope) {
+  const ys = funders
+    .filter((f) => s.funder === ALL || f.key === s.funder)
+    .flatMap((f) => f.years.filter((y) => s.year === null || y.year === s.year));
+  const other = new Map<string, number>();
+  ys.forEach((y) => y.other.forEach((o) => other.set(o.program, (other.get(o.program) ?? 0) + o.amount)));
+  return {
+    total: ys.reduce((sum, y) => sum + y.total, 0),
+    matched: ys.reduce((sum, y) => sum + y.matched, 0),
+    grantCount: ys.reduce((sum, y) => sum + y.grantCount, 0),
+    artistCount: list.filter((a) => cellsIn(a, s).length > 0).length,
+    other: [...other.entries()].sort((a, b) => b[1] - a[1]).map(([program, amount]) => ({ program, amount })),
+  };
 }
 
 export function makeSearcher(list: ArtistSummary[]) {
@@ -84,20 +114,22 @@ export function applyQuery(
   seed: number,
 ): ArtistSummary[] {
   const hits = q.q.trim() ? search(q.q.trim()) : null;
-  const out = list.filter(
-    (a) =>
-      amountIn(a, q.year) > 0 &&
+  const out = list.filter((a) => {
+    const cs = cellsIn(a, q);
+    return (
+      cs.length > 0 &&
       (!hits || hits.has(a.id)) &&
-      (!q.program || a.programs.includes(q.program)) &&
-      (!q.nominated || a.nominated),
-  );
-  const amt = (a: ArtistSummary) => amountIn(a, q.year);
+      (!q.program || cs.some((c) => c.programs.includes(q.program!))) &&
+      (!q.nominated || a.nominated)
+    );
+  });
+  const amt = (a: ArtistSummary) => amountIn(a, q);
   switch (q.sort) {
     case "amount":
       return out.sort((a, b) => amt(b) - amt(a));
     case "random":
       return shuffle(out, seed);
     default:
-      return out.sort((a, b) => Number(!!workIn(b, q.year)) - Number(!!workIn(a, q.year)) || amt(b) - amt(a));
+      return out.sort((a, b) => Number(!!workIn(b, q)) - Number(!!workIn(a, q)) || amt(b) - amt(a));
   }
 }

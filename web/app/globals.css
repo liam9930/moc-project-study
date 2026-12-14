@@ -4,25 +4,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* 視覺：D 極光雜誌。深紫黑底、紫到橘漸層、霧面玻璃；字體是思源宋體粗黑大標、Anton 數字、Inter 英文小字。 */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-serif: var(--font-noto-serif), serif;
+  --font-display: var(--font-anton), var(--font-sans);
+  --font-en: var(--font-inter), sans-serif;
+  --font-heading: var(--font-noto-serif), serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -48,83 +39,102 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+@theme {
+  --color-night: #07050a;
+  --color-ink: #120a17;
+  --color-plum: #43204f;
+  --color-paper: #f3ecf7;
+  --color-soft: #d4c7de;
+  --color-dim: #b7a9c2;
+  --color-lilac: #c08bff;
+  --color-peach: #ff8a5c;
+  --color-apricot: #ffb28a;
+  --color-violet: #8b5cf6;
+  --color-flame: #ff7a45;
+  --color-moon: #ffd9a8;
+  --color-bar: #7d68b8;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+:root {
+  --background: #07050a;
+  --foreground: #f3ecf7;
+  --card: rgb(255 255 255 / 6%);
+  --card-foreground: #f3ecf7;
+  --popover: #1e1624;
+  --popover-foreground: #f3ecf7;
+  --primary: #f3ecf7;
+  --primary-foreground: #120a17;
+  --secondary: rgb(255 255 255 / 8%);
+  --secondary-foreground: #f3ecf7;
+  --muted: rgb(255 255 255 / 8%);
+  --muted-foreground: #b7a9c2;
+  --accent: rgb(255 255 255 / 10%);
+  --accent-foreground: #f3ecf7;
+  --destructive: #ff6b6b;
+  --border: rgb(243 236 247 / 16%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: #c08bff;
+  --radius: 0.75rem;
+  color-scheme: dark;
+}
+
+@utility text-grad {
+  background: linear-gradient(90deg, #c08bff, #ff8a5c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grad {
+  background: linear-gradient(90deg, #8b5cf6, #ff7a45);
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 12%);
+}
+
+/* 雜誌的分隔線 */
+@utility rule-y {
+  border-top: 1px solid rgb(243 236 247 / 35%);
+  border-bottom: 1px solid rgb(243 236 247 / 35%);
+}
+
+@utility kicker {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 50%);
+}
+
+/* 極光夜空：封面故事、播放面板用 */
+@utility bg-aurora {
+  background: linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 24%, #16224f 48%, #0c0812 72%, #0c0812 100%);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/60;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background:
+      radial-gradient(1100px 720px at 18% 0%, #43204f 0%, #120a17 55%, transparent 100%) no-repeat,
+      #07050a;
   }
   html {
     @apply font-sans;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }

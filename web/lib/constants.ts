@@ -1,22 +1,40 @@
-// 換算用的常數。改這裡，全站的數字一起變。
+// 全站共用的設定。改這裡，全站一起變。
 
-/** 全國人口（約數）。正式版改用內政部戶政司的年底人口。 */
-export const POPULATION = 23_300_000;
+/** 網站上可以切換的補助單位。key 用在網址（?funder=hakka）。 */
+export const FUNDERS = [
+  { key: "moc", name: "影視局", full: "文化部影視及流行音樂產業局", subject: "流行音樂" },
+  { key: "hakka", name: "客委會", full: "客家委員會", subject: "音樂" },
+  { key: "cip", name: "原民會", full: "原住民族委員會", subject: "音樂" },
+  { key: "tcnews", name: "臺中市新聞局", full: "臺中市政府新聞局", subject: "流行音樂" },
+] as const;
 
-/** 只算這個單位的補助。 */
-export const FUNDER = "文化部影視及流行音樂產業局";
-export const FUNDER_SHORT = "影視局";
+export type FunderKey = (typeof FUNDERS)[number]["key"];
+/** 網址與畫面上「全部單位」用的 key */
+export const ALL = "all";
+export type FunderChoice = FunderKey | typeof ALL;
 
-/** 資料涵蓋的年度（民國）。 */
+export const DEFAULT_FUNDER: FunderKey = "moc";
+
+export function funderInfo(key: FunderKey) {
+  return FUNDERS.find((f) => f.key === key)!;
+}
+
+/** 資料涵蓋的年度（民國）。各單位只取這個範圍。 */
 export const FIRST_YEAR = 107;
 export const LAST_YEAR = 115;
 export const YEAR_COUNT = LAST_YEAR - FIRST_YEAR + 1;
 
-/** 開場輪流展示幾位藝人：取最新年度補助金額最高的前幾位。 */
-export const FEATURED_COUNT = 3;
 
 /** 民國年 → 西元年 */
 export const toAD = (rocYear: number) => rocYear + 1911;
+
+/**
+ * 換算「平均每人出了多少」用的人口：內政部戶籍人口，2024 年底約 2,340 萬人。
+ * 稅金不是專款專用，這只是按人口比例換算，讓金額比較好想像。
+ */
+export const POPULATION = 23_400_000;
+
+export const SITE_NAME = "臺灣稅金歌單";
 
 export const REPO_URL = "https://github.com/liam9930/moc-project-study";
 export const ISSUE_URL = `${REPO_URL}/issues/new`;

@@ -1,0 +1,59 @@
+import Link from "next/link";
+import { cn } from "cn";
+import { BandArt } from "@/components/band-art";
+import { formatAmount, shortCity, showDate } from "@/lib/format";
+import type { UpcomingShow } from "@/lib/types";
+
+/**
+ * 演出票根：日期、示意圖、樂團、場地、大家出了多少、買票。
+ * 「大家出了」是這組樂團在網站範圍內歷年拿到的補助總額。
+ */
+export function TicketStub({ show, showArtists = true, className }: { show: UpcomingShow; showArtists?: boolean; className?: string }) {
+  const d = showDate(show.start);
+  const lead = show.artists[0];
+  return (
+    <div
+      className={cn(
+        "glass grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-3 rounded-[1.25rem] p-3 sm:gap-3.5",
+        showArtists && "sm:grid-cols-[4.5rem_auto_minmax(0,1fr)_auto]",
+        className,
+      )}
+    >
+      <p className="border-r-[1.5px] border-dashed border-paper/45 pr-2.5 text-center leading-none">
+        <span className="block font-display text-[1.625rem] tabular-nums sm:text-3xl">{d.md}</span>
+        <span className="mt-1 block text-[0.6875rem] font-bold text-soft">
+          {d.weekday} {d.time}
+        </span>
+      </p>
+      {showArtists && lead && <BandArt name={lead.name} className="hidden size-13 rounded-2xl sm:block" />}
+      <div className="min-w-0 leading-snug">
+        {showArtists ? (
+          <p className="truncate font-serif text-base font-bold">
+            {show.artists.map((a, i) => (
+              <span key={a.id}>
+                {i > 0 && " × "}
+                <Link href={`/artist/${a.id}`} className="hover:text-apricot">
+                  {a.name}
+                </Link>
+              </span>
+            ))}
+          </p>
+        ) : (
+          <p className="truncate font-serif text-base font-bold">
+            {show.venue}・{shortCity(show.city)}
+          </p>
+        )}
+        <p className="truncate text-xs text-dim">{showArtists ? `${show.venue}・${shortCity(show.city)}` : show.title}</p>
+        {showArtists && lead && <p className="text-xs text-apricot">大家出了 {formatAmount(show.artists.reduce((s, a) => s + a.total, 0))}元</p>}
+      </div>
+      <a
+        href={show.url}
+        target="_blank"
+        rel="noreferrer"
+        className="bg-grad inline-flex min-h-11 items-center rounded-full px-4 text-sm font-bold text-white"
+      >
+        買票<span className="sr-only">：{show.title}（另開售票頁）</span>
+      </a>
+    </div>
+  );
+}
