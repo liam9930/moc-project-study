@@ -33,7 +33,8 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
   const pct = list.length ? (mine.length / list.length) * 100 : 0;
 
   async function share() {
-    const url = `${location.origin}/mine?ids=${mine.map((a) => a.id).join(",")}`;
+    // 部署在子路徑（GitHub Pages 的 /web/）時要接上 basePath
+    const url = `${location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/mine/?ids=${mine.map((a) => a.id).join(",")}`;
     try {
       if (navigator.share) await navigator.share({ title: `我的${SITE_NAME}`, url });
       else await navigator.clipboard.writeText(url);

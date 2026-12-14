@@ -1,5 +1,6 @@
 "use client";
 
+import Form from "next/form";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search, X } from "lucide-react";
@@ -49,7 +50,7 @@ export function SiteHeader({ issue }: { issue: string }) {
           ))}
         </nav>
         <p className="ml-auto font-en text-[0.6875rem] font-semibold tracking-[0.14em] text-soft md:text-xs">{issue}</p>
-        <form action="/radio" role="search" className="hidden w-72 items-center gap-2 rounded-full border border-white/14 bg-white/5 py-1 pr-1 pl-3.5 lg:flex">
+        <Form action="/radio" role="search" className="hidden w-72 items-center gap-2 rounded-full border border-white/14 bg-white/5 py-1 pr-1 pl-3.5 lg:flex">
           <Search className="size-4 text-dim" aria-hidden />
           <input
             type="search"
@@ -61,7 +62,7 @@ export function SiteHeader({ issue }: { issue: string }) {
           <button type="submit" className="bg-grad min-h-10 rounded-full px-4 text-[0.8125rem] font-bold text-white">
             搜尋
           </button>
-        </form>
+        </Form>
       </div>
     </header>
   );
