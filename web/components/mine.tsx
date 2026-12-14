@@ -60,7 +60,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
         )}
 
         <section>
-          <p className="rise kicker text-grad">你的 {toAD(LAST_YEAR)} 稅單</p>
+          <p className="rise kicker text-grad">你的 {toAD(LAST_YEAR)} 稅金歌單</p>
           <h1 className="rise rise-1 mt-1.5 font-serif text-[2.75rem] leading-[1.14] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
             稅已經繳了，
             <br className="lg:hidden" />
@@ -126,7 +126,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
             <span className="font-en tracking-[0.14em]">MY {toAD(LAST_YEAR)}</span>
           </div>
           <div className="absolute inset-x-5.5 bottom-5.5">
-            <p className="text-[0.8125rem] text-[#e6daf0]">我的 {toAD(LAST_YEAR)} 稅單，已經聽了</p>
+            <p className="text-[0.8125rem] text-[#e6daf0]">我的 {toAD(LAST_YEAR)} 稅金歌單，已經聽了</p>
             <p className="font-display text-[7.5rem] leading-[0.95]">
               {mine.length}
               <span className="font-serif text-3xl font-black"> 組</span>

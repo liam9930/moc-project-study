@@ -77,7 +77,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           />
 
           <section>
-            <Kicker>作品與稅單</Kicker>
+            <Kicker>作品與補助紀錄</Kicker>
             <ol>
               {a.grants.map((g, i) => (
                 <li key={i} className="reveal border-b border-paper/16 py-3.5">

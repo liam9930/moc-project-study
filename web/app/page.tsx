@@ -39,7 +39,7 @@ export default function HomePage() {
     <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-5 md:px-10 md:pt-7">
       <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
         <section>
-          <p className="rise kicker text-grad">本期特輯・你的稅單</p>
+          <p className="rise kicker text-grad">本期特輯・稅金花去哪</p>
           <h1 className="rise rise-1 mt-1.5 font-serif text-[3.25rem] leading-[1.08] font-black tracking-[-0.02em] sm:text-7xl lg:text-[5.75rem] lg:leading-[1.02] lg:tracking-[-0.03em]">
             你繳的稅，
             <br />
@@ -109,7 +109,7 @@ export default function HomePage() {
           <StatStrip
             size="md"
             stats={[
-              { ...amountParts(coverAmount), label: "這張作品的稅單", grad: true },
+              { ...amountParts(coverAmount), label: "這張作品的補助", grad: true },
               { value: perPerson(coverAmount), unit: "元", label: "平均每人出了", grad: true },
             ]}
           />
@@ -121,7 +121,7 @@ export default function HomePage() {
         </div>
         <p className="relative px-5.5 pt-3 text-sm">
           <Link href={`/artist/${cover.id}`} className="font-bold text-apricot hover:underline">
-            看 {cover.name} 的完整稅單 →
+            看 {cover.name} 的歷年補助紀錄 →
           </Link>
         </p>
         {coverShow && (
