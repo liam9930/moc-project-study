@@ -112,9 +112,17 @@ export type ArtistDetail = ArtistSummary & {
   similar: ArtistSummary[];
 };
 
+/** 地圖上的位置：已經投影到現場地圖 SVG（viewBox 0 0 340 640）的座標。 */
+export type MapPoint = { x: number; y: number };
+
+/** 售票場館（venues.json 有座標的），現場地圖的底圖用。 */
+export type MapVenue = MapPoint & { name: string; city: string };
+
 /** 近期演出：同一場（同一個網址）的受補助藝人合在一起。 */
 export type UpcomingShow = Show & {
   artists: { id: string; name: string; total: number }[];
+  /** 場館在地圖上的位置；場館還沒有座標就沒有 */
+  at: MapPoint | null;
 };
 
 /** 「我的」頁用的精簡藝人資料。 */

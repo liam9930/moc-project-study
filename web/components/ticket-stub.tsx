@@ -2,29 +2,66 @@ import Link from "next/link";
 import { cn } from "cn";
 import { BandArt } from "@/components/band-art";
 import { formatAmount, shortCity, showDate } from "@/lib/format";
-import type { UpcomingShow } from "@/lib/types";
+import type { Show, UpcomingShow } from "@/lib/types";
 
 /**
  * 演出票根：日期、示意圖、藝人、場地、大家出了多少、買票。
  * 「大家出了」是這組藝人在網站範圍內歷年拿到的補助總額。
+ * 給了 onSelect 時，日期變成按鈕（現場頁用來在地圖上標出這一場），點票根空白處也算。
  */
-export function TicketStub({ show, showArtists = true, className }: { show: UpcomingShow; showArtists?: boolean; className?: string }) {
+export function TicketStub({
+  show,
+  showArtists = true,
+  selected = false,
+  onSelect,
+  className,
+}: {
+  show: Show & Pick<UpcomingShow, "artists">;
+  showArtists?: boolean;
+  selected?: boolean;
+  onSelect?: () => void;
+  className?: string;
+}) {
   const d = showDate(show.start);
   const lead = show.artists[0];
+  const date = (
+    <>
+      <span className="block font-display text-[1.625rem] tabular-nums sm:text-3xl">{d.md}</span>
+      <span className="mt-1 block text-[0.6875rem] font-bold text-soft">
+        {d.weekday} {d.time}
+      </span>
+    </>
+  );
+  const perf = "ticket-perf border-r-[1.5px] border-dashed border-paper/45 pr-2.5 text-center leading-none";
   return (
     <div
+      onClick={
+        onSelect &&
+        ((e) => {
+          if (!(e.target as HTMLElement).closest("a, button")) onSelect();
+        })
+      }
       className={cn(
         "ticket card reveal glass grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-3 rounded-[1.25rem] p-3 sm:gap-3.5",
         showArtists && "sm:grid-cols-[4.5rem_auto_minmax(0,1fr)_auto]",
+        onSelect && "cursor-pointer",
+        selected && "border-peach! bg-peach/12!",
         className,
       )}
     >
-      <p className="ticket-perf border-r-[1.5px] border-dashed border-paper/45 pr-2.5 text-center leading-none">
-        <span className="block font-display text-[1.625rem] tabular-nums sm:text-3xl">{d.md}</span>
-        <span className="mt-1 block text-[0.6875rem] font-bold text-soft">
-          {d.weekday} {d.time}
-        </span>
-      </p>
+      {onSelect ? (
+        <button
+          type="button"
+          onClick={onSelect}
+          aria-pressed={selected}
+          aria-label={`在地圖上看 ${d.md} ${show.venue}`}
+          className={cn(perf, "min-h-12 rounded-l-xl", selected && "border-apricot")}
+        >
+          {date}
+        </button>
+      ) : (
+        <p className={perf}>{date}</p>
+      )}
       {showArtists && lead && <BandArt name={lead.name} className="hidden size-13 rounded-2xl sm:block" />}
       <div className="min-w-0 leading-snug">
         {showArtists ? (

@@ -369,6 +369,24 @@
   }
 }
 
+/* 現場地圖：有演出的場館一圈一圈亮開 */
+@keyframes map-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+.map-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.35;
+  animation: map-ping 2.4s var(--ease-out) infinite;
+}
+
 /* 換頁：樂團小圖放大成藝人頁的大圖 */
 ::view-transition-group(.morph) {
   animation-duration: 450ms;
@@ -393,7 +411,8 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
+  .reveal,
+  .map-ping {
     animation: none !important;
   }
   ::view-transition-group(*),
