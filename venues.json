@@ -7,7 +7,7 @@
   {"name":"樂悠悠之口 光復南","city":"臺北市","address":"光復南路100號","aliases":["樂悠悠之口"],"kktix":"theuumouth","lat":25.043668,"lng":121.557466,"geoSource":"臺北市門牌位置數值資料","geoPrecision":"門牌","geoQuery":"光復南路100號"},
   {"name":"Legacy Taipei","city":"臺北市","indievox":"Legacy Taipei","aliases":["Legacy Taipei","Legacy 台北","Legacy 臺北"],"lat":25.044609,"lng":121.529183,"geoPrecision":"園區（華山1914 中五館）","geoQuery":"華山1914文化創意產業園區","geoSource":"manual"},
   {"name":"Legacy TERA","city":"臺北市","indievox":"Legacy TERA","aliases":["Legacy TERA"],"lat":25.052639,"lng":121.598507,"geoPrecision":"園區（臺北流行音樂中心）","geoQuery":"臺北市南港區市民大道八段99號","geoSource":"manual"},
-  {"name":"Legacy mini @ amba","city":"臺北市","indievox":"Legacy mini ＠ amba","aliases":["Legacy mini"],"address":"武昌街二段77號","lat":25.044681,"lng":121.507064,"geoSource":"nominatim","geoPrecision":"路段（約略）","geoQuery":"臺北市武昌街二段"},
+  {"name":"Legacy mini @ amba","city":"臺北市","indievox":"Legacy mini ＠ amba","aliases":["Legacy mini"],"address":"武昌街二段77號","lat":25.045077,"lng":121.505709,"geoSource":"臺北市門牌位置數值資料","geoPrecision":"門牌","geoQuery":"武昌街二段77號"},
   {"name":"SUB LIVE","city":"臺北市","indievox":"SUB","aliases":["SUB LIVE"],"lat":25.052639,"lng":121.598507,"geoPrecision":"園區（臺北流行音樂中心）","geoQuery":"臺北市南港區市民大道八段99號","geoSource":"manual"},
   {"name":"臺北流行音樂中心","city":"臺北市","address":"市民大道八段99號","aliases":["臺北流行音樂中心","台北流行音樂中心","北流","LIVE HOUSE D"],"kktix":"taipeimusiccenter","lat":25.052639,"lng":121.598507,"geoSource":"臺北市門牌位置數值資料","geoPrecision":"門牌","geoQuery":"市民大道八段99號"},
   {"name":"Legacy Taichung","city":"臺中市","indievox":"Legacy Taichung","aliases":["Legacy Taichung","Legacy 台中","Legacy 臺中"],"address":"安和路117號","lat":24.170949,"lng":120.620541,"geoSource":"nominatim","geoPrecision":"路段（約略）","geoQuery":"臺中市安和路"},
