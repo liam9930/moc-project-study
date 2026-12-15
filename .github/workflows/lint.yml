@@ -1,0 +1,50 @@
+name: lint
+
+# 新版網站（web/）的程式檢查：ESLint（警告也算失敗）與 TypeScript 型別檢查。
+# 在 PR 階段擋下問題；要真的擋住合併，需在 GitHub 的 branch protection 把這個檢查設成 main 的必過項目。
+# 不放進 pages.yml：那裡是合併後的部署，lint 失敗會讓網站與每日演出資料停止更新。
+on:
+  pull_request:
+    paths: ['web/**', '.github/workflows/lint.yml']
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/lint.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: 安裝套件
+        run: pnpm install --frozen-lockfile
+
+      - name: ESLint
+        run: pnpm lint --max-warnings 0
+
+      # PageProps、LayoutProps 這些全域型別由 Next.js 產生在 .next/types/（不進版控），沒 build 就要先產生
+      - name: 型別檢查
+        run: |
+          pnpm exec next typegen
+          pnpm exec tsc --noEmit

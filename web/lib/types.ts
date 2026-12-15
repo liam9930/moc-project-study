@@ -127,3 +127,33 @@ export type UpcomingShow = Show & {
 
 /** 「我的」頁用的精簡藝人資料。 */
 export type ArtistLite = { id: string; name: string; work: string | null; total: number };
+
+/** 稅金之河：一個藝人（或「其他」）拿到的金額。id 是藝人頁的 id，沒有藝人頁就是 null。 */
+export type RiverArtist = { name: string; id: string | null; amount: number };
+
+/** 稅金之河中間的一個補助單位（幾個地方政府合成「地方政府與其他」）。金額都是元。 */
+export type RiverFunder = {
+  name: string;
+  total: number;
+  /** 對得到藝人的部分 */
+  matched: number;
+  /** 這個單位拿最多的藝人，最多 5 組 */
+  top: RiverArtist[];
+};
+
+/** 某一個年度（或「全部」「2017 以前」這種多年合計）的稅金之河。 */
+export type RiverYear = {
+  /** "all"、"2026"…、"pre" */
+  key: string;
+  label: string;
+  /** 多年合計：比例尺另外撐滿，不和單一年度比 */
+  span: boolean;
+  funders: RiverFunder[];
+  /** 全部單位合計拿最多的藝人，最多 6 組 */
+  bands: RiverArtist[];
+  /** 對得到的藝人組數 */
+  artists: number;
+  /** 涵蓋的年度（西元） */
+  from: number;
+  to: number;
+};

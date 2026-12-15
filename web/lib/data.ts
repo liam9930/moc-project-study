@@ -17,6 +17,9 @@ import type {
   Nomination,
   OtherFunding,
   OtherGrant,
+  RiverArtist,
+  RiverFunder,
+  RiverYear,
   Show,
   SiteStats,
   UpcomingShow,
@@ -280,4 +283,71 @@ export function getUpcomingShows(): UpcomingShow[] {
       return { ...u, artists: kept.sort((a, b) => b.total - a.total) };
     })
     .sort((a, b) => a.start.localeCompare(b.start));
+}
+
+// ---- 稅金之河 ----
+
+/** 稅金之河的單位分組：四個中央單位各自一條，文化部其他司處合成「文化部」，其餘（地方政府、傳藝中心）合成一條。 */
+export const RIVER_FUNDERS = ["影視局", "客委會", "國藝會", "文化部", "地方政府與其他", "原民會"] as const;
+const RIVER_GROUP: Record<string, (typeof RIVER_FUNDERS)[number]> = {
+  文化部影視及流行音樂產業局: "影視局",
+  客家委員會: "客委會",
+  國家文化藝術基金會: "國藝會",
+  原住民族委員會: "原民會",
+};
+const riverGroup = (funder: string) => RIVER_GROUP[funder] ?? (funder.startsWith("文化部") ? "文化部" : "地方政府與其他");
+
+/** 2018 年起逐年列，之前的資料少（只有國藝會、客委會與少數地方政府），合成一段。 */
+const RIVER_FIRST_YEAR = 2018;
+
+/**
+ * 稅金之河各年度的資料：grants.json 全部單位、全部年度（排除網站上重複列出的案子）。
+ * 和網站其他頁不同，這裡不限 FUNDERS 與 FIRST_YEAR–LAST_YEAR 的範圍，要呈現補助的全貌。
+ */
+export function getRiver(): RiverYear[] {
+  type G = { adYear: number | null; funder: string; artist: string; amount: number; flags: string };
+  const grants = readJson<G[]>("grants.json").filter((g) => g.adYear && !g.flags.includes("網站重複列"));
+  const pages = new Set(getArtistIds());
+  const link = (name: string): RiverArtist["id"] => (pages.has(artistId(name)) ? artistId(name) : null);
+  const top = (m: Map<string, number>, n: number): RiverArtist[] =>
+    [...m.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, n)
+      .map(([name, amount]) => ({ name, id: link(name), amount }));
+
+  const groups = new Map<string, G[]>();
+  const add = (k: string, g: G) => groups.set(k, [...(groups.get(k) ?? []), g]);
+  for (const g of grants) {
+    add("all", g);
+    add(g.adYear! >= RIVER_FIRST_YEAR ? String(g.adYear) : "pre", g);
+  }
+  const years = [...groups.keys()].filter((k) => k !== "all" && k !== "pre").sort((a, b) => b.localeCompare(a));
+  const keys = ["all", ...years, ...(groups.has("pre") ? ["pre"] : [])];
+
+  return keys.map((key) => {
+    const rows = groups.get(key)!;
+    const funders: RiverFunder[] = RIVER_FUNDERS.map((name) => {
+      const own = rows.filter((g) => riverGroup(g.funder) === name);
+      const byArtist = new Map<string, number>();
+      for (const g of own) if (g.artist) byArtist.set(g.artist, (byArtist.get(g.artist) ?? 0) + g.amount);
+      return {
+        name,
+        total: own.reduce((s, g) => s + g.amount, 0),
+        matched: [...byArtist.values()].reduce((s, v) => s + v, 0),
+        top: top(byArtist, 5),
+      };
+    }).filter((f) => f.total > 0);
+    const byArtist = new Map<string, number>();
+    for (const g of rows) if (g.artist) byArtist.set(g.artist, (byArtist.get(g.artist) ?? 0) + g.amount);
+    return {
+      key,
+      label: key === "all" ? "全部" : key === "pre" ? `${RIVER_FIRST_YEAR - 1} 以前` : key,
+      span: key === "all" || key === "pre",
+      funders,
+      bands: top(byArtist, 6),
+      artists: byArtist.size,
+      from: Math.min(...rows.map((g) => g.adYear!)),
+      to: Math.max(...rows.map((g) => g.adYear!)),
+    };
+  });
 }
