@@ -36,8 +36,9 @@ export default function HomePage() {
   for (const s of shows) for (const a of s.artists) if (!showSoon.has(a.id)) showSoon.set(a.id, s);
 
   return (
-    <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-5 md:px-10 md:pt-7">
-      <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
+    // 小螢幕的順序：標題與數字 → 封面故事（01）→ 目錄（02 起）；大螢幕封面故事在右欄
+    <main className="mx-auto grid max-w-[90rem] grid-cols-1 gap-x-10 gap-y-6 px-5 pt-5 md:px-10 md:pt-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:grid-rows-[auto_1fr]">
+      <div className="flex min-w-0 flex-col gap-6 lg:col-start-1">
         <section>
           <p className="rise kicker text-grad">本期特輯・稅金花去哪</p>
           <h1 className="rise rise-1 mt-1.5 font-serif text-[3.25rem] leading-[1.08] font-black tracking-[-0.02em] sm:text-7xl lg:text-[5.75rem] lg:leading-[1.02] lg:tracking-[-0.03em]">
@@ -58,37 +59,37 @@ export default function HomePage() {
             { value: <HeardCount />, unit: "組", label: "你聽過的", grad: true },
           ]}
         />
+      </div>
 
-        <section>
-          <div className="mb-1 flex items-baseline justify-between">
-            <h2 className="kicker text-soft">本期目錄</h2>
-            <Link href="/radio" className="text-[0.8125rem] font-bold text-apricot hover:underline">
-              全部 {list.length} 組
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
-            {toc.map((a, i) => {
-              const s = showSoon.get(a.id);
-              const cell = cellsIn(a, scope)[0];
-              return (
-                <TocRow
-                  key={a.id}
-                  morph
-                  no={String(i + 2).padStart(2, "0")}
-                  id={a.id}
-                  name={a.name}
-                  work={workIn(a, scope)}
-                  note={s ? `${s.start.slice(5, 10).replace("-", "/")} ${s.venue}` : a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : cell ? shortProgram(cell.programs[0]) : undefined}
-                  amount={amountIn(a, scope)}
-                />
-              );
-            })}
-          </div>
-        </section>
-      </main>
+      <section className="min-w-0 lg:col-start-1">
+        <div className="mb-1 flex items-baseline justify-between">
+          <h2 className="kicker text-soft">本期目錄</h2>
+          <Link href="/radio" className="text-[0.8125rem] font-bold text-apricot hover:underline">
+            全部 {list.length} 組
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
+          {toc.map((a, i) => {
+            const s = showSoon.get(a.id);
+            const cell = cellsIn(a, scope)[0];
+            return (
+              <TocRow
+                key={a.id}
+                morph
+                no={String(i + 2).padStart(2, "0")}
+                id={a.id}
+                name={a.name}
+                work={workIn(a, scope)}
+                note={s ? `${s.start.slice(5, 10).replace("-", "/")} ${s.venue}` : a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : cell ? shortProgram(cell.programs[0]) : undefined}
+                amount={amountIn(a, scope)}
+              />
+            );
+          })}
+        </div>
+      </section>
 
       {/* 封面故事：本期補助最多、有作品名稱的一組 */}
-      <aside className="bg-aurora relative flex min-h-[42rem] flex-[1_1_380px] flex-col overflow-hidden rounded-[2rem] border border-white/12 lg:max-w-[460px]">
+      <aside className="bg-aurora relative row-start-2 flex flex-col overflow-hidden rounded-[2rem] border border-white/12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-[42rem]">
         <AuroraScene />
         <div className="relative flex justify-between border-b border-paper/40 px-5.5 py-4 text-xs font-bold tracking-[0.16em]">
           <span>封面故事</span>
@@ -119,7 +120,7 @@ export default function HomePage() {
           <ListenButton artist={{ id: cover.id, name: cover.name, work: coverWork }} className="flex-1" />
           <HeardButton id={cover.id} name={cover.name} className="flex-1" />
         </div>
-        <p className="relative px-5.5 pt-3 text-sm">
+        <p className="relative px-5.5 pt-3 pb-5.5 text-sm">
           <Link href={`/artist/${cover.id}`} className="font-bold text-apricot hover:underline">
             看 {cover.name} 的歷年補助紀錄 →
           </Link>
@@ -130,6 +131,6 @@ export default function HomePage() {
           </div>
         )}
       </aside>
-    </div>
+    </main>
   );
 }
