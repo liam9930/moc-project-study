@@ -9,15 +9,19 @@ crawl-shows.mjs 會讀這個檔，用演出標題與簡介比對，在每場演�
 - 去掉年份、全形字、「首張」「本土」這類雜訊
 - 一個名字拆成中文段與英文段，各自當別名（「呂士軒 Trout Fresh」→「呂士軒」「Trout Fresh」）
 - 中文別名至少 2 字、英文至少 3 字母；太常見的字（樂團、音樂、band、live…）不算
+- 國藝會補助的音樂團體（scripts/ncaf_groups.py）也加進來，讓演出爬蟲認得
 """
 import csv, json, re, unicodedata, collections
 from pathlib import Path
+
+from ncaf_groups import group_names
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'data/awards/artist_map.csv'
 OUT = ROOT / 'data/awards/artist_aliases.json'
 REVIEW = ROOT / 'data/awards/artist_review.csv'
 NAMES = ROOT / 'data/awards/artist_names.csv'
+NCAF = ROOT / 'data/funders/ncaf/grants.csv'
 
 STOP_CJK = {'樂團', '樂隊', '音樂', '工作室', '合唱團', '四重奏', '三重奏', '大樂團', '專輯', '首張', '本土', '台北', '臺北', '台灣', '臺灣', '巡迴', '演唱會', '發行', '計畫'}
 STOP_LATIN = {'band', 'the', 'live', 'music', 'tour', 'feat', 'records', 'studio', 'and', 'orchestra', 'quartet', 'trio', 'project', 'taiwan', 'taipei', 'dj', 'mr', 'ft'}
@@ -96,9 +100,31 @@ def main():
         names[a].add(r['artist_guess'].strip())
         if r.get('variant'):
             names[a].add(r['variant'])
+    # 國藝會的音樂團體：只用完整團名比對（不拆段，「森。木管三重奏」不能拆出「木管三重奏」），
+    # 名稱和上面重複的（CUBE BAND）併進去，照原本的方式拆
+    whole = set()
+    if NCAF.exists():
+        ncaf = list(csv.DictReader(open(NCAF, encoding='utf-8-sig')))
+        groups = group_names(ncaf)
+        for r in ncaf:
+            g = groups.get(r['applicant'].strip())
+            if not g:
+                continue
+            k = g.lower().replace(' ', '')
+            if k not in display:
+                whole.add(g)
+            a = display.setdefault(k, g)
+            total[a] += int(float(r['amount'] or 0))
+            years[a].add(r['year'])
+            names[a].add(g)
+            names[a].add(r['applicant'].strip())
     out = []
     for a, amt in total.most_common():
-        al = sorted({x for n in names[a] for x in aliases(n)})
+        if a in whole:
+            # 臺／台兩種寫法都收
+            al = sorted({v for n in names[a] for v in (clean(n), clean(n).replace('臺', '台'), clean(n).replace('台', '臺'))})
+        else:
+            al = sorted({x for n in names[a] for x in aliases(n)})
         if al:
             out.append({'artist': a, 'aliases': al, 'totalAmount': amt, 'years': sorted(years[a]), 'namesOnSite': sorted(names[a])})
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

@@ -4,6 +4,7 @@
 //   node crawl-shows.mjs            抓 venues.json 裡的場館
 //   node crawl-shows.mjs --debug    另存 iNDIEVOX 原始 HTML 到 data/raw-shows/，方便調整解析
 //   node crawl-shows.mjs --delay 2000
+//   node crawl-shows.mjs --only culture   只抓文化部藝文活動（並重新標記受補助藝人）
 //
 // 輸出：
 //   data/shows.json  以演出網址為 key 的累積資料（含 firstSeen / lastSeen）
@@ -13,6 +14,8 @@
 //   - 場館帳號（venues.json 的 kktix）全部收
 //   - 主辦單位帳號（organizers.json）與全站最新活動：只收地址或場地名稱對得上 venues.json 的演出
 // iNDIEVOX：https://www.indievox.com/partner/search/<場館名>（只有近期場次，所以要每天抓才能累積）
+// 文化部藝文活動（音樂類）：全國藝文活動資訊系統的開放資料，國家音樂廳、衛武營等場館的節目多在這裡，
+//   票大多在 OPENTIX 賣。只收標題或演出單位對得上受補助藝人的；場館座標資料裡就有，另存 data/culture_venues.json
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -21,6 +24,7 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const DEBUG = args.includes('--debug');
 const DELAY = Number(args[args.indexOf('--delay') + 1]) || 1500;
+const ONLY = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const UA = 'Mozilla/5.0 (music-map research crawler; contact: weitzai)';
 const DATA = 'data';
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
@@ -185,6 +189,55 @@ async function crawlIndievox(venue) {
   return shows;
 }
 
+// ---------- 文化部藝文活動（音樂類） ----------
+// 政府資料開放授權，每天更新。一個活動常有好幾個場次（巡演），每個場次各算一筆。
+const CULTURE_URL = 'https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=1';
+const flat = (v) => (Array.isArray(v) ? v.join(' ') : String(v || '')).replace(/[\[\]']/g, '').trim();
+
+async function crawlCulture(match, matchArtists, places) {
+  const raw = await get(CULTURE_URL);
+  const rep = { slug: 'cloud.culture.tw', title: '文化部藝文活動（音樂類）', entries: 0, kept: 0, status: raw ? 'ok' : '抓不到' };
+  feedReport.push(rep);
+  if (!raw) return [];
+  let list;
+  try { list = JSON.parse(raw); } catch { rep.status = '不是 JSON'; return []; }
+  rep.entries = list.length;
+  const out = [];
+  for (const e of list) {
+    const units = [e.showUnit, flat(e.masterUnit), flat(e.subUnit), flat(e.otherUnit)].filter(Boolean).join(' ');
+    if (!matchArtists(`${e.title} ${units}`).length) continue;
+    rep.kept++;
+    const sessions = e.showInfo || [];
+    const base = e.webSales || e.sourceWebPromote
+      || `https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=${e.UID}`;
+    for (const s of sessions) {
+      const start = (s.time || '').slice(0, 16).replace(/\//g, '-');
+      // 同一個售票頁有好幾場時，網址加上場次時間，才不會被當成同一場
+      const url = sessions.length > 1 ? `${base}#${start.replace(/\D/g, '')}` : base;
+      const v = match(s.locationName, s.location);
+      const venue = v?.name || (s.locationName || '').trim();
+      if (!v && venue && Number(s.latitude) && Number(s.longitude)) {
+        places[venue] = { name: venue, city: county(s.location), address: s.location || '', lat: Number(s.latitude), lng: Number(s.longitude) };
+      }
+      out.push({
+        id: url,
+        source: 'culture',
+        venue,
+        city: county(s.location) || v?.city || '',
+        start,
+        title: (e.title || '').trim(),
+        // 演出單位放在簡介最前面，標記受補助藝人時才比得到
+        summary: [units, (e.descriptionFilterHtml || '').replace(/\s+/g, ' ')].filter(Boolean).join('｜').slice(0, 300),
+        organizer: flat(e.masterUnit),
+        placeName: s.locationName || '',
+        address: s.location || '',
+        url,
+      });
+    }
+  }
+  return out;
+}
+
 // ---------- 累積與輸出 ----------
 const CSV_COLS = ['start', 'city', 'venue', 'title', 'fundedArtists', 'organizer', 'organizerSlug', 'source', 'placeName', 'address', 'url', 'firstSeen', 'lastSeen', 'summary'];
 const csvCell = (v) => {
@@ -215,11 +268,14 @@ async function main() {
     console.log(`${label}：${list.length} 筆`);
   };
 
-  // 1. 場館自己的帳號
-  for (const v of venues) {
-    if (v.kktix) save(kktixToShows(await fetchKktixFeed(`https://${v.kktix}.kktix.cc/events.json`), v, match), `${v.name}（KKTIX）`);
-    if (v.indievox) save(await crawlIndievox(v), `${v.name}（iNDIEVOX）`);
-    if (v.kktix || v.indievox) await sleep(DELAY);
+  const matchArtists = await loadArtistMatcher();
+
+  if (!ONLY) {
+    // 1. 場館自己的帳號
+    for (const v of venues) {
+      if (v.kktix) save(kktixToShows(await fetchKktixFeed(`https://${v.kktix}.kktix.cc/events.json`), v, match), `${v.name}（KKTIX）`);
+      if (v.indievox) save(await crawlIndievox(v), `${v.name}（iNDIEVOX）`);
+      if (v.kktix || v.indievox) await sleep(DELAY);
   }
 
   // 2. KKTIX 全站最新活動：對得上場館的留下，並記住它的主辦單位
@@ -240,13 +296,23 @@ async function main() {
     save(kktixToShows(await fetchKktixFeed(`https://${slug}.kktix.cc/events.json`), null, match), `主辦 ${slug}`);
   }
   await writeFile(orgPath, JSON.stringify(orgs, null, 2) + '\n');
+  }
+
+  // 4. 文化部藝文活動（音樂類）：對得上受補助藝人的場次
+  if (!ONLY || ONLY === 'culture') {
+    const placesPath = `${DATA}/culture_venues.json`;
+    const places = Object.fromEntries((existsSync(placesPath) ? JSON.parse(await readFile(placesPath, 'utf8')) : []).map((p) => [p.name, p]));
+    save(await crawlCulture(match, matchArtists, places), '文化部藝文活動（音樂類）');
+    const sorted = Object.values(places).sort((a, b) => a.name.localeCompare(b.name, 'zh-TW'));
+    await writeFile(placesPath, '[\n' + sorted.map((p) => '  ' + JSON.stringify(p)).join(',\n') + '\n]\n');
+  }
 
   // 每次都重新標記受補助藝人，名單更新後舊資料也會跟著更新
-  const matchArtists = await loadArtistMatcher();
   for (const r of Object.values(db)) r.fundedArtists = matchArtists(`${r.title} ${r.summary}`).join('; ');
   const tagged = Object.values(db).filter((r) => r.fundedArtists).length;
   const RCOLS = ['slug', 'title', 'status', 'entries', 'kept'];
-  await writeFile(`${DATA}/feeds_report.csv`, '\uFEFF' + [RCOLS.join(','), ...feedReport.map((r) => RCOLS.map((c) => csvCell(r[c])).join(','))].join('\n'));
+  // 只跑一部分（--only）時不覆寫，免得蓋掉其他來源的紀錄
+  if (!ONLY) await writeFile(`${DATA}/feeds_report.csv`, '\uFEFF' + [RCOLS.join(','), ...feedReport.map((r) => RCOLS.map((c) => csvCell(r[c])).join(','))].join('\n'));
 
   const rows = Object.values(db).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   await writeFile(dbPath, JSON.stringify(db, null, 2));

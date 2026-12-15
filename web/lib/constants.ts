@@ -6,6 +6,7 @@ export const FUNDERS = [
   { key: "hakka", name: "客委會", full: "客家委員會", subject: "音樂" },
   { key: "cip", name: "原民會", full: "原住民族委員會", subject: "音樂" },
   { key: "tcnews", name: "臺中市新聞局", full: "臺中市政府新聞局", subject: "流行音樂" },
+  { key: "ncaf", name: "國藝會", full: "國家文化藝術基金會", subject: "音樂" },
 ] as const;
 
 export type FunderKey = (typeof FUNDERS)[number]["key"];

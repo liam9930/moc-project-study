@@ -30,11 +30,12 @@ python3 scripts/compare_funders_awards.py # 金曲／金音入圍者 × 各補�
 
 兩條獨立的管線，在「受補助藝人」交會：
 
-1. **補助**：`crawl-awards.mjs` → `data/awards.csv`（原始，`data/raw/` 是 HTML 快取，不進版控）→ `scripts/build_artists.py` 推出申請案對應哪位藝人（`artist_map.csv`，含 confidence：high/medium/low/none，並修正網站 107–108 年欄位錯置）→ `build_artist_aliases.py` 只取 high/medium 產生比對別名。誤判的短名字加進該腳本的 `AMBIGUOUS` 再重跑。比對漏掉或信心太低的，在 `data/awards/artist_review.csv` 人工確認：`confirm` 填 Y 的列，`build_site_data.py` 與 `build_artist_aliases.py` 會採用 `suggested` 當藝人（用公告 id＋申請者＋案名對回，重跑 `build_artists.py` 不會洗掉）。同一組藝人的不同寫法、案名殘字，在 `data/awards/artist_names.csv` 統一（variant → canonical，canonical 留空＝不算藝人）；兩支腳本都會套用，舊寫法保留為別名。
-2. **演出**：`crawl-shows.mjs` 的三個來源，依序：
+1. **補助**：`crawl-awards.mjs` → `data/awards.csv`（原始，`data/raw/` 是 HTML 快取，不進版控）→ `scripts/build_artists.py` 推出申請案對應哪位藝人（`artist_map.csv`，含 confidence：high/medium/low/none，並修正網站 107–108 年欄位錯置）→ `build_artist_aliases.py` 只取 high/medium 產生比對別名。誤判的短名字加進該腳本的 `AMBIGUOUS` 再重跑。比對漏掉或信心太低的，在 `data/awards/artist_review.csv` 人工確認：`confirm` 填 Y 的列，`build_site_data.py` 與 `build_artist_aliases.py` 會採用 `suggested` 當藝人（用公告 id＋申請者＋案名對回，重跑 `build_artists.py` 不會洗掉）。同一組藝人的不同寫法、案名殘字，在 `data/awards/artist_names.csv` 統一（variant → canonical，canonical 留空＝不算藝人）；兩支腳本都會套用，舊寫法保留為別名。國藝會的申請者名稱看得出是演出團體的（樂團、合唱團、樂集……，規則在 `scripts/ncaf_groups.py`，兩支腳本共用）也當成藝人；人工修正寫在 `data/funders/ncaf/groups.csv`（include 填 N 排除、Y 強制收，name 可合併寫法）。這些團體只用完整團名比對演出，也不會因為合作案接上別人的金曲入圍紀錄。
+2. **演出**：`crawl-shows.mjs` 的四個來源，依序：
    - `venues.json` 中場館自己的 KKTIX（`<slug>.kktix.cc/events.json`）與 iNDIEVOX 頁面：全部收。
    - KKTIX 全站最新活動：只留地點對得上場館的，並把它的主辦單位子網域自動加進 `organizers.json` 的 `discovered`。
    - `organizers.json` 的 `seeds` + `discovered` 帳號：同樣只留對得上場館的。
+   - 文化部藝文活動開放資料的音樂類（cloud.culture.tw，國家音樂廳、衛武營等，票多在 OPENTIX）：只留標題或演出單位對得上受補助藝人的，一個場次一筆。資料附場館座標，不在 `venues.json` 的場館另存 `data/culture_venues.json`。`--only culture` 只跑這一段。
 
    對回場館靠 `makeMatcher`：先比 `aliases`（長的優先），再比 `address` 子字串。所以加新場館時，`aliases` 與 `address` 決定主辦單位的演出能不能被歸進來。
 

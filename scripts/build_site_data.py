@@ -5,12 +5,14 @@
   site/data/artists.json  每位藝人：補助總額、案子清單、演出場次
   site/data/tenders.json  音樂相關的政府標案（採購），和補助分開，不算進補助總額
   site/data/awards.json   受補助藝人與金曲獎、金音創作獎的重疊（data/music_awards/ 的比對結果）
-  site/data/venues.json   售票場館的座標（venues.json），現場頁的地圖用
+  site/data/venues.json   售票場館的座標（venues.json 與 data/culture_venues.json），現場頁的地圖用
 
 執行：python3 scripts/build_site_data.py
 """
 import csv, json, re, collections, difflib, urllib.parse
 from pathlib import Path
+
+from ncaf_groups import group_names
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / 'data'
@@ -200,10 +202,17 @@ def program_from_title(title, point):
     t = re.sub(r'(作業要點|補助要點|要點|補助案|獲補助名單|補助名單).*$', '', t)
     return t.replace('文化部', '').strip() or title
 
+# 國藝會補助的音樂團體（樂團、合唱團、樂集……）當成藝人，建藝人頁；規則見 scripts/ncaf_groups.py
+NCAF_CSV = D / 'funders' / 'ncaf' / 'grants.csv'
+ncaf_group = group_names(read(NCAF_CSV)) if NCAF_CSV.exists() else {}
+
 def add_other(row, funder, unit, src):
     year = int(row['year']) if str(row['year']).isdigit() else None
     applicant = row['applicant'].strip()
     artist = alias_to_artist.get(norm(applicant), '')
+    from_group = not artist and src == 'ncaf' and applicant in ncaf_group
+    if from_group:
+        artist = ncaf_group[applicant]
     case = row['caseName'].strip()
     g = {
         'id': len(grants),
@@ -217,7 +226,7 @@ def add_other(row, funder, unit, src):
         'case': case,
         'amount': num(str(row['amount'])),
         'artist': artist,
-        'artistConfidence': 'high' if artist else 'none',
+        'artistConfidence': 'group' if from_group else ('high' if artist else 'none'),
         'artistGuess': '',
         'work': work_from_case(case),
         'publishDate': row.get('publishDate', ''),
@@ -272,6 +281,10 @@ venues = [
     for v in json.load(open(ROOT / 'venues.json', encoding='utf-8'))
     if v.get('lat') is not None and v.get('lng') is not None
 ]
+# 文化部藝文活動的場館（國家音樂廳、衛武營……）：crawl-shows.mjs 從活動資料裡的座標存下來
+cv = D / 'culture_venues.json'
+known = {v['name'] for v in venues}
+venues += [v for v in (json.load(open(cv, encoding='utf-8')) if cv.exists() else []) if v['name'] not in known]
 json.dump(venues, open(OUT / 'venues.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # ---- 標案（政府採購）：另一個檔案，網站上和補助分開呈現 ----
@@ -310,7 +323,12 @@ if (MA / 'funders_summary.json').exists() and (MA / 'summary.json').exists():
                 extra.append(x)
                 unmatched += 1
         # 入圍者對到的補助裡，網站上已標了藝人的，取最常見的那位當連結
-        names = collections.Counter(grants[i]['artist'] for i in ids if grants[i]['artist'])
+        # 國藝會團體（artistConfidence＝group）的補助常是合作案（「高雄市管樂團 × 大象體操」），
+        # 名稱和入圍者對得上才算，免得入圍紀錄連到合作的團體
+        names = collections.Counter(
+            grants[i]['artist'] for i in ids if grants[i]['artist']
+            and (grants[i]['artistConfidence'] != 'group'
+                 or norm(n['name']) in norm(grants[i]['artist']) or norm(grants[i]['artist']) in norm(n['name'])))
         nominees.append({'name': n['name'], 'noms': n['noms'], 'grants': ids, 'otherGrants': extra,
                          'artist': names.most_common(1)[0][0] if names else ''})
     for i, n in enumerate(nominees):
