@@ -5,7 +5,7 @@ import { amountIn } from "@/lib/wall";
 
 export const metadata: Metadata = {
   title: "補助總覽",
-  description: "來處有據，去處分明。各單位每年補助音樂多少錢、依補助項目怎麼分、哪些藝人獲得較多補助。",
+  description: "年年有記，曲曲留痕。各單位每年補助了多少音樂、補助了哪些項目、哪些藝人獲得較多補助。",
 };
 
 /** 每個單位、每一年列幾組拿最多的藝人。 */

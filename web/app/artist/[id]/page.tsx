@@ -19,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/artist/[id]">): Promise<Metadata> {
   const a = getArtist((await params).id);
-  return a ? { title: a.name, description: `${a.name}歷年受音樂補助共 ${formatAmount(a.total)}元。這裡面也有你繳的一小份，要不要聽聽看它變成了什麼？` } : {};
+  return a ? { title: a.name, description: `${a.name}的作品、演出，和這些年獲得的音樂補助。來聽聽你支持的作品。` } : {};
 }
 
 function Kicker({ children }: { children: React.ReactNode }) {
@@ -49,7 +49,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           <div className="min-w-0">
             <p className="kicker text-moon">
               <Link href="/radio" className="hover:underline">
-                ← 名冊
+                ← 全部藝人
               </Link>
               {tag && <span>　{tag}</span>}
             </p>
@@ -69,7 +69,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
         <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
           <StatStrip
             stats={[
-              { ...amountParts(a.total), label: "累計補助", grad: true },
+              { ...amountParts(a.total), label: "歷年獲得補助" },
               { value: a.grants.length, unit: "筆", label: formatYears(a.years.map(toAD)) },
               { value: perPerson(a.total), unit: "元", label: "你出了約" },
               { value: upcoming.length, unit: "場", label: "近期演出" },
@@ -196,7 +196,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                     <Link href={`/artist/${s.id}`} className="mt-1.5 block truncate font-serif text-sm font-bold after:absolute after:inset-0 hover:text-apricot">
                       {s.name}
                     </Link>
-                    <span className="text-xs text-apricot">{formatAmount(s.total)}元</span>
+                    <span className="block truncate text-xs text-soft">{s.work ? `《${s.work}》` : formatYears(s.years.map(toAD))}</span>
                   </li>
                 ))}
               </ul>

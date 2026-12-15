@@ -14,7 +14,7 @@ import { amountIn, applyQuery, cellsIn, makeSearcher, parseQuery, SORT_LABELS, s
 const PAGE = 40;
 
 /**
- * 名冊：全部受補助藝人的目錄。先依補助類型分，可以再依單位、年份、入圍、搜尋篩。
+ * 藝人：全部獲得補助的藝人目錄。先依補助類型分，可以再依單位、年份、入圍、搜尋篩。
  * 篩選條件都在網址上，可以直接分享。
  */
 export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats }) {
@@ -64,10 +64,10 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
     <main className="mx-auto max-w-[90rem] px-5 pt-5 md:px-10 md:pt-7">
       <section className="flex flex-wrap items-end justify-between gap-5">
         <div>
-          <p className="rise kicker text-grad">名冊・全部受補助藝人</p>
+          <p className="rise kicker text-grad">全部藝人・依年份與單位</p>
           <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-5xl leading-[1.08] font-black tracking-[-0.02em] lg:text-7xl">
-            {/* 平仄：翻開名冊（平平平仄），側耳傾聽（仄仄平平）。 */}
-            翻開名冊，<br />
+            {/* 平仄：隨意點播（平仄仄仄），側耳傾聽（仄仄平平）；點播對傾聽。 */}
+            隨意點播，<br />
             側耳<span className="text-grad">傾聽</span>。
           </h1>
         </div>
@@ -86,7 +86,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
 
       <p className="mt-4 max-w-3xl text-soft">
         {split.total > 0
-          ? `${yearLabel}，${who}一共發了 ${split.grantCount.toLocaleString("zh-TW")} 筆、${formatAmount(split.total)}元，找得到是哪組藝人的有 ${split.artistCount} 組。`
+          ? `${yearLabel}，${who}共補助 ${split.grantCount.toLocaleString("zh-TW")} 筆、${formatAmount(split.total)}元，其中 ${split.artistCount} 組藝人收錄在這裡。`
           : `${yearLabel}還沒有${who}的補助資料喔。`}{" "}
         <Link href="/ledger" className="font-bold text-apricot hover:underline">
           想看明細？看補助總覽
@@ -172,7 +172,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
 
       {results.length === 0 ? (
         <p className="py-16 text-center text-dim">
-          {filtered ? "咦，這樣篩好像找不到人。清掉篩選，或換個年份試試看？" : "這個範圍的補助，還沒對到是哪組藝人。"}
+          {filtered ? "咦，這樣篩好像找不到人。清掉篩選，或換個年份試試看？" : "這個範圍的補助，還沒對應到網站上的藝人。"}
         </p>
       ) : (
         <ol className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">

@@ -9,7 +9,7 @@ import { StatStrip } from "@/components/stat-strip";
 import { TicketStub } from "@/components/ticket-stub";
 import { TocRow } from "@/components/toc-row";
 import { LAST_YEAR, SITE_NAME, toAD } from "@/lib/constants";
-import { amountParts, formatAmount, perPerson } from "@/lib/format";
+import { amountParts, perPerson } from "@/lib/format";
 import { listenActions, useListen } from "@/lib/listen-store";
 import type { ArtistLite, UpcomingShow } from "@/lib/types";
 
@@ -61,9 +61,9 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
 
         <section>
           <p className="rise kicker text-grad">你的 {toAD(LAST_YEAR)} 稅金歌單</p>
-          {/* 平仄：錢早已付（平仄仄仄），歌慢慢聽（平仄仄平）；錢對歌，付對聽。 */}
+          {/* 平仄：心意早到（平仄仄仄），歌慢慢聽（平仄仄平）；心意對歌，到對聽。 */}
           <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-[2.75rem] leading-[1.14] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
-            錢早已付，
+            心意早到，
             <br />
             歌<span className="text-grad">慢慢聽</span>。
           </h1>
@@ -84,7 +84,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
         <StatStrip
           stats={[
             { ...amountParts(total), label: "聽過的這些藝人，歷年補助合計" },
-            { value: perPerson(total), unit: "元", label: "按人口換算，你大概出了", grad: true },
+            { value: perPerson(total), unit: "元", label: "按人口換算，你出了約", grad: true },
           ]}
         />
 
@@ -94,7 +94,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
             <p className="py-6 text-dim">
               這裡還空空的。去
               <Link href="/radio" className="mx-1 font-bold text-apricot hover:underline">
-                名冊
+                藝人
               </Link>
               挑一組來聽，聽完按「聽過了」，就會記在這裡。
             </p>
@@ -106,7 +106,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
                   <Link href={`/artist/${a.id}`} className="mt-2 block truncate font-serif text-[0.9375rem] font-bold after:absolute after:inset-0 hover:text-apricot">
                     {a.name}
                   </Link>
-                  <p className="truncate text-xs text-apricot">{formatAmount(a.total)}元</p>
+                  {a.work && <p className="truncate text-xs text-soft">《{a.work}》</p>}
                   <button
                     type="button"
                     onClick={() => listenActions.toggleHeard(a.id)}

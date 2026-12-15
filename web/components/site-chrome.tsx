@@ -13,7 +13,7 @@ import { listenLinks } from "@/lib/format";
 
 const NAV = [
   { href: "/", name: "首頁" },
-  { href: "/radio", name: "名冊" },
+  { href: "/radio", name: "藝人" },
   { href: "/river", name: "稅金之河" },
   { href: "/live", name: "現場" },
   { href: "/mine", name: "我的" },

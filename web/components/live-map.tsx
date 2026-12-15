@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { cn } from "cn";
 import { ListenButton } from "@/components/listen-controls";
-import { formatAmount, perPerson, shortCity, showDate, showFunding } from "@/lib/format";
+import { formatAmount, shortCity, showDate, showFunding } from "@/lib/format";
 import type { MapVenue, UpcomingShow } from "@/lib/types";
 
 /** 臺灣本島輪廓，和 lib/data.ts 的 project() 同一套座標（viewBox 0 0 340 640）。 */
@@ -181,7 +181,6 @@ function ShowCard({ show, compact = false, className, style }: { show: UpcomingS
           </p>
           <p className={cn("text-xs text-dim", compact && "truncate")}>
             {compact && `${show.venue}・`}{showFunding(show.artists).years}獲得大家 <b className="whitespace-nowrap text-grad">{formatAmount(total)}元</b>補助
-            {!compact && <span className="whitespace-nowrap">・你出了約 {perPerson(total)} 元</span>}
           </p>
         </div>
       </div>

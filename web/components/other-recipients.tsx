@@ -8,7 +8,7 @@ import type { OtherList } from "@/lib/types";
 const FIRST = 8;
 
 /**
- * 其他受補助者：沒有對到名冊藝人的補助，依申請者合計。
+ * 其他申請者：沒有對應到藝人的補助，依申請者合計。
  * 點一位申請者展開案名，讓每一筆錢的去向都看得到。帳本和稅金之河共用。
  */
 export function OtherRecipients({ data, title, className }: { data: OtherList; title: string; className?: string }) {
@@ -18,7 +18,7 @@ export function OtherRecipients({ data, title, className }: { data: OtherList; t
   return (
     <section className={className}>
       <h2 className="kicker text-soft">{title}</h2>
-      <p className="mt-1 text-xs text-dim">這些補助沒有對到名冊裡的藝人，多半是音樂節、廠牌、經紀公司、培訓課程或出國計畫。點一下可以看案名。</p>
+      <p className="mt-1 text-xs text-dim">這些補助的申請者不在網站的藝人名單裡，或還沒對應到，多半是音樂節、廠牌、經紀公司、培訓課程或出國計畫。點一下可以看案名。</p>
       <ul className="mt-2">
         {shown.map((r) => (
           <li key={r.applicant} className="border-b border-paper/14 last:border-0">
