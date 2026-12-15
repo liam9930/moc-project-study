@@ -43,9 +43,9 @@ export default function HomePage() {
       <div className="flex min-w-0 flex-col gap-6 lg:col-start-1">
         <section>
           <p className="rise kicker text-grad">本期特輯・稅與歌</p>
-          {/* 平仄：涓滴成海（平平平仄），處處弦歌（仄仄平平）；一句說一點一滴聚起來，一句說各地都有歌。 */}
+          {/* 平仄：年年稅賦（平平仄仄），處處弦歌（仄仄平平）；疊字對疊字，一句說時間、一句說地方。 */}
           <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-[3.25rem] leading-[1.08] font-black tracking-[-0.02em] sm:text-7xl lg:text-[5.75rem] lg:leading-[1.02] lg:tracking-[-0.03em]">
-            涓滴成海，
+            年年稅賦，
             <br />
             處處<span className="text-grad">弦歌</span>。
           </h1>

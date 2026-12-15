@@ -14,7 +14,7 @@ const inter = Inter({ variable: "--font-inter", weight: ["500", "600"], subsets:
 
 export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s｜${SITE_NAME}` },
-  description: "涓滴成海，處處弦歌。你有沒有想過，每年繳的稅，有一小份變成了臺灣的歌？來這裡慢慢聽，聽到喜歡的，就去現場見他們。",
+  description: "年年稅賦，處處弦歌。你有沒有想過，每年繳的稅，有一小份變成了臺灣的歌？來這裡慢慢聽，聽到喜歡的，就去現場見他們。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
