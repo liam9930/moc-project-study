@@ -14,6 +14,7 @@ import { listenLinks } from "@/lib/format";
 const NAV = [
   { href: "/", name: "首頁" },
   { href: "/radio", name: "名冊" },
+  { href: "/river", name: "稅金之河" },
   { href: "/live", name: "現場" },
   { href: "/mine", name: "我的" },
   { href: "/ledger", name: "帳本" },
@@ -71,7 +72,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="主選單"
-      className="fixed inset-x-3 bottom-3.5 z-40 grid grid-cols-5 rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
+      className="fixed inset-x-3 bottom-3.5 z-40 grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr_1fr] rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
     >
       {NAV.map((n) => (
         <Link
@@ -79,7 +80,8 @@ export function TabBar() {
           href={n.href}
           aria-current={active(n.href) ? "page" : undefined}
           className={cn(
-            "press grid min-h-13 place-items-center rounded-full text-sm transition-colors",
+            "press grid min-h-13 place-items-center rounded-full whitespace-nowrap transition-colors",
+            n.name.length > 2 ? "text-xs" : "text-sm",
             active(n.href) ? "bg-grad font-bold text-white" : "font-medium text-dim",
           )}
         >
