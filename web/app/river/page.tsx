@@ -4,7 +4,7 @@ import { getRiver } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "稅金之河",
-  description: "歷年音樂補助從各單位流向誰：選一個年度，看每個單位的錢有多少對得到藝人、拿最多的是哪些藝人。",
+  description: "源自萬戶，流向千家。歷年的音樂補助從各單位流向誰：選一個年度，看每個單位的錢有多少流進藝人手裡。",
 };
 
 export default function RiverPage() {
@@ -15,12 +15,13 @@ export default function RiverPage() {
         heading={
           <section>
             <p className="rise kicker text-grad">稅金之河</p>
-            <h1 className="rise rise-1 mt-1.5 font-serif text-5xl leading-[1.1] font-black tracking-[-0.02em] lg:text-[4.75rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
-              你的稅，
+            <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-5xl leading-[1.1] font-black tracking-[-0.02em] lg:text-[4.75rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
+              {/* 平仄：源自萬戶（平仄仄仄），流向千家（平仄平平）；萬戶對千家。 */}
+              源自萬戶，
               <br />
-              流到了<span className="text-grad">哪裡</span>。
+              流向<span className="text-grad">千家</span>。
             </h1>
-            <p className="rise rise-2 mt-3.5 max-w-xl text-soft">選一個年度，看那一年的音樂補助從各單位流向誰。點一個單位，看它的錢流到哪裡。</p>
+            <p className="rise rise-2 mt-3.5 max-w-xl text-soft">大家繳的稅，從各個單位分流出去，最後流進錄音室、排練室和舞臺。挑一個年度，看看那年的水往哪裡跑；點一個單位，看它這一條流到了誰手上。</p>
           </section>
         }
       />

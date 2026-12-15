@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Ledger, type TopArtist } from "@/components/ledger";
-import { getArtistList, getStats } from "@/lib/data";
+import { getArtistList, getOthersByFunderYear, getStats } from "@/lib/data";
 import { amountIn } from "@/lib/wall";
 
 export const metadata: Metadata = {
   title: "帳本",
-  description: "各單位每年花了多少錢補助音樂、依補助項目怎麼分、拿最多的是哪些藝人。",
+  description: "來處有據，去處分明。各單位每年補助音樂多少錢、依補助項目怎麼分、哪些藝人獲得較多補助。",
 };
 
 /** 每個單位、每一年列幾組拿最多的藝人。 */
@@ -25,5 +25,5 @@ export default function LedgerPage() {
         .slice(0, TOP_COUNT);
     }
   }
-  return <Ledger funders={stats.funders} top={top} />;
+  return <Ledger funders={stats.funders} top={top} others={getOthersByFunderYear()} />;
 }

@@ -48,7 +48,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
         {shared.length > 0 && (
           <section className="glass rounded-[1.75rem] p-5">
             <p className="kicker text-grad">朋友分享的稅金歌單</p>
-            <h2 className="mt-1 font-serif text-2xl font-black">朋友聽了這 {shared.length} 組，你也聽聽看</h2>
+            <h2 className="mt-1 font-serif text-2xl font-black">朋友聽了這 {shared.length} 組，換你聽聽看？</h2>
             <ol className="mt-2 grid grid-cols-1 gap-x-8 lg:grid-cols-2">
               {shared.map((a) => (
                 <li key={a.id}>
@@ -61,11 +61,15 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
 
         <section>
           <p className="rise kicker text-grad">你的 {toAD(LAST_YEAR)} 稅金歌單</p>
-          <h1 className="rise rise-1 mt-1.5 font-serif text-[2.75rem] leading-[1.14] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
-            稅已經繳了，
-            <br className="lg:hidden" />
-            你聽了 <span className="font-display text-[3.4rem] text-grad lg:text-8xl">{mine.length}</span> 組。
+          {/* 平仄：錢早已付（平仄仄仄），歌慢慢聽（平仄仄平）；錢對歌，付對聽。 */}
+          <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-[2.75rem] leading-[1.14] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
+            錢早已付，
+            <br />
+            歌<span className="text-grad">慢慢聽</span>。
           </h1>
+          <p className="rise rise-2 mt-3 text-soft">
+            到今天為止，你已經聽了 <span className="font-display text-3xl text-grad">{mine.length}</span> 組。
+          </p>
           <div className="mt-4 h-1.5 rounded-full bg-white/14">
             <div className="bg-grad h-full min-w-2 rounded-full" style={{ width: `${pct}%` }} />
           </div>
@@ -73,14 +77,14 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
             <span>
               {mine.length} / {list.length} 組臺灣藝人
             </span>
-            <span>還有 {list.length - mine.length} 組沒聽</span>
+            <span>還有 {list.length - mine.length} 組在等你</span>
           </p>
         </section>
 
         <StatStrip
           stats={[
-            { ...amountParts(total), label: "你聽過的藝人，歷年補助合計" },
-            { value: perPerson(total), unit: "元", label: "按人口比例換算，你出了", grad: true },
+            { ...amountParts(total), label: "聽過的這些藝人，歷年補助合計" },
+            { value: perPerson(total), unit: "元", label: "按人口換算，你大概出了", grad: true },
           ]}
         />
 
@@ -88,11 +92,11 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
           <h2 className="kicker mb-1 text-soft">聽過了</h2>
           {mine.length === 0 ? (
             <p className="py-6 text-dim">
-              還沒有。到
+              這裡還空空的。去
               <Link href="/radio" className="mx-1 font-bold text-apricot hover:underline">
                 名冊
               </Link>
-              挑一組，聽完按「聽過了」，就會記在這裡。
+              挑一組來聽，聽完按「聽過了」，就會記在這裡。
             </p>
           ) : (
             <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-x-3.5 gap-y-4">
@@ -126,13 +130,13 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
             <span className="font-en tracking-[0.14em]">MY {toAD(LAST_YEAR)}</span>
           </div>
           <div className="absolute inset-x-5.5 bottom-5.5">
-            <p className="text-[0.8125rem] text-[#e6daf0]">我的 {toAD(LAST_YEAR)} 稅金歌單，已經聽了</p>
+            <p className="text-[0.8125rem] text-[#e6daf0]">我的 {toAD(LAST_YEAR)} 稅金歌單，至今聽了</p>
             <p className="font-display text-[7.5rem] leading-[0.95]">
               {mine.length}
               <span className="font-serif text-3xl font-black"> 組</span>
             </p>
             <p className="mt-2 truncate border-t border-paper/45 pt-2.5 font-serif font-bold">
-              {mine.length ? `${mine.slice(0, 3).map((a) => a.name).join("、")}${mine.length > 3 ? "⋯⋯" : ""}` : "還沒開始聽"}
+              {mine.length ? `${mine.slice(0, 3).map((a) => a.name).join("、")}${mine.length > 3 ? "⋯⋯" : ""}` : "第一組，還在等你挑"}
             </p>
           </div>
         </div>
@@ -145,13 +149,13 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
           {copied ? "已複製連結 ✓" : "分享我的稅金歌單"}
         </button>
         <p className="text-xs text-dim" aria-live="polite">
-          紀錄只存在你的瀏覽器，不用登入。分享連結只帶藝人清單。
+          放心，紀錄只存在你自己的瀏覽器，不用登入。分享出去的連結，只會帶著藝人名單。
         </p>
 
         <section>
           <h2 className="kicker text-soft">追蹤的現場</h2>
           {followed.length === 0 ? (
-            <p className="mt-2 text-sm text-dim">在藝人頁按「追蹤演出」，近期演出會列在這裡。</p>
+            <p className="mt-2 text-sm text-dim">在藝人頁按「追蹤演出」，他們有新場次就會出現在這裡。</p>
           ) : (
             followed.map((s) => <TicketStub key={s.url} show={s} className="mt-2.5" />)
           )}

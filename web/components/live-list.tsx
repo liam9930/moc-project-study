@@ -97,7 +97,7 @@ export function LiveList({ shows, venues, header, footer }: { shows: UpcomingSho
 
       <div className="flex flex-col gap-5 lg:col-start-1">
         {list.length === 0 ? (
-          <p className="py-16 text-center text-dim">目前沒有抓到受補助藝人的近期演出。</p>
+          <p className="py-16 text-center text-dim">最近好像沒有他們的場次，過幾天再來晃晃。</p>
         ) : (
           <ol className="grid grid-cols-1 gap-x-3.5 xl:grid-cols-2" aria-live="polite">
             {list.map((s, i) => {

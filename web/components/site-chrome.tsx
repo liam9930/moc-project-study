@@ -140,9 +140,9 @@ export function PlayerBar({ total }: { total: number }) {
         ) : (
           <p className="flex flex-1 items-center gap-3 text-sm text-dim">
             <MoonMark id="mark-player" className="size-11 shrink-0" />
-            還沒開始聽。挑一組：
+            耳機還空著耶，要不要隨便聽一組？
             <Link href="/radio?sort=random" className="font-bold text-apricot hover:underline">
-              隨機一組
+              幫我挑一組
             </Link>
           </p>
         )}

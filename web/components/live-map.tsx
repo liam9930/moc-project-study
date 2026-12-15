@@ -136,7 +136,7 @@ export function LiveMap({
       {selected && <ShowCard show={selected} compact className="mx-2.5 mb-2.5 lg:hidden" />}
 
       {missing > 0 && (
-        <p className="mx-5 mb-4 text-xs text-dim lg:absolute lg:bottom-0 lg:left-0">還有 {missing} 場的場館沒有座標，只在列表裡。</p>
+        <p className="mx-5 mb-4 text-xs text-dim lg:absolute lg:bottom-0 lg:left-0">還有 {missing} 場的場館還沒標上地圖，先放在列表裡。</p>
       )}
     </section>
   );
@@ -180,8 +180,8 @@ function ShowCard({ show, compact = false, className, style }: { show: UpcomingS
             ))}
           </p>
           <p className={cn("text-xs text-dim", compact && "truncate")}>
-            {compact && `${show.venue}・`}大家出了 <b className="text-grad">{formatAmount(total)}元</b>
-            {!compact && `・平均每人 ${perPerson(total)} 元`}
+            {compact && `${show.venue}・`}累計補助 <b className="whitespace-nowrap text-grad">{formatAmount(total)}元</b>
+            {!compact && <span className="whitespace-nowrap">・攤到每人約 {perPerson(total)} 元</span>}
           </p>
         </div>
       </div>
