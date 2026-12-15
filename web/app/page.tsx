@@ -21,12 +21,11 @@ export default function HomePage() {
   const latest = stats.funders.find((f) => f.key === DEFAULT_FUNDER)!.years.at(-1)!;
   const scope = { funder: DEFAULT_FUNDER, year: LAST_YEAR } as const;
 
-  // 本期：最新一年影視局補助、有作品名稱的。金曲／金音得獎的在前、入圍的次之，同一層再依金額排；
+  // 本期：最新一年影視局補助、有作品名稱的，依金額排。
   // 頁面上不寫「金額最高」，避免公開用金額替音樂人排名。
-  const honor = (a: (typeof list)[number]) => (a.won ? 2 : a.nominated ? 1 : 0);
   const picks = list
     .filter((a) => amountIn(a, scope) > 0 && workIn(a, scope))
-    .sort((a, b) => honor(b) - honor(a) || amountIn(b, scope) - amountIn(a, scope));
+    .sort((a, b) => amountIn(b, scope) - amountIn(a, scope));
   const cover = picks[0];
   const toc = picks.slice(1, TOC_COUNT + 1);
   const coverAmount = amountIn(cover, scope);
@@ -91,7 +90,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 年度焦點（設計稿上的封面故事）：本年度有作品名稱、優先挑金曲／金音得獎或入圍的一組 */}
+      {/* 年度焦點（設計稿上的封面故事）：本年度補助最多、有作品名稱的一組 */}
       <aside className="bg-aurora relative row-start-2 flex flex-col overflow-hidden rounded-[2rem] border border-white/12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-[42rem]">
         <AuroraScene />
         <div className="relative flex justify-between border-b border-paper/40 px-5.5 py-4 text-xs font-bold tracking-[0.16em]">
