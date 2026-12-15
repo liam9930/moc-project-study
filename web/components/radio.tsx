@@ -89,7 +89,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
           ? `${yearLabel}，${who}一共發了 ${split.grantCount.toLocaleString("zh-TW")} 筆、${formatAmount(split.total)}元，找得到是哪組藝人的有 ${split.artistCount} 組。`
           : `${yearLabel}還沒有${who}的補助資料喔。`}{" "}
         <Link href="/ledger" className="font-bold text-apricot hover:underline">
-          想看明細？翻帳本
+          想看明細？看補助總覽
         </Link>
       </p>
 

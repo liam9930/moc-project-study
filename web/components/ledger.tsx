@@ -39,7 +39,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
     <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-5 md:px-10 md:pt-7">
       <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
         <section>
-          <p className="rise kicker text-grad">帳本・一筆一筆</p>
+          <p className="rise kicker text-grad">補助總覽・逐年逐筆</p>
           <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-5xl leading-[1.12] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
             {/* 平仄：來處有據（平仄仄仄），去處分明（仄仄平平）；來對去，有據對分明。 */}
             來處有據，<br />
@@ -174,7 +174,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
             </section>
             <section className="glass rounded-[1.75rem] px-5 pt-4.5 pb-3">
               <h2 className="kicker text-soft">
-                {y.ad} {f.name}・補助金額較高的藝人
+                {y.ad} {f.name}・獲得最多補助的藝人
               </h2>
               {tops.length === 0 ? (
                 <p className="py-3 text-sm text-dim">這一年的補助，還沒對到是哪組藝人。</p>

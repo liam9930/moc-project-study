@@ -133,8 +133,8 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
             className="glass rounded-[1.75rem] px-5 pt-4.5 pb-4"
           />
         </div>
-        <section aria-label="補助金額較高的藝人" className="flex flex-col gap-2 lg:hidden">
-          <h2 className="text-[0.8125rem] font-bold">{title}，各單位合計補助金額較高的藝人</h2>
+        <section aria-label="獲得最多補助的藝人" className="flex flex-col gap-2 lg:hidden">
+          <h2 className="text-[0.8125rem] font-bold">{title}，各單位合計獲得最多補助的藝人</h2>
           {y.bands.map((b) => (
             <ArtistLink key={b.name} a={b} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
               <b className="font-serif">{b.name}</b>
@@ -155,7 +155,7 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
           </p>
           <p className="flex flex-wrap gap-x-4 font-bold text-apricot">
             <Link href="/ledger" className="hover:underline">
-              逐年明細：帳本 →
+              逐年明細：補助總覽 →
             </Link>
             <Link href="/radio" className="hover:underline">
               全部藝人：名冊 →

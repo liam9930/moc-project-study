@@ -122,7 +122,8 @@ export type MapVenue = MapPoint & { name: string; city: string };
 
 /** 近期演出：同一場（同一個網址）的受補助藝人合在一起。 */
 export type UpcomingShow = Show & {
-  artists: { id: string; name: string; total: number }[];
+  /** years：獲得補助的年度（民國） */
+  artists: { id: string; name: string; total: number; years: number[] }[];
   /** 場館在地圖上的位置；場館還沒有座標就沒有 */
   at: MapPoint | null;
 };

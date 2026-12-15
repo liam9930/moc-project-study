@@ -112,7 +112,7 @@ export default function HomePage() {
             size="md"
             stats={[
               { ...amountParts(coverAmount), label: "這張作品的補助", grad: true },
-              { value: perPerson(coverAmount), unit: "元", label: "攤到每人約", grad: true },
+              { value: perPerson(coverAmount), unit: "元", label: "你出了約", grad: true },
             ]}
           />
           <p className="mt-2 text-xs text-soft">
@@ -121,7 +121,7 @@ export default function HomePage() {
           </p>
         </div>
         <div className="relative flex flex-wrap gap-2.5 px-5.5 pt-5">
-          <ListenButton artist={{ id: cover.id, name: cover.name, work: coverWork }} className="flex-1" />
+          <ListenButton artist={{ id: cover.id, name: cover.name, work: coverWork }} label="來聽聽你支持的作品" className="flex-1" />
           <HeardButton id={cover.id} name={cover.name} className="flex-1" />
         </div>
         <p className="relative px-5.5 pt-3 pb-5.5 text-sm">

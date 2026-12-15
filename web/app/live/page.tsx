@@ -40,7 +40,7 @@ export default function LivePage() {
         }
         footer={
           <p className="text-xs text-dim">
-            這裡收的是 KKTIX、iNDIEVOX 上受補助藝人的售票演出，每天更新。「累計補助」是這組藝人這些年獲得的補助加起來。場館座標來自臺北市門牌資料與
+            這裡收的是 KKTIX、iNDIEVOX 上受補助藝人的售票演出，每天更新。票卡上「獲得大家多少補助」是這組藝人歷年獲得的補助加起來，不是這場演出的收入。場館座標來自臺北市門牌資料與
             OpenStreetMap（© OpenStreetMap contributors）。
           </p>
         }

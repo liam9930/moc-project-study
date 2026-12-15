@@ -71,7 +71,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
             stats={[
               { ...amountParts(a.total), label: "累計補助", grad: true },
               { value: a.grants.length, unit: "筆", label: formatYears(a.years.map(toAD)) },
-              { value: perPerson(a.total), unit: "元", label: "攤到每人約" },
+              { value: perPerson(a.total), unit: "元", label: "你出了約" },
               { value: upcoming.length, unit: "場", label: "近期演出" },
             ]}
           />
@@ -98,7 +98,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                       {g.funder}・{shortProgram(g.program)}
                       {g.applicant !== a.name && `・申請者：${g.applicant}`}
                     </span>
-                    <span>攤到每人約 {perPerson(g.amount)} 元</span>
+                    <span>你出了約 {perPerson(g.amount)} 元</span>
                   </p>
                   <p className="mt-0.5 text-[0.6875rem] text-dim/80">
                     出處：{g.announcement}（{g.publishDate}）
@@ -162,7 +162,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
               </p>
             ) : (
               upcoming.slice(0, 6).map((s) => (
-                <TicketStub key={s.url} show={{ ...s, artists: [{ id: a.id, name: a.name, total: a.total }] }} showArtists={false} className="mt-2.5" />
+                <TicketStub key={s.url} show={{ ...s, artists: [{ id: a.id, name: a.name, total: a.total, years: a.years }] }} showArtists={false} className="mt-2.5" />
               ))
             )}
             <FollowButton id={a.id} name={a.name} className="mt-3 w-full" />
@@ -188,7 +188,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
 
           {a.similar.length > 0 && (
             <section>
-              <Kicker>同一條河裡的歌</Kicker>
+              <Kicker>也是你的稅金支持的</Kicker>
               <ul className="mt-2.5 grid grid-cols-3 gap-3">
                 {a.similar.slice(0, 3).map((s) => (
                   <li key={s.id} className="card relative min-w-0">

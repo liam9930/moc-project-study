@@ -17,7 +17,7 @@ const NAV = [
   { href: "/river", name: "稅金之河" },
   { href: "/live", name: "現場" },
   { href: "/mine", name: "我的" },
-  { href: "/ledger", name: "帳本" },
+  { href: "/ledger", name: "補助總覽" },
 ] as const;
 
 function useActive() {
@@ -72,7 +72,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="主選單"
-      className="fixed inset-x-3 bottom-3.5 z-40 grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr_1fr] rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
+      className="fixed inset-x-3 bottom-3.5 z-40 grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr_1.45fr] rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
     >
       {NAV.map((n) => (
         <Link
