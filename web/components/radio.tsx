@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Shuffle } from "lucide-react";
@@ -8,6 +8,7 @@ import { Chip } from "@/components/chip";
 import { TocRow } from "@/components/toc-row";
 import { ALL, FUNDERS, funderInfo, type FunderChoice } from "@/lib/constants";
 import { formatAmount, shortProgram } from "@/lib/format";
+import { setSearchText as setText, useSearchText } from "@/lib/search-store";
 import type { ArtistSummary, SiteStats } from "@/lib/types";
 import { amountIn, applyQuery, cellsIn, makeSearcher, parseQuery, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type WallQuery } from "@/lib/wall";
 
@@ -22,7 +23,10 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   const router = useRouter();
   const pathname = usePathname();
   const query = useMemo(() => parseQuery(params), [params]);
-  const [text, setText] = useState(query.q);
+  // 搜尋文字和刊頭的搜尋框共用（lib/search-store），兩邊同步
+  const text = useSearchText();
+  // 最後一次由這裡寫進網址的 q：網址變回來時不要拿它蓋掉正在打的字
+  const pushed = useRef<string | null>(null);
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
   const [shown, setShown] = useState(PAGE);
 
@@ -46,10 +50,19 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
     setShown(PAGE);
   }
 
+  // 網址的 q 從外面改了（刊頭搜尋送出、上一頁、直接開連結），把文字同步回來
+  useEffect(() => {
+    if (query.q !== pushed.current) setText(query.q);
+    pushed.current = null;
+  }, [query.q]);
+
   // 搜尋框輸入停 250ms 才更新網址
   useEffect(() => {
     if (text === query.q) return;
-    const t = setTimeout(() => update({ q: text }), 250);
+    const t = setTimeout(() => {
+      pushed.current = text;
+      update({ q: text });
+    }, 250);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 只跟著輸入變
   }, [text]);
