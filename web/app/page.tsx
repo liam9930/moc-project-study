@@ -21,7 +21,8 @@ export default function HomePage() {
   const latest = stats.funders.find((f) => f.key === DEFAULT_FUNDER)!.years.at(-1)!;
   const scope = { funder: DEFAULT_FUNDER, year: LAST_YEAR } as const;
 
-  // 本期：最新一年影視局補助、有作品名稱的，依金額排
+  // 本期：最新一年影視局補助、有作品名稱的，依金額排。
+  // 頁面上不寫「金額最高」，避免公開用金額替音樂人排名。
   const picks = list
     .filter((a) => amountIn(a, scope) > 0 && workIn(a, scope))
     .sort((a, b) => amountIn(b, scope) - amountIn(a, scope));
@@ -41,22 +42,22 @@ export default function HomePage() {
       <div className="flex min-w-0 flex-col gap-6 lg:col-start-1">
         <section>
           <p className="rise kicker text-grad">本期特輯・稅與歌</p>
-          {/* 平仄：年年稅賦（平平仄仄），處處弦歌（仄仄平平）；疊字對疊字，一句說時間、一句說地方。 */}
+          {/* 平仄：涓滴成海（平平平仄），處處弦歌（仄仄平平）；一句說一點一滴聚起來，一句說各地都有歌。 */}
           <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-[3.25rem] leading-[1.08] font-black tracking-[-0.02em] sm:text-7xl lg:text-[5.75rem] lg:leading-[1.02] lg:tracking-[-0.03em]">
-            年年稅賦，
+            涓滴成海，
             <br />
             處處<span className="text-grad">弦歌</span>。
           </h1>
           <p className="rise rise-2 mt-4 max-w-xl text-soft">
-            {toAD(LAST_YEAR)} 年，{funder.full}投入 {formatAmount(latest.total)}元補助{funder.subject}。你有沒有想過，這裡面也有你繳的一小份？戴上耳機，我們一起聽聽看它變成了什麼。
+            {toAD(LAST_YEAR)} 年，{funder.full}投入 {formatAmount(latest.total)}元補助{funder.subject}。你有沒有想過，這裡面也有你繳的一小份？戴上耳機，聽聽這些年長出了哪些歌。
           </p>
         </section>
 
         <StatStrip
           stats={[
             { ...amountParts(latest.total), label: `${toAD(LAST_YEAR)} 年${funder.name}補助` },
-            { value: latest.artistCount, label: "組今年受補助" },
-            { value: list.length, label: "組歷年受補助" },
+            { value: latest.artistCount, label: "組今年獲得補助" },
+            { value: list.length, label: "組歷年獲得補助" },
             { value: <HeardCount />, unit: "組", label: "你已聽過", grad: true },
           ]}
         />
@@ -111,22 +112,22 @@ export default function HomePage() {
           <StatStrip
             size="md"
             stats={[
-              { ...amountParts(coverAmount), label: "這張作品的補助", grad: true },
-              { value: perPerson(coverAmount), unit: "元", label: "攤到每人約", grad: true },
+              { ...amountParts(coverAmount), label: "這張作品獲得的補助" },
+              { value: perPerson(coverAmount), unit: "元", label: "你出了約" },
             ]}
           />
           <p className="mt-2 text-xs text-soft">
-            {toAD(LAST_YEAR)} 年{funder.name}補助裡，金額最高、而且有作品名稱的就是這一組。
+            本期焦點：{toAD(LAST_YEAR)} 年獲得{funder.name}補助的作品{cover.won ? "，這組藝人也曾在金曲／金音得獎" : cover.nominated ? "，這組藝人也曾入圍金曲／金音" : ""}。
             {coverProgram && <>補助項目：{shortProgram(coverProgram)}。</>}
           </p>
         </div>
         <div className="relative flex flex-wrap gap-2.5 px-5.5 pt-5">
-          <ListenButton artist={{ id: cover.id, name: cover.name, work: coverWork }} className="flex-1" />
+          <ListenButton artist={{ id: cover.id, name: cover.name, work: coverWork }} label="來聽聽你支持的作品" className="flex-1" />
           <HeardButton id={cover.id} name={cover.name} className="flex-1" />
         </div>
         <p className="relative px-5.5 pt-3 pb-5.5 text-sm">
           <Link href={`/artist/${cover.id}`} className="font-bold text-apricot hover:underline">
-            想知道 {cover.name} 這幾年獲得哪些補助？ →
+            認識 {cover.name}：作品、演出與補助 →
           </Link>
         </p>
         {coverShow && (

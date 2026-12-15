@@ -39,10 +39,10 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
     <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-5 md:px-10 md:pt-7">
       <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
         <section>
-          <p className="rise kicker text-grad">帳本・一筆一筆</p>
+          <p className="rise kicker text-grad">補助總覽・逐年細看</p>
           <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-5xl leading-[1.12] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
-            {/* 平仄：來處有據（平仄仄仄），去處分明（仄仄平平）；來對去，有據對分明。 */}
-            來處有據，<br />
+            {/* 平仄：年年有記（平平仄仄），曲曲留痕（仄仄平平）；疊字對疊字，有記對留痕。 */}
+            年年有記，<br />
             去處<span className="text-grad">分明</span>。
           </h1>
         </section>
@@ -138,9 +138,9 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
         </details>
 
         <p className="text-xs text-dim">
-          金額是新臺幣，都出自各單位的補助公告。政府買音樂活動的標案是另一本帳，沒算在這裡。每人金額只是按人口比例換算，稅金不是專款專用。
+          金額是新臺幣，都出自各單位的補助公告。政府採購音樂活動的標案另外整理，沒算在這裡。每人金額只是按人口比例換算，稅金不是專款專用。
           <Link href="/about" className="ml-1 font-bold text-apricot hover:underline">
-            算法與資料來源
+            資料來源與排序
           </Link>
         </p>
       </main>
@@ -151,14 +151,14 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
             <StatStrip
               size="md"
               stats={[
-                { ...amountParts(y.matched), label: "對得到藝人" },
-                { ...amountParts(y.total - y.matched), label: "其他受補助者" },
+                { ...amountParts(y.matched), label: "已對應到藝人" },
+                { ...amountParts(y.total - y.matched), label: "其他申請者" },
                 { value: y.grantCount, unit: "筆", label: "補助案" },
               ]}
             />
             <section className="glass rounded-[1.75rem] px-5 py-4.5">
               <h2 className="kicker mb-2 text-soft">
-                {y.ad} {f.name}・錢花在哪些項目
+                {y.ad} {f.name}・補助了哪些項目
               </h2>
               <ul>
                 {rows.map((p) => (
@@ -174,10 +174,10 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
             </section>
             <section className="glass rounded-[1.75rem] px-5 pt-4.5 pb-3">
               <h2 className="kicker text-soft">
-                {y.ad} {f.name}・補助金額較高的藝人
+                {y.ad} {f.name}・獲得最多補助的藝人
               </h2>
               {tops.length === 0 ? (
-                <p className="py-3 text-sm text-dim">這一年的補助，還沒對到是哪組藝人。</p>
+                <p className="py-3 text-sm text-dim">這一年的補助，還沒對應到網站上的藝人。</p>
               ) : (
                 <ol>
                   {tops.map((a, i) => (
@@ -191,13 +191,13 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
                   ))}
                 </ol>
               )}
-              <p className="py-2 text-xs text-dim">這裡只列找得到藝人的補助；公司、工作室申請的案子，記在下面的「其他受補助者」。</p>
+              <p className="py-2 text-xs text-dim">這裡只列找得到藝人的補助；公司、工作室申請的案子，列在下面的「其他申請者」。</p>
             </section>
             {others[`${fk}-${y.year}`] && (
               <OtherRecipients
                 key={`${fk}-${y.year}`}
                 data={others[`${fk}-${y.year}`]}
-                title={`${y.ad} ${f.name}・其他受補助者`}
+                title={`${y.ad} ${f.name}・其他申請者`}
                 className="glass rounded-[1.75rem] px-5 pt-4.5 pb-4"
               />
             )}

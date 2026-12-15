@@ -317,7 +317,7 @@ export function getUpcomingShows(): UpcomingShow[] {
     for (const s of d.shows) {
       if (s.start < now) continue;
       const u = byUrl.get(s.url) ?? { ...s, artists: [], at: at.get(s.venue) ?? null };
-      u.artists.push({ id: d.id, name: d.name, total: d.total });
+      u.artists.push({ id: d.id, name: d.name, total: d.total, years: d.years });
       byUrl.set(s.url, u);
     }
   }

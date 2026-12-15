@@ -14,20 +14,9 @@
 | 文化部影視及流行音樂產業局（流行音樂產業組） | [文化部獎補助資訊網](https://grants.moc.gov.tw/Web/)獲補助名單公告、效益評估表 | `crawl-awards.mjs` |
 | 文化部影視及流行音樂發展司 | 同上，只留流行音樂、金曲相關公告 | `crawl-awards.mjs --unit 306` |
 | 文化部藝術發展司、人文及出版司、文化交流司，國立傳統藝術中心 | 同上，逐案挑音樂（分類加關鍵字） | `crawl-awards.mjs --unit 53/35/37/47`、`scripts/build_moc_units.py` |
-| 國家文化藝術基金會 | [補助名單查詢](https://www.ncafroc.org.tw/search_founding_list.html) | `scripts/crawl_tenders.py` | 查政府電子採購網的決標公告，標案名稱含「音樂」「演唱」「樂團」的勞務採購 | `data/tenders/tenders.csv` |
-| `crawl-ncaf.mjs` |
+| 國家文化藝術基金會 | [補助名單查詢](https://www.ncafroc.org.tw/search_founding_list.html) | `crawl-ncaf.mjs` |
 | 客家委員會 | [獎補助結果](https://www.hakka.gov.tw/chhakka/app/data/list?id=326)每季補助情形公告（PDF，關鍵字挑音樂） | `scripts/crawl_hakka.py` |
 | 原住民族委員會 | [補助團體私人情形報表](https://www.cip.gov.tw/zh-tw/news/data-list/A0B9313839EF53DE/index.html?cumid=A0B9313839EF53DE)（PDF，111 年起，關鍵字挑音樂） | `scripts/crawl_cip.py` |
-| `scripts/crawl_tainan.py` | 抓臺南市文化局對民間團體補(捐)助經費明細表（ODS），用關鍵字挑出音樂相關 | `data/funders/tainan-culture/grants.csv`、`report.csv`、`review.csv` |
-| `scripts/crawl_hualien.py` | 抓花蓮縣文化局對民間團體補(捐)助經費明細表（PDF），用關鍵字挑出音樂相關 | `data/funders/hualien-culture/grants.csv`、`report.csv`、`review.csv` |
-| `scripts/crawl_hsinchu.py` | 抓新竹市文化局民間團體獎補助報表（PDF 季報），用關鍵字挑出音樂相關 | `data/funders/hsinchu-city-culture/grants.csv`、`report.csv`、`review.csv` |
-| `scripts/crawl_taichung_culture.py` | 抓臺中市文化局會計室的對民間團體補(捐)助經費明細表（PDF／XLSX 季報），用關鍵字挑出音樂相關 | `data/funders/taichung-culture/grants.csv`、`report.csv`、`review.csv` |
-| `scripts/crawl_ntpc_culture.py` | 抓新北市文化局的對民間團體補(捐)助經費明細表（PDF 季報），用關鍵字挑出音樂相關 | `data/funders/ntpc-culture/grants.csv`、`report.csv`、`review.csv` |
-| `scripts/crawl_tycg_culture.py` | 抓桃園市主計處的對民間團體補(捐)助經費明細表（全市，ODS），留文化局與所屬機關，用關鍵字挑出音樂相關 | `data/funders/tycg-culture/grants.csv`、`report.csv`、`review.csv` |
-| `scripts/crawl_miaoli_culture.py` | 抓苗栗縣的對民間團體補(捐)助經費明細表（縣府全縣表與文化觀光局自己的表，ODS／XLSX），用關鍵字挑出音樂相關 | `data/funders/miaoli-culture/grants.csv`、`report.csv`、`review.csv` |
-| `scripts/crawl_chcg_culture.py` | 抓彰化縣主計處的對民間團體補(捐)助經費明細表（全縣，ODS／PDF），留文化局的列，用關鍵字挑出音樂相關 | `data/funders/chcg-culture/grants.csv`、`report.csv`、`review.csv` |
-| `scripts/crawl_klcg_culture.py` | 抓基隆市主計處的對民間團體補(捐)助經費明細表（全市，ODS），留文化觀光局的列，用關鍵字挑出音樂相關 | `data/funders/klcg-culture/grants.csv`、`report.csv`、`review.csv` |
-| `scripts/crawl_taipei.py` | 抓臺北市文化局藝文補助結果公告（PDF）中的音樂類、傳統音樂類，兩岸／國際文化交流的音樂類型，以及年度演藝團隊的音樂組 | `data/funders/taipei-culture/grants.csv`、`report.csv` |
 | 臺中市政府新聞局 | [流行音樂補助歷年核定結果](https://www.news.taichung.gov.tw/14786/14864/1519161/1519171/1519173/1519567/post)（PDF） | 手動整理 |
 | 高雄市政府文化局 | [藝文補助公告](https://khcc.kcg.gov.tw/)的表演藝術類補助一覽表（PDF）、大港開唱補助經費 | `scripts/crawl_kaohsiung.py` |
 | 臺南市政府文化局 | [支付或接受的補助](https://culture.tainan.gov.tw/form/index?Parser=2,8,66)的對民間團體補(捐)助經費明細表（ODS，108 年起，關鍵字挑音樂） | `scripts/crawl_tainan.py` |
@@ -57,6 +46,17 @@
 | `scripts/crawl_hakka.py` | 抓客委會每季補助情形公告（PDF），用關鍵字挑出音樂相關 | `data/funders/hakka/grants.csv`、`report.csv`、`review.csv` |
 | `scripts/crawl_cip.py` | 抓原民會每季補助民間團體及個人情形季報表（PDF），用關鍵字挑出音樂相關 | `data/funders/cip/grants.csv`、`report.csv` |
 | `crawl-ncaf.mjs` | 抓國藝會補助名單，只留音樂相關（常態補助的音樂類，加上專案與國際交流中名稱有音樂關鍵字的） | `data/funders/ncaf/grants.csv`、`report.csv` |
+| `scripts/crawl_tenders.py` | 查政府電子採購網的決標公告，標案名稱含「音樂」「演唱」「樂團」的勞務採購 | `data/tenders/tenders.csv` |
+| `scripts/crawl_tainan.py` | 抓臺南市文化局對民間團體補(捐)助經費明細表（ODS），用關鍵字挑出音樂相關 | `data/funders/tainan-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_hualien.py` | 抓花蓮縣文化局對民間團體補(捐)助經費明細表（PDF），用關鍵字挑出音樂相關 | `data/funders/hualien-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_hsinchu.py` | 抓新竹市文化局民間團體獎補助報表（PDF 季報），用關鍵字挑出音樂相關 | `data/funders/hsinchu-city-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_taichung_culture.py` | 抓臺中市文化局會計室的對民間團體補(捐)助經費明細表（PDF／XLSX 季報），用關鍵字挑出音樂相關 | `data/funders/taichung-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_ntpc_culture.py` | 抓新北市文化局的對民間團體補(捐)助經費明細表（PDF 季報），用關鍵字挑出音樂相關 | `data/funders/ntpc-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_tycg_culture.py` | 抓桃園市主計處的對民間團體補(捐)助經費明細表（全市，ODS），留文化局與所屬機關，用關鍵字挑出音樂相關 | `data/funders/tycg-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_miaoli_culture.py` | 抓苗栗縣的對民間團體補(捐)助經費明細表（縣府全縣表與文化觀光局自己的表，ODS／XLSX），用關鍵字挑出音樂相關 | `data/funders/miaoli-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_chcg_culture.py` | 抓彰化縣主計處的對民間團體補(捐)助經費明細表（全縣，ODS／PDF），留文化局的列，用關鍵字挑出音樂相關 | `data/funders/chcg-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_klcg_culture.py` | 抓基隆市主計處的對民間團體補(捐)助經費明細表（全市，ODS），留文化觀光局的列，用關鍵字挑出音樂相關 | `data/funders/klcg-culture/grants.csv`、`report.csv`、`review.csv` |
+| `scripts/crawl_taipei.py` | 抓臺北市文化局藝文補助結果公告（PDF）中的音樂類、傳統音樂類，兩岸／國際文化交流的音樂類型，以及年度演藝團隊的音樂組 | `data/funders/taipei-culture/grants.csv`、`report.csv` |
 | `crawl-shows.mjs` | 抓各場館與主辦單位的演出（KKTIX、iNDIEVOX），用地址對回 `venues.json` 的場館，標上受補助藝人，每次執行累積 | `data/shows.csv`、`data/funded_artists_shows.csv`、`data/feeds_report.csv` |
 
 都是 Node 18 以上、不需安裝套件：

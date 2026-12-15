@@ -1,10 +1,100 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ISSUE_URL, POPULATION, YEAR_COUNT } from "@/lib/constants";
+import { ISSUE_URL, POPULATION, REPO_URL, YEAR_COUNT } from "@/lib/constants";
 import { getRiver, getStats } from "@/lib/data";
 import { formatAmount } from "@/lib/format";
 
-export const metadata: Metadata = { title: "算法與資料來源" };
+export const metadata: Metadata = {
+  title: "資料來源與排序",
+  description: "網站上的補助、得獎、演出資料從哪裡來，年份怎麼算，各頁的清單又是照什麼排的。",
+};
+
+/** 資料從哪裡來：一列一種資料。 */
+const SOURCES: { what: string; from: { label: string; href?: string }[]; note: string }[] = [
+  {
+    what: "影視局補助",
+    from: [{ label: "文化部獎補助資訊網", href: "https://grants.moc.gov.tw/Web/" }],
+    note: "流行音樂產業組的獲補助名單公告，逐則抓下來。網站的主要資料。",
+  },
+  {
+    what: "客委會補助",
+    from: [{ label: "客家委員會獎補助結果", href: "https://www.hakka.gov.tw/chhakka/app/data/list?id=326" }],
+    note: "每季補助情形公告（PDF）。所有補助混在一起，用關鍵字挑出和音樂有關的。",
+  },
+  {
+    what: "原民會補助",
+    from: [{ label: "原住民族委員會補助團體私人情形報表", href: "https://www.cip.gov.tw/zh-tw/news/data-list/A0B9313839EF53DE/index.html?cumid=A0B9313839EF53DE" }],
+    note: "每季報表（PDF），同樣用關鍵字挑出和音樂有關的。",
+  },
+  {
+    what: "臺中市新聞局補助",
+    from: [{ label: "流行音樂補助歷年核定結果", href: "https://www.news.taichung.gov.tw/14786/14864/1519161/1519171/1519173/1519567/post" }],
+    note: "核定結果 PDF，人工整理。",
+  },
+  {
+    what: "其他單位的補助",
+    from: [
+      { label: "國藝會補助名單", href: "https://www.ncafroc.org.tw/search_founding_list.html" },
+      { label: "文化部其他司處（同上獎補助資訊網）", href: "https://grants.moc.gov.tw/Web/" },
+      { label: "各縣市政府公開的補助明細表", href: `${REPO_URL}#資料來源` },
+    ],
+    note: "出現在稅金之河，和藝人頁的「其他單位的補助」，還沒放進單位切換。各縣市的來源網址列在原始碼的說明文件。",
+  },
+  {
+    what: "金曲獎、金音創作獎",
+    from: [{ label: "中文維基百科各屆入圍名單", href: "https://zh.wikipedia.org/wiki/金曲獎" }],
+    note: "依 CC BY-SA 4.0 授權使用。樂團團員個人的得獎，要人工確認是團員、而且是這個團的作品才算。",
+  },
+  {
+    what: "近期演出",
+    from: [
+      { label: "KKTIX", href: "https://kktix.com/" },
+      { label: "iNDIEVOX", href: "https://www.indievox.com/" },
+    ],
+    note: "每天自動更新，只收場館或主辦單位在這兩個售票平台上的場次。",
+  },
+  {
+    what: "場館座標",
+    from: [
+      { label: "臺北市門牌資料", href: "https://data.taipei/" },
+      { label: "OpenStreetMap", href: "https://www.openstreetmap.org/copyright" },
+    ],
+    note: "臺北市的場館比對門牌，其他用 Nominatim 查（© OpenStreetMap contributors）。",
+  },
+  {
+    what: "每人換算的人口",
+    from: [{ label: "內政部戶政司人口統計", href: "https://www.ris.gov.tw/app/portal/346" }],
+    note: "2024 年底戶籍人口。",
+  },
+  {
+    what: "聽聽看",
+    from: [{ label: "Spotify、StreetVoice、YouTube 的搜尋結果" }],
+    note: "還沒有對應到各平台的藝人頁，先帶你去搜尋結果。",
+  },
+  {
+    what: "音樂標案",
+    from: [{ label: "政府電子採購網決標公告", href: "https://web.pcc.gov.tw/prkms/tender/common/agent/indexTenderAgent" }],
+    note: "政府向廠商買服務，不是補助。已經收集，但還沒放上網站，也不算在任何金額裡。",
+  },
+];
+
+/** 各頁怎麼排序：一列一個清單。 */
+const SORTS: { page: string; list: string; rule: string }[] = [
+  { page: "首頁", list: "年度焦點與本期目錄", rule: "最新一年獲得影視局補助、找得到作品名稱的藝人，依當年補助金額由多到少。第一組是年度焦點，接下來 12 組是目錄。" },
+  { page: "藝人", list: "預設排序「有作品的優先」", rule: "所選範圍內有作品名稱的排前面，同一層再依所選範圍的補助金額由多到少。" },
+  { page: "藝人", list: "其他排序", rule: "「金額」只看所選範圍的補助金額；「隨機」每次打開不同，但同一次瀏覽中不會一直跳。" },
+  { page: "補助總覽", list: "獲得最多補助的藝人", rule: "該單位、該年度補助金額最多的 6 組。" },
+  { page: "補助總覽", list: "補助了哪些項目", rule: "依金額由多到少，列前 7 項，其餘合併成一列。" },
+  { page: "補助總覽", list: "其他申請者", rule: "同一位申請者的案子加總，依合計金額由多到少，列前 40 位，每位最多 6 個案名，其餘只給人數和合計。" },
+  { page: "稅金之河", list: "年度", rule: "「全部」在最前，接著由新到舊；2018 年以前資料少，合成一段。" },
+  { page: "稅金之河", list: "藝人", rule: "各單位合計金額最多的 6 組；點進單位時是該單位最多的 5 組。其他申請者列前 20 位，每位最多 4 個案名。" },
+  { page: "現場", list: "演出", rule: "依開演時間，早的在前。同一場有好幾組藝人時，歷年獲得補助較多的寫在前面。城市按鈕依場次多寡排。" },
+  { page: "藝人頁", list: "作品與補助紀錄", rule: "由新到舊，同一年金額大的在前。" },
+  { page: "藝人頁", list: "金曲／金音紀錄", rule: "由新到舊。" },
+  { page: "藝人頁", list: "其他單位的補助", rule: "依金額由多到少。" },
+  { page: "藝人頁", list: "也是你的稅金支持的", rule: "主要補助類型相同、獲得補助的年份有重疊的藝人中，歷年補助金額最接近的 3 組。" },
+  { page: "我的", list: "聽過了", rule: "最近按「聽過了」的在前。" },
+];
 
 export default function AboutPage() {
   const s = getStats();
@@ -19,10 +109,82 @@ export default function AboutPage() {
         </Link>
       </p>
       <p className="rise kicker mt-6 text-grad">附錄</p>
-      <h1 className="rise rise-1 mt-1.5 font-serif text-5xl font-black">算法與資料來源</h1>
+      <h1 className="rise rise-1 mt-1.5 font-serif text-5xl font-black">資料來源與排序</h1>
+      <p className="text-soft">網站上的每個數字都有出處。這一頁說明資料從哪裡來、年份怎麼算，還有各頁的清單是照什麼排的。</p>
+      <nav aria-label="本頁目錄" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-bold">
+        <a href="#sources">資料從哪裡來</a>
+        <a href="#year">年份怎麼算</a>
+        <a href="#sorting">各頁怎麼排序</a>
+        <a href="#totals">每一年補助了多少</a>
+      </nav>
 
-      <h2>每一年花了多少</h2>
-      <p>下面是各單位每年公告的音樂補助，拆成「找得到是哪組藝人」和「其他受補助者」兩塊。</p>
+      <h2 id="sources">資料從哪裡來</h2>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-paper/20 text-left text-dim">
+              <th className="py-2 pr-3 font-normal whitespace-nowrap">資料</th>
+              <th className="py-2 font-normal">來源與說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SOURCES.map((r) => (
+              <tr key={r.what} className="border-b border-paper/10 align-top">
+                <td className="py-2.5 pr-3 font-bold whitespace-nowrap">{r.what}</td>
+                <td className="py-2.5">
+                  {r.from.map((f, i) => (
+                    <span key={f.label}>
+                      {i > 0 && "、"}
+                      {f.href ? (
+                        <a href={f.href} target="_blank" rel="noreferrer" className="underline">
+                          {f.label}
+                          <span className="sr-only">（另開分頁）</span>
+                        </a>
+                      ) : (
+                        f.label
+                      )}
+                    </span>
+                  ))}
+                  <span className="mt-0.5 block text-dim">{r.note}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>補助金額都出自各單位的公告，藝人頁每一筆補助都寫了出處公告的名稱和日期。</p>
+
+      <h2 id="year">年份怎麼算</h2>
+      <p>
+        影視局補助的年份，看的是<b>名單公告的日期</b>，不是計畫或徵案的年度。例如影視局「113 年文化黑潮之國際流行音樂節目徵案」的名單在 2025 年 1 月公告，網站上就算在 2025 年。所以有些年度的計畫，要等隔年名單出來才會出現。客委會、原民會和地方政府的季報表，看報表所屬的年度。
+      </p>
+      <p>演出看開演日期；金曲獎、金音創作獎看頒獎的年份。</p>
+
+      <h2 id="sorting">各頁怎麼排序</h2>
+      <p>金額只是排序的依據之一，不代表作品的好壞。</p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-paper/20 text-left text-dim">
+              <th className="py-2 pr-3 font-normal whitespace-nowrap">頁面</th>
+              <th className="py-2 pr-3 font-normal">清單</th>
+              <th className="py-2 font-normal">排序方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SORTS.map((r) => (
+              <tr key={r.page + r.list} className="border-b border-paper/10 align-top">
+                <td className="py-2.5 pr-3 whitespace-nowrap text-dim">{r.page}</td>
+                <td className="py-2.5 pr-3 font-bold">{r.list}</td>
+                <td className="py-2.5">{r.rule}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="totals">每一年補助了多少</h2>
+      <p>下面是各單位每年公告的音樂補助，拆成「已對應到藝人」和「其他申請者」兩塊。</p>
       {s.funders.map((f) => (
         <div key={f.key} className="mt-6">
           <h3 className="font-serif text-lg font-bold">
@@ -34,8 +196,8 @@ export default function AboutPage() {
                 <tr className="border-b border-paper/20 text-left text-dim">
                   <th className="py-2 font-normal">年份</th>
                   <th className="py-2 text-right font-normal">補助總額</th>
-                  <th className="py-2 text-right font-normal">對得到藝人</th>
-                  <th className="py-2 text-right font-normal">其他受補助者</th>
+                  <th className="py-2 text-right font-normal">已對應到藝人</th>
+                  <th className="py-2 text-right font-normal">其他申請者</th>
                 </tr>
               </thead>
               <tbody>
@@ -61,7 +223,7 @@ export default function AboutPage() {
         </div>
       ))}
       <p>
-        「對得到藝人」就是知道補助了哪組藝人的部分，也就是名冊裡的那些人。剩下的錢，在帳本裡算作「其他受補助者」。
+        「已對應到藝人」是我們找得到是哪組藝人的補助，也就是「藝人」頁裡的那些人。其他的補助，在補助總覽裡列為「其他申請者」。
       </p>
 
       <h2>文化部和影視局，是同一個單位嗎？</h2>
@@ -73,7 +235,7 @@ export default function AboutPage() {
       </p>
       {mocHq && latest && (
         <p>
-          以 {latest.label} 年為例，文化部本部和音樂有關的補助共 {formatAmount(mocHq.total)}元，其中對得到名冊藝人的是 {formatAmount(mocHq.matched)}元。看到 0 先別緊張，這不是說錢沒有給音樂人，而是獲得補助的多是團隊、基金會和演出公司，名字跟名冊裡的流行音樂藝人對不上。這些錢都還在，「稅金之河」裡看得到。
+          以 {latest.label} 年為例，文化部本部和音樂有關的補助共 {formatAmount(mocHq.total)}元，其中已對應到藝人的是 {formatAmount(mocHq.matched)}元。看到 0 先別緊張，這不是說錢沒有給音樂人，而是獲得補助的多是團隊、基金會和演出公司，名字和網站上的流行音樂藝人對應不上。這些補助都還在，「稅金之河」裡看得到。
         </p>
       )}
 
@@ -94,17 +256,13 @@ export default function AboutPage() {
           目前收{s.funders.map((f) => f.full).join("、")}的音樂補助，民國 {s.firstYear}–{s.lastYear} 年（西元 {s.firstYear + 1911}–{s.lastYear + 1911}）。原民會沒有 {s.firstYear} 年的資料。
         </li>
         <li>
-          客委會的資料包含社區歌謠研習、客家戲曲等，原民會包含母語歌謠競賽等，範圍比影視局的流行音樂補助廣。帳本會依補助項目列出。
+          客委會的資料包含社區歌謠研習、客家戲曲等，原民會包含母語歌謠競賽等，範圍比影視局的流行音樂補助廣。補助總覽會依補助項目列出。
         </li>
         <li>
-          影視局的補助案對應到哪位藝人是用名稱比對推出來的，只採用信心為高、中的結果；其他單位只在申請者名稱和藝人完全相同時才算對到，所以對到的比例很低。沒對到藝人的補助（例如申請者是公司、案名沒寫藝人）列在「其他受補助者」，也有算進總額。
+          影視局的補助案對應到哪位藝人是用名稱比對推出來的，只採用信心為高、中的結果；其他單位只在申請者名稱和藝人完全相同時才算對應到，所以比例很低。沒有對應到藝人的補助（例如申請者是公司、案名沒寫藝人）列在「其他申請者」，也有算進總額。
         </li>
         <li>很多案子是經紀公司或唱片公司申請的，藝人頁會列出實際的申請者。</li>
         <li>藝人頁「其他單位的補助」是還沒放進單位切換的單位（國藝會、文化部本部各司、各縣市文化局等），不算進總額。</li>
-        <li>金曲獎、金音創作獎的入圍名單來自中文維基百科（CC BY-SA 4.0）。</li>
-        <li>演出紀錄只涵蓋 KKTIX 與 iNDIEVOX。</li>
-        <li>「聽聽看」目前另開 Spotify 的搜尋結果，還沒有對到精確的藝人頁面，也還沒有站內播放器。</li>
-        <li>音樂相關的政府標案（採購）和補助分開，不算在任何金額裡。</li>
       </ul>
 
       <h2>發現資料有錯？</h2>

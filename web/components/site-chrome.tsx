@@ -1,23 +1,23 @@
 "use client";
 
-import Form from "next/form";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { cn } from "cn";
 import { MoonMark } from "@/components/moon-mark";
 import { HeardCount } from "@/components/listen-controls";
 import { SITE_NAME } from "@/lib/constants";
 import { listenActions, useListen } from "@/lib/listen-store";
+import { setSearchText, useSearchText } from "@/lib/search-store";
 import { listenLinks } from "@/lib/format";
 
 const NAV = [
   { href: "/", name: "首頁" },
-  { href: "/radio", name: "名冊" },
+  { href: "/radio", name: "藝人" },
   { href: "/river", name: "稅金之河" },
   { href: "/live", name: "現場" },
   { href: "/mine", name: "我的" },
-  { href: "/ledger", name: "帳本" },
+  { href: "/ledger", name: "補助總覽" },
 ] as const;
 
 function useActive() {
@@ -28,6 +28,15 @@ function useActive() {
 /** 刊頭：大螢幕有選單與搜尋，手機只有名字與期號（選單在底部）。 */
 export function SiteHeader({ issue }: { issue: string }) {
   const active = useActive();
+  const router = useRouter();
+  const onRadio = usePathname() === "/radio";
+  // 和「藝人」頁的搜尋框共用文字：在藝人頁打字會直接篩選，兩邊同步
+  const text = useSearchText();
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    // 已經在藝人頁就不用跳頁（打字時已經篩好了）；從其他頁搜尋，預設找全部單位、所有年份
+    if (!onRadio) router.push(`/radio?funder=all&year=all&q=${encodeURIComponent(text.trim())}`);
+  }
   return (
     <header className="border-b border-paper/35">
       <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3 md:px-10 md:py-3.5">
@@ -48,11 +57,13 @@ export function SiteHeader({ issue }: { issue: string }) {
           ))}
         </nav>
         <p className="ml-auto font-en text-[0.6875rem] font-semibold tracking-[0.14em] text-soft md:text-xs">{issue}</p>
-        <Form action="/radio" role="search" className="hidden w-72 items-center gap-2 rounded-full border border-white/14 bg-white/5 py-1 pr-1 pl-3.5 lg:flex">
+        <form onSubmit={submit} role="search" className="hidden w-72 items-center gap-2 rounded-full border border-white/14 bg-white/5 py-1 pr-1 pl-3.5 lg:flex">
           <Search className="size-4 text-dim" aria-hidden />
           <input
             type="search"
             name="q"
+            value={text}
+            onChange={(e) => setSearchText(e.target.value)}
             aria-label="搜尋藝人或作品"
             placeholder="搜尋藝人、作品"
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-dim"
@@ -60,7 +71,7 @@ export function SiteHeader({ issue }: { issue: string }) {
           <button type="submit" className="shine press bg-grad min-h-10 rounded-full px-4 text-[0.8125rem] font-bold text-white">
             搜尋
           </button>
-        </Form>
+        </form>
       </div>
     </header>
   );
@@ -72,7 +83,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="主選單"
-      className="fixed inset-x-3 bottom-3.5 z-40 grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr_1fr] rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
+      className="fixed inset-x-3 bottom-3.5 z-40 grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr_1.45fr] rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
     >
       {NAV.map((n) => (
         <Link

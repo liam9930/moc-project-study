@@ -6,7 +6,7 @@ import { shortCity } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "現場",
-  description: "曲終耳畔，再會臺前。受補助的臺灣藝人，近期在哪裡演出。",
+  description: "曲終耳畔，再會臺前。獲得補助的臺灣藝人，近期在哪裡演出。",
 };
 
 export default function LivePage() {
@@ -32,7 +32,7 @@ export default function LivePage() {
             <StatStrip
               stats={[
                 { value: shows.length, unit: "場", label: "近期演出" },
-                { value: bands.size, unit: "組", label: "受補助藝人" },
+                { value: bands.size, unit: "組", label: "組藝人" },
                 { value: cities.size, unit: "城", label: [...cities].join("・") },
               ]}
             />
@@ -40,7 +40,7 @@ export default function LivePage() {
         }
         footer={
           <p className="text-xs text-dim">
-            這裡收的是 KKTIX、iNDIEVOX 上受補助藝人的售票演出，每天更新。「累計補助」是這組藝人這些年獲得的補助加起來。場館座標來自臺北市門牌資料與
+            這裡收的是 KKTIX、iNDIEVOX 上獲得補助的藝人的售票演出，每天更新。票卡上「獲得大家多少補助」是這組藝人歷年獲得的補助加起來，不是這場演出的收入。場館座標來自臺北市門牌資料與
             OpenStreetMap（© OpenStreetMap contributors）。
           </p>
         }

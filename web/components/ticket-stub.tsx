@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "cn";
 import { BandArt } from "@/components/band-art";
-import { formatAmount, shortCity, showDate } from "@/lib/format";
+import { formatAmount, shortCity, showDate, showFunding } from "@/lib/format";
 import type { Show, UpcomingShow } from "@/lib/types";
 
 /**
@@ -81,7 +81,7 @@ export function TicketStub({
           </p>
         )}
         <p className="truncate text-xs text-dim">{showArtists ? `${show.venue}・${shortCity(show.city)}` : show.title}</p>
-        {showArtists && lead && <p className="truncate text-xs text-apricot">累計補助 <span className="whitespace-nowrap">{formatAmount(show.artists.reduce((s, a) => s + a.total, 0))}元</span></p>}
+        {showArtists && lead && <FundingLine show={show} />}
       </div>
       <a
         href={show.url}
@@ -92,5 +92,15 @@ export function TicketStub({
         買票<span className="sr-only">：{show.title}（另開售票頁）</span>
       </a>
     </div>
+  );
+}
+
+/** 「2019–2026 年獲得大家 200 萬元補助」：寫出年份與「大家」，才不會被看成這場演出的收入。 */
+function FundingLine({ show }: { show: Pick<UpcomingShow, "artists"> }) {
+  const f = showFunding(show.artists);
+  return (
+    <p className="text-xs text-apricot">
+      {f.years}獲得大家 <span className="whitespace-nowrap">{formatAmount(f.total)}元</span>補助
+    </p>
   );
 }

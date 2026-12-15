@@ -14,7 +14,7 @@ const inter = Inter({ variable: "--font-inter", weight: ["500", "600"], subsets:
 
 export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s｜${SITE_NAME}` },
-  description: "年年稅賦，處處弦歌。你有沒有想過，每年繳的稅，有一小份變成了臺灣的歌？來這裡慢慢聽，聽到喜歡的，就去現場見他們。",
+  description: "涓滴成海，處處弦歌。你有沒有想過，每年繳的稅，有一小份變成了臺灣的歌？來這裡慢慢聽，聽到喜歡的，就去現場見他們。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mx-auto w-full max-w-[90rem] px-5 pt-12 pb-6 text-sm text-dim md:px-10">
           <nav aria-label="頁尾" className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/about" className="hover:text-paper">
-              算法與資料來源
+              資料來源與排序
             </Link>
             <a href={ISSUE_URL} className="hover:text-paper">
               回報錯誤

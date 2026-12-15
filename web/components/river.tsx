@@ -27,7 +27,7 @@ const NOTE: Record<string, string> = {
   影視局:
     "很多人以為補助音樂的是「文化部」，其實影視局就是文化部的一部分，全名「文化部影視及流行音樂產業局」，專門管影視和流行音樂。專輯、MV、巡演、行銷這類補助，大多是它發的。",
   文化部本部:
-    "這裡是影視局以外的文化部各司。藝術發展司補助表演藝術團隊，文化交流司補助出國演出，人文及出版司補助語言推廣，影視及流行音樂發展司則有演唱會票券實名制這類計畫，補助對象是主辦單位。獲得補助的多是團隊、基金會和演出公司，不是名冊裡的流行音樂藝人，所以這邊幾乎對不到人。錢不是沒給音樂，只是給的方式不一樣。",
+    "這裡是影視局以外的文化部各司。藝術發展司補助表演藝術團隊，文化交流司補助出國演出，人文及出版司補助語言推廣，影視及流行音樂發展司則有演唱會票券實名制這類計畫，補助對象是主辦單位。獲得補助的多是團隊、基金會和演出公司，不是網站上的流行音樂藝人，所以和這裡的藝人名單幾乎對應不上。補助一樣給了音樂，只是方式不一樣。",
 };
 
 /** 兩條垂直線段之間的帶子（三次貝茲曲線）。 */
@@ -71,7 +71,7 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
   const scale = (px: number) => px / (y.span ? total : yMax);
   const title = y.span ? `${y.from}–${y.to}` : `${y.label} 年`;
   const rest = Math.max(0, matched - y.bands.reduce((s, b) => s + b.amount, 0));
-  const summary = `${title}：${formatAmount(total)}元音樂補助，其中 ${formatAmount(matched)}元對得到 ${y.artists} 組藝人`;
+  const summary = `${title}：${formatAmount(total)}元音樂補助，其中 ${formatAmount(matched)}元已對應到 ${y.artists} 組藝人`;
 
   return (
     <div className="flex flex-col gap-5">
@@ -82,8 +82,8 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
           className="order-3 lg:order-2"
           stats={[
             { ...amountParts(total), label: y.key === "all" ? `${y.from}–${y.to} 音樂補助` : `${title}音樂補助` },
-            { ...amountParts(matched), label: "對得到藝人的", grad: true },
-            { value: y.artists, unit: "組", label: "受補助藝人" },
+            { ...amountParts(matched), label: "已對應到藝人", grad: true },
+            { value: y.artists, unit: "組", label: "組藝人" },
             { value: fs.length, unit: "個", label: "補助單位" },
           ]}
         />
@@ -129,12 +129,12 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
           <OtherRecipients
             key={`${y.key}-${cur.name}`}
             data={cur.others}
-            title={`${cur.name}・${title}・其他受補助者`}
+            title={`${cur.name}・${title}・其他申請者`}
             className="glass rounded-[1.75rem] px-5 pt-4.5 pb-4"
           />
         </div>
-        <section aria-label="補助金額較高的藝人" className="flex flex-col gap-2 lg:hidden">
-          <h2 className="text-[0.8125rem] font-bold">{title}，各單位合計補助金額較高的藝人</h2>
+        <section aria-label="獲得最多補助的藝人" className="flex flex-col gap-2 lg:hidden">
+          <h2 className="text-[0.8125rem] font-bold">{title}，各單位合計獲得最多補助的藝人</h2>
           {y.bands.map((b) => (
             <ArtistLink key={b.name} a={b} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
               <b className="font-serif">{b.name}</b>
@@ -148,17 +148,17 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
             怎麼讀這張圖
           </h2>
           <p>
-            河越寬，錢越多。每個年度用同一把尺量（最多的那年撐滿），所以年跟年的粗細可以直接比；「全部」和「{years.at(-1)?.label}」是好幾年加起來，另外撐滿。右邊那段對得到藝人的錢太細了，所以放大給你看，倍數寫在標籤上。
+            河越寬，錢越多。每個年度用同一把尺量（最多的那年撐滿），所以年跟年的粗細可以直接比；「全部」和「{years.at(-1)?.label}」是好幾年加起來，另外撐滿。右邊那段已對應到藝人的補助太細了，所以放大給你看，倍數寫在標籤上。
           </p>
           <p>
-            「對得到藝人」是找得到是哪組藝人的補助；唱片公司、活動、個人，還有還沒比對的案子，都先放在「其他」。國藝會、文化部本部、地方政府的受補助者多是團隊、基金會和公司，還在慢慢比對，所以現在幾乎都在「其他」。順帶一提，影視局也是文化部的一部分，這裡的「文化部本部」是指它以外的各司。稅金不是專款專用，這張圖是按比例畫的示意。
+            「已對應到藝人」是找得到是哪組藝人的補助；唱片公司、活動、個人，還有還沒比對的案子，都先放在「其他」。國藝會、文化部本部、地方政府的申請者多是團隊、基金會和公司，還在慢慢比對，所以現在幾乎都在「其他」。順帶一提，影視局也是文化部的一部分，這裡的「文化部本部」是指它以外的各司。稅金不是專款專用，這張圖是按比例畫的示意。
           </p>
           <p className="flex flex-wrap gap-x-4 font-bold text-apricot">
             <Link href="/ledger" className="hover:underline">
-              逐年明細：帳本 →
+              逐年明細：補助總覽 →
             </Link>
             <Link href="/radio" className="hover:underline">
-              全部藝人：名冊 →
+              全部藝人 →
             </Link>
           </p>
         </section>
@@ -171,7 +171,7 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
           <tr>
             <th scope="col">單位</th>
             <th scope="col">合計</th>
-            <th scope="col">對得到藝人</th>
+            <th scope="col">已對應到藝人</th>
           </tr>
         </thead>
         <tbody>
@@ -362,10 +362,10 @@ function BigRiver({
 
         {/* 兩個節點旁的小標籤：只寫名稱與金額，說明放在河流下方，避免和單位標籤撞在一起 */}
         <p className="absolute right-[calc(38%+0.375rem)] -translate-y-1/2 rounded-full bg-[rgb(18_10_23/85%)] px-2.5 py-0.5 text-xs font-bold whitespace-nowrap" style={{ top: 40 + (matched * K) / 2 }}>
-          對得到藝人 <span className="font-display text-grad text-[0.9375rem] font-normal">{formatAmount(matched)}</span>
+          已對應到藝人 <span className="font-display text-grad text-[0.9375rem] font-normal">{formatAmount(matched)}</span>
         </p>
         <p className="absolute right-[calc(38%+0.375rem)] rounded-full bg-[rgb(18_10_23/85%)] px-2.5 py-0.5 text-xs font-bold whitespace-nowrap" style={{ top: otherY + 4 }}>
-          其他受補助者 <span className="font-display text-[0.9375rem] font-normal text-soft">{formatAmount(total - matched)}</span>
+          其他申請者 <span className="font-display text-[0.9375rem] font-normal text-soft">{formatAmount(total - matched)}</span>
         </p>
 
         {bands.map((b) => (
@@ -381,8 +381,8 @@ function BigRiver({
         ))}
       </div>
       <p className="absolute right-6 bottom-4 left-6 text-xs text-dim">
-        <b className="text-soft">對得到藝人的 {formatAmount(matched)}</b>流進 {y.artists} 組藝人，右邊放大 {Z < 10 ? Z.toFixed(1) : Math.round(Z)} 倍，才看得清楚一組一組。
-        <b className="text-soft">其他受補助者 {formatAmount(total - matched)}</b>：唱片公司、活動、演出，或是還沒對到藝人的案子。
+        <b className="text-soft">已對應到藝人的 {formatAmount(matched)}</b>流進 {y.artists} 組藝人，右邊放大 {Z < 10 ? Z.toFixed(1) : Math.round(Z)} 倍，才看得清楚一組一組。
+        <b className="text-soft">其他申請者 {formatAmount(total - matched)}</b>：唱片公司、活動、演出，或是還沒對應到藝人的案子。
       </p>
     </section>
   );
@@ -444,12 +444,12 @@ function FunderCard({ f, title }: { f: RiverFunder; title: string }) {
         </span>
         <span>
           <span className="font-display text-grad text-[1.75rem]">{formatAmount(f.matched)}</span>{" "}
-          <span className="text-[0.8125rem] text-dim">對得到藝人（{(ratio * 100).toFixed(ratio < 0.01 ? 2 : 1)}%）</span>
+          <span className="text-[0.8125rem] text-dim">已對應到藝人（{(ratio * 100).toFixed(ratio < 0.01 ? 2 : 1)}%）</span>
         </span>
       </p>
       {NOTE[f.name] && <p className="text-[0.8125rem] leading-relaxed text-soft">{NOTE[f.name]}</p>}
       {f.top.length === 0 ? (
-        <p className="text-[0.8125rem] text-dim">這段期間，這個單位的錢還沒對到名冊裡的藝人。</p>
+        <p className="text-[0.8125rem] text-dim">這段期間，這個單位的補助還沒對應到網站上的藝人。</p>
       ) : (
         <ol className="grid gap-2">
           {f.top.map((a) => (
@@ -467,13 +467,13 @@ function FunderCard({ f, title }: { f: RiverFunder; title: string }) {
         </ol>
       )}
       {f.top.length > 0 && ratio < 0.05 && (
-        <p className="text-xs text-dim">這個單位多半補助個人、團體或活動，還沒對到藝人，所以這裡只有零星幾組。</p>
+        <p className="text-xs text-dim">這個單位多半補助個人、團體或活動，還沒對應到藝人，所以這裡只有零星幾組。</p>
       )}
     </section>
   );
 }
 
-/** 有藝人頁就連過去，沒有就是一般文字（例如「其他 N 組」連到名冊）。 */
+/** 有藝人頁就連過去，沒有就是一般文字（例如「其他 N 組」連到藝人頁）。 */
 function ArtistLink({ a, className, style, children }: { a: RiverArtist | null; className?: string; style?: React.CSSProperties; children: React.ReactNode }) {
   if (a?.id) {
     return (
