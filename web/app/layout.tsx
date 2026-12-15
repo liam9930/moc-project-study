@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mx-auto w-full max-w-[90rem] px-5 pt-12 pb-6 text-sm text-dim md:px-10">
           <nav aria-label="頁尾" className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/about" className="hover:text-paper">
-              算法與資料來源
+              資料來源與排序
             </Link>
             <a href={ISSUE_URL} className="hover:text-paper">
               回報錯誤

@@ -140,7 +140,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
         <p className="text-xs text-dim">
           金額是新臺幣，都出自各單位的補助公告。政府採購音樂活動的標案另外整理，沒算在這裡。每人金額只是按人口比例換算，稅金不是專款專用。
           <Link href="/about" className="ml-1 font-bold text-apricot hover:underline">
-            算法與資料來源
+            資料來源與排序
           </Link>
         </p>
       </main>
