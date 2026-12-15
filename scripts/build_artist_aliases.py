@@ -5,7 +5,7 @@ crawl-shows.mjs 會讀這個檔，用演出標題與簡介比對，在每場演�
     python3 scripts/build_artist_aliases.py
 
 規則：
-- 只取 confidence 為 high / medium 的 artist_guess
+- 只取 confidence 為 high / medium 的 artist_guess，加上 artist_review.csv 裡人工確認（confirm＝Y）的藝人
 - 去掉年份、全形字、「首張」「本土」這類雜訊
 - 一個名字拆成中文段與英文段，各自當別名（「呂士軒 Trout Fresh」→「呂士軒」「Trout Fresh」）
 - 中文別名至少 2 字、英文至少 3 字母；太常見的字（樂團、音樂、band、live…）不算
@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'data/awards/artist_map.csv'
 OUT = ROOT / 'data/awards/artist_aliases.json'
+REVIEW = ROOT / 'data/awards/artist_review.csv'
+NAMES = ROOT / 'data/awards/artist_names.csv'
 
 STOP_CJK = {'樂團', '樂隊', '音樂', '工作室', '合唱團', '四重奏', '三重奏', '大樂團', '專輯', '首張', '本土', '台北', '臺北', '台灣', '臺灣', '巡迴', '演唱會', '發行', '計畫'}
 STOP_LATIN = {'band', 'the', 'live', 'music', 'tour', 'feat', 'records', 'studio', 'and', 'orchestra', 'quartet', 'trio', 'project', 'taiwan', 'taipei', 'dj', 'mr', 'ft'}
@@ -61,6 +63,24 @@ def aliases(name: str):
 
 def main():
     rows = list(csv.DictReader(open(SRC, encoding='utf-8-sig')))
+    # 人工確認過的比對（artist_review.csv 的 confirm＝Y）也算，當成 high
+    if REVIEW.exists():
+        ok = {(r['announcementId'], r['applicant'], r['caseName']): r['suggested'].strip()
+              for r in csv.DictReader(open(REVIEW, encoding='utf-8-sig'))
+              if r['confirm'].strip().upper() == 'Y' and r['suggested'].strip()}
+        for r in rows:
+            a = ok.get((r['announcementId'], r['applicant'], r['caseName']))
+            if a:
+                r['artist_guess'], r['confidence'] = a, 'high'
+    # 名稱統一（artist_names.csv）：canonical 留空＝不算藝人
+    if NAMES.exists():
+        canon = {r['variant']: r['canonical'].strip() for r in csv.DictReader(open(NAMES, encoding='utf-8-sig'))}
+        for r in rows:
+            g = re.sub(r'\s+', ' ', r['artist_guess']).strip()
+            if g in canon:
+                r['artist_guess'], r['variant'] = canon[g], g  # 舊寫法留著當別名
+                if not canon[g]:
+                    r['confidence'] = 'none'
     # 同一個藝人在不同年度可能寫法不同（「巴奈」「巴奈2020」「美秀集團2021」），先合併
     total = collections.Counter()
     years = collections.defaultdict(set)
@@ -74,6 +94,8 @@ def main():
         total[a] += int(r['amount'] or 0)
         years[a].add(r['year'])
         names[a].add(r['artist_guess'].strip())
+        if r.get('variant'):
+            names[a].add(r['variant'])
     out = []
     for a, amt in total.most_common():
         al = sorted({x for n in names[a] for x in aliases(n)})

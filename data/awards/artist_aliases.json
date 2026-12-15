@@ -18,16 +18,18 @@
  {
   "artist": "淺堤",
   "aliases": [
-   "淺堤"
+   "淺堤",
+   "淺堤樂團"
   ],
-  "totalAmount": 12275000,
+  "totalAmount": 12975000,
   "years": [
    "109",
    "110",
    "115"
   ],
   "namesOnSite": [
-   "淺堤"
+   "淺堤",
+   "淺堤樂團"
   ]
  },
  {
@@ -242,7 +244,25 @@
   ]
  },
  {
-  "artist": "青虫aoi",
+  "artist": "Cicada",
+  "aliases": [
+   "Cicada",
+   "Cicada樂團"
+  ],
+  "totalAmount": 4680000,
+  "years": [
+   "108",
+   "110",
+   "112",
+   "114"
+  ],
+  "namesOnSite": [
+   "Cicada",
+   "Cicada樂團"
+  ]
+ },
+ {
+  "artist": "青虫 aoi",
   "aliases": [
    "青虫",
    "青虫 aoi",
@@ -305,18 +325,21 @@
   ]
  },
  {
-  "artist": "Cicada",
+  "artist": "楊肅浩",
   "aliases": [
-   "Cicada"
+   "家內事",
+   "家內事 楊肅浩",
+   "楊肅浩"
   ],
-  "totalAmount": 3980000,
+  "totalAmount": 3800000,
   "years": [
-   "110",
+   "108",
    "112",
-   "114"
+   "115"
   ],
   "namesOnSite": [
-   "Cicada"
+   "家內事】楊肅浩",
+   "楊肅浩"
   ]
  },
  {
@@ -335,6 +358,25 @@
   ]
  },
  {
+  "artist": "格式塔少女",
+  "aliases": [
+   "ゲシュタルト乙女",
+   "格式塔少女",
+   "格式塔少女(ゲシュタルト乙女"
+  ],
+  "totalAmount": 3615148,
+  "years": [
+   "110",
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "格式塔少女",
+   "格式塔少女(ゲシュタルト乙女",
+   "格式塔少女（ゲシュタルト乙女"
+  ]
+ },
+ {
   "artist": "DJ MR. GIN",
   "aliases": [
    "DJ MR. GIN",
@@ -346,6 +388,23 @@
   ],
   "namesOnSite": [
    "DJ MR. GIN"
+  ]
+ },
+ {
+  "artist": "聲子蟲",
+  "aliases": [
+   "聲子蟲",
+   "聲子蟲樂團"
+  ],
+  "totalAmount": 3500000,
+  "years": [
+   "110",
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "聲子蟲",
+   "聲子蟲樂團"
   ]
  },
  {
@@ -375,6 +434,26 @@
   ],
   "namesOnSite": [
    "許郁瑛"
+  ]
+ },
+ {
+  "artist": "A Root 同根生",
+  "aliases": [
+   "A Root",
+   "A Root 同根生",
+   "A_Root同根生",
+   "Root",
+   "同根生"
+  ],
+  "totalAmount": 3400000,
+  "years": [
+   "110",
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "A Root 同根生",
+   "A_Root同根生"
   ]
  },
  {
@@ -549,23 +628,6 @@
   ]
  },
  {
-  "artist": "格式塔少女(ゲシュタルト乙女",
-  "aliases": [
-   "ゲシュタルト乙女",
-   "格式塔少女",
-   "格式塔少女(ゲシュタルト乙女"
-  ],
-  "totalAmount": 2915148,
-  "years": [
-   "113",
-   "115"
-  ],
-  "namesOnSite": [
-   "格式塔少女(ゲシュタルト乙女",
-   "格式塔少女（ゲシュタルト乙女"
-  ]
- },
- {
   "artist": "Vast & Hazy",
   "aliases": [
    "Vast & Hazy"
@@ -594,21 +656,6 @@
   ]
  },
  {
-  "artist": "聲子蟲樂團",
-  "aliases": [
-   "聲子蟲",
-   "聲子蟲樂團"
-  ],
-  "totalAmount": 2800000,
-  "years": [
-   "113",
-   "115"
-  ],
-  "namesOnSite": [
-   "聲子蟲樂團"
-  ]
- },
- {
   "artist": "以莉高露",
   "aliases": [
    "以莉高露"
@@ -621,6 +668,22 @@
   "namesOnSite": [
    "以莉高露",
    "以莉高露2019"
+  ]
+ },
+ {
+  "artist": "謝宇威",
+  "aliases": [
+   "謝宇威",
+   "謝宇威樂團"
+  ],
+  "totalAmount": 2800000,
+  "years": [
+   "107",
+   "108"
+  ],
+  "namesOnSite": [
+   "謝宇威",
+   "謝宇威樂團"
   ]
  },
  {
@@ -664,22 +727,6 @@
   ],
   "namesOnSite": [
    "The Fur."
-  ]
- },
- {
-  "artist": "A_Root同根生",
-  "aliases": [
-   "A_Root同根生",
-   "Root",
-   "同根生"
-  ],
-  "totalAmount": 2700000,
-  "years": [
-   "113",
-   "115"
-  ],
-  "namesOnSite": [
-   "A_Root同根生"
   ]
  },
  {
@@ -792,20 +839,6 @@
   ],
   "namesOnSite": [
    "Mong Tong 夢東"
-  ]
- },
- {
-  "artist": "楊肅浩",
-  "aliases": [
-   "楊肅浩"
-  ],
-  "totalAmount": 2500000,
-  "years": [
-   "108",
-   "115"
-  ],
-  "namesOnSite": [
-   "楊肅浩"
   ]
  },
  {
@@ -972,10 +1005,11 @@
   ]
  },
  {
-  "artist": "洪信傑- JAY HUNG(ONE",
+  "artist": "洪信傑 JAY HUNG",
   "aliases": [
    "JAY HUNG",
    "洪信傑",
+   "洪信傑 JAY HUNG",
    "洪信傑- JAY HUNG(ONE"
   ],
   "totalAmount": 2200000,
@@ -983,6 +1017,7 @@
    "110"
   ],
   "namesOnSite": [
+   "洪信傑 JAY HUNG",
    "洪信傑- JAY HUNG（ONE"
   ]
  },
@@ -1087,6 +1122,22 @@
   ],
   "namesOnSite": [
    "Itih⾼郅程⾸張"
+  ]
+ },
+ {
+  "artist": "鄒序",
+  "aliases": [
+   "鄒序",
+   "鄒序樂團"
+  ],
+  "totalAmount": 2000000,
+  "years": [
+   "111",
+   "114"
+  ],
+  "namesOnSite": [
+   "鄒序",
+   "鄒序樂團"
   ]
  },
  {
@@ -1334,7 +1385,7 @@
   ]
  },
  {
-  "artist": "問題總部It's Your Fault",
+  "artist": "問題總部 It's Your Fault",
   "aliases": [
    "It's Your Fault",
    "It's your fault",
@@ -1539,19 +1590,6 @@
   ],
   "namesOnSite": [
    "白安"
-  ]
- },
- {
-  "artist": "謝宇威",
-  "aliases": [
-   "謝宇威"
-  ],
-  "totalAmount": 1500000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "謝宇威"
   ]
  },
  {
@@ -2216,19 +2254,6 @@
   ]
  },
  {
-  "artist": "鄒序",
-  "aliases": [
-   "鄒序"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "鄒序"
-  ]
- },
- {
   "artist": "Feng E: Redefining",
   "aliases": [
    "Feng E",
@@ -2404,21 +2429,6 @@
   ],
   "namesOnSite": [
    "蕭閎仁-爵氏再現"
-  ]
- },
- {
-  "artist": "家內事 楊肅浩",
-  "aliases": [
-   "家內事",
-   "家內事 楊肅浩",
-   "楊肅浩"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "112"
-  ],
-  "namesOnSite": [
-   "家內事】楊肅浩"
   ]
  },
  {
@@ -2902,20 +2912,6 @@
   ]
  },
  {
-  "artist": "謝宇威樂團",
-  "aliases": [
-   "謝宇威",
-   "謝宇威樂團"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "謝宇威樂團"
-  ]
- },
- {
   "artist": "台灣英雄",
   "aliases": [
    "台灣英雄"
@@ -3021,20 +3017,6 @@
   ],
   "namesOnSite": [
    "Sophie Lu"
-  ]
- },
- {
-  "artist": "N2:那屋瓦二號",
-  "aliases": [
-   "N2:那屋瓦二號",
-   "那屋瓦二號"
-  ],
-  "totalAmount": 1200000,
-  "years": [
-   "112"
-  ],
-  "namesOnSite": [
-   "《 N2：那屋瓦二號"
   ]
  },
  {
@@ -3658,6 +3640,22 @@
   ],
   "namesOnSite": [
    "呂程程"
+  ]
+ },
+ {
+  "artist": "鹿比 ∞ 吠陀",
+  "aliases": [
+   "鹿比 ∞ 吠陀",
+   "鹿比吠陀"
+  ],
+  "totalAmount": 900000,
+  "years": [
+   "107",
+   "108"
+  ],
+  "namesOnSite": [
+   "鹿比 ∞ 吠陀",
+   "鹿比吠陀"
   ]
  },
  {
@@ -6010,19 +6008,6 @@
   ]
  },
  {
-  "artist": "鄒序樂團",
-  "aliases": [
-   "鄒序樂團"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "111"
-  ],
-  "namesOnSite": [
-   "鄒序樂團"
-  ]
- },
- {
   "artist": "倒車入庫 Reversing into Garage",
   "aliases": [
    "Reversing into Garage",
@@ -6311,21 +6296,6 @@
   ]
  },
  {
-  "artist": "A Root 同根生",
-  "aliases": [
-   "A Root",
-   "A Root 同根生",
-   "同根生"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "A Root 同根生"
-  ]
- },
- {
   "artist": "粗大BAND",
   "aliases": [
    "粗大BAND"
@@ -6473,19 +6443,6 @@
   ]
  },
  {
-  "artist": "聲子蟲",
-  "aliases": [
-   "聲子蟲"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "聲子蟲"
-  ]
- },
- {
   "artist": "DIZLIKE",
   "aliases": [
    "DIZLIKE"
@@ -6567,19 +6524,6 @@
   ],
   "namesOnSite": [
    "icyball 冰球樂團"
-  ]
- },
- {
-  "artist": "格式塔少女",
-  "aliases": [
-   "格式塔少女"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "格式塔少女"
   ]
  },
  {
@@ -6752,19 +6696,6 @@
   ],
   "namesOnSite": [
    "雨國樂團"
-  ]
- },
- {
-  "artist": "淺堤樂團",
-  "aliases": [
-   "淺堤樂團"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "淺堤樂團"
   ]
  },
  {
@@ -7116,33 +7047,6 @@
   ],
   "namesOnSite": [
    "YUFU CHEN個人樂隊"
-  ]
- },
- {
-  "artist": "Cicada樂團",
-  "aliases": [
-   "Cicada",
-   "Cicada樂團"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "Cicada樂團"
-  ]
- },
- {
-  "artist": "鹿比 ∞ 吠陀",
-  "aliases": [
-   "鹿比 ∞ 吠陀"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "鹿比 ∞ 吠陀"
   ]
  },
  {
@@ -7548,6 +7452,19 @@
   ]
  },
  {
+  "artist": "張璿",
+  "aliases": [
+   "張璿"
+  ],
+  "totalAmount": 550443,
+  "years": [
+   "113"
+  ],
+  "namesOnSite": [
+   "張璿"
+  ]
+ },
+ {
   "artist": "倒車入庫",
   "aliases": [
    "倒車入庫"
@@ -7781,19 +7698,6 @@
   ],
   "namesOnSite": [
    "鄭百恩"
-  ]
- },
- {
-  "artist": "鹿比吠陀",
-  "aliases": [
-   "鹿比吠陀"
-  ],
-  "totalAmount": 200000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "鹿比吠陀"
   ]
  },
  {
