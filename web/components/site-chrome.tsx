@@ -34,8 +34,8 @@ export function SiteHeader({ issue }: { issue: string }) {
   const text = useSearchText();
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    // 已經在藝人頁就不用跳頁（打字時已經篩好了）；從其他頁搜尋，預設找所有年份
-    if (!onRadio) router.push(`/radio?year=all&q=${encodeURIComponent(text.trim())}`);
+    // 已經在藝人頁就不用跳頁（打字時已經篩好了）；從其他頁搜尋，預設找全部單位、所有年份
+    if (!onRadio) router.push(`/radio?funder=all&year=all&q=${encodeURIComponent(text.trim())}`);
   }
   return (
     <header className="border-b border-paper/35">
