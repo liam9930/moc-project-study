@@ -17,6 +17,8 @@ import type {
   Nomination,
   OtherFunding,
   OtherGrant,
+  OtherList,
+  OtherRecipient,
   RiverArtist,
   RiverFunder,
   RiverYear,
@@ -39,7 +41,7 @@ type RawGrant = {
   announcement: string;
   publishDate: string;
 };
-type RawArtist = { name: string; grants: number[]; shows: Show[]; nominees?: number[] };
+type RawArtist = { name: string; grants: number[]; shows: Show[]; nominees?: number[]; memberNoms?: (Nomination & { member: string })[] };
 type RawNominee = { name: string; noms: Nomination[] };
 
 function readJson<T>(name: string): T {
@@ -94,7 +96,8 @@ function build(): Built {
       cells.set(key, c);
     }
 
-    const noms = (a.nominees ?? []).flatMap((i) => nominees[i]?.noms ?? []).sort((x, y) => y.year - x.year);
+    // 藝人自己的入圍，加上團員以這個樂團的作品得的個人獎
+    const noms = [...(a.nominees ?? []).flatMap((i) => nominees[i]?.noms ?? []), ...(a.memberNoms ?? [])].sort((x, y) => y.year - x.year);
 
     // 網站範圍以外的單位（國藝會、文化部其他司處、地方文化局……）
     const other = new Map<string, OtherFunding>();
@@ -201,6 +204,48 @@ export function getOtherGrants(): OtherGrant[] {
   return build().others;
 }
 
+/** 「其他受補助者」預設最多列幾位申請者、每位最多列幾個案名（控制頁面大小）。 */
+const OTHER_APPLICANTS = 40;
+const OTHER_CASES = 6;
+
+/** 沒對到藝人的補助，依申請者合計，金額大的在前。 */
+export function groupOthers(
+  rows: { applicant: string; program: string; caseName: string; amount: number }[],
+  maxApplicants = OTHER_APPLICANTS,
+  maxCases = OTHER_CASES,
+): OtherList {
+  const by = new Map<string, { amount: number; count: number; programs: Set<string>; cases: { name: string; amount: number }[] }>();
+  for (const r of rows) {
+    const key = r.applicant || "（未列申請者）";
+    const e = by.get(key) ?? { amount: 0, count: 0, programs: new Set<string>(), cases: [] };
+    e.amount += r.amount;
+    e.count += 1;
+    e.programs.add(r.program);
+    e.cases.push({ name: r.caseName, amount: r.amount });
+    by.set(key, e);
+  }
+  const all = [...by.entries()].sort((a, b) => b[1].amount - a[1].amount);
+  const list: OtherRecipient[] = all.slice(0, maxApplicants).map(([applicant, e]) => ({
+    applicant,
+    amount: e.amount,
+    count: e.count,
+    programs: [...e.programs],
+    cases: e.cases.sort((a, b) => b.amount - a.amount).slice(0, maxCases),
+  }));
+  const rest = all.slice(maxApplicants);
+  return { list, restApplicants: rest.length, restAmount: rest.reduce((s, [, e]) => s + e.amount, 0) };
+}
+
+/** 帳本用：每個單位、每一年的「其他受補助者」，key 是 `${funder}-${year}`。 */
+export function getOthersByFunderYear(): Record<string, OtherList> {
+  const groups = new Map<string, OtherGrant[]>();
+  for (const g of getOtherGrants()) {
+    const k = `${g.funder}-${g.year}`;
+    groups.set(k, [...(groups.get(k) ?? []), g]);
+  }
+  return Object.fromEntries([...groups].map(([k, rows]) => [k, groupOthers(rows)]));
+}
+
 export function getArtistIds(): string[] {
   return [...build().details.keys()];
 }
@@ -287,15 +332,15 @@ export function getUpcomingShows(): UpcomingShow[] {
 
 // ---- 稅金之河 ----
 
-/** 稅金之河的單位分組：四個中央單位各自一條，文化部其他司處合成「文化部」，其餘（地方政府、傳藝中心）合成一條。 */
-export const RIVER_FUNDERS = ["影視局", "客委會", "國藝會", "文化部", "地方政府與其他", "原民會"] as const;
+/** 稅金之河的單位分組：四個中央單位各自一條，文化部其他司處合成「文化部本部」（影視局也隸屬文化部，但流行音樂補助主要由它發，所以單獨一條），其餘（地方政府、傳藝中心）合成一條。 */
+export const RIVER_FUNDERS = ["影視局", "客委會", "國藝會", "文化部本部", "地方政府與其他", "原民會"] as const;
 const RIVER_GROUP: Record<string, (typeof RIVER_FUNDERS)[number]> = {
   文化部影視及流行音樂產業局: "影視局",
   客家委員會: "客委會",
   國家文化藝術基金會: "國藝會",
   原住民族委員會: "原民會",
 };
-const riverGroup = (funder: string) => RIVER_GROUP[funder] ?? (funder.startsWith("文化部") ? "文化部" : "地方政府與其他");
+const riverGroup = (funder: string) => RIVER_GROUP[funder] ?? (funder.startsWith("文化部") ? "文化部本部" : "地方政府與其他");
 
 /** 2018 年起逐年列，之前的資料少（只有國藝會、客委會與少數地方政府），合成一段。 */
 const RIVER_FIRST_YEAR = 2018;
@@ -305,7 +350,7 @@ const RIVER_FIRST_YEAR = 2018;
  * 和網站其他頁不同，這裡不限 FUNDERS 與 FIRST_YEAR–LAST_YEAR 的範圍，要呈現補助的全貌。
  */
 export function getRiver(): RiverYear[] {
-  type G = { adYear: number | null; funder: string; artist: string; amount: number; flags: string };
+  type G = { adYear: number | null; funder: string; artist: string; amount: number; flags: string; applicant: string; program: string; case: string };
   const grants = readJson<G[]>("grants.json").filter((g) => g.adYear && !g.flags.includes("網站重複列"));
   const pages = new Set(getArtistIds());
   const link = (name: string): RiverArtist["id"] => (pages.has(artistId(name)) ? artistId(name) : null);
@@ -335,6 +380,7 @@ export function getRiver(): RiverYear[] {
         total: own.reduce((s, g) => s + g.amount, 0),
         matched: [...byArtist.values()].reduce((s, v) => s + v, 0),
         top: top(byArtist, 5),
+        others: groupOthers(own.filter((g) => !g.artist).map((g) => ({ applicant: g.applicant, program: g.program, caseName: g.case, amount: g.amount })), 20, 4),
       };
     }).filter((f) => f.total > 0);
     const byArtist = new Map<string, number>();

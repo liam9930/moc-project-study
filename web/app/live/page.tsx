@@ -6,7 +6,7 @@ import { shortCity } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "現場",
-  description: "受補助的臺灣藝人近期在哪裡演出。聽了喜歡，就去現場。",
+  description: "曲終耳畔，再會臺前。受補助的臺灣藝人，近期在哪裡演出。",
 };
 
 export default function LivePage() {
@@ -23,9 +23,10 @@ export default function LivePage() {
           <>
             <section>
               <p className="rise kicker text-grad">現場特輯・近期演出</p>
-              <h1 className="rise rise-1 mt-1.5 font-serif text-5xl leading-[1.12] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
-                聽了喜歡，<br className="lg:hidden" />
-                就去<span className="text-grad">現場</span>。
+              <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-5xl leading-[1.12] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
+                {/* 平仄：曲終耳畔（仄平仄仄），再會臺前（仄仄平平）；耳畔對臺前。 */}
+                曲終耳畔，<br />
+                再會<span className="text-grad">臺前</span>。
               </h1>
             </section>
             <StatStrip
@@ -39,7 +40,7 @@ export default function LivePage() {
         }
         footer={
           <p className="text-xs text-dim">
-            只收 KKTIX、iNDIEVOX 上受補助藝人的售票演出，每天更新。「大家出了」是這組藝人歷年拿到的補助總額。場館座標來自臺北市門牌資料與
+            這裡收的是 KKTIX、iNDIEVOX 上受補助藝人的售票演出，每天更新。「累計補助」是這組藝人這些年獲得的補助加起來。場館座標來自臺北市門牌資料與
             OpenStreetMap（© OpenStreetMap contributors）。
           </p>
         }

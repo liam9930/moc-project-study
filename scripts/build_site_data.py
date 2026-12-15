@@ -26,6 +26,19 @@ evals = read(D / 'awards' / 'eval_table.csv')
 shows = read(D / 'shows.csv') if (D / 'shows.csv').exists() else []
 assert len(awards) == len(amap)
 
+# 人工確認的藝人比對（data/awards/artist_review.csv）：confirm 填 Y 的列，採用 suggested 當藝人。
+# 用公告 id＋申請者＋案名對回 artist_map，重跑 build_artists.py 也不會洗掉。
+REVIEW = D / 'awards' / 'artist_review.csv'
+reviewed = {
+    (r['announcementId'], r['applicant'], r['caseName']): r['suggested'].strip()
+    for r in (read(REVIEW) if REVIEW.exists() else [])
+    if r['confirm'].strip().upper() == 'Y' and r['suggested'].strip()
+}
+
+# 藝人名稱統一（data/awards/artist_names.csv）：同一組藝人的不同寫法、案名殘字。canonical 留空＝不算藝人。
+NAMES_CSV = D / 'awards' / 'artist_names.csv'
+canonical = {r['variant']: r['canonical'].strip() for r in (read(NAMES_CSV) if NAMES_CSV.exists() else [])}
+
 def norm(s):
     return re.sub(r'[\s　「」《》〈〉()（）\-_.,，、:：!！?？\'"]', '', (s or '')).lower()
 
@@ -102,6 +115,14 @@ for i, (a, m) in enumerate(zip(awards, amap)):
     guess = re.sub(r'\s+', ' ', m['artist_guess']).strip()
     # 和 build_artists.py 的 artist_summary 一致：只有 high / medium 算確定的藝人，low 只當「可能是」
     artist = guess if m['confidence'] in ('high', 'medium') else ''
+    confidence = m['confidence']
+    manual = reviewed.get((m['announcementId'], applicant, case))
+    if manual:
+        artist, guess, confidence = manual, manual, 'manual'
+    if artist in canonical:
+        artist = guess = canonical[artist]
+        if not artist:
+            confidence = 'none'
     amount = num(m['amount'])
     keys = [norm(applicant)] + ([norm(artist)] if artist else [])
     hit = match_eval(year, keys, case, amount, m['program'])
@@ -122,7 +143,7 @@ for i, (a, m) in enumerate(zip(awards, amap)):
         'case': case,
         'amount': amount,
         'artist': artist,
-        'artistConfidence': m['confidence'],
+        'artistConfidence': confidence,
         'artistGuess': guess if not artist else '',
         # 申請者不是藝人本人、藝人名是從案名比對出來的（build_artists.py 第二輪）
         'artistFromCase': m['method'].startswith('known_artist_in_case'),
@@ -295,6 +316,12 @@ if (MA / 'funders_summary.json').exists() and (MA / 'summary.json').exists():
     for i, n in enumerate(nominees):
         if n['artist'] in artists:
             artists[n['artist']].setdefault('nominees', []).append(i)
+    # 團員以這個樂團的作品拿到的個人獎（scripts/build_band_members.py 產生，人工確認過的才有）
+    member_path = MA / 'member_awards.json'
+    if member_path.exists():
+        for band, ms in json.load(open(member_path, encoding='utf-8')).items():
+            if band in artists:
+                artists[band]['memberNoms'] = ms
     award_stats = {'moc': json.load(open(MA / 'summary.json', encoding='utf-8')),
                    'cols': fs['cols'], 'groups': fs['groups'], 'byFunder': fs['byFunder'], 'nominees': nominees}
     json.dump(award_stats, open(OUT / 'awards.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

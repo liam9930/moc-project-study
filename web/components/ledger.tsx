@@ -4,10 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { cn } from "cn";
 import { Chip } from "@/components/chip";
+import { OtherRecipients } from "@/components/other-recipients";
 import { StatStrip } from "@/components/stat-strip";
 import type { FunderKey } from "@/lib/constants";
 import { amountParts, formatAmount, shortProgram } from "@/lib/format";
-import type { FunderStat } from "@/lib/types";
+import type { FunderStat, OtherList } from "@/lib/types";
 
 export type TopArtist = { id: string; name: string; amount: number };
 
@@ -18,7 +19,7 @@ const PROGRAM_ROWS = 7;
  * 帳本：每個單位每年花了多少（長條圖），選一年看錢怎麼分、拿最多的藝人。
  * 所有單位共用同一個刻度，小單位的長條就是比較短。
  */
-export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<string, TopArtist[]> }) {
+export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: Record<string, TopArtist[]>; others: Record<string, OtherList> }) {
   const [fk, setFk] = useState<FunderKey>(funders[0].key);
   const f = funders.find((x) => x.key === fk)!;
   const [yi, setYi] = useState(f.years.length - 1);
@@ -38,10 +39,11 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
     <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-5 md:px-10 md:pt-7">
       <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
         <section>
-          <p className="rise kicker text-grad">帳本・補助去了哪裡</p>
-          <h1 className="rise rise-1 mt-1.5 font-serif text-5xl leading-[1.12] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
-            這筆錢，<br className="lg:hidden" />
-            花在<span className="text-grad">哪裡</span>。
+          <p className="rise kicker text-grad">帳本・一筆一筆</p>
+          <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-5xl leading-[1.12] font-black tracking-[-0.02em] lg:text-[5rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
+            {/* 平仄：來處有據（平仄仄仄），去處分明（仄仄平平）；來對去，有據對分明。 */}
+            來處有據，<br />
+            去處<span className="text-grad">分明</span>。
           </h1>
         </section>
 
@@ -109,7 +111,7 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
             </div>
           </div>
           <figcaption className="mt-2 text-xs text-dim">
-            {f.full}各年度的{f.subject}補助（新臺幣）。點長條看那一年。所有單位共用同一個刻度。
+            {f.full}各年度的{f.subject}補助（新臺幣）。點一根長條，看看那一年。每個單位用同一把尺，所以可以直接比。
           </figcaption>
         </figure>
 
@@ -136,7 +138,7 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
         </details>
 
         <p className="text-xs text-dim">
-          單位是新臺幣，來自各單位的補助公告；音樂相關的政府標案另計，不算在這裡。每人金額按人口比例換算，稅金不是專款專用。
+          金額是新臺幣，都出自各單位的補助公告。政府買音樂活動的標案是另一本帳，沒算在這裡。每人金額只是按人口比例換算，稅金不是專款專用。
           <Link href="/about" className="ml-1 font-bold text-apricot hover:underline">
             算法與資料來源
           </Link>
@@ -156,7 +158,7 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
             />
             <section className="glass rounded-[1.75rem] px-5 py-4.5">
               <h2 className="kicker mb-2 text-soft">
-                {y.ad} {f.name}・依補助項目
+                {y.ad} {f.name}・錢花在哪些項目
               </h2>
               <ul>
                 {rows.map((p) => (
@@ -172,10 +174,10 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
             </section>
             <section className="glass rounded-[1.75rem] px-5 pt-4.5 pb-3">
               <h2 className="kicker text-soft">
-                {y.ad} {f.name}・拿最多的藝人
+                {y.ad} {f.name}・補助金額較高的藝人
               </h2>
               {tops.length === 0 ? (
-                <p className="py-3 text-sm text-dim">這一年的補助都沒有對到特定藝人。</p>
+                <p className="py-3 text-sm text-dim">這一年的補助，還沒對到是哪組藝人。</p>
               ) : (
                 <ol>
                   {tops.map((a, i) => (
@@ -189,11 +191,19 @@ export function Ledger({ funders, top }: { funders: FunderStat[]; top: Record<st
                   ))}
                 </ol>
               )}
-              <p className="py-2 text-xs text-dim">只列對得到藝人的補助。公司、工作室申請的案子算在「其他受補助者」。</p>
+              <p className="py-2 text-xs text-dim">這裡只列找得到藝人的補助；公司、工作室申請的案子，記在下面的「其他受補助者」。</p>
             </section>
+            {others[`${fk}-${y.year}`] && (
+              <OtherRecipients
+                key={`${fk}-${y.year}`}
+                data={others[`${fk}-${y.year}`]}
+                title={`${y.ad} ${f.name}・其他受補助者`}
+                className="glass rounded-[1.75rem] px-5 pt-4.5 pb-4"
+              />
+            )}
           </>
         ) : (
-          <p className="text-dim">{f.name} {y.ad} 年沒有資料。</p>
+          <p className="text-dim">{f.name} {y.ad} 年還沒有資料喔。</p>
         )}
       </aside>
     </div>

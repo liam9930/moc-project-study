@@ -92,6 +92,8 @@ export type Nomination = {
   winner: boolean;
   category: string;
   work: string;
+  /** 團員個人得的獎（樂手、作曲、作詞、編曲、製作人），以這個樂團的作品 */
+  member?: string;
 };
 
 export type Show = {
@@ -131,6 +133,26 @@ export type ArtistLite = { id: string; name: string; work: string | null; total:
 /** 稅金之河：一個藝人（或「其他」）拿到的金額。id 是藝人頁的 id，沒有藝人頁就是 null。 */
 export type RiverArtist = { name: string; id: string | null; amount: number };
 
+/** 「其他受補助者」清單的一位申請者：沒有對到名冊藝人的補助，依申請者合計。 */
+export type OtherRecipient = {
+  applicant: string;
+  amount: number;
+  /** 筆數 */
+  count: number;
+  /** 補助項目（去重） */
+  programs: string[];
+  /** 案名，金額大的在前（只列前幾筆，見 groupOthers） */
+  cases: { name: string; amount: number }[];
+};
+
+/** 某個單位、某段期間的「其他受補助者」：前幾名申請者，其餘只給筆數與金額。 */
+export type OtherList = {
+  list: OtherRecipient[];
+  /** 沒列出來的申請者 */
+  restApplicants: number;
+  restAmount: number;
+};
+
 /** 稅金之河中間的一個補助單位（幾個地方政府合成「地方政府與其他」）。金額都是元。 */
 export type RiverFunder = {
   name: string;
@@ -139,6 +161,8 @@ export type RiverFunder = {
   matched: number;
   /** 這個單位拿最多的藝人，最多 5 組 */
   top: RiverArtist[];
+  /** 沒對到藝人的錢流向哪些申請者 */
+  others: OtherList;
 };
 
 /** 某一個年度（或「全部」「2017 以前」這種多年合計）的稅金之河。 */

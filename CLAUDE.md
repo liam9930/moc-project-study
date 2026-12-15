@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 專案概要
 
-政府用稅金補助音樂的資料（起點是文化部影視局流行音樂補助，另有國藝會、文化部影視司、客委會、原民會、臺中市新聞局、高雄市文化局、臺北市文化局、臺南市文化局、花蓮縣文化局，放在 `data/funders/`），音樂相關的政府標案（`data/tenders/`，和補助分開、不算進補助總額），加上全臺現場演出資料的收集。要回答兩個問題：補助的錢去了哪裡、產生了什麼？音樂實際在哪裡發生？README、程式註解、commit 訊息都用繁體中文（臺，不用台），新寫的內容照這個慣例。
+政府用稅金補助音樂的資料（起點是文化部影視局流行音樂補助，另有國藝會、文化部影視司、客委會、原民會、臺中市新聞局、高雄市文化局、臺北市文化局、臺南市文化局、花蓮縣文化局，放在 `data/funders/`），音樂相關的政府標案（`data/tenders/`，和補助分開、不算進補助總額），加上全臺現場演出資料的收集。要回答兩個問題：補助的錢去了哪裡、產生了什麼？音樂實際在哪裡發生？README、程式註解、commit 訊息都用繁體中文（臺，不用台），新寫的內容照這個慣例。網站文案要讓受補助的音樂人也願意推廣：說「獲得補助」不說「拿補助」、不排名誰拿最多，細則見 `docs/projects/README.md` 的「共通原則」。
 
 ## 指令
 
@@ -18,6 +18,7 @@ node download-attachments.mjs --only 效益評估
 python3 scripts/build_artist_aliases.py   # artist_map.csv → data/awards/artist_aliases.json
 python3 scripts/fetch_music_awards.py     # 金曲獎、金音創作獎入圍名單（中文維基百科）→ data/music_awards/nominees.csv
 python3 scripts/compare_music_awards.py   # 受補助藝人 × 金曲／金音入圍 → data/music_awards/summary.md 等
+python3 scripts/build_band_members.py      # 受補助樂團的團員候選 → data/music_awards/band_members.csv（confirm 填 Y）；已確認的團員獎項 → member_awards.json，要在 build_site_data.py 之後跑，再重跑一次 build_site_data.py 才會進網站
 python3 scripts/compare_funders_awards.py # 金曲／金音入圍者 × 各補助單位（影視局、文化部其他司處、國藝會、客委會、原民會、八個地方政府單位）→ funders_summary.md 等
 ```
 
@@ -29,7 +30,7 @@ python3 scripts/compare_funders_awards.py # 金曲／金音入圍者 × 各補�
 
 兩條獨立的管線，在「受補助藝人」交會：
 
-1. **補助**：`crawl-awards.mjs` → `data/awards.csv`（原始，`data/raw/` 是 HTML 快取，不進版控）→ `scripts/build_artists.py` 推出申請案對應哪位藝人（`artist_map.csv`，含 confidence：high/medium/low/none，並修正網站 107–108 年欄位錯置）→ `build_artist_aliases.py` 只取 high/medium 產生比對別名。誤判的短名字加進該腳本的 `AMBIGUOUS` 再重跑。
+1. **補助**：`crawl-awards.mjs` → `data/awards.csv`（原始，`data/raw/` 是 HTML 快取，不進版控）→ `scripts/build_artists.py` 推出申請案對應哪位藝人（`artist_map.csv`，含 confidence：high/medium/low/none，並修正網站 107–108 年欄位錯置）→ `build_artist_aliases.py` 只取 high/medium 產生比對別名。誤判的短名字加進該腳本的 `AMBIGUOUS` 再重跑。比對漏掉或信心太低的，在 `data/awards/artist_review.csv` 人工確認：`confirm` 填 Y 的列，`build_site_data.py` 與 `build_artist_aliases.py` 會採用 `suggested` 當藝人（用公告 id＋申請者＋案名對回，重跑 `build_artists.py` 不會洗掉）。同一組藝人的不同寫法、案名殘字，在 `data/awards/artist_names.csv` 統一（variant → canonical，canonical 留空＝不算藝人）；兩支腳本都會套用，舊寫法保留為別名。
 2. **演出**：`crawl-shows.mjs` 的三個來源，依序：
    - `venues.json` 中場館自己的 KKTIX（`<slug>.kktix.cc/events.json`）與 iNDIEVOX 頁面：全部收。
    - KKTIX 全站最新活動：只留地點對得上場館的，並把它的主辦單位子網域自動加進 `organizers.json` 的 `discovered`。

@@ -19,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/artist/[id]">): Promise<Metadata> {
   const a = getArtist((await params).id);
-  return a ? { title: a.name, description: `${a.name}歷年拿到的音樂補助共 ${formatAmount(a.total)}元。聽聽看你的稅做出了什麼。` } : {};
+  return a ? { title: a.name, description: `${a.name}歷年受音樂補助共 ${formatAmount(a.total)}元。這裡面也有你繳的一小份，要不要聽聽看它變成了什麼？` } : {};
 }
 
 function Kicker({ children }: { children: React.ReactNode }) {
@@ -71,7 +71,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
             stats={[
               { ...amountParts(a.total), label: "累計補助", grad: true },
               { value: a.grants.length, unit: "筆", label: formatYears(a.years.map(toAD)) },
-              { value: perPerson(a.total), unit: "元", label: "平均每人出了" },
+              { value: perPerson(a.total), unit: "元", label: "攤到每人約" },
               { value: upcoming.length, unit: "場", label: "近期演出" },
             ]}
           />
@@ -98,7 +98,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                       {g.funder}・{shortProgram(g.program)}
                       {g.applicant !== a.name && `・申請者：${g.applicant}`}
                     </span>
-                    <span>每人約 {perPerson(g.amount)} 元</span>
+                    <span>攤到每人約 {perPerson(g.amount)} 元</span>
                   </p>
                   <p className="mt-0.5 text-[0.6875rem] text-dim/80">
                     出處：{g.announcement}（{g.publishDate}）
@@ -116,6 +116,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                   <li key={i} className="flex flex-wrap items-baseline gap-x-3 border-b border-paper/12 py-2 text-sm">
                     <span className="font-display text-base">{n.year}</span>
                     <span>
+                      {n.member && <span className="text-soft">團員 {n.member}・</span>}
                       {n.award}・{n.category}
                     </span>
                     {n.work && <span className="text-dim">{n.work}</span>}
@@ -139,13 +140,13 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-xs text-dim">這些單位還沒放進網站的單位切換，不算進上面的累計。</p>
+              <p className="mt-2 text-xs text-dim">這些單位還沒放進網站的單位切換，所以沒算進上面的累計。</p>
             </section>
           )}
 
           <p className="text-xs text-dim">
-            金額來自各單位的補助公告，案子對應到哪組藝人是用名稱比對推出來的，可能出錯。每人金額按人口比例換算，稅金不是專款專用。
-            資料有誤？
+            金額都出自各單位的補助公告。哪個案子是哪組藝人的，是用名字比對推出來的，難免會認錯人。每人金額只是按人口比例換算，稅金不是專款專用。
+            發現哪裡怪怪的？
             <a href={ISSUE_URL} className="ml-1 font-bold text-apricot hover:underline">
               回報錯誤
             </a>
@@ -157,7 +158,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
             <Kicker>近期演出</Kicker>
             {upcoming.length === 0 ? (
               <p className="mt-2 text-sm text-dim">
-                目前沒有抓到售票演出{pastCount > 0 && `（過去有 ${pastCount} 場紀錄）`}。追蹤之後，有新演出會列在「我的」。
+                最近好像沒有售票演出{pastCount > 0 && `（以前有過 ${pastCount} 場）`}。先按追蹤，有新場次就會出現在「我的」。
               </p>
             ) : (
               upcoming.slice(0, 6).map((s) => (
@@ -182,12 +183,12 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                 </a>
               ))}
             </div>
-            <p className="mt-2 text-xs text-dim">還沒對到各平台的藝人頁，先連到搜尋結果。</p>
+            <p className="mt-2 text-xs text-dim">我們還沒對上各平台的藝人頁，先帶你去搜尋結果找找。</p>
           </section>
 
           {a.similar.length > 0 && (
             <section>
-              <Kicker>也是你付過錢的</Kicker>
+              <Kicker>同一條河裡的歌</Kicker>
               <ul className="mt-2.5 grid grid-cols-3 gap-3">
                 {a.similar.slice(0, 3).map((s) => (
                   <li key={s.id} className="card relative min-w-0">

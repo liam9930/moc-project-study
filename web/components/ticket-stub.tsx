@@ -81,7 +81,7 @@ export function TicketStub({
           </p>
         )}
         <p className="truncate text-xs text-dim">{showArtists ? `${show.venue}・${shortCity(show.city)}` : show.title}</p>
-        {showArtists && lead && <p className="text-xs text-apricot">大家出了 {formatAmount(show.artists.reduce((s, a) => s + a.total, 0))}元</p>}
+        {showArtists && lead && <p className="truncate text-xs text-apricot">累計補助 <span className="whitespace-nowrap">{formatAmount(show.artists.reduce((s, a) => s + a.total, 0))}元</span></p>}
       </div>
       <a
         href={show.url}
