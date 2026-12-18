@@ -82,7 +82,8 @@ export function LiveList({ shows, venues, header, footer }: { shows: UpcomingSho
           selected={selected}
           onSelect={(s) => pickShow(s, false)}
           now={now}
-          className="-mx-2.5 md:mx-0 lg:h-[min(54rem,calc(100svh-3rem))]"
+          // 大螢幕：一進頁面就看得到整個臺灣。上面扣掉刊頭與留白、下面扣掉播放列
+          className="-mx-2.5 md:mx-0 lg:h-[min(54rem,calc(100svh-15rem))]"
         />
       </div>
 
