@@ -140,7 +140,7 @@ export function HeardTick({ id }: { id: string }) {
   const { heard } = useListen();
   if (!heard.includes(id)) return null;
   return (
-    <span className="inline-flex items-center gap-0.5 text-xs font-bold text-apricot">
+    <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-bold whitespace-nowrap text-apricot">
       <Check className="size-3" aria-hidden />
       聽過
     </span>
