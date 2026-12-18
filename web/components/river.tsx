@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "cn";
 import { BandArt } from "@/components/band-art";
 import { OtherRecipients } from "@/components/other-recipients";
@@ -38,12 +38,21 @@ function rib(x0: number, a0: number, b0: number, x1: number, a1: number, b1: num
   const xm = (x0 + x1) / 2;
   return `M${x0} ${a0} C${xm} ${a0} ${xm} ${a1} ${x1} ${a1} L${x1} ${b1} C${xm} ${b1} ${xm} ${b0} ${x0} ${b0} Z`;
 }
-/** 帶子中線上的一點，畫流動的光點用。 */
-function bez(x0: number, y0: number, x1: number, y1: number, t: number): [number, number] {
+/** 帶子裡的一道水紋：從左端的 y0 彎到右端的 y1，和帶子同一條曲線。 */
+function lane(x0: number, y0: number, x1: number, y1: number) {
   const xm = (x0 + x1) / 2;
-  const u = 1 - t;
-  return [u * u * u * x0 + 3 * u * u * t * xm + 3 * u * t * t * xm + t * t * t * x1, u * u * u * y0 + 3 * u * u * t * y0 + 3 * u * t * t * y1 + t * t * t * y1];
+  return `M${x0} ${y0} C${xm} ${y0} ${xm} ${y1} ${x1} ${y1}`;
 }
+/** 在一條帶子裡平均排 n 道水紋（左端 a0–b0、右端 a1–b1）。 */
+function lanes(out: Lane[], n: number, x0: number, a0: number, b0: number, x1: number, a1: number, b1: number, c: string, o: number, w: number) {
+  for (let j = 0; j < n; j++) {
+    const t = (j + 0.5) / n;
+    out.push({ d: lane(x0, a0 + (b0 - a0) * t, x1, a1 + (b1 - a1) * t), c, o, w, k: out.length });
+  }
+}
+/** 帶子越寬，水紋越多，最多 max 道；太細的就不畫。 */
+const laneCount = (h: number, per: number, max: number) => (h < 3 ? 0 : Math.max(1, Math.min(max, Math.floor(h / per))));
+
 /** 標籤之間至少隔 gap，太擠就往下推。 */
 function spread<T extends { mid: number }>(items: T[], gap: number): T[] {
   let last = -Infinity;
@@ -55,6 +64,8 @@ function spread<T extends { mid: number }>(items: T[], gap: number): T[] {
 }
 
 type Ribbon = { d: string; c: string; o: number };
+/** 水紋：k 決定流速，幾道之間快慢錯開，看起來才像水。 */
+type Lane = { d: string; c: string; o: number; w: number; k: number };
 type Node = { x: number; y: number; w: number; h: number; c: string };
 
 /**
@@ -248,7 +259,7 @@ function layoutBig(y: RiverYear, cur: RiverFunder, K: number, rest: number) {
   const matched = sum(fs, "matched");
   const ribbons: Ribbon[] = [];
   const nodes: Node[] = [];
-  const dots: [number, number][] = [];
+  const flow: Lane[] = [];
   const otherY = 40 + matched * K + 60;
   let ya = 60;
   let yb = 35;
@@ -266,10 +277,11 @@ function layoutBig(y: RiverYear, cur: RiverFunder, K: number, rest: number) {
     ribbons.push({ d: rib(XA + W, ya, ya + h, XB, yb, yb + h), c, o: on ? 0.55 : 0.18 });
     if (hm > 0.3) ribbons.push({ d: rib(XB + W, yb, yb + hm, XC, yc1, yc1 + hm), c, o: on ? 0.8 : 0.25 });
     ribbons.push({ d: rib(XB + W, yb + hm, yb + h, XC, yc2, yc2 + h - hm), c, o: on ? 0.4 : 0.12 });
-    if (on) {
-      for (let t = 0.1; t < 1; t += 0.16) dots.push(bez(XA + W, ya + h / 2, XB, yb + h / 2, t));
-      if (hm > 0.3) for (let t = 0.12; t < 1; t += 0.2) dots.push(bez(XB + W, yb + hm / 2, XC, yc1 + hm / 2, t));
-    }
+    // 選中的單位水紋多又亮，其他單位只留一道淡的，河還是在流
+    const lc = on ? "#fff4dc" : c;
+    lanes(flow, on ? laneCount(h, 14, 4) : Math.min(1, laneCount(h, 14, 1)), XA + W, ya, ya + h, XB, yb, yb + h, lc, on ? 0.75 : 0.45, on ? 1.6 : 1.1);
+    lanes(flow, on ? laneCount(hm, 12, 3) : Math.min(1, laneCount(hm, 12, 1)), XB + W, yb, yb + hm, XC, yc1, yc1 + hm, lc, on ? 0.8 : 0.45, on ? 1.5 : 1);
+    if (on) lanes(flow, laneCount(h - hm, 16, 3), XB + W, yb + hm, yb + h, XC, yc2, yc2 + h - hm, lc, 0.4, 1.2);
     nodes.push({ x: XB, y: yb, w: W, h: Math.max(h, 1.5), c });
     labels.push({ f, mid: yb + h / 2 });
     ya += h;
@@ -289,6 +301,7 @@ function layoutBig(y: RiverYear, cur: RiverFunder, K: number, rest: number) {
     const hd = hs * Z;
     ribbons.push({ d: rib(XC + W, ys, ys + hs, XD, yd, yd + hd), c: "#ffb28a", o: 0.6 });
     nodes.push({ x: XD, y: yd, w: W, h: hd, c: "#ffd9a8" });
+    lanes(flow, 1, XC + W, ys, ys + hs, XD, yd, yd + hd, "#fff4dc", 0.6, 1.2);
     bands.push({ a: b, name: b.name, amount: b.amount, mid: yd + hd / 2 });
     ys += hs;
     yd += hd + 16;
@@ -308,7 +321,7 @@ function layoutBig(y: RiverYear, cur: RiverFunder, K: number, rest: number) {
     bands.push({ a: null, name: `其他 ${y.artists - y.bands.length} 組`, amount: rest, mid: yd + hd / 2 });
   }
   spread(bands, 24);
-  return { fs, total, matched, ribbons, nodes, dots, otherY, labels, Z, bands };
+  return { fs, total, matched, ribbons, nodes, flow, otherY, labels, Z, bands };
 }
 
 function BigRiver({
@@ -328,28 +341,32 @@ function BigRiver({
   summary: string;
   rest: number;
 }) {
-  const { total, matched, ribbons, nodes, dots, otherY, labels, Z, bands } = layoutBig(y, cur, K, rest);
+  const { total, matched, ribbons, nodes, flow, otherY, labels, Z, bands } = layoutBig(y, cur, K, rest);
+  const clip = useId();
+  const box = useRef<HTMLDivElement>(null);
+  const flowing = useOnScreen(box);
 
   return (
     <section aria-label={`${title}的稅金之河`} className="relative hidden h-[39.5rem] rounded-[2rem] border border-white/12 bg-[radial-gradient(60%_70%_at_15%_0%,#2a1736_0%,#120a17_60%,#0b0710_100%)] lg:block">
       <p className="absolute top-4.5 left-6.5 text-xs font-bold tracking-[0.16em] text-apricot">{title}</p>
-      <div className="absolute top-7.5 right-56 left-40 h-[33.75rem]">
+      <div ref={box} data-flow={flowing ? "on" : "off"} className="absolute top-7.5 right-56 left-40 h-[33.75rem]">
         <svg role="img" aria-label={summary} viewBox="0 0 1000 540" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
           <defs>
             <linearGradient id="river-grad" x1="0" x2="1">
               <stop offset="0" stopColor="#c08bff" />
               <stop offset="1" stopColor="#ff8a5c" />
             </linearGradient>
+            <RevealClip id={clip} />
           </defs>
-          {ribbons.map((r, i) => (
-            <path key={i} d={r.d} fill={r.c} opacity={r.o} className="transition-opacity duration-500" />
-          ))}
-          {nodes.map((n, i) => (
-            <rect key={i} x={n.x} y={n.y} width={n.w} height={n.h} rx={2} fill={n.c} />
-          ))}
-          {dots.map(([x, yy], i) => (
-            <circle key={i} cx={x} cy={yy} r={2.2} fill="#fff4dc" opacity={0.9} />
-          ))}
+          <g clipPath={`url(#${clip})`}>
+            {ribbons.map((r, i) => (
+              <path key={i} d={r.d} fill={r.c} opacity={r.o} className="transition-opacity duration-500" />
+            ))}
+            <Flow lanes={flow} />
+            {nodes.map((n, i) => (
+              <rect key={i} x={n.x} y={n.y} width={n.w} height={n.h} rx={2} fill={n.c} />
+            ))}
+          </g>
         </svg>
 
         <div className="absolute top-15 -left-37 w-33 text-right">
@@ -382,12 +399,12 @@ function BigRiver({
           其他申請者 <span className="font-display text-[0.9375rem] font-normal text-soft">{formatAmount(total - matched)}</span>
         </p>
 
-        {bands.map((b) => (
+        {bands.map((b, i) => (
           <ArtistLink
             key={b.name}
             a={b.a}
-            className="absolute left-[calc(100%+0.875rem)] flex -translate-y-1/2 items-baseline gap-2 text-sm font-bold whitespace-nowrap"
-            style={{ top: b.mid }}
+            className="river-arrive absolute left-[calc(100%+0.875rem)] flex -translate-y-1/2 items-baseline gap-2 text-sm font-bold whitespace-nowrap"
+            style={{ top: b.mid, animationDelay: `${700 + i * 45}ms` }}
           >
             <span className="font-serif">{b.name}</span>
             <span className={cn("font-display font-normal", b.a ? "text-apricot" : "text-soft")}>{formatAmount(b.amount)}</span>
@@ -405,6 +422,10 @@ function BigRiver({
 function MiniRiver({ fs, cur, k, matched, total, summary }: { fs: RiverFunder[]; cur: RiverFunder; k: number; matched: number; total: number; summary: string }) {
   const ribbons: Ribbon[] = [];
   const nodes: Node[] = [];
+  const flow: Lane[] = [];
+  const clip = useId();
+  const box = useRef<SVGSVGElement>(null);
+  const flowing = useOnScreen(box);
   let ya = 10;
   let yb = 4;
   let yc1 = 6;
@@ -420,6 +441,9 @@ function MiniRiver({ fs, cur, k, matched, total, summary }: { fs: RiverFunder[];
     ribbons.push({ d: rib(5, ya, ya + h, 200, yb, yb + h), c, o: on ? 0.6 : 0.2 });
     if (hm > 0.2) ribbons.push({ d: rib(205, yb, yb + hm, 455, yc1, yc1 + hm), c: "#ffb28a", o: on ? 0.95 : 0.45 });
     ribbons.push({ d: rib(205, yb + hm, yb + h, 455, yc2, yc2 + h - hm), c, o: on ? 0.35 : 0.1 });
+    const lc = on ? "#fff4dc" : c;
+    lanes(flow, on ? laneCount(h, 9, 3) : Math.min(1, laneCount(h, 9, 1)), 5, ya, ya + h, 200, yb, yb + h, lc, on ? 0.75 : 0.45, on ? 1.2 : 0.9);
+    lanes(flow, on ? laneCount(hm, 7, 2) : Math.min(1, laneCount(hm, 7, 1)), 205, yb, yb + hm, 455, yc1, yc1 + hm, lc, on ? 0.8 : 0.45, on ? 1.1 : 0.8);
     nodes.push({ x: 200, y: yb, w: 5, h, c });
     ya += h;
     yb += h + 3;
@@ -427,21 +451,58 @@ function MiniRiver({ fs, cur, k, matched, total, summary }: { fs: RiverFunder[];
     yc2 += h - hm;
   }
   return (
-    <svg role="img" aria-label={summary} viewBox="0 0 460 170" preserveAspectRatio="none" className="mt-1.5 block h-[14.375rem] w-full">
+    <svg ref={box} data-flow={flowing ? "on" : "off"} role="img" aria-label={summary} viewBox="0 0 460 170" preserveAspectRatio="none" className="mt-1.5 block h-[14.375rem] w-full">
       <defs>
         <linearGradient id="river-mini-grad" x1="0" x2="1">
           <stop offset="0" stopColor="#c08bff" />
           <stop offset="1" stopColor="#ff8a5c" />
         </linearGradient>
+        <RevealClip id={clip} />
       </defs>
-      {ribbons.map((r, i) => (
-        <path key={i} d={r.d} fill={r.c} opacity={r.o} className="transition-opacity duration-500" />
-      ))}
-      {nodes.map((n, i) => (
-        <rect key={i} x={n.x} y={n.y} width={n.w} height={n.h} rx={1.5} fill={n.c} />
-      ))}
+      <g clipPath={`url(#${clip})`}>
+        {ribbons.map((r, i) => (
+          <path key={i} d={r.d} fill={r.c} opacity={r.o} className="transition-opacity duration-500" />
+        ))}
+        <Flow lanes={flow} short />
+        {nodes.map((n, i) => (
+          <rect key={i} x={n.x} y={n.y} width={n.w} height={n.h} rx={1.5} fill={n.c} />
+        ))}
+      </g>
     </svg>
   );
+}
+
+/** 換年度時河從左邊流到右邊：裁切框從零拉到全寬（年度一換，<Swap> 會重新掛上，動畫重跑）。 */
+function RevealClip({ id }: { id: string }) {
+  return (
+    <clipPath id={id}>
+      <rect className="river-reveal" x={-40} y={-40} width={1100} height={2000} />
+    </clipPath>
+  );
+}
+
+/** 水紋：一段一段的短線沿著帶子往右走，每道起點、快慢都錯開。short 是手機的小河，線段短一點。 */
+function Flow({ lanes: ls, short }: { lanes: Lane[]; short?: boolean }) {
+  return (
+    <g aria-hidden fill="none" strokeLinecap="round" className={cn("river-flow", short && "river-flow-short")}>
+      {ls.map((l) => (
+        <path key={l.k} d={l.d} stroke={l.c} strokeOpacity={l.o} strokeWidth={l.w} style={{ animationDuration: `${0.9 + ((l.k * 7) % 5) * 0.12}s`, animationDelay: `-${((l.k * 0.37) % 1).toFixed(2)}s` }} />
+      ))}
+    </g>
+  );
+}
+
+/** 河流不在畫面上時停下水紋，省電。 */
+function useOnScreen(ref: React.RefObject<Element | null>) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return on;
 }
 
 function FunderCard({ f, title }: { f: RiverFunder; title: string }) {
