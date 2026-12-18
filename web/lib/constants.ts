@@ -35,6 +35,12 @@ export const toAD = (rocYear: number) => rocYear + 1911;
  */
 export const POPULATION = 23_400_000;
 
+/**
+ * 「你的那一份」用的全國賦稅收入：財政部公布 2025 年（民國 114 年）全國賦稅收入實徵淨額約 3 兆 7,879 億元（含遞延入帳）。
+ * 你繳的稅 × 該年音樂補助 ÷ 全國稅收，就是你那一份裡流進音樂的錢；輸入平均稅負（稅收 ÷ 人口）時，會等於「平均每人」的數字。
+ */
+export const TAX_REVENUE = { year: 2025, amount: 3_787_900_000_000 } as const;
+
 export const SITE_NAME = "臺灣稅金歌單";
 
 export const REPO_URL = "https://github.com/liam9930/moc-project-study";

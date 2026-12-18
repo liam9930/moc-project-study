@@ -10,7 +10,7 @@ import { amountParts, formatAmount } from "@/lib/format";
 import type { RiverArtist, RiverFunder, RiverYear } from "@/lib/types";
 
 /** 各單位的顏色，和帳本、設計稿一致。 */
-const COLOR: Record<string, string> = {
+export const COLOR: Record<string, string> = {
   影視局: "#c08bff",
   客委會: "#ff8a5c",
   國藝會: "#3fb5c9",
