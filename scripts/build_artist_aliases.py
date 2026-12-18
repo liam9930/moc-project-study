@@ -10,6 +10,7 @@ crawl-shows.mjs 會讀這個檔，用演出標題與簡介比對，在每場演�
 - 一個名字拆成中文段與英文段，各自當別名（「呂士軒 Trout Fresh」→「呂士軒」「Trout Fresh」）
 - 中文別名至少 2 字、英文至少 3 字母；太常見的字（樂團、音樂、band、live…）不算
 - 國藝會補助的音樂團體（scripts/ncaf_groups.py）也加進來，讓演出爬蟲認得
+- 其他單位人工確認的藝人（data/funders/artist_review.csv 的 confirm＝Y）也算，當成 high
 """
 import csv, json, re, unicodedata, collections
 from pathlib import Path
@@ -22,6 +23,7 @@ OUT = ROOT / 'data/awards/artist_aliases.json'
 REVIEW = ROOT / 'data/awards/artist_review.csv'
 NAMES = ROOT / 'data/awards/artist_names.csv'
 NCAF = ROOT / 'data/funders/ncaf/grants.csv'
+FUNDER_REVIEW = ROOT / 'data/funders/artist_review.csv'
 
 STOP_CJK = {'樂團', '樂隊', '音樂', '工作室', '合唱團', '四重奏', '三重奏', '大樂團', '專輯', '首張', '本土', '台北', '臺北', '台灣', '臺灣', '巡迴', '演唱會', '發行', '計畫'}
 STOP_LATIN = {'band', 'the', 'live', 'music', 'tour', 'feat', 'records', 'studio', 'and', 'orchestra', 'quartet', 'trio', 'project', 'taiwan', 'taipei', 'dj', 'mr', 'ft'}
@@ -76,6 +78,19 @@ def main():
             a = ok.get((r['announcementId'], r['applicant'], r['caseName']))
             if a:
                 r['artist_guess'], r['confidence'] = a, 'high'
+    # 其他單位人工確認的藝人（臺中市新聞局這類申請者是公司、藝人寫在案名的），和上面一樣當成 high
+    if FUNDER_REVIEW.exists():
+        amounts = {}  # 金額從各單位的 grants.csv 查回來
+        for r in csv.DictReader(open(FUNDER_REVIEW, encoding='utf-8-sig')):
+            if r['confirm'].strip().upper() != 'Y' or not r['artist'].strip():
+                continue
+            f = r['funder'].strip()
+            if f not in amounts:
+                src = ROOT / 'data/funders' / f / 'grants.csv'
+                amounts[f] = {(g['year'].strip(), g['applicant'].strip(), g['caseName'].strip()): g['amount']
+                              for g in (csv.DictReader(open(src, encoding='utf-8-sig')) if src.exists() else [])}
+            amt = amounts[f].get((r['year'].strip(), r['applicant'].strip(), r['caseName'].strip()), '0')
+            rows.append({'artist_guess': r['artist'].strip(), 'confidence': 'high', 'amount': str(int(float(amt or 0))), 'year': r['year']})
     # 名稱統一（artist_names.csv）：canonical 留空＝不算藝人
     if NAMES.exists():
         canon = {r['variant']: r['canonical'].strip() for r in csv.DictReader(open(NAMES, encoding='utf-8-sig'))}
