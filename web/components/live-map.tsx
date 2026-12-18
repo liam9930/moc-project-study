@@ -8,16 +8,22 @@ import type { MapVenue, UpcomingShow } from "@/lib/types";
 
 /**
  * 臺灣本島輪廓，和 lib/data.ts 的 project() 同一套座標（viewBox 0 0 340 640）。
- * 取自 Natural Earth 1:10m 國界（公有領域），投影後以 Douglas–Peucker 簡化（容許 1 單位）。
+ * 取自 Natural Earth 1:10m 國界（公有領域），投影後以 Douglas–Peucker 簡化（容許 1 單位），
+ * 再拿掉折返的尖角（高雄港、旗津這類這個比例尺畫不出來的細節）。
  */
 const TAIWAN =
-  "M320 81 L307 98 L304 112 L306 126 L305 136 L308 140 L316 144 L310 146 L312 153 L312 156 L308 159 L310 165 L300 174 L300 180 L296 192 L299 196 L287 209 L286 213 L281 217 L277 229 L271 238 L275 249 L272 255 L260 307 L257 313 L248 370 L239 386 L238 406 L234 412 L229 417 L221 439 L214 450 L203 460 L203 468 L201 472 L195 478 L185 485 L177 494 L171 507 L164 517 L159 536 L153 550 L152 602 L150 610 L145 614 L146 629 L143 625 L134 619 L129 618 L129 622 L127 624 L125 623 L123 621 L124 615 L120 608 L120 598 L122 592 L110 559 L102 545 L93 539 L92 536 L76 525 L71 525 L62 518 L55 508 L63 517 L62 513 L60 508 L48 496 L47 493 L49 488 L49 484 L41 469 L42 461 L37 453 L35 440 L31 436 L34 433 L36 430 L35 426 L31 426 L29 431 L27 431 L26 423 L23 422 L19 426 L17 424 L18 418 L24 416 L25 415 L18 412 L18 411 L23 411 L18 405 L18 402 L22 399 L21 395 L26 380 L29 379 L26 377 L27 375 L33 374 L32 372 L28 373 L28 371 L30 367 L35 367 L30 355 L31 352 L30 351 L34 344 L29 344 L29 338 L31 335 L32 317 L36 306 L38 294 L44 285 L48 282 L50 274 L56 268 L66 245 L71 241 L72 237 L76 235 L77 225 L89 210 L92 199 L98 189 L100 183 L114 165 L123 143 L127 141 L136 132 L144 132 L143 129 L147 124 L149 119 L151 118 L157 105 L156 101 L160 93 L164 89 L166 83 L173 72 L182 63 L193 59 L207 52 L226 48 L234 44 L240 44 L242 48 L245 47 L237 39 L243 29 L254 22 L260 20 L267 21 L270 23 L278 37 L284 36 L283 40 L287 44 L320 53 L319 60 L323 68 L330 68 L337 72Z";
+  "M320 81 L307 98 L304 112 L306 126 L305 136 L308 140 L316 144 L310 146 L312 153 L312 156 L308 159 L310 165 L300 174 L300 180 L296 192 L299 196 L287 209 L286 213 L281 217 L277 229 L271 238 L275 249 L272 255 L260 307 L257 313 L248 370 L239 386 L238 406 L234 412 L229 417 L221 439 L214 450 L203 460 L203 468 L201 472 L195 478 L185 485 L177 494 L171 507 L164 517 L159 536 L153 550 L152 602 L150 610 L145 614 L143 625 L134 619 L129 618 L129 622 L127 624 L125 623 L123 621 L124 615 L120 608 L120 598 L122 592 L110 559 L102 545 L93 539 L92 536 L76 525 L71 525 L62 518 L63 517 L62 513 L60 508 L48 496 L47 493 L49 488 L49 484 L41 469 L42 461 L37 453 L35 440 L31 436 L34 433 L36 430 L35 426 L31 426 L29 431 L27 431 L26 423 L23 422 L19 426 L17 424 L18 418 L24 416 L25 415 L18 412 L18 411 L23 411 L18 405 L18 402 L22 399 L21 395 L26 380 L29 379 L26 377 L27 375 L33 374 L32 372 L28 373 L28 371 L30 367 L35 367 L30 355 L31 352 L30 351 L34 344 L29 344 L29 338 L31 335 L32 317 L36 306 L38 294 L44 285 L48 282 L50 274 L56 268 L66 245 L71 241 L72 237 L76 235 L77 225 L89 210 L92 199 L98 189 L100 183 L114 165 L123 143 L127 141 L136 132 L144 132 L143 129 L147 124 L149 119 L151 118 L157 105 L156 101 L160 93 L164 89 L166 83 L173 72 L182 63 L193 59 L207 52 L226 48 L234 44 L240 44 L242 48 L245 47 L237 39 L243 29 L254 22 L260 20 L267 21 L270 23 L278 37 L284 36 L283 40 L287 44 L320 53 L319 60 L323 68 L330 68 L337 72Z";
 const W = 340;
 const H = 640;
+/** 這個距離（地圖單位）以內的場館併成一個點 */
+const NEAR = 12;
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-/** 地圖上的一個亮點：同一個位置的場館合在一起（例如臺北流行音樂中心裡的 SUB LIVE 與 Legacy TERA）。 */
-type Spot = { key: string; venues: string[]; city: string; x: number; y: number; shows: UpcomingShow[] };
+/**
+ * 地圖上的一個亮點：靠得很近的場館合在一起（臺北流行音樂中心裡的 SUB LIVE 與 Legacy TERA、
+ * 高雄的衛武營與駁二一帶），點才不會疊成一團。
+ */
+type Spot = { key: string; venues: string[]; city: string; x: number; y: number; shows: UpcomingShow[]; n: number };
 
 /**
  * 臺灣現場地圖：灰點是收錄的售票場館，亮點是有受補助藝人近期演出的場館，兩週內的是橘色。
@@ -43,14 +49,33 @@ export function LiveMap({
   now: string | null;
   className?: string;
 }) {
+  // 先把場館的位置分群：同城市、距離 NEAR 以內的連成一群（一個點），位置取平均；再把每場演出放進它場館的那一群
+  const places = new Map<string, { x: number; y: number; city: string }>();
+  for (const s of shows) if (s.at) places.set(`${s.at.x},${s.at.y}`, { ...s.at, city: shortCity(s.city) });
+  const keys = [...places.keys()];
+  const root = new Map(keys.map((k) => [k, k]));
+  const find = (k: string): string => (root.get(k) === k ? k : find(root.get(k)!));
+  for (const a of keys)
+    for (const b of keys) {
+      const p = places.get(a)!;
+      const q = places.get(b)!;
+      if (a < b && p.city === q.city && Math.hypot(p.x - q.x, p.y - q.y) <= NEAR) root.set(find(a), find(b));
+    }
   const spots = new Map<string, Spot>();
+  for (const k of keys) {
+    const r = find(k);
+    const p = places.get(k)!;
+    const sp = spots.get(r) ?? { key: r, venues: [], city: p.city, x: 0, y: 0, shows: [], n: 0 };
+    sp.x = (sp.x * sp.n + p.x) / (sp.n + 1);
+    sp.y = (sp.y * sp.n + p.y) / (sp.n + 1);
+    sp.n += 1;
+    spots.set(r, sp);
+  }
   for (const s of shows) {
     if (!s.at) continue;
-    const key = `${s.at.x},${s.at.y}`;
-    const sp = spots.get(key) ?? { key, venues: [], city: shortCity(s.city), ...s.at, shows: [] };
+    const sp = spots.get(find(`${s.at.x},${s.at.y}`))!;
     sp.shows.push(s);
     if (!sp.venues.includes(s.venue)) sp.venues.push(s.venue);
-    spots.set(key, sp);
   }
   const soon = now ? addDays(now, 14) : null;
 
@@ -84,7 +109,7 @@ export function LiveMap({
         </p>
       </div>
 
-      {/* 地圖本體：固定比例的盒子，裡面的標籤和浮動票卡都用百分比對齊 SVG 座標 */}
+      {/* 地圖本體：固定比例的盒子，裡面的標籤都用百分比對齊 SVG 座標 */}
       <div className="relative mx-auto my-4 aspect-[340/640] h-[25rem] lg:my-6 lg:h-auto lg:min-h-0 lg:flex-1">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary} className="absolute inset-0 size-full overflow-visible">
           <path d={TAIWAN} fill="rgb(138 127 201 / 12%)" stroke="rgb(233 214 255 / 45%)" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
@@ -92,7 +117,7 @@ export function LiveMap({
             <circle key={v.name} cx={v.x} cy={v.y} r={2.2} fill="#b7a9c2" opacity={0.55} />
           ))}
           {[...spots.values()].map((sp) => {
-            const on = selected?.at?.x === sp.x && selected.at.y === sp.y;
+            const on = !!selected && sp.shows.includes(selected);
             const dim = city !== null && sp.city !== city;
             const color = on ? "#ffd9a8" : soon && sp.shows[0].start < soon ? "#ff8a5c" : "#c08bff";
             return (
@@ -120,26 +145,13 @@ export function LiveMap({
             {l.name} <span className="font-display">{l.n}</span> 場
           </p>
         ))}
-
-        {/* 大螢幕：票卡浮在場館旁邊 */}
-        {selected?.at && (
-          <ShowCard
-            show={selected}
-            className="absolute z-10 hidden w-64 lg:block"
-            style={{
-              top: `min(calc(${pct(selected.at.y, H)} + 1.25rem), calc(100% - 15.5rem))`,
-              // 東半邊（臺北、花東）靠地圖右緣往外推一點，才不會蓋住中部的點；西半邊放在點的右邊
-              ...(selected.at.x > W / 2 ? { right: "-1.5rem" } : { left: `calc(${pct(selected.at.x, W)} + 1.5rem)` }),
-            }}
-          />
-        )}
       </div>
 
-      {/* 小螢幕：票卡停在地圖下方 */}
-      {selected && <ShowCard show={selected} compact className="mx-2.5 mb-2.5 lg:hidden" />}
+      {/* 選中的場次放在地圖下方，不浮在地圖上，才不會擋住其他地點 */}
+      {selected && <ShowCard show={selected} compact className="mx-2.5 mb-2.5 shrink-0" />}
 
       {missing > 0 && (
-        <p className="mx-5 mb-4 text-xs text-dim lg:absolute lg:bottom-0 lg:left-0">還有 {missing} 場的場館還沒標上地圖，先放在列表裡。</p>
+        <p className="mx-5 mb-4 shrink-0 text-xs text-dim">還有 {missing} 場的場館還沒標上地圖，先放在列表裡。</p>
       )}
     </section>
   );
