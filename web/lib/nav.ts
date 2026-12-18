@@ -16,3 +16,10 @@ export function navDirection(from: number, to: number): string[] | undefined {
   if (from < 0 || from === to) return undefined;
   return [to > from ? NAV_FORWARD : NAV_BACK];
 }
+
+/**
+ * 點小圖進藝人頁：只有帶這個類型的換頁，小圖才放大成藝人頁的大圖。
+ * 不限定的話，首頁和藝人頁都有同一組的小圖，切換時會從這頁的位置飛到那頁的位置。
+ */
+export const TO_ARTIST = "to-artist";
+export const MORPH = { [TO_ARTIST]: "morph", default: "none" };
