@@ -10,24 +10,24 @@ import { SITE_NAME } from "@/lib/constants";
 import { listenActions, useListen } from "@/lib/listen-store";
 import { setSearchText, useSearchText } from "@/lib/search-store";
 import { listenLinks } from "@/lib/format";
-
-const NAV = [
-  { href: "/", name: "首頁" },
-  { href: "/radio", name: "藝人" },
-  { href: "/river", name: "稅金之河" },
-  { href: "/live", name: "現場" },
-  { href: "/mine", name: "我的" },
-  { href: "/ledger", name: "補助總覽" },
-] as const;
+import { NAV, navDirection } from "@/lib/nav";
 
 function useActive() {
   const path = usePathname();
   return (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
 }
 
+/** 主選單連結帶上換頁方向：點右邊的頁籤，頁面往左滑走。 */
+function useNavTypes() {
+  const active = useActive();
+  const here = NAV.findIndex((n) => active(n.href));
+  return (i: number) => navDirection(here, i);
+}
+
 /** 刊頭：大螢幕有選單與搜尋，手機只有名字與期號（選單在底部）。 */
 export function SiteHeader({ issue }: { issue: string }) {
   const active = useActive();
+  const navTypes = useNavTypes();
   const router = useRouter();
   const onRadio = usePathname() === "/radio";
   // 和「藝人」頁的搜尋框共用文字：在藝人頁打字會直接篩選，兩邊同步
@@ -45,10 +45,11 @@ export function SiteHeader({ issue }: { issue: string }) {
           {SITE_NAME}
         </Link>
         <nav aria-label="主選單" className="hidden flex-wrap gap-1 md:flex">
-          {NAV.map((n) => (
+          {NAV.map((n, i) => (
             <Link
               key={n.href}
               href={n.href}
+              transitionTypes={navTypes(i)}
               aria-current={active(n.href) ? "page" : undefined}
               className={cn("nav-link flex min-h-11 items-center px-3 font-bold transition-colors", active(n.href) ? "text-paper" : "text-dim hover:text-paper")}
             >
@@ -80,15 +81,17 @@ export function SiteHeader({ issue }: { issue: string }) {
 /** 手機底部選單。 */
 export function TabBar() {
   const active = useActive();
+  const navTypes = useNavTypes();
   return (
     <nav
       aria-label="主選單"
-      className="fixed inset-x-3 bottom-3.5 z-40 grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr_1.45fr] rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
+      className="vt-bar fixed [view-transition-name:tab-bar] inset-x-3 bottom-3.5 z-40 grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr_1.45fr] rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
     >
-      {NAV.map((n) => (
+      {NAV.map((n, i) => (
         <Link
           key={n.href}
           href={n.href}
+          transitionTypes={navTypes(i)}
           aria-current={active(n.href) ? "page" : undefined}
           className={cn(
             "press grid min-h-13 place-items-center rounded-full whitespace-nowrap transition-colors",
@@ -112,7 +115,7 @@ export function PlayerBar({ total }: { total: number }) {
   const isHeard = now ? heard.includes(now.id) : false;
   return (
     <>
-      <div className="fixed inset-x-5 bottom-5 z-40 hidden items-center gap-6 rounded-full border border-white/10 bg-[#1e1624]/90 py-2.5 pr-6 pl-3 backdrop-blur-md md:flex">
+      <div className="vt-bar fixed [view-transition-name:player-bar] inset-x-5 bottom-5 z-40 hidden items-center gap-6 rounded-full border border-white/10 bg-[#1e1624]/90 py-2.5 pr-6 pl-3 backdrop-blur-md md:flex">
         {now ? (
           <>
             <Link href={`/artist/${now.id}`} className="flex min-w-0 flex-1 items-center gap-3">
@@ -169,7 +172,7 @@ export function PlayerBar({ total }: { total: number }) {
       </div>
 
       {now && (
-        <div className="fixed inset-x-3 bottom-[5.25rem] z-40 flex items-center gap-2 rounded-full border border-white/12 bg-[#2a1d33]/95 py-1.5 pr-1.5 pl-4 backdrop-blur-md md:hidden">
+        <div className="vt-bar fixed [view-transition-name:player-bar-m] inset-x-3 bottom-[5.25rem] z-40 flex items-center gap-2 rounded-full border border-white/12 bg-[#2a1d33]/95 py-1.5 pr-1.5 pl-4 backdrop-blur-md md:hidden">
           <Link href={`/artist/${now.id}`} className="min-w-0 flex-1 truncate text-sm">
             <EqBars className="mr-2 align-[-0.1em] text-apricot" />
             <span className="text-dim">正在聽　</span>

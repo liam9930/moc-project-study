@@ -429,6 +429,62 @@
   }
 }
 
+/* 換頁：點主選單時，舊頁往反方向滑出淡掉，新頁從另一邊滑進來（app/template.tsx） */
+/* 刊頭、底部選單、播放列不動，所以整頁不淡入淡出；
+   底部選單與播放列有自己的 view-transition-name，才會疊在滑動的頁面上面 */
+:active-view-transition-type(nav-forward, nav-back)::view-transition-old(root),
+:active-view-transition-type(nav-forward, nav-back)::view-transition-new(root) {
+  animation: none;
+}
+/* 新頁是後來才加進過場的，預設會疊在最上面，所以要把這幾條拉回上層 */
+::view-transition-group(tab-bar),
+::view-transition-group(player-bar),
+::view-transition-group(player-bar-m) {
+  z-index: 1;
+}
+::view-transition-old(tab-bar),
+::view-transition-old(player-bar),
+::view-transition-old(player-bar-m) {
+  display: none;
+}
+::view-transition-new(tab-bar),
+::view-transition-new(player-bar),
+::view-transition-new(player-bar-m) {
+  animation: none;
+}
+/* 毛玻璃在過場截圖裡會變成方形的底，過場那一下先關掉（底色本來就幾乎不透明） */
+:root:active-view-transition .vt-bar {
+  backdrop-filter: none;
+}
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation: nav-out 180ms ease-in both;
+}
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation: nav-in 360ms var(--ease-out) 60ms both;
+}
+::view-transition-old(.nav-forward),
+::view-transition-new(.nav-back) {
+  --nav-shift: -36px;
+}
+::view-transition-new(.nav-forward),
+::view-transition-old(.nav-back) {
+  --nav-shift: 36px;
+}
+@keyframes nav-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--nav-shift));
+  }
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--nav-shift));
+  }
+}
+
 /* 正在聽：幾根光條上下跳，像等化器（components/listen-controls.tsx 的 EqBars） */
 .eq > span {
   width: 3px;
