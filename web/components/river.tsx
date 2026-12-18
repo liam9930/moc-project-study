@@ -6,6 +6,7 @@ import { cn } from "cn";
 import { BandArt } from "@/components/band-art";
 import { OtherRecipients } from "@/components/other-recipients";
 import { StatStrip } from "@/components/stat-strip";
+import { Swap, swapTransition } from "@/components/swap";
 import { amountParts, formatAmount } from "@/lib/format";
 import type { RiverArtist, RiverFunder, RiverYear } from "@/lib/types";
 
@@ -62,8 +63,11 @@ type Node = { x: number; y: number; w: number; h: number; c: string };
  * 大螢幕畫完整的四欄（大家的稅 → 單位 → 對得到藝人／其他 → 藝人），小螢幕簡化成三欄加清單。
  */
 export function River({ years, heading }: { years: RiverYear[]; heading: React.ReactNode }) {
-  const [key, setKey] = useState("all");
-  const [pick, setPick] = useState("影視局");
+  const [key, setYearKey] = useState("all");
+  const [pick, setPickName] = useState("影視局");
+  // 換年度、換單位都包成 transition，<Swap> 才會淡入淡出
+  const setKey = (k: string) => swapTransition(() => setYearKey(k));
+  const setPick = (name: string) => swapTransition(() => setPickName(name));
   const y = years.find((x) => x.key === key) ?? years[0];
   const fs = y.funders;
   const cur = fs.find((f) => f.name === pick) ?? fs[0];
@@ -94,8 +98,11 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
         </div>
       </div>
 
-      <BigRiver y={y} cur={cur} onPick={setPick} scale={scale(400)} title={title} summary={summary} rest={rest} />
+      <Swap name="river-big" k={y.key}>
+        <BigRiver y={y} cur={cur} onPick={setPick} scale={scale(400)} title={title} summary={summary} rest={rest} />
+      </Swap>
 
+      <Swap name="river-mini" k={y.key}>
       <section aria-label={`${title}的稅金之河`} className="-mx-2.5 rounded-[1.75rem] border border-white/12 bg-[radial-gradient(80%_60%_at_15%_0%,#2a1736_0%,#120a17_70%)] px-3 pt-3.5 pb-2.5 lg:hidden">
         <div className="flex justify-between text-[0.6875rem] text-dim">
           <span>
@@ -108,6 +115,7 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
         </div>
         <MiniRiver fs={fs} cur={cur} k={scale(150)} matched={matched} total={total} summary={summary} />
       </section>
+      </Swap>
 
       <div role="group" aria-label="補助單位" className="-mx-5 flex gap-1.5 overflow-x-auto px-5 lg:hidden">
         {fs.map((f) => (
@@ -126,6 +134,7 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start">
+        <Swap name="river-card" k={`${y.key}-${cur.name}`}>
         <div className="flex min-w-0 flex-col gap-6">
           <FunderCard f={cur} title={title} />
           <OtherRecipients
@@ -135,6 +144,8 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
             className="glass rounded-[1.75rem] px-5 pt-4.5 pb-4"
           />
         </div>
+        </Swap>
+        <Swap name="river-bands" k={y.key}>
         <section aria-label="獲得最多補助的藝人" className="flex flex-col gap-2 lg:hidden">
           <h2 className="text-[0.8125rem] font-bold">{title}，各單位合計獲得最多補助的藝人</h2>
           {y.bands.map((b) => (
@@ -145,6 +156,7 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
             </ArtistLink>
           ))}
         </section>
+        </Swap>
         <section aria-labelledby="river-howto" className="flex flex-col gap-2.5 rounded-[1.75rem] border border-white/14 p-5 text-sm text-soft">
           <h2 id="river-howto" className="text-xs font-bold tracking-[0.16em] text-dim">
             怎麼讀這張圖

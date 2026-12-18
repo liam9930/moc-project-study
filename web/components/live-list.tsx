@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Chip } from "@/components/chip";
+import { Swap, swapTransition } from "@/components/swap";
 import { LiveMap } from "@/components/live-map";
 import { TicketStub } from "@/components/ticket-stub";
 import { shortCity, showDate } from "@/lib/format";
@@ -58,10 +59,11 @@ export function LiveList({ shows, venues, header, footer }: { shows: UpcomingSho
   // 選的那場不在篩選結果裡（或已經過了）就改標第一場
   const selected = list.find((s) => s.url === picked) ?? list[0] ?? null;
 
-  const pickCity = (c: string) => {
-    setCity(c);
-    setPicked(null);
-  };
+  const pickCity = (c: string) =>
+    swapTransition(() => {
+      setCity(c);
+      setPicked(null);
+    });
   const pickShow = (s: UpcomingShow, fromList: boolean) => {
     setPicked(s.url);
     if (city !== ALL && shortCity(s.city) !== city) setCity(ALL);
@@ -96,6 +98,7 @@ export function LiveList({ shows, venues, header, footer }: { shows: UpcomingSho
       </div>
 
       <div className="flex flex-col gap-5 lg:col-start-1">
+        <Swap name="live-list" k={city}>
         {list.length === 0 ? (
           <p className="py-16 text-center text-dim">最近好像沒有他們的場次，過幾天再來晃晃。</p>
         ) : (
@@ -116,6 +119,7 @@ export function LiveList({ shows, venues, header, footer }: { shows: UpcomingSho
             })}
           </ol>
         )}
+        </Swap>
         {footer}
       </div>
     </div>

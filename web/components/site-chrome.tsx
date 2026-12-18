@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { cn } from "cn";
 import { MoonMark } from "@/components/moon-mark";
-import { HeardCount } from "@/components/listen-controls";
+import { EqBars, HeardCount } from "@/components/listen-controls";
 import { SITE_NAME } from "@/lib/constants";
 import { listenActions, useListen } from "@/lib/listen-store";
 import { setSearchText, useSearchText } from "@/lib/search-store";
@@ -119,7 +119,10 @@ export function PlayerBar({ total }: { total: number }) {
               <MoonMark id="mark-player" className="size-11 shrink-0" />
               <span className="min-w-0 leading-snug">
                 <b className="block truncate font-serif">{now.name}</b>
-                <span className="block truncate text-[0.8125rem] text-dim">{now.work ? `《${now.work}》` : "正在聽"}</span>
+                <span className="flex items-center gap-2 text-[0.8125rem] text-dim">
+                  <EqBars className="shrink-0 text-apricot" />
+                  <span className="truncate">{now.work ? `正在聽《${now.work}》` : "正在聽"}</span>
+                </span>
               </span>
             </Link>
             <span className="flex items-center gap-2">
@@ -168,6 +171,7 @@ export function PlayerBar({ total }: { total: number }) {
       {now && (
         <div className="fixed inset-x-3 bottom-[5.25rem] z-40 flex items-center gap-2 rounded-full border border-white/12 bg-[#2a1d33]/95 py-1.5 pr-1.5 pl-4 backdrop-blur-md md:hidden">
           <Link href={`/artist/${now.id}`} className="min-w-0 flex-1 truncate text-sm">
+            <EqBars className="mr-2 align-[-0.1em] text-apricot" />
             <span className="text-dim">正在聽　</span>
             <b className="font-serif">{now.name}</b>
           </Link>

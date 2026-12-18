@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Shuffle } from "lucide-react";
 import { Chip } from "@/components/chip";
+import { SWAP, Swap } from "@/components/swap";
 import { TocRow } from "@/components/toc-row";
 import { ALL, FUNDERS, funderInfo, type FunderChoice } from "@/lib/constants";
 import { formatAmount, shortProgram } from "@/lib/format";
@@ -46,7 +47,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   const results = useMemo(() => applyQuery(list, query, search, seed), [list, query, search, seed]);
 
   function update(patch: Partial<WallQuery>) {
-    router.replace(`${pathname}${toSearch({ ...query, ...patch })}`, { scroll: false });
+    router.replace(`${pathname}${toSearch({ ...query, ...patch })}`, { scroll: false, transitionTypes: [SWAP] });
     setShown(PAGE);
   }
 
@@ -183,6 +184,8 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
         )}
       </p>
 
+      {/* 換單位、年份、類型、排序時淡入淡出（router.replace 本身就是 transition）；打字搜尋不算，免得一直閃 */}
+      <Swap name="radio-list" k={[query.funder, query.year, query.program, query.nominated, query.sort, seed].join("|")}>
       {results.length === 0 ? (
         <p className="py-16 text-center text-dim">
           {filtered ? "咦，這樣篩好像找不到人。清掉篩選，或換個年份試試看？" : "這個範圍的補助，還沒對應到網站上的藝人。"}
@@ -204,6 +207,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
           ))}
         </ol>
       )}
+      </Swap>
 
       {shown < results.length && (
         <div className="py-8 text-center">

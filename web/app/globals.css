@@ -401,6 +401,65 @@
   }
 }
 
+/* 換篩選、換年度：舊的很快淡出，新的稍慢淡入、往上浮一點（components/swap.tsx） */
+/* 這類切換整頁不淡入淡出，只有 <Swap> 那一塊動 */
+:active-view-transition-type(swap)::view-transition-old(root),
+:active-view-transition-type(swap)::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(.swap) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(.swap) {
+  animation: swap-out 140ms ease-in both;
+}
+::view-transition-new(.swap) {
+  animation: swap-in 320ms var(--ease-out) 70ms both;
+}
+@keyframes swap-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* 正在聽：幾根光條上下跳，像等化器（components/listen-controls.tsx 的 EqBars） */
+.eq > span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: 50% 100%;
+  animation: eq 1.1s ease-in-out infinite;
+}
+.eq > span:nth-child(2) {
+  animation-duration: 0.9s;
+  animation-delay: -0.4s;
+}
+.eq > span:nth-child(3) {
+  animation-duration: 1.3s;
+  animation-delay: -0.7s;
+}
+.eq > span:nth-child(4) {
+  animation-duration: 1s;
+  animation-delay: -0.2s;
+}
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 /* 跟著一滴稅走：水滴在起點輕輕晃、落地的藝人卡彈出來、圖外圈一圈圈亮開 */
 @keyframes drop-bob {
   50% {
@@ -468,8 +527,22 @@
   .map-ping,
   .drop-bob,
   .drop-ring,
-  .share-me {
+  .share-me,
+  .eq > span {
     animation: none !important;
+  }
+  /* 光條停住，高低錯開，看得出是等化器 */
+  .eq > span:nth-child(1) {
+    transform: scaleY(0.55);
+  }
+  .eq > span:nth-child(2) {
+    transform: scaleY(1);
+  }
+  .eq > span:nth-child(3) {
+    transform: scaleY(0.4);
+  }
+  .eq > span:nth-child(4) {
+    transform: scaleY(0.75);
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

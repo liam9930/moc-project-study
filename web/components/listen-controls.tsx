@@ -6,9 +6,22 @@ import { cn } from "cn";
 import { listenLinks } from "@/lib/format";
 import { listenActions, useListen, type NowPlaying } from "@/lib/listen-store";
 
+/** 正在聽：幾根上下跳的光條（globals.css 的 .eq），大小跟著字級，顏色跟著文字。 */
+export function EqBars({ className }: { className?: string }) {
+  return (
+    <span aria-hidden className={cn("eq inline-flex h-[0.9em] items-end gap-[2px]", className)}>
+      <span />
+      <span />
+      <span />
+      <span />
+    </span>
+  );
+}
+
 /**
  * 「聽聽看」：還沒有站內播放器，另開 Spotify 搜尋，同時記成「正在聽」。
  * variant：pill 是白色大按鈕，icon 是目錄列尾的圓形播放鈕。
+ * 正在聽的那一組，按鈕換成跳動的光條（網站看不到 Spotify 有沒有在播，所以說「正在聽」，不說「播放中」）。
  */
 export function ListenButton({
   artist,
@@ -21,6 +34,8 @@ export function ListenButton({
   className?: string;
   label?: string;
 }) {
+  const { now } = useListen();
+  const playing = now?.id === artist.id;
   const href = listenLinks(artist.name)[0].href;
   const onClick = () => listenActions.play(artist);
   if (variant === "icon") {
@@ -30,13 +45,14 @@ export function ListenButton({
         target="_blank"
         rel="noreferrer"
         onClick={onClick}
-        aria-label={`在 Spotify 聽 ${artist.name}（另開分頁）`}
+        aria-label={playing ? `正在聽 ${artist.name}，再到 Spotify 聽（另開分頁）` : `在 Spotify 聽 ${artist.name}（另開分頁）`}
         className={cn(
-          "play-btn relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-white/20 bg-white/8 text-paper",
+          "play-btn relative z-10 grid size-10 shrink-0 place-items-center rounded-full border text-paper",
+          playing ? "bg-grad border-transparent" : "border-white/20 bg-white/8",
           className,
         )}
       >
-        <Play className="size-3.5 translate-x-px fill-current" aria-hidden />
+        {playing ? <EqBars className="text-sm" /> : <Play className="size-3.5 translate-x-px fill-current" aria-hidden />}
       </a>
     );
   }
@@ -51,9 +67,9 @@ export function ListenButton({
         className,
       )}
     >
-      <Play className="size-4 fill-current" aria-hidden />
-      {label}
-      <span className="sr-only">（在 Spotify 搜尋，另開分頁）</span>
+      {playing ? <EqBars className="text-base text-flame" /> : <Play className="size-4 fill-current" aria-hidden />}
+      {playing ? "正在聽" : label}
+      <span className="sr-only">{playing ? `：${artist.name}，再到 Spotify 聽（另開分頁）` : "（在 Spotify 搜尋，另開分頁）"}</span>
     </a>
   );
 }
