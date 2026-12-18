@@ -95,7 +95,12 @@ export function TicketStub({
   );
 }
 
-/** 「2023 年獲得補助」：寫年份，不寫金額，金額到藝人頁再看。 */
+/** 「2023 年獲得補助」：寫年份，不寫金額，金額到藝人頁再看。放不下時只在年份和「獲得補助」之間換行。 */
 function FundingLine({ show }: { show: Pick<UpcomingShow, "artists"> }) {
-  return <p className="text-xs text-apricot">{showYears(show.artists)}獲得補助</p>;
+  return (
+    <p className="text-xs text-apricot">
+      <span className="whitespace-nowrap">{showYears(show.artists)}</span>
+      <span className="whitespace-nowrap">獲得補助</span>
+    </p>
+  );
 }

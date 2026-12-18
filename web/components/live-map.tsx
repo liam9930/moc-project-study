@@ -179,7 +179,8 @@ function ShowCard({ show, compact = false, className, style }: { show: UpcomingS
             ))}
           </p>
           <p className={cn("text-xs text-dim", compact && "truncate")}>
-            {compact && `${show.venue}・`}{showYears(show.artists)}獲得補助
+            {compact && `${show.venue}・`}<span className="whitespace-nowrap">{showYears(show.artists)}</span>
+            <span className="whitespace-nowrap">獲得補助</span>
           </p>
         </div>
       </div>
