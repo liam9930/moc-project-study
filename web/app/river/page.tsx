@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { River } from "@/components/river";
+import { TaxDrop } from "@/components/tax-drop";
 import { getRiver } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -8,10 +9,12 @@ export const metadata: Metadata = {
 };
 
 export default function RiverPage() {
+  const years = getRiver();
+  const all = years.find((y) => y.key === "all");
   return (
     <main className="mx-auto max-w-[90rem] px-5 pt-5 pb-6 md:px-10 md:pt-7">
       <River
-        years={getRiver()}
+        years={years}
         heading={
           <section>
             <p className="rise kicker text-grad">稅金之河</p>
@@ -25,6 +28,11 @@ export default function RiverPage() {
           </section>
         }
       />
+      {all && (
+        <div className="mt-14 border-t border-paper/16 pt-10 lg:mt-20 lg:pt-14">
+          <TaxDrop year={all} />
+        </div>
+      )}
     </main>
   );
 }
