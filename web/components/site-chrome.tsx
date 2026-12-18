@@ -15,7 +15,8 @@ import { NAV, navDirection } from "@/lib/nav";
 
 function useActive() {
   const path = usePathname();
-  return (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
+  return (href: string) =>
+    href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 }
 
 /**
@@ -25,7 +26,8 @@ function useActive() {
 function useShrunk() {
   const [shrunk, setShrunk] = useState(false);
   useEffect(() => {
-    const check = () => setShrunk((was) => (was ? window.scrollY > 16 : window.scrollY > 64));
+    const check = () =>
+      setShrunk((was) => (was ? window.scrollY > 16 : window.scrollY > 64));
     check();
     window.addEventListener("scroll", check, { passive: true });
     return () => window.removeEventListener("scroll", check);
@@ -52,7 +54,10 @@ export function SiteHeader({ issue }: { issue: string }) {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     // 已經在藝人頁就不用跳頁（打字時已經篩好了）；從其他頁搜尋，預設找全部單位、所有年份
-    if (!onRadio) router.push(`/radio?funder=all&year=all&q=${encodeURIComponent(text.trim())}`);
+    if (!onRadio)
+      router.push(
+        `/radio?funder=all&year=all&q=${encodeURIComponent(text.trim())}`,
+      );
   }
   return (
     // 刊頭黏在頂端。縮小時上下留白變少，少掉的高度補成 margin，下面的內容才不會跟著跳
@@ -61,8 +66,14 @@ export function SiteHeader({ issue }: { issue: string }) {
       className="site-head group sticky top-0 z-30 border-b border-paper/35 data-shrunk:mb-3 data-shrunk:border-paper/15 data-shrunk:bg-[rgb(18_10_23/82%)] data-shrunk:backdrop-blur-md md:data-shrunk:mb-4"
     >
       <div className="site-head-bar mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3 group-data-shrunk:py-1.5 md:px-10 md:py-3.5 md:group-data-shrunk:py-1.5">
-        <Link href="/" className="site-head-name flex items-center gap-2.5 font-serif text-xl font-black group-data-shrunk:text-lg md:gap-3 md:text-[1.75rem] md:group-data-shrunk:text-[1.375rem]">
-          <MoonMark id="mark-head" className="site-head-mark size-7 group-data-shrunk:size-6 md:size-10 md:group-data-shrunk:size-8" />
+        <Link
+          href="/"
+          className="site-head-name flex items-center gap-2.5 font-serif text-xl font-black group-data-shrunk:text-lg md:gap-3 md:text-[1.75rem] md:group-data-shrunk:text-[1.375rem]"
+        >
+          <MoonMark
+            id="mark-head"
+            className="site-head-mark size-7 group-data-shrunk:size-6 md:size-10 md:group-data-shrunk:size-8"
+          />
           {SITE_NAME}
         </Link>
         <nav aria-label="主選單" className="hidden flex-wrap gap-1 md:flex">
@@ -72,28 +83,43 @@ export function SiteHeader({ issue }: { issue: string }) {
               href={n.href}
               transitionTypes={navTypes(i)}
               aria-current={active(n.href) ? "page" : undefined}
-              className={cn("nav-link flex min-h-11 items-center px-3 font-bold transition-colors", active(n.href) ? "text-paper" : "text-dim hover:text-paper")}
+              className={cn(
+                "nav-link flex min-h-11 items-center px-3 font-bold transition-colors",
+                active(n.href) ? "text-paper" : "text-dim hover:text-paper",
+              )}
             >
               {n.name}
             </Link>
           ))}
         </nav>
-        <p className="ml-auto font-en text-[0.6875rem] font-semibold tracking-[0.14em] text-soft md:text-xs">{issue}</p>
-        <form onSubmit={submit} role="search" className="hidden w-72 items-center gap-2 rounded-full border border-white/14 bg-white/5 py-1 pr-1 pl-3.5 lg:flex">
-          <Search className="size-4 text-dim" aria-hidden />
-          <input
-            type="search"
-            name="q"
-            value={text}
-            onChange={(e) => setSearchText(e.target.value)}
-            aria-label="搜尋藝人或作品"
-            placeholder="搜尋藝人、作品"
-            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-dim"
-          />
-          <button type="submit" className="shine press bg-grad min-h-10 rounded-full px-4 text-[0.8125rem] font-bold text-white">
-            搜尋
-          </button>
-        </form>
+        {/* 期號與搜尋一起靠右。中等寬度放不下期號，先收起來（手機和 1280px 以上才顯示）；搜尋框可以縮窄，刊頭才維持一行 */}
+        <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-8 md:max-lg:hidden">
+          <p className="shrink-0 font-en text-[0.6875rem] font-semibold tracking-[0.14em] whitespace-nowrap text-soft md:text-xs lg:max-xl:hidden">
+            {issue}
+          </p>
+          <form
+            onSubmit={submit}
+            role="search"
+            className="hidden w-72 min-w-40 items-center gap-2 rounded-full border border-white/14 bg-white/5 py-1 pr-1 pl-3.5 lg:flex"
+          >
+            <Search className="size-4 text-dim" aria-hidden />
+            <input
+              type="search"
+              name="q"
+              value={text}
+              onChange={(e) => setSearchText(e.target.value)}
+              aria-label="搜尋藝人或作品"
+              placeholder="搜尋藝人、作品"
+              className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-dim"
+            />
+            <button
+              type="submit"
+              className="shine press bg-grad min-h-10 rounded-full px-4 text-[0.8125rem] font-bold text-white"
+            >
+              搜尋
+            </button>
+          </form>
+        </div>
       </div>
     </header>
   );
@@ -117,7 +143,9 @@ export function TabBar() {
           className={cn(
             "press grid min-h-13 place-items-center rounded-full whitespace-nowrap transition-colors",
             n.name.length > 2 ? "text-xs" : "text-sm",
-            active(n.href) ? "bg-grad font-bold text-white" : "font-medium text-dim",
+            active(n.href)
+              ? "bg-grad font-bold text-white"
+              : "font-medium text-dim",
           )}
         >
           {n.name}
@@ -139,13 +167,18 @@ export function PlayerBar({ total }: { total: number }) {
       <div className="vt-bar fixed [view-transition-name:player-bar] inset-x-5 bottom-5 z-40 hidden items-center gap-6 rounded-full border border-white/10 bg-[#1e1624]/90 py-2.5 pr-6 pl-3 backdrop-blur-md md:flex">
         {now ? (
           <>
-            <Link href={`/artist/${now.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+            <Link
+              href={`/artist/${now.id}`}
+              className="flex min-w-0 flex-1 items-center gap-3"
+            >
               <MoonMark id="mark-player" className="size-11 shrink-0" />
               <span className="min-w-0 leading-snug">
                 <b className="block truncate font-serif">{now.name}</b>
                 <span className="flex items-center gap-2 text-[0.8125rem] text-dim">
                   <EqBars className="shrink-0 text-apricot" />
-                  <span className="truncate">{now.work ? `正在聽《${now.work}》` : "正在聽"}</span>
+                  <span className="truncate">
+                    {now.work ? `正在聽《${now.work}》` : "正在聽"}
+                  </span>
                 </span>
               </span>
             </Link>
@@ -168,7 +201,9 @@ export function PlayerBar({ total }: { total: number }) {
                 onClick={() => listenActions.toggleHeard(now.id)}
                 className={cn(
                   "inline-flex min-h-10 items-center rounded-full border px-4 text-[0.8125rem] font-bold",
-                  isHeard ? "bg-grad border-transparent" : "border-white/30 bg-white/10 hover:bg-white/16",
+                  isHeard
+                    ? "bg-grad border-transparent"
+                    : "border-white/30 bg-white/10 hover:bg-white/16",
                 )}
               >
                 {isHeard ? "已聽過 ✓" : "聽過了"}
@@ -179,13 +214,17 @@ export function PlayerBar({ total }: { total: number }) {
           <p className="flex flex-1 items-center gap-3 text-sm text-dim">
             <MoonMark id="mark-player" className="size-11 shrink-0" />
             耳機還空著耶，要不要隨便聽一組？
-            <Link href="/radio?sort=random" className="font-bold text-apricot hover:underline">
+            <Link
+              href="/radio?sort=random"
+              className="font-bold text-apricot hover:underline"
+            >
               幫我挑一組
             </Link>
           </p>
         )}
         <p className="shrink-0 text-[0.8125rem] text-dim">
-          已聽 <b className="font-display text-lg text-white">
+          已聽{" "}
+          <b className="font-display text-lg text-white">
             <HeardCount />
           </b>{" "}
           / {total} 組
@@ -194,7 +233,10 @@ export function PlayerBar({ total }: { total: number }) {
 
       {now && (
         <div className="vt-bar fixed [view-transition-name:player-bar-m] inset-x-3 bottom-[5.25rem] z-40 flex items-center gap-2 rounded-full border border-white/12 bg-[#2a1d33]/95 py-1.5 pr-1.5 pl-4 backdrop-blur-md md:hidden">
-          <Link href={`/artist/${now.id}`} className="min-w-0 flex-1 truncate text-sm">
+          <Link
+            href={`/artist/${now.id}`}
+            className="min-w-0 flex-1 truncate text-sm"
+          >
             <EqBars className="mr-2 align-[-0.1em] text-apricot" />
             <span className="text-dim">正在聽　</span>
             <b className="font-serif">{now.name}</b>
@@ -205,7 +247,9 @@ export function PlayerBar({ total }: { total: number }) {
             onClick={() => listenActions.toggleHeard(now.id)}
             className={cn(
               "inline-flex min-h-10 shrink-0 items-center rounded-full border px-3.5 text-[0.8125rem] font-bold",
-              isHeard ? "bg-grad border-transparent" : "border-white/30 bg-white/10",
+              isHeard
+                ? "bg-grad border-transparent"
+                : "border-white/30 bg-white/10",
             )}
           >
             {isHeard ? "已聽過 ✓" : "聽過了"}
