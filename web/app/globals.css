@@ -567,6 +567,42 @@ html {
   }
 }
 
+/* 我的：聽過的作品一張張翻開（components/flip-card.tsx）。
+   背面是極光夜空與月亮；data-flip="wait" 時背面朝上，捲進畫面變成 "in" 才翻過來 */
+.flip-card {
+  perspective: 900px;
+}
+.flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-spring) var(--flip-delay, 0ms);
+}
+.flip-face,
+.flip-back {
+  backface-visibility: hidden;
+}
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  border-radius: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 14%);
+  background:
+    radial-gradient(circle at 68% 30%, #fff4dc 0 9%, rgb(255 217 168 / 45%) 10%, transparent 24%),
+    radial-gradient(120% 40% at 50% 78%, rgb(255 138 92 / 45%), transparent 60%),
+    radial-gradient(120% 40% at 50% 70%, rgb(192 139 255 / 40%), transparent 62%),
+    linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 38%, #16224f 70%, #0c0812 100%);
+}
+.flip-text {
+  transition: opacity 0.5s ease calc(var(--flip-delay, 0ms) + 0.35s);
+}
+.flip-card[data-flip="wait"] .flip-inner {
+  transform: rotateY(-180deg);
+}
+.flip-card[data-flip="wait"] .flip-text {
+  opacity: 0;
+}
+
 /* 正在聽：幾根光條上下跳，像等化器（components/listen-controls.tsx 的 EqBars） */
 .eq > span {
   width: 3px;

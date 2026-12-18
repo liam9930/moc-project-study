@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AuroraScene } from "@/components/three/aurora-scene";
 import { BandArt } from "@/components/band-art";
+import { FlipCard } from "@/components/flip-card";
 import { StatStrip } from "@/components/stat-strip";
 import { TicketStub } from "@/components/ticket-stub";
 import { TocRow } from "@/components/toc-row";
@@ -101,8 +102,11 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
           ) : (
             <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-x-3.5 gap-y-4">
               {mine.map((a) => (
-                <li key={a.id} className="card reveal relative min-w-0">
-                  <BandArt name={a.name} className="aspect-square w-full rounded-[1.25rem] transition-transform duration-500 group-hover:scale-[1.02]" glyphClass="text-[6.5rem] -right-1.5 -bottom-5" />
+                <FlipCard
+                  key={a.id}
+                  className="card relative min-w-0"
+                  face={<BandArt name={a.name} className="aspect-square w-full rounded-[1.25rem] transition-transform duration-500 group-hover:scale-[1.02]" glyphClass="text-[6.5rem] -right-1.5 -bottom-5" />}
+                >
                   <Link href={`/artist/${a.id}`} className="mt-2 block truncate font-serif text-[0.9375rem] font-bold after:absolute after:inset-0 hover:text-apricot">
                     {a.name}
                   </Link>
@@ -114,7 +118,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
                   >
                     移除<span className="sr-only"> {a.name}</span>
                   </button>
-                </li>
+                </FlipCard>
               ))}
             </ul>
           )}
