@@ -152,7 +152,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
         {phase === "idle" && (
           <button
             type="button"
-            aria-label="看這一滴流向哪裡"
+            aria-label="它會流向誰"
             onClick={dropRandom}
             className="drop-bob absolute size-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full"
             style={L.vertical ? { left: `${(L.start[1] / L.w) * 100}%`, top: `${(L.start[0] / L.h) * 100}%` } : { left: `${(L.start[0] / L.w) * 100}%`, top: `${(L.start[1] / L.h) * 100}%` }}
@@ -203,7 +203,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
           disabled={busy}
           className="press shine bg-grad min-h-13 rounded-full px-8 text-base font-bold disabled:cursor-wait disabled:opacity-60 lg:self-start lg:min-w-64"
         >
-          {busy ? "流動中⋯⋯" : phase === "idle" ? "看這一滴流向哪裡" : "再看一滴"}
+          {busy ? "流動中⋯⋯" : phase === "idle" ? "它會流向誰" : "再看一滴"}
         </button>
 
         <div aria-live="polite">
