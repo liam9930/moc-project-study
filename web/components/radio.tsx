@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Shuffle } from "lucide-react";
 import { Chip } from "@/components/chip";
-import { SWAP, Swap } from "@/components/swap";
+import { SWAP, SwapItem } from "@/components/swap";
 import { TocRow } from "@/components/toc-row";
 import { ALL, FUNDERS, funderInfo, type FunderChoice } from "@/lib/constants";
 import { formatAmount } from "@/lib/format";
@@ -212,30 +212,32 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
         )}
       </p>
 
-      {/* 換單位、年份、類型、排序時淡入淡出（router.replace 本身就是 transition）；打字搜尋不算，免得一直閃 */}
-      <Swap name="radio-list" k={[query.funder, query.year, query.program, query.nominated, query.sort, seed].join("|")}>
+      {/* 換單位、年份、類型、排序時每一列各自動：留下的滑到新位置，其他的淡出淡入（router.replace 帶 SWAP 類型） */}
       {results.length === 0 ? (
-        <p className="py-16 text-center text-dim">
-          {filtered ? "咦，這樣篩好像找不到人。清掉篩選，或換個年份試試看？" : "這個範圍的補助，還沒對應到網站上的藝人。"}
-        </p>
+        <SwapItem>
+          <p className="py-16 text-center text-dim">
+            {filtered ? "咦，這樣篩好像找不到人。清掉篩選，或換個年份試試看？" : "這個範圍的補助，還沒對應到網站上的藝人。"}
+          </p>
+        </SwapItem>
       ) : (
         <ol className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
           {results.slice(0, shown).map((a, i) => (
-            <li key={a.id}>
-              <TocRow
-                morph
-                no={String(i + 1).padStart(2, "0")}
-                id={a.id}
-                name={a.name}
-                work={workIn(a, scope)}
-                note={a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : undefined}
-                amount={amountIn(a, scope)}
-              />
-            </li>
+            <SwapItem key={a.id}>
+              <li>
+                <TocRow
+                  morph
+                  no={String(i + 1).padStart(2, "0")}
+                  id={a.id}
+                  name={a.name}
+                  work={workIn(a, scope)}
+                  note={a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : undefined}
+                  amount={amountIn(a, scope)}
+                />
+              </li>
+            </SwapItem>
           ))}
         </ol>
       )}
-      </Swap>
 
       {shown < results.length && (
         <div className="py-8 text-center">

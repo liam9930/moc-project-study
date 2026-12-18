@@ -8,18 +8,25 @@ import type { Show, UpcomingShow } from "@/lib/types";
  * 演出票根：日期、示意圖、藝人、場地、大家出了多少、買票。
  * 「大家出了」是這組藝人在網站範圍內歷年拿到的補助總額。
  * 給了 onSelect 時，日期變成按鈕（現場頁用來在地圖上標出這一場），點票根空白處也算。
+ * hot：滑鼠停在地圖上這一場的地點時，票根跟著亮；onHover 反過來告訴地圖滑鼠停在這張票根上。
  */
 export function TicketStub({
   show,
   showArtists = true,
   selected = false,
+  hot = false,
   onSelect,
+  onHover,
+  ref,
   className,
 }: {
   show: Show & Pick<UpcomingShow, "artists">;
   showArtists?: boolean;
   selected?: boolean;
+  hot?: boolean;
   onSelect?: () => void;
+  onHover?: (on: boolean) => void;
+  ref?: React.Ref<HTMLDivElement>;
   className?: string;
 }) {
   const d = showDate(show.start);
@@ -35,6 +42,9 @@ export function TicketStub({
   const perf = "ticket-perf border-r-[1.5px] border-dashed border-paper/45 pr-2.5 text-center leading-none";
   return (
     <div
+      ref={ref}
+      onPointerEnter={onHover && ((e) => e.pointerType === "mouse" && onHover(true))}
+      onPointerLeave={onHover && (() => onHover(false))}
       onClick={
         onSelect &&
         ((e) => {
@@ -45,6 +55,7 @@ export function TicketStub({
         "ticket card reveal glass grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-3 rounded-[1.25rem] p-3 sm:gap-3.5",
         showArtists && "sm:grid-cols-[4.5rem_auto_minmax(0,1fr)_auto]",
         onSelect && "cursor-pointer",
+        hot && !selected && "border-lilac/70!",
         selected && "border-peach! bg-peach/12!",
         className,
       )}

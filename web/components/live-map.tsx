@@ -35,6 +35,8 @@ export function LiveMap({
   city,
   selected,
   onSelect,
+  hot = [],
+  onHover,
   now,
   className,
 }: {
@@ -45,6 +47,10 @@ export function LiveMap({
   city: string | null;
   selected: UpcomingShow | null;
   onSelect: (s: UpcomingShow) => void;
+  /** 滑鼠停著的演出（列表那邊停在票根上時），對應的地點放大 */
+  hot?: string[];
+  /** 滑鼠停在地點上（那個地點的全部場次）或離開（空陣列） */
+  onHover?: (urls: string[]) => void;
   /** 臺北時間的現在，算「兩週內」用；還沒掛載時是 null */
   now: string | null;
   className?: string;
@@ -119,12 +125,24 @@ export function LiveMap({
           {[...spots.values()].map((sp) => {
             const on = !!selected && sp.shows.includes(selected);
             const dim = city !== null && sp.city !== city;
+            const lit = !dim && sp.shows.some((s) => hot.includes(s.url));
             const color = on ? "#ffd9a8" : soon && sp.shows[0].start < soon ? "#ff8a5c" : "#c08bff";
             return (
-              <g key={sp.key} opacity={dim ? 0.2 : 1} onClick={() => onSelect(sp.shows[0])} className="cursor-pointer">
+              <g
+                key={sp.key}
+                opacity={dim ? 0.2 : 1}
+                onClick={() => onSelect(sp.shows[0])}
+                onPointerEnter={onHover && ((e) => e.pointerType === "mouse" && onHover(sp.shows.map((s) => s.url)))}
+                onPointerLeave={onHover && (() => onHover([]))}
+                className="cursor-pointer"
+              >
                 <title>{`${sp.venues.join("、")}：${sp.shows.length} 場`}</title>
                 {!dim && <circle className="map-ping" cx={sp.x} cy={sp.y} r={4} fill="none" stroke={color} strokeWidth={1.5} />}
-                <circle cx={sp.x} cy={sp.y} r={on ? 6 : 4} fill={color} style={{ filter: `drop-shadow(0 0 5px ${color})` }} />
+                {/* 列表那邊停在這裡的票根上：點放大、外面多一圈 */}
+                <g className="map-hot" data-lit={lit || undefined} style={{ transformOrigin: `${sp.x}px ${sp.y}px` }}>
+                  <circle cx={sp.x} cy={sp.y} r={10} fill="none" stroke={color} strokeWidth={1} className="map-hot-ring" />
+                  <circle cx={sp.x} cy={sp.y} r={on ? 6 : 4} fill={color} style={{ filter: `drop-shadow(0 0 5px ${color})` }} />
+                </g>
                 {/* 點起來比較容易的透明大圈 */}
                 <circle cx={sp.x} cy={sp.y} r={12} fill="transparent" />
               </g>

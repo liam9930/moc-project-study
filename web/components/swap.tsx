@@ -23,3 +23,18 @@ export function swapTransition(update: () => void) {
     update();
   });
 }
+
+const only = (cls: string) => ({ [SWAP]: cls, default: "none" });
+
+/**
+ * 換篩選時，列表的每一項各自動：留下來的滑到新位置，篩掉的淡出，新出現的淡入（globals.css 的 .item-*）。
+ * 列表外層不要再包 <Swap>（它換 key 會整份重新掛上，每一項都變成新的），更新同樣要帶 SWAP 類型。
+ * 包住的必須是一個真的 DOM 元素；畫面外的項目瀏覽器不會截圖，所以長列表也不會太重。
+ */
+export function SwapItem({ children }: { children: React.ReactNode }) {
+  return (
+    <ViewTransition enter={only("item-in")} exit={only("item-out")} update={only("item-move")} default="none">
+      {children}
+    </ViewTransition>
+  );
+}
