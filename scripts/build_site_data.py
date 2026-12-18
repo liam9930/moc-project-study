@@ -265,6 +265,20 @@ for d in sorted((D / 'funders').glob('*/')) if (D / 'funders').exists() else []:
             }, funder, unit, d.name)
 
 # ---- 藝人 ----
+# 演出的城市空著（地址只寫「鳳山區…」）時，用行政區推回縣市；同名的區不推。表和 crawl-shows.mjs 共用
+_districts = collections.defaultdict(set)
+for _c, _ds in json.load(open(D / 'districts.json', encoding='utf-8')).items():
+    if isinstance(_ds, list):
+        for _d in _ds:
+            _districts[_d].add(_c)
+def city_from_address(addr):
+    m = re.match(r'\s*(?:\d{3,6}\s*)?([^\d\s]{1,3}區)', addr or '')
+    cs = _districts.get(m.group(1), set()) if m else set()
+    return next(iter(cs)) if len(cs) == 1 else ''
+for s in shows:
+    if not s.get('city'):
+        s['city'] = city_from_address(s.get('address'))
+
 show_by_artist = collections.defaultdict(list)
 for s in shows:
     for name in filter(None, (x.strip() for x in s.get('fundedArtists', '').split(';'))):
