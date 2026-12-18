@@ -36,14 +36,17 @@ function people(n: number): [string, string] {
   return [fmt(Math.ceil(n)), "人"];
 }
 
+/** 小數取三位：cos／sin 在伺服器和瀏覽器算出的末幾位可能不同，不取整數的話 hydration 會對不上。 */
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
+
 /** 向日葵排列：n 個點排成一個圓，座標與大小都是月亮寬度的百分比。 */
 function sunflower(n: number) {
   const R = 44;
-  const s = Math.max(1.3, Math.min(7.5, (R * 1.55) / Math.sqrt(n)));
+  const s = r3(Math.max(1.3, Math.min(7.5, (R * 1.55) / Math.sqrt(n))));
   return Array.from({ length: n }, (_, i) => {
     const r = R * 0.93 * Math.sqrt((i + 0.5) / n);
     const a = i * 2.39996;
-    return { x: 50 + r * Math.cos(a) - s / 2, y: 50 + r * Math.sin(a) - s / 2, s };
+    return { x: r3(50 + r * Math.cos(a) - s / 2), y: r3(50 + r * Math.sin(a) - s / 2), s };
   });
 }
 
@@ -151,7 +154,7 @@ export function YourShare({ year }: { year: RiverYear }) {
             className="relative mx-auto aspect-square w-full max-w-[19rem] shrink-0 rounded-full bg-[radial-gradient(circle_at_38%_34%,#3a2450_0%,#1c1028_60%,#120a17_100%)] shadow-[0_0_60px_rgb(192_139_255/18%),inset_-18px_-22px_40px_rgb(0_0_0/40%)] lg:mx-0 lg:max-w-[23.75rem]"
           >
             {dots.slice(1).map((d, i) => (
-              <span key={i} className="share-dot absolute rounded-full bg-moon" style={{ left: `${d.x}%`, top: `${d.y}%`, width: `${d.s}%`, height: `${d.s}%`, opacity: 0.55 + (0.45 * ((i * 37) % 10)) / 10 }} />
+              <span key={i} className="share-dot absolute rounded-full bg-moon" style={{ left: `${d.x}%`, top: `${d.y}%`, width: `${d.s}%`, height: `${d.s}%`, opacity: r3(0.55 + (0.45 * ((i * 37) % 10)) / 10) }} />
             ))}
             <span className="share-dot share-me absolute rounded-full bg-flame" style={{ left: `${dots[0].x}%`, top: `${dots[0].y}%`, width: `${dots[0].s}%`, height: `${dots[0].s}%` }} />
           </div>
