@@ -179,10 +179,10 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
             「已對應到藝人」是找得到是哪組藝人的補助；唱片公司、活動、個人，還有還沒比對的案子，都先放在「其他」。國藝會補助的樂團、合唱團、樂集已經對應到藝人；文化部本部、地方政府的申請者多是團隊、基金會和公司，還在慢慢比對，所以現在幾乎都在「其他」。順帶一提，影視局也是文化部的一部分，這裡的「文化部本部」是指它以外的各司。稅金不是專款專用，這張圖是按比例畫的示意。
           </p>
           <p className="flex flex-wrap gap-x-4 font-bold text-apricot">
-            <Link href="/ledger" className="hover:underline">
+            <Link href="/ledger" className="tap hover:underline">
               逐年明細：補助總覽 →
             </Link>
-            <Link href="/radio" className="hover:underline">
+            <Link href="/radio" className="tap hover:underline">
               全部藝人 →
             </Link>
           </p>

@@ -111,6 +111,19 @@
   -webkit-text-stroke: 1.5px rgb(255 255 255 / 50%);
 }
 
+/* 小字連結、按鈕的點擊範圍：用透明的 ::after 往外擴到至少 44px 高，排版不變。
+   只給獨立的連結用；句子裡的行內連結不加，免得蓋到上下行 */
+@utility tap {
+  position: relative;
+  /* 下面接著有動畫的大標題時（藝人頁），擴出去的範圍才不會被它蓋住 */
+  z-index: 1;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.8125rem -0.5rem;
+  }
+}
+
 /* 極光夜空：封面故事、播放面板用 */
 @utility bg-aurora {
   background: linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 24%, #16224f 48%, #0c0812 72%, #0c0812 100%);

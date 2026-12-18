@@ -48,7 +48,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
         <div className="absolute inset-x-5 bottom-5 flex flex-wrap items-end justify-between gap-5 md:inset-x-9 md:bottom-7">
           <div className="min-w-0">
             <p className="kicker text-moon">
-              <Link href="/radio" className="hover:underline">
+              <Link href="/radio" className="tap hover:underline">
                 ← 全部藝人
               </Link>
               {tag && <span>　{tag}</span>}

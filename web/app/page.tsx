@@ -66,7 +66,7 @@ export default function HomePage() {
       <section className="min-w-0 lg:col-start-1">
         <div className="mb-1 flex items-baseline justify-between">
           <h2 className="kicker text-soft">本期目錄</h2>
-          <Link href="/radio" className="text-[0.8125rem] font-bold text-apricot hover:underline">
+          <Link href="/radio" className="tap text-[0.8125rem] font-bold text-apricot hover:underline">
             全部 {list.length} 組
           </Link>
         </div>
@@ -126,7 +126,7 @@ export default function HomePage() {
           <HeardButton id={cover.id} name={cover.name} className="flex-1" />
         </div>
         <p className="relative px-5.5 pt-3 pb-5.5 text-sm">
-          <Link href={`/artist/${cover.id}`} className="font-bold text-apricot hover:underline">
+          <Link href={`/artist/${cover.id}`} className="tap font-bold text-apricot hover:underline">
             認識 {cover.name}：作品、演出與補助 →
           </Link>
         </p>

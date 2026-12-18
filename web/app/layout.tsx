@@ -31,13 +31,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <footer className="mx-auto w-full max-w-[90rem] px-5 pt-12 pb-6 text-sm text-dim md:px-10">
           <nav aria-label="頁尾" className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/about" className="hover:text-paper">
+            <Link href="/about" className="tap hover:text-paper">
               資料來源與排序
             </Link>
-            <a href={ISSUE_URL} className="hover:text-paper">
+            <a href={ISSUE_URL} className="tap hover:text-paper">
               回報錯誤
             </a>
-            <a href={REPO_URL} className="hover:text-paper">
+            <a href={REPO_URL} className="tap hover:text-paper">
               原始碼
             </a>
           </nav>

@@ -204,7 +204,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
         {filtered && (
           <button
             type="button"
-            className="ml-3 font-bold text-apricot hover:underline"
+            className="tap ml-3 font-bold text-apricot hover:underline"
             onClick={() => (setText(""), update({ q: "", program: null, nominated: false }))}
           >
             清除篩選
