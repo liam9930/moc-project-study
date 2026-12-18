@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "cn";
 import { BandArt } from "@/components/band-art";
-import { formatAmount, shortCity, showDate, showFunding } from "@/lib/format";
+import { shortCity, showDate, showYears } from "@/lib/format";
 import type { Show, UpcomingShow } from "@/lib/types";
 
 /**
@@ -95,12 +95,7 @@ export function TicketStub({
   );
 }
 
-/** 「2019–2026 年獲得大家 200 萬元補助」：寫出年份與「大家」，才不會被看成這場演出的收入。 */
+/** 「2023 年獲得補助」：寫年份，不寫金額，金額到藝人頁再看。 */
 function FundingLine({ show }: { show: Pick<UpcomingShow, "artists"> }) {
-  const f = showFunding(show.artists);
-  return (
-    <p className="text-xs text-apricot">
-      {f.years}獲得大家 <span className="whitespace-nowrap">{formatAmount(f.total)}元</span>補助
-    </p>
-  );
+  return <p className="text-xs text-apricot">{showYears(show.artists)}獲得補助</p>;
 }

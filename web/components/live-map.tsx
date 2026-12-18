@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { cn } from "cn";
 import { ListenButton } from "@/components/listen-controls";
-import { formatAmount, shortCity, showDate, showFunding } from "@/lib/format";
+import { shortCity, showDate, showYears } from "@/lib/format";
 import type { MapVenue, UpcomingShow } from "@/lib/types";
 
 /** 臺灣本島輪廓，和 lib/data.ts 的 project() 同一套座標（viewBox 0 0 340 640）。 */
@@ -144,7 +144,6 @@ export function LiveMap({
 
 function ShowCard({ show, compact = false, className, style }: { show: UpcomingShow; compact?: boolean; className?: string; style?: React.CSSProperties }) {
   const d = showDate(show.start);
-  const total = show.artists.reduce((s, a) => s + a.total, 0);
   const lead = show.artists[0];
   return (
     <div className={cn("rounded-[1.25rem] border border-white/20 bg-[rgb(30_22_36/95%)] p-3.5 shadow-[0_20px_50px_rgb(0_0_0/50%)]", className)} style={style}>
@@ -180,7 +179,7 @@ function ShowCard({ show, compact = false, className, style }: { show: UpcomingS
             ))}
           </p>
           <p className={cn("text-xs text-dim", compact && "truncate")}>
-            {compact && `${show.venue}・`}{showFunding(show.artists).years}獲得大家 <b className="whitespace-nowrap text-grad">{formatAmount(total)}元</b>補助
+            {compact && `${show.venue}・`}{showYears(show.artists)}獲得補助
           </p>
         </div>
       </div>
