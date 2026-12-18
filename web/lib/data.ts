@@ -241,7 +241,9 @@ export function getOthersByFunderYear(): Record<string, OtherList> {
   const groups = new Map<string, OtherGrant[]>();
   for (const g of getOtherGrants()) {
     const k = `${g.funder}-${g.year}`;
-    groups.set(k, [...(groups.get(k) ?? []), g]);
+    const list = groups.get(k);
+    if (list) list.push(g);
+    else groups.set(k, [g]);
   }
   return Object.fromEntries([...groups].map(([k, rows]) => [k, groupOthers(rows)]));
 }
@@ -349,7 +351,14 @@ const RIVER_FIRST_YEAR = 2018;
  * 稅金之河各年度的資料：grants.json 全部單位、全部年度（排除網站上重複列出的案子）。
  * 和網站其他頁不同，這裡不限 FUNDERS 與 FIRST_YEAR–LAST_YEAR 的範圍，要呈現補助的全貌。
  */
+let riverCache: RiverYear[] | null = null;
+
 export function getRiver(): RiverYear[] {
+  // 稅金之河與我的頁都用到；grants.json 很大，只解析一次
+  return (riverCache ??= buildRiver());
+}
+
+function buildRiver(): RiverYear[] {
   type G = { adYear: number | null; funder: string; artist: string; amount: number; flags: string; applicant: string; program: string; case: string };
   const grants = readJson<G[]>("grants.json").filter((g) => g.adYear && !g.flags.includes("網站重複列"));
   const pages = new Set(getArtistIds());
@@ -361,7 +370,11 @@ export function getRiver(): RiverYear[] {
       .map(([name, amount]) => ({ name, id: link(name), amount }));
 
   const groups = new Map<string, G[]>();
-  const add = (k: string, g: G) => groups.set(k, [...(groups.get(k) ?? []), g]);
+  const add = (k: string, g: G) => {
+    const list = groups.get(k);
+    if (list) list.push(g);
+    else groups.set(k, [g]);
+  };
   for (const g of grants) {
     add("all", g);
     add(g.adYear! >= RIVER_FIRST_YEAR ? String(g.adYear) : "pre", g);
