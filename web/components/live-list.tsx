@@ -74,7 +74,7 @@ export function LiveList({ shows, venues, header, footer }: { shows: UpcomingSho
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,35rem)]">
       <div className="flex flex-col gap-5 lg:col-start-1">{header}</div>
 
-      <div ref={mapRef} className="scroll-mt-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
+      <div ref={mapRef} className="scroll-mt-4 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
         <LiveMap
           venues={venues}
           shows={upcoming}

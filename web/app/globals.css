@@ -122,9 +122,8 @@
   }
   body {
     @apply text-foreground;
-    background:
-      radial-gradient(1100px 720px at 18% 0%, #43204f 0%, #120a17 55%, transparent 100%) no-repeat,
-      #07050a;
+    /* 頂端的紫色光暈另外畫在 .aurora-glow，才能做視差 */
+    background: #07050a;
   }
   html {
     @apply font-sans;
@@ -526,6 +525,48 @@
   }
 }
 
+/* 刊頭：往下捲時縮小（components/site-chrome.tsx）。上下留白和補上的 margin 用同一條曲線，
+   兩者加起來一直等高，頁面內容不會跟著跳 */
+.site-head {
+  transition:
+    margin-bottom 0.35s var(--ease-out),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.site-head-bar {
+  transition: padding 0.35s var(--ease-out);
+}
+.site-head-name {
+  transition: font-size 0.35s var(--ease-out);
+}
+.site-head-mark {
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out);
+}
+/* 錨點、scrollIntoView 停下來時別被黏住的刊頭蓋住 */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* 全站頂端的紫色光暈（components/aurora-glow.tsx）：捲動時比內容慢一點，滑鼠移動時微微偏移 */
+.aurora-glow {
+  background: radial-gradient(1100px 720px at 18% 0%, #43204f 0%, #120a17 55%, transparent 100%) no-repeat;
+  transition: translate 1.4s var(--ease-out);
+}
+@supports (animation-timeline: scroll()) {
+  .aurora-glow {
+    animation: aurora-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 1200px;
+  }
+}
+@keyframes aurora-drift {
+  to {
+    transform: translateY(480px);
+  }
+}
+
 /* 正在聽：幾根光條上下跳，像等化器（components/listen-controls.tsx 的 EqBars） */
 .eq > span {
   width: 3px;
@@ -628,7 +669,8 @@
   .eq > span,
   .river-reveal,
   .river-flow path,
-  .river-arrive {
+  .river-arrive,
+  .aurora-glow {
     animation: none !important;
   }
   /* 光條停住，高低錯開，看得出是等化器 */

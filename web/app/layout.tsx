@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Anton, Inter, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
+import { AuroraGlow } from "@/components/aurora-glow";
 import { PlayerBar, SiteHeader, TabBar } from "@/components/site-chrome";
 import { ISSUE_URL, LAST_YEAR, REPO_URL, SITE_NAME, toAD } from "@/lib/constants";
 import { getArtistList } from "@/lib/data";
@@ -24,7 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="zh-Hant-TW"
       className={`${notoSans.variable} ${notoSerif.variable} ${anton.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col pb-40 md:pb-28">
+      <body className="relative flex min-h-full flex-col pb-40 md:pb-28">
+        <AuroraGlow />
         <SiteHeader issue={`VOL. ${toAD(LAST_YEAR)}　ISSUE ${LAST_YEAR}`} />
         <div className="flex-1">{children}</div>
         <footer className="mx-auto w-full max-w-[90rem] px-5 pt-12 pb-6 text-sm text-dim md:px-10">

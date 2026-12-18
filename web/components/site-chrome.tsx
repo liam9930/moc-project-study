@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Search, X } from "lucide-react";
 import { cn } from "cn";
 import { MoonMark } from "@/components/moon-mark";
@@ -17,6 +18,21 @@ function useActive() {
   return (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
 }
 
+/**
+ * 往下捲就縮小刊頭。進出用不同的門檻（捲過 64px 才縮、回到 16px 內才放大），
+ * 停在門檻附近時才不會一直抖。
+ */
+function useShrunk() {
+  const [shrunk, setShrunk] = useState(false);
+  useEffect(() => {
+    const check = () => setShrunk((was) => (was ? window.scrollY > 16 : window.scrollY > 64));
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
+  return shrunk;
+}
+
 /** 主選單連結帶上換頁方向：點右邊的頁籤，頁面往左滑走。 */
 function useNavTypes() {
   const active = useActive();
@@ -28,6 +44,7 @@ function useNavTypes() {
 export function SiteHeader({ issue }: { issue: string }) {
   const active = useActive();
   const navTypes = useNavTypes();
+  const shrunk = useShrunk();
   const router = useRouter();
   const onRadio = usePathname() === "/radio";
   // 和「藝人」頁的搜尋框共用文字：在藝人頁打字會直接篩選，兩邊同步
@@ -38,10 +55,14 @@ export function SiteHeader({ issue }: { issue: string }) {
     if (!onRadio) router.push(`/radio?funder=all&year=all&q=${encodeURIComponent(text.trim())}`);
   }
   return (
-    <header className="border-b border-paper/35">
-      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3 md:px-10 md:py-3.5">
-        <Link href="/" className="flex items-center gap-2.5 font-serif text-xl font-black md:gap-3 md:text-[1.75rem]">
-          <MoonMark id="mark-head" className="size-7 md:size-10" />
+    // 刊頭黏在頂端。縮小時上下留白變少，少掉的高度補成 margin，下面的內容才不會跟著跳
+    <header
+      data-shrunk={shrunk || undefined}
+      className="site-head group sticky top-0 z-30 border-b border-paper/35 data-shrunk:mb-3 data-shrunk:border-paper/15 data-shrunk:bg-[rgb(18_10_23/82%)] data-shrunk:backdrop-blur-md md:data-shrunk:mb-4"
+    >
+      <div className="site-head-bar mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3 group-data-shrunk:py-1.5 md:px-10 md:py-3.5 md:group-data-shrunk:py-1.5">
+        <Link href="/" className="site-head-name flex items-center gap-2.5 font-serif text-xl font-black group-data-shrunk:text-lg md:gap-3 md:text-[1.75rem] md:group-data-shrunk:text-[1.375rem]">
+          <MoonMark id="mark-head" className="site-head-mark size-7 group-data-shrunk:size-6 md:size-10 md:group-data-shrunk:size-8" />
           {SITE_NAME}
         </Link>
         <nav aria-label="主選單" className="hidden flex-wrap gap-1 md:flex">
