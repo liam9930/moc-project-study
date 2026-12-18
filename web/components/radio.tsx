@@ -11,7 +11,7 @@ import { ALL, FUNDERS, funderInfo, type FunderChoice } from "@/lib/constants";
 import { formatAmount } from "@/lib/format";
 import { setSearchText as setText, useSearchText } from "@/lib/search-store";
 import type { ArtistSummary, SiteStats } from "@/lib/types";
-import { amountIn, applyQuery, cellsIn, makeSearcher, OTHER_GROUP, parseQuery, programGroups, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type WallQuery } from "@/lib/wall";
+import { amountIn, applyQuery, cellsIn, makeSearcher, newSeed, OTHER_GROUP, parseQuery, programGroups, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type WallQuery } from "@/lib/wall";
 
 const PAGE = 40;
 /** 補助類型先列幾個，其餘收在「更多類型」 */
@@ -30,7 +30,6 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   const text = useSearchText();
   // 最後一次由這裡寫進網址的 q：網址變回來時不要拿它蓋掉正在打的字
   const pushed = useRef<string | null>(null);
-  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
   const [shown, setShown] = useState(PAGE);
 
   const search = useMemo(() => makeSearcher(list), [list]);
@@ -62,7 +61,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   );
 
   const split = useMemo(() => splitIn(stats.funders, list, scope), [stats.funders, list, scope]);
-  const results = useMemo(() => applyQuery(list, query, search, seed), [list, query, search, seed]);
+  const results = useMemo(() => applyQuery(list, query, search), [list, query, search]);
 
   function update(patch: Partial<WallQuery>) {
     router.replace(`${pathname}${toSearch({ ...query, ...patch })}`, { scroll: false, transitionTypes: [SWAP] });
@@ -105,10 +104,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
         </div>
         <button
           type="button"
-          onClick={() => {
-            setSeed(Math.floor(Math.random() * 1e9));
-            update({ sort: "random" });
-          }}
+          onClick={() => update({ sort: "random", seed: newSeed() })}
           className="shine press bg-grad inline-flex min-h-13 items-center gap-2 rounded-full px-6 font-bold text-white"
         >
           <Shuffle className="size-4" aria-hidden />
@@ -185,8 +181,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
               value={query.sort}
               onChange={(e) => {
                 const k = e.target.value as SortKey;
-                if (k === "random") setSeed(Math.floor(Math.random() * 1e9));
-                update({ sort: k });
+                update(k === "random" ? { sort: k, seed: newSeed() } : { sort: k });
               }}
             >
               {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
