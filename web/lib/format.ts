@@ -32,10 +32,9 @@ export function formatYears(years: number[]): string {
   return a === b ? `${a} 年` : `${a}–${b} 年`;
 }
 
-/** 一場演出的受補助藝人合計：「2019–2026 年」與金額，現場頁的票卡用。 */
-export function showFunding(artists: { total: number; years: number[] }[]) {
-  const years = [...new Set(artists.flatMap((a) => a.years))].sort((a, b) => a - b).map((y) => y + 1911);
-  return { years: formatYears(years), total: artists.reduce((s, a) => s + a.total, 0) };
+/** 一場演出的受補助藝人獲得補助的年份：「2023 年」「2019–2026 年」，現場頁的票卡用。 */
+export function showYears(artists: { years: number[] }[]) {
+  return formatYears([...new Set(artists.flatMap((a) => a.years))].sort((a, b) => a - b).map((y) => y + 1911));
 }
 
 /** 補助類型去掉「製作發行-」前綴與「（季報表）」等來源註記，讓標籤短一點。 */

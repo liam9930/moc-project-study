@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { MORPH } from "@/lib/nav";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -39,7 +40,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
 
   return (
     <>
-      <ViewTransition name={`art-${a.id}`} share="morph" default="none">
+      <ViewTransition name={`art-${a.id}`} share={MORPH} default="none">
       <section className="relative mx-0 mt-0 h-[26rem] overflow-hidden md:mx-5 md:mt-5 md:h-[22.5rem] md:rounded-[2rem]" style={{ background: artBackground(a.name) }}>
         <p aria-hidden className="rise rise-2 absolute -right-8 -bottom-20 font-serif text-[18rem] leading-none font-black text-white/14 md:right-10 md:-bottom-28 md:text-[27rem]">
           {artGlyph(a.name)}
@@ -48,7 +49,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
         <div className="absolute inset-x-5 bottom-5 flex flex-wrap items-end justify-between gap-5 md:inset-x-9 md:bottom-7">
           <div className="min-w-0">
             <p className="kicker text-moon">
-              <Link href="/radio" className="hover:underline">
+              <Link href="/radio" className="tap hover:underline underline-offset-4">
                 ← 全部藝人
               </Link>
               {tag && <span>　{tag}</span>}

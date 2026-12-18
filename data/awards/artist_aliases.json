@@ -522,7 +522,7 @@
   "aliases": [
    "美秀集團"
   ],
-  "totalAmount": 13865687,
+  "totalAmount": 14165687,
   "years": [
    "108",
    "110",
@@ -1230,6 +1230,25 @@
   ]
  },
  {
+  "artist": "椅子樂團",
+  "aliases": [
+   "Chairs",
+   "椅子樂團",
+   "椅子樂團 The Chairs"
+  ],
+  "totalAmount": 4117022,
+  "years": [
+   "108",
+   "109",
+   "114",
+   "115"
+  ],
+  "namesOnSite": [
+   "椅子樂團",
+   "椅子樂團 The Chairs"
+  ]
+ },
+ {
   "artist": "薛詒丹",
   "aliases": [
    "薛詒丹"
@@ -1742,22 +1761,6 @@
   ],
   "namesOnSite": [
    "洪佩瑜"
-  ]
- },
- {
-  "artist": "椅子樂團",
-  "aliases": [
-   "椅子樂團"
-  ],
-  "totalAmount": 3117022,
-  "years": [
-   "108",
-   "109",
-   "114",
-   "115"
-  ],
-  "namesOnSite": [
-   "椅子樂團"
   ]
  },
  {
@@ -3021,6 +3024,21 @@
   ]
  },
  {
+  "artist": "西屯純愛組",
+  "aliases": [
+   "西屯純愛組"
+  ],
+  "totalAmount": 1700000,
+  "years": [
+   "108",
+   "109",
+   "110"
+  ],
+  "namesOnSite": [
+   "西屯純愛組"
+  ]
+ },
+ {
   "artist": "王榆鈞與時間樂隊 原始的嚮往",
   "aliases": [
    "原始的嚮往",
@@ -3626,20 +3644,6 @@
   ],
   "namesOnSite": [
    "《美式教育》"
-  ]
- },
- {
-  "artist": "西屯純愛組",
-  "aliases": [
-   "西屯純愛組"
-  ],
-  "totalAmount": 1400000,
-  "years": [
-   "108",
-   "110"
-  ],
-  "namesOnSite": [
-   "西屯純愛組"
   ]
  },
  {
@@ -6829,6 +6833,22 @@
   ]
  },
  {
+  "artist": "搖擺仙人掌爵士大樂隊",
+  "aliases": [
+   "搖擺仙人掌爵士大",
+   "搖擺仙人掌爵士大樂隊"
+  ],
+  "totalAmount": 740000,
+  "years": [
+   "107",
+   "108",
+   "109"
+  ],
+  "namesOnSite": [
+   "搖擺仙人掌爵士大樂隊"
+  ]
+ },
+ {
   "artist": "蘇郁涵",
   "aliases": [
    "蘇郁涵"
@@ -9741,21 +9761,6 @@
   ]
  },
  {
-  "artist": "椅子樂團 The Chairs",
-  "aliases": [
-   "Chairs",
-   "椅子樂團",
-   "椅子樂團 The Chairs"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "椅子樂團 The Chairs"
-  ]
- },
- {
   "artist": "害喜喜",
   "aliases": [
    "害喜喜"
@@ -10857,6 +10862,20 @@
   ]
  },
  {
+  "artist": "盧欣民與暗房樂團",
+  "aliases": [
+   "盧欣民與暗房",
+   "盧欣民與暗房樂團"
+  ],
+  "totalAmount": 380000,
+  "years": [
+   "107"
+  ],
+  "namesOnSite": [
+   "盧欣民與暗房樂團"
+  ]
+ },
+ {
   "artist": "歐普思室內樂集",
   "aliases": [
    "歐普思室內樂集"
@@ -11447,6 +11466,20 @@
   ]
  },
  {
+  "artist": "劉劭希樂團",
+  "aliases": [
+   "劉劭希",
+   "劉劭希樂團"
+  ],
+  "totalAmount": 288120,
+  "years": [
+   "108"
+  ],
+  "namesOnSite": [
+   "劉劭希樂團"
+  ]
+ },
+ {
   "artist": "心享交響管樂團",
   "aliases": [
    "心享交響管樂團"
@@ -11654,6 +11687,33 @@
   ],
   "namesOnSite": [
    "郭芝吟"
+  ]
+ },
+ {
+  "artist": "步行者",
+  "aliases": [
+   "步行者"
+  ],
+  "totalAmount": 250000,
+  "years": [
+   "114",
+   "115"
+  ],
+  "namesOnSite": [
+   "步行者"
+  ]
+ },
+ {
+  "artist": "Shabby Boyz",
+  "aliases": [
+   "Shabby Boyz"
+  ],
+  "totalAmount": 250000,
+  "years": [
+   "115"
+  ],
+  "namesOnSite": [
+   "Shabby Boyz"
   ]
  },
  {
@@ -14063,6 +14123,19 @@
   ],
   "namesOnSite": [
    "廖仲雲"
+  ]
+ },
+ {
+  "artist": "悟飛",
+  "aliases": [
+   "悟飛"
+  ],
+  "totalAmount": 100000,
+  "years": [
+   "111"
+  ],
+  "namesOnSite": [
+   "悟飛"
   ]
  },
  {

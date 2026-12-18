@@ -109,7 +109,7 @@ export default function AboutPage() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-10 leading-relaxed [&_a]:text-apricot [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-black [&_li]:mt-1 [&_p]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
       <p>
-        <Link href="/" className="text-sm font-bold hover:underline">
+        <Link href="/" className="tap text-sm font-bold hover:underline">
           ← 首頁
         </Link>
       </p>

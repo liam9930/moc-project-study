@@ -2,7 +2,8 @@
 
 // 會流動的極光與月亮（Three.js shader）。背景色仍由外層的 CSS 負責，這裡只畫透明底上的月亮和光帶，
 // 所以 WebGL 還沒載入或開不起來時，顯示原本的 CSS 版 <Aurora/>，畫面不會空掉。
-// 月亮隨捲動慢慢升起、光帶隨滑鼠微微偏移；「減少動態」的人只看到靜止的一格。
+// 視差：月亮在最遠，跟滑鼠反方向移；三道光帶由遠到近，越前面的跟滑鼠移得越多。
+// 捲動時月亮慢慢升起、光帶稍微往下沉，拉開遠近。「減少動態」的人只看到靜止的一格。
 import { useRef } from "react";
 import { cn } from "cn";
 import { Aurora } from "@/components/aurora";
@@ -42,9 +43,10 @@ float wave(float x, float t, float k) {
        + sin(x * 9.1 + t * 0.8 + k * 2.3) * 0.08;
 }
 
-vec3 ribbon(vec2 p, float y0, float amp, float k, vec3 col, float width, float t) {
-  float x = p.x / uRes.x * 3.14159 + uMouse.x * 0.25;
-  float yc = y0 + wave(x, t, k) * amp + uMouse.y * 6.0;
+// depth：越大越靠近看的人，跟滑鼠移得越多
+vec3 ribbon(vec2 p, float y0, float amp, float k, vec3 col, float width, float t, float depth) {
+  float x = p.x / uRes.x * 3.14159 + uMouse.x * 0.32 * depth;
+  float yc = y0 + wave(x, t, k) * amp + uMouse.y * 11.0 * depth;
   float d = p.y - yc;
   // 細亮的線 + 往上漸淡的光幕（極光的簾子）
   float line = exp(-abs(d) / width) * 0.9;
@@ -59,12 +61,12 @@ void main() {
   vec3 c = vec3(0.0);
 
   float amp = min(uRes.x, 520.0) * 0.09;
-  c += ribbon(p, uRibbon,        amp,        0.0, C1, 1.6, t);
-  c += ribbon(p, uRibbon + 18.0, amp * 1.05, 0.9, C2, 1.3, t * 0.92) * 0.85;
-  c += ribbon(p, uRibbon + 36.0, amp * 1.1,  1.8, C3, 0.9, t * 0.85) * 0.55;
+  c += ribbon(p, uRibbon,        amp,        0.0, C1, 1.6, t,        1.4);
+  c += ribbon(p, uRibbon + 18.0, amp * 1.05, 0.9, C2, 1.3, t * 0.92, 1.0) * 0.85;
+  c += ribbon(p, uRibbon + 36.0, amp * 1.1,  1.8, C3, 0.9, t * 0.85, 0.6) * 0.55;
 
   // 月亮：圓盤 + 光暈
-  vec2 m = uMoon.xy + uMouse * vec2(-4.0, -3.0);
+  vec2 m = uMoon.xy + uMouse * vec2(-12.0, -8.0);
   float d = length(p - m);
   float r = uMoon.z;
   vec2 q = (p - (m - r * 0.2)) / r;
@@ -128,6 +130,8 @@ export function AuroraScene({
     const placeMoon = () => {
       const x = moon.side === "left" ? moon.x : width - moon.x;
       uniforms.uMoon.value.set(x, moon.y + 20 - rise, moon.r);
+      // 月亮升起時光帶往下沉一點，遠近拉開
+      uniforms.uRibbon.value = ribbon + rise * 0.35;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });

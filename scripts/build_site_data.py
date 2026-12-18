@@ -206,10 +206,20 @@ def program_from_title(title, point):
 NCAF_CSV = D / 'funders' / 'ncaf' / 'grants.csv'
 ncaf_group = group_names(read(NCAF_CSV)) if NCAF_CSV.exists() else {}
 
+# 其他單位的人工確認（data/funders/artist_review.csv）：申請者多是公司、藝人名字寫在案名裡（臺中市新聞局），
+# 用申請者比對不到，confirm 填 Y 的列直接指定藝人。用「單位資料夾＋年度＋申請者＋案名」對回
+FUNDER_REVIEW = D / 'funders' / 'artist_review.csv'
+funder_reviewed = {
+    (r['funder'].strip(), r['year'].strip(), r['applicant'].strip(), r['caseName'].strip()): r['artist'].strip()
+    for r in (read(FUNDER_REVIEW) if FUNDER_REVIEW.exists() else [])
+    if r['confirm'].strip().upper() == 'Y' and r['artist'].strip()
+}
+
 def add_other(row, funder, unit, src):
     year = int(row['year']) if str(row['year']).isdigit() else None
     applicant = row['applicant'].strip()
-    artist = alias_to_artist.get(norm(applicant), '')
+    manual = funder_reviewed.get((src, str(row['year']).strip(), applicant, row['caseName'].strip()), '')
+    artist = manual or alias_to_artist.get(norm(applicant), '')
     from_group = not artist and src == 'ncaf' and applicant in ncaf_group
     if from_group:
         artist = ncaf_group[applicant]
@@ -226,7 +236,7 @@ def add_other(row, funder, unit, src):
         'case': case,
         'amount': num(str(row['amount'])),
         'artist': artist,
-        'artistConfidence': 'group' if from_group else ('high' if artist else 'none'),
+        'artistConfidence': 'group' if from_group else ('reviewed' if manual else ('high' if artist else 'none')),
         'artistGuess': '',
         'work': work_from_case(case),
         'publishDate': row.get('publishDate', ''),
@@ -255,6 +265,20 @@ for d in sorted((D / 'funders').glob('*/')) if (D / 'funders').exists() else []:
             }, funder, unit, d.name)
 
 # ---- 藝人 ----
+# 演出的城市空著（地址只寫「鳳山區…」）時，用行政區推回縣市；同名的區不推。表和 crawl-shows.mjs 共用
+_districts = collections.defaultdict(set)
+for _c, _ds in json.load(open(D / 'districts.json', encoding='utf-8')).items():
+    if isinstance(_ds, list):
+        for _d in _ds:
+            _districts[_d].add(_c)
+def city_from_address(addr):
+    m = re.match(r'\s*(?:\d{3,6}\s*)?([^\d\s]{1,3}區)', addr or '')
+    cs = _districts.get(m.group(1), set()) if m else set()
+    return next(iter(cs)) if len(cs) == 1 else ''
+for s in shows:
+    if not s.get('city'):
+        s['city'] = city_from_address(s.get('address'))
+
 show_by_artist = collections.defaultdict(list)
 for s in shows:
     for name in filter(None, (x.strip() for x in s.get('fundedArtists', '').split(';'))):

@@ -51,7 +51,7 @@ export function OtherRecipients({ data, title, className }: { data: OtherList; t
         ))}
       </ul>
       {!all && data.list.length > FIRST && (
-        <button type="button" onClick={() => setAll(true)} className="mt-2 text-[0.8125rem] font-bold text-apricot hover:underline">
+        <button type="button" onClick={() => setAll(true)} className="tap mt-2 text-[0.8125rem] font-bold text-apricot hover:underline">
           再看更多（還有 {data.list.length - FIRST} 位）
         </button>
       )}

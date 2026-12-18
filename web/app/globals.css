@@ -111,6 +111,19 @@
   -webkit-text-stroke: 1.5px rgb(255 255 255 / 50%);
 }
 
+/* 小字連結、按鈕的點擊範圍：用透明的 ::after 往外擴到至少 44px 高，排版不變。
+   只給獨立的連結用；句子裡的行內連結不加，免得蓋到上下行 */
+@utility tap {
+  position: relative;
+  /* 下面接著有動畫的大標題時（藝人頁），擴出去的範圍才不會被它蓋住 */
+  z-index: 1;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.8125rem -0.5rem;
+  }
+}
+
 /* 極光夜空：封面故事、播放面板用 */
 @utility bg-aurora {
   background: linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 24%, #16224f 48%, #0c0812 72%, #0c0812 100%);
@@ -122,9 +135,8 @@
   }
   body {
     @apply text-foreground;
-    background:
-      radial-gradient(1100px 720px at 18% 0%, #43204f 0%, #120a17 55%, transparent 100%) no-repeat,
-      #07050a;
+    /* 頂端的紫色光暈另外畫在 .aurora-glow，才能做視差 */
+    background: #07050a;
   }
   html {
     @apply font-sans;
@@ -401,6 +413,268 @@
   }
 }
 
+/* 換篩選、換年度：舊的很快淡出，新的稍慢淡入、往上浮一點（components/swap.tsx） */
+/* 這類切換整頁不淡入淡出，只有 <Swap> 那一塊動 */
+:active-view-transition-type(swap)::view-transition-old(root),
+:active-view-transition-type(swap)::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(.swap) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(.swap) {
+  animation: swap-out 140ms ease-in both;
+}
+::view-transition-new(.swap) {
+  animation: swap-in 320ms var(--ease-out) 70ms both;
+}
+@keyframes swap-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* 現場地圖：滑鼠停在票根上時，對應的地點放大、外面多一圈（components/live-map.tsx） */
+.map-hot {
+  transition: scale 0.35s var(--ease-spring);
+}
+.map-hot[data-lit] {
+  scale: 1.5;
+}
+.map-hot-ring {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.map-hot[data-lit] .map-hot-ring {
+  opacity: 0.7;
+}
+
+/* 換篩選：列表的每一項各自動（components/swap.tsx 的 SwapItem） */
+/* 留下來的滑到新位置；篩掉的很快淡出；新出現的等大家讓出位置後再浮上來 */
+::view-transition-group(.item-move) {
+  animation-duration: 460ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(.item-out) {
+  animation: swap-out 160ms ease-in both;
+}
+::view-transition-new(.item-in) {
+  animation: swap-in 340ms var(--ease-out) 160ms both;
+}
+
+/* 換頁：點主選單時，舊頁往反方向滑出淡掉，新頁從另一邊滑進來（app/template.tsx） */
+/* 刊頭、底部選單、播放列不動，所以整頁不淡入淡出；
+   底部選單與播放列有自己的 view-transition-name，才會疊在滑動的頁面上面 */
+:active-view-transition-type(nav-forward, nav-back)::view-transition-old(root),
+:active-view-transition-type(nav-forward, nav-back)::view-transition-new(root) {
+  animation: none;
+}
+/* 新頁是後來才加進過場的，預設會疊在最上面，所以要把這幾條拉回上層 */
+::view-transition-group(tab-bar),
+::view-transition-group(player-bar),
+::view-transition-group(player-bar-m) {
+  z-index: 1;
+}
+::view-transition-old(tab-bar),
+::view-transition-old(player-bar),
+::view-transition-old(player-bar-m) {
+  display: none;
+}
+::view-transition-new(tab-bar),
+::view-transition-new(player-bar),
+::view-transition-new(player-bar-m) {
+  animation: none;
+}
+/* 毛玻璃在過場截圖裡會變成方形的底，過場那一下先關掉（底色本來就幾乎不透明） */
+:root:active-view-transition .vt-bar {
+  backdrop-filter: none;
+}
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation: nav-out 180ms ease-in both;
+}
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation: nav-in 360ms var(--ease-out) 60ms both;
+}
+::view-transition-old(.nav-forward),
+::view-transition-new(.nav-back) {
+  --nav-shift: -36px;
+}
+::view-transition-new(.nav-forward),
+::view-transition-old(.nav-back) {
+  --nav-shift: 36px;
+}
+@keyframes nav-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--nav-shift));
+  }
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--nav-shift));
+  }
+}
+
+/* 稅金之河：換年度時河從左邊流進來，帶子裡的水紋一直往下游走（components/river.tsx） */
+.river-reveal {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: river-reveal 1.1s var(--ease-out) both;
+}
+@keyframes river-reveal {
+  from {
+    transform: scaleX(0);
+  }
+}
+.river-flow path {
+  stroke-dasharray: 5 23;
+  animation: river-flow linear infinite;
+}
+.river-flow-short path {
+  stroke-dasharray: 3 13;
+  animation-name: river-flow-short;
+}
+[data-flow="off"] .river-flow path {
+  animation-play-state: paused;
+}
+@keyframes river-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+@keyframes river-flow-short {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.river-arrive {
+  animation: river-arrive 500ms var(--ease-out) both;
+}
+@keyframes river-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 刊頭：往下捲時縮小（components/site-chrome.tsx）。上下留白和補上的 margin 用同一條曲線，
+   兩者加起來一直等高，頁面內容不會跟著跳 */
+.site-head {
+  transition:
+    margin-bottom 0.35s var(--ease-out),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.site-head-bar {
+  transition: padding 0.35s var(--ease-out);
+}
+.site-head-name {
+  transition: font-size 0.35s var(--ease-out);
+}
+.site-head-mark {
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out);
+}
+/* 錨點、scrollIntoView 停下來時別被黏住的刊頭蓋住 */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* 全站頂端的紫色光暈（components/aurora-glow.tsx）：捲動時比內容慢一點，滑鼠移動時微微偏移 */
+.aurora-glow {
+  background: radial-gradient(1100px 720px at 18% 0%, #43204f 0%, #120a17 55%, transparent 100%) no-repeat;
+  transition: translate 1.4s var(--ease-out);
+}
+@supports (animation-timeline: scroll()) {
+  .aurora-glow {
+    animation: aurora-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 1200px;
+  }
+}
+@keyframes aurora-drift {
+  to {
+    transform: translateY(480px);
+  }
+}
+
+/* 我的：聽過的作品一張張翻開（components/flip-card.tsx）。
+   背面是極光夜空與月亮；data-flip="wait" 時背面朝上，捲進畫面變成 "in" 才翻過來 */
+.flip-card {
+  perspective: 900px;
+}
+.flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-spring) var(--flip-delay, 0ms);
+}
+.flip-face,
+.flip-back {
+  backface-visibility: hidden;
+}
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  border-radius: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 14%);
+  background:
+    radial-gradient(circle at 68% 30%, #fff4dc 0 9%, rgb(255 217 168 / 45%) 10%, transparent 24%),
+    radial-gradient(120% 40% at 50% 78%, rgb(255 138 92 / 45%), transparent 60%),
+    radial-gradient(120% 40% at 50% 70%, rgb(192 139 255 / 40%), transparent 62%),
+    linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 38%, #16224f 70%, #0c0812 100%);
+}
+.flip-text {
+  transition: opacity 0.5s ease calc(var(--flip-delay, 0ms) + 0.35s);
+}
+.flip-card[data-flip="wait"] .flip-inner {
+  transform: rotateY(-180deg);
+}
+.flip-card[data-flip="wait"] .flip-text {
+  opacity: 0;
+}
+
+/* 正在聽：幾根光條上下跳，像等化器（components/listen-controls.tsx 的 EqBars） */
+.eq > span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: 50% 100%;
+  animation: eq 1.1s ease-in-out infinite;
+}
+.eq > span:nth-child(2) {
+  animation-duration: 0.9s;
+  animation-delay: -0.4s;
+}
+.eq > span:nth-child(3) {
+  animation-duration: 1.3s;
+  animation-delay: -0.7s;
+}
+.eq > span:nth-child(4) {
+  animation-duration: 1s;
+  animation-delay: -0.2s;
+}
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 /* 跟著一滴稅走：水滴在起點輕輕晃、落地的藝人卡彈出來、圖外圈一圈圈亮開 */
 @keyframes drop-bob {
   50% {
@@ -468,8 +742,26 @@
   .map-ping,
   .drop-bob,
   .drop-ring,
-  .share-me {
+  .share-me,
+  .eq > span,
+  .river-reveal,
+  .river-flow path,
+  .river-arrive,
+  .aurora-glow {
     animation: none !important;
+  }
+  /* 光條停住，高低錯開，看得出是等化器 */
+  .eq > span:nth-child(1) {
+    transform: scaleY(0.55);
+  }
+  .eq > span:nth-child(2) {
+    transform: scaleY(1);
+  }
+  .eq > span:nth-child(3) {
+    transform: scaleY(0.4);
+  }
+  .eq > span:nth-child(4) {
+    transform: scaleY(0.75);
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

@@ -6,6 +6,7 @@ import { cn } from "cn";
 import { Chip } from "@/components/chip";
 import { OtherRecipients } from "@/components/other-recipients";
 import { StatStrip } from "@/components/stat-strip";
+import { Swap, swapTransition } from "@/components/swap";
 import type { FunderKey } from "@/lib/constants";
 import { amountParts, formatAmount, shortProgram } from "@/lib/format";
 import type { FunderStat, OtherList } from "@/lib/types";
@@ -53,10 +54,12 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
               <Chip
                 key={x.key}
                 on={x.key === fk}
-                onClick={() => {
-                  setFk(x.key);
-                  setYi(x.years.length - 1);
-                }}
+                onClick={() =>
+                  swapTransition(() => {
+                    setFk(x.key);
+                    setYi(x.years.length - 1);
+                  })
+                }
               >
                 {x.name}
               </Chip>
@@ -88,12 +91,11 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
                   type="button"
                   aria-pressed={i === yi}
                   aria-label={`${v.ad} 年 ${v.total ? `${formatAmount(v.total)}元` : "沒有資料"}`}
-                  onClick={() => setYi(i)}
+                  onClick={() => swapTransition(() => setYi(i))}
                   className="group relative flex h-full flex-col items-center justify-end pb-6"
                 >
                   <span
-                    key={fk}
-                    className={cn("bar-grow relative block w-[62%] rounded-t-[4px] transition-colors", i === yi ? "" : "bg-bar group-hover:bg-lilac")}
+                    className={cn("bar-grow relative block w-[62%] rounded-t-[4px] transition-[height,background-color] duration-500 ease-out", i === yi ? "" : "bg-bar group-hover:bg-lilac")}
                     style={{
                       animationDelay: `${i * 60}ms`,
                       height: `${(v.total / max) * 100}%`,
@@ -145,6 +147,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
         </p>
       </main>
 
+      <Swap name="ledger-detail" k={`${fk}-${y.year}`}>
       <aside className="flex flex-[1_1_380px] flex-col gap-6 lg:max-w-[460px]">
         {y.total > 0 ? (
           <>
@@ -206,6 +209,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
           <p className="text-dim">{f.name} {y.ad} 年還沒有資料喔。</p>
         )}
       </aside>
+      </Swap>
     </div>
   );
 }

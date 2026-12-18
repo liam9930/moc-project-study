@@ -18,7 +18,7 @@
 //   票大多在 OPENTIX 賣。只收標題或演出單位對得上受補助藝人的；場館座標資料裡就有，另存 data/culture_venues.json
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
@@ -46,7 +46,18 @@ async function get(url) {
 }
 
 const COUNTY = /(臺北市|台北市|新北市|桃園市|臺中市|台中市|臺南市|台南市|高雄市|基隆市|新竹市|新竹縣|苗栗縣|彰化縣|南投縣|雲林縣|嘉義市|嘉義縣|屏東縣|宜蘭縣|花蓮縣|臺東縣|台東縣|澎湖縣|金門縣|連江縣)/;
-const county = (s) => (s?.match(COUNTY)?.[1] || '').replace(/^台/, '臺');
+// 地址沒寫縣市（文化部藝文活動常見「鳳山區三多一路1號」）時，用行政區推回去；同名的區（東區、中正區⋯⋯）不推
+const DISTRICT = (() => {
+  const t = JSON.parse(readFileSync('data/districts.json', 'utf8'));
+  const seen = new Map();
+  for (const [c, ds] of Object.entries(t)) if (Array.isArray(ds)) for (const d of ds) seen.set(d, seen.has(d) ? null : c);
+  return seen;
+})();
+const fromDistrict = (s) => {
+  const d = (s || '').replace(/^\s*\d{3,6}\s*/, '').match(/^([^\d\s]{1,3}區)/)?.[1];
+  return (d && DISTRICT.get(d)) || '';
+};
+const county = (s) => (s?.match(COUNTY)?.[1] || '').replace(/^台/, '臺') || fromDistrict(s);
 
 const stripTags = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
@@ -306,6 +317,9 @@ async function main() {
     const sorted = Object.values(places).sort((a, b) => a.name.localeCompare(b.name, 'zh-TW'));
     await writeFile(placesPath, '[\n' + sorted.map((p) => '  ' + JSON.stringify(p)).join(',\n') + '\n]\n');
   }
+
+  // 舊資料城市空著的，用地址再推一次（行政區對照表 data/districts.json 補上之後，舊場次也會跟著補）
+  for (const r of Object.values(db)) if (!r.city) r.city = county(r.address);
 
   // 每次都重新標記受補助藝人，名單更新後舊資料也會跟著更新
   for (const r of Object.values(db)) r.fundedArtists = matchArtists(`${r.title} ${r.summary}`).join('; ');

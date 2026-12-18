@@ -1,25 +1,32 @@
 import Link from "next/link";
 import { cn } from "cn";
 import { BandArt } from "@/components/band-art";
-import { formatAmount, shortCity, showDate, showFunding } from "@/lib/format";
+import { shortCity, showDate, showYears } from "@/lib/format";
 import type { Show, UpcomingShow } from "@/lib/types";
 
 /**
  * 演出票根：日期、示意圖、藝人、場地、大家出了多少、買票。
  * 「大家出了」是這組藝人在網站範圍內歷年拿到的補助總額。
  * 給了 onSelect 時，日期變成按鈕（現場頁用來在地圖上標出這一場），點票根空白處也算。
+ * hot：滑鼠停在地圖上這一場的地點時，票根跟著亮；onHover 反過來告訴地圖滑鼠停在這張票根上。
  */
 export function TicketStub({
   show,
   showArtists = true,
   selected = false,
+  hot = false,
   onSelect,
+  onHover,
+  ref,
   className,
 }: {
   show: Show & Pick<UpcomingShow, "artists">;
   showArtists?: boolean;
   selected?: boolean;
+  hot?: boolean;
   onSelect?: () => void;
+  onHover?: (on: boolean) => void;
+  ref?: React.Ref<HTMLDivElement>;
   className?: string;
 }) {
   const d = showDate(show.start);
@@ -35,6 +42,9 @@ export function TicketStub({
   const perf = "ticket-perf border-r-[1.5px] border-dashed border-paper/45 pr-2.5 text-center leading-none";
   return (
     <div
+      ref={ref}
+      onPointerEnter={onHover && ((e) => e.pointerType === "mouse" && onHover(true))}
+      onPointerLeave={onHover && (() => onHover(false))}
       onClick={
         onSelect &&
         ((e) => {
@@ -45,6 +55,7 @@ export function TicketStub({
         "ticket card reveal glass grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-3 rounded-[1.25rem] p-3 sm:gap-3.5",
         showArtists && "sm:grid-cols-[4.5rem_auto_minmax(0,1fr)_auto]",
         onSelect && "cursor-pointer",
+        hot && !selected && "border-lilac/70!",
         selected && "border-peach! bg-peach/12!",
         className,
       )}
@@ -95,12 +106,12 @@ export function TicketStub({
   );
 }
 
-/** 「2019–2026 年獲得大家 200 萬元補助」：寫出年份與「大家」，才不會被看成這場演出的收入。 */
+/** 「2023 年獲得補助」：寫年份，不寫金額，金額到藝人頁再看。放不下時只在年份和「獲得補助」之間換行。 */
 function FundingLine({ show }: { show: Pick<UpcomingShow, "artists"> }) {
-  const f = showFunding(show.artists);
   return (
     <p className="text-xs text-apricot">
-      {f.years}獲得大家 <span className="whitespace-nowrap">{formatAmount(f.total)}元</span>補助
+      <span className="whitespace-nowrap">{showYears(show.artists)}</span>
+      <span className="whitespace-nowrap">獲得補助</span>
     </p>
   );
 }

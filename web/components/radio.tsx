@@ -5,14 +5,17 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Shuffle } from "lucide-react";
 import { Chip } from "@/components/chip";
+import { SWAP, SwapItem } from "@/components/swap";
 import { TocRow } from "@/components/toc-row";
 import { ALL, FUNDERS, funderInfo, type FunderChoice } from "@/lib/constants";
-import { formatAmount, shortProgram } from "@/lib/format";
+import { formatAmount } from "@/lib/format";
 import { setSearchText as setText, useSearchText } from "@/lib/search-store";
 import type { ArtistSummary, SiteStats } from "@/lib/types";
-import { amountIn, applyQuery, cellsIn, makeSearcher, parseQuery, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type WallQuery } from "@/lib/wall";
+import { amountIn, applyQuery, cellsIn, makeSearcher, OTHER_GROUP, parseQuery, programGroups, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type WallQuery } from "@/lib/wall";
 
 const PAGE = 40;
+/** 補助類型先列幾個，其餘收在「更多類型」 */
+const TYPES_SHOWN = 8;
 
 /**
  * 藝人：全部獲得補助的藝人目錄。先依補助類型分，可以再依單位、年份、入圍、搜尋篩。
@@ -33,20 +36,36 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   const search = useMemo(() => makeSearcher(list), [list]);
   const scope = useMemo(() => ({ funder: query.funder, year: query.year }), [query.funder, query.year]);
 
-  // 這個單位有哪些補助類型，依藝人數排
+  // 這個單位有哪些補助類型（國藝會的組合類型歸成幾大類），依藝人數排，「其他」放最後
   const stations = useMemo(() => {
     const c = new Map<string, number>();
-    list.forEach((a) =>
-      cellsIn(a, { funder: scope.funder, year: null }).forEach((cell) => cell.programs.forEach((p) => c.set(p, (c.get(p) ?? 0) + 1))),
-    );
-    return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p);
+    list.forEach((a) => {
+      const groups = new Set(cellsIn(a, { funder: scope.funder, year: null }).flatMap((cell) => cell.programs.flatMap(programGroups)));
+      groups.forEach((g) => c.set(g, (c.get(g) ?? 0) + 1));
+    });
+    return [...c.entries()].sort((a, b) => Number(a[0] === OTHER_GROUP) - Number(b[0] === OTHER_GROUP) || b[1] - a[1]).map(([p]) => p);
   }, [list, scope.funder]);
+  const [allTypes, setAllTypes] = useState(false);
+  // 只多一兩個就全列，不值得收起來；選中的類型就算排在後面，也要看得到
+  const collapse = stations.length > TYPES_SHOWN + 2;
+  const shownTypes = allTypes || !collapse ? stations : stations.filter((p, i) => i < TYPES_SHOWN || p === query.program);
+  const hiddenTypes = stations.length - shownTypes.length;
+
+  // 一組藝人都還沒對應到的單位怎麼選都是空的，先不列；之後對應到藝人就會自動出現。
+  // 網址上已經選了的，還是留著，免得選了卻找不到按鈕
+  const funderChips = useMemo(
+    () => [
+      ...FUNDERS.filter((f) => f.key === query.funder || list.some((a) => a.cells.some((c) => c.funder === f.key))).map((f) => ({ key: f.key as FunderChoice, name: f.name as string })),
+      { key: ALL as FunderChoice, name: "全部單位" },
+    ],
+    [list, query.funder],
+  );
 
   const split = useMemo(() => splitIn(stats.funders, list, scope), [stats.funders, list, scope]);
   const results = useMemo(() => applyQuery(list, query, search, seed), [list, query, search, seed]);
 
   function update(patch: Partial<WallQuery>) {
-    router.replace(`${pathname}${toSearch({ ...query, ...patch })}`, { scroll: false });
+    router.replace(`${pathname}${toSearch({ ...query, ...patch })}`, { scroll: false, transitionTypes: [SWAP] });
     setShown(PAGE);
   }
 
@@ -108,7 +127,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
 
       <div className="mt-6 grid gap-3 border-y border-paper/20 py-4">
         <div role="group" aria-label="補助單位" className="-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
-          {[...FUNDERS.map((f) => ({ key: f.key as FunderChoice, name: f.name })), { key: ALL as FunderChoice, name: "全部單位" }].map((f) => (
+          {funderChips.map((f) => (
             <Chip key={f.key} on={query.funder === f.key} onClick={() => update({ funder: f.key, program: null })}>
               {f.name}
             </Chip>
@@ -134,11 +153,21 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
           <Chip on={query.nominated} onClick={() => update({ nominated: !query.nominated })}>
             金曲／金音入圍
           </Chip>
-          {stations.map((p) => (
+          {shownTypes.map((p) => (
             <Chip key={p} on={query.program === p} onClick={() => update({ program: query.program === p ? null : p })}>
-              {shortProgram(p)}
+              {p}
             </Chip>
           ))}
+          {collapse && (hiddenTypes > 0 || allTypes) && (
+            <button
+              type="button"
+              aria-expanded={allTypes}
+              onClick={() => setAllTypes((v) => !v)}
+              className="min-h-11 shrink-0 rounded-full px-3 text-sm font-bold whitespace-nowrap text-apricot hover:underline"
+            >
+              {allTypes ? "收起" : `更多類型（${hiddenTypes}）`}
+            </button>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <input
@@ -175,7 +204,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
         {filtered && (
           <button
             type="button"
-            className="ml-3 font-bold text-apricot hover:underline"
+            className="tap ml-3 font-bold text-apricot hover:underline"
             onClick={() => (setText(""), update({ q: "", program: null, nominated: false }))}
           >
             清除篩選
@@ -183,24 +212,29 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
         )}
       </p>
 
+      {/* 換單位、年份、類型、排序時每一列各自動：留下的滑到新位置，其他的淡出淡入（router.replace 帶 SWAP 類型） */}
       {results.length === 0 ? (
-        <p className="py-16 text-center text-dim">
-          {filtered ? "咦，這樣篩好像找不到人。清掉篩選，或換個年份試試看？" : "這個範圍的補助，還沒對應到網站上的藝人。"}
-        </p>
+        <SwapItem>
+          <p className="py-16 text-center text-dim">
+            {filtered ? "咦，這樣篩好像找不到人。清掉篩選，或換個年份試試看？" : "這個範圍的補助，還沒對應到網站上的藝人。"}
+          </p>
+        </SwapItem>
       ) : (
         <ol className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
           {results.slice(0, shown).map((a, i) => (
-            <li key={a.id}>
-              <TocRow
-                morph
-                no={String(i + 1).padStart(2, "0")}
-                id={a.id}
-                name={a.name}
-                work={workIn(a, scope)}
-                note={a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : undefined}
-                amount={amountIn(a, scope)}
-              />
-            </li>
+            <SwapItem key={a.id}>
+              <li>
+                <TocRow
+                  morph
+                  no={String(i + 1).padStart(2, "0")}
+                  id={a.id}
+                  name={a.name}
+                  work={workIn(a, scope)}
+                  note={a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : undefined}
+                  amount={amountIn(a, scope)}
+                />
+              </li>
+            </SwapItem>
           ))}
         </ol>
       )}
