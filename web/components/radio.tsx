@@ -8,12 +8,14 @@ import { Chip } from "@/components/chip";
 import { SWAP, Swap } from "@/components/swap";
 import { TocRow } from "@/components/toc-row";
 import { ALL, FUNDERS, funderInfo, type FunderChoice } from "@/lib/constants";
-import { formatAmount, shortProgram } from "@/lib/format";
+import { formatAmount } from "@/lib/format";
 import { setSearchText as setText, useSearchText } from "@/lib/search-store";
 import type { ArtistSummary, SiteStats } from "@/lib/types";
-import { amountIn, applyQuery, cellsIn, makeSearcher, parseQuery, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type WallQuery } from "@/lib/wall";
+import { amountIn, applyQuery, cellsIn, makeSearcher, OTHER_GROUP, parseQuery, programGroups, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type WallQuery } from "@/lib/wall";
 
 const PAGE = 40;
+/** 補助類型先列幾個，其餘收在「更多類型」 */
+const TYPES_SHOWN = 8;
 
 /**
  * 藝人：全部獲得補助的藝人目錄。先依補助類型分，可以再依單位、年份、入圍、搜尋篩。
@@ -34,14 +36,20 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   const search = useMemo(() => makeSearcher(list), [list]);
   const scope = useMemo(() => ({ funder: query.funder, year: query.year }), [query.funder, query.year]);
 
-  // 這個單位有哪些補助類型，依藝人數排
+  // 這個單位有哪些補助類型（國藝會的組合類型歸成幾大類），依藝人數排，「其他」放最後
   const stations = useMemo(() => {
     const c = new Map<string, number>();
-    list.forEach((a) =>
-      cellsIn(a, { funder: scope.funder, year: null }).forEach((cell) => cell.programs.forEach((p) => c.set(p, (c.get(p) ?? 0) + 1))),
-    );
-    return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p);
+    list.forEach((a) => {
+      const groups = new Set(cellsIn(a, { funder: scope.funder, year: null }).flatMap((cell) => cell.programs.flatMap(programGroups)));
+      groups.forEach((g) => c.set(g, (c.get(g) ?? 0) + 1));
+    });
+    return [...c.entries()].sort((a, b) => Number(a[0] === OTHER_GROUP) - Number(b[0] === OTHER_GROUP) || b[1] - a[1]).map(([p]) => p);
   }, [list, scope.funder]);
+  const [allTypes, setAllTypes] = useState(false);
+  // 只多一兩個就全列，不值得收起來；選中的類型就算排在後面，也要看得到
+  const collapse = stations.length > TYPES_SHOWN + 2;
+  const shownTypes = allTypes || !collapse ? stations : stations.filter((p, i) => i < TYPES_SHOWN || p === query.program);
+  const hiddenTypes = stations.length - shownTypes.length;
 
   const split = useMemo(() => splitIn(stats.funders, list, scope), [stats.funders, list, scope]);
   const results = useMemo(() => applyQuery(list, query, search, seed), [list, query, search, seed]);
@@ -135,11 +143,21 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
           <Chip on={query.nominated} onClick={() => update({ nominated: !query.nominated })}>
             金曲／金音入圍
           </Chip>
-          {stations.map((p) => (
+          {shownTypes.map((p) => (
             <Chip key={p} on={query.program === p} onClick={() => update({ program: query.program === p ? null : p })}>
-              {shortProgram(p)}
+              {p}
             </Chip>
           ))}
+          {collapse && (hiddenTypes > 0 || allTypes) && (
+            <button
+              type="button"
+              aria-expanded={allTypes}
+              onClick={() => setAllTypes((v) => !v)}
+              className="min-h-11 shrink-0 rounded-full px-3 text-sm font-bold whitespace-nowrap text-apricot hover:underline"
+            >
+              {allTypes ? "收起" : `更多類型（${hiddenTypes}）`}
+            </button>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <input
