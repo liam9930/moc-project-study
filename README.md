@@ -34,7 +34,7 @@
 
 獎項：金曲獎（流行音樂作品類）、金音創作獎的入圍與得獎名單，來自中文維基百科（CC BY-SA 4.0，`scripts/fetch_music_awards.py`），用來比對受補助藝人。
 
-演出：KKTIX、iNDIEVOX（`crawl-shows.mjs`）。常態演出場所：臺北市文化局「臺北非常Live!」、台北爵士音樂節公告等（人工整理）。座標：臺北市門牌位置數值資料、OpenStreetMap Nominatim（© OpenStreetMap contributors）。
+演出：KKTIX、iNDIEVOX、[文化部藝文活動開放資料](https://data.gov.tw/dataset/6017)音樂類（`crawl-shows.mjs`）。常態演出場所：臺北市文化局「臺北非常Live!」、台北爵士音樂節公告等（人工整理）。座標：臺北市門牌位置數值資料、OpenStreetMap Nominatim（© OpenStreetMap contributors）。
 
 ## 爬蟲
 
@@ -57,7 +57,7 @@
 | `scripts/crawl_chcg_culture.py` | 抓彰化縣主計處的對民間團體補(捐)助經費明細表（全縣，ODS／PDF），留文化局的列，用關鍵字挑出音樂相關 | `data/funders/chcg-culture/grants.csv`、`report.csv`、`review.csv` |
 | `scripts/crawl_klcg_culture.py` | 抓基隆市主計處的對民間團體補(捐)助經費明細表（全市，ODS），留文化觀光局的列，用關鍵字挑出音樂相關 | `data/funders/klcg-culture/grants.csv`、`report.csv`、`review.csv` |
 | `scripts/crawl_taipei.py` | 抓臺北市文化局藝文補助結果公告（PDF）中的音樂類、傳統音樂類，兩岸／國際文化交流的音樂類型，以及年度演藝團隊的音樂組 | `data/funders/taipei-culture/grants.csv`、`report.csv` |
-| `crawl-shows.mjs` | 抓各場館與主辦單位的演出（KKTIX、iNDIEVOX），用地址對回 `venues.json` 的場館，標上受補助藝人，每次執行累積 | `data/shows.csv`、`data/funded_artists_shows.csv`、`data/feeds_report.csv` |
+| `crawl-shows.mjs` | 抓各場館與主辦單位的演出（KKTIX、iNDIEVOX），用地址對回 `venues.json` 的場館；另抓文化部藝文活動開放資料的音樂類，只留對得上受補助藝人的。標上受補助藝人，每次執行累積 | `data/shows.csv`、`data/funded_artists_shows.csv`、`data/feeds_report.csv`、`data/culture_venues.json` |
 
 都是 Node 18 以上、不需安裝套件：
 
@@ -119,7 +119,7 @@ cd site && python3 -m http.server
 
 只收錢來自稅收的單位。調查結果與各單位資料格式見 `docs/funding-sources.md`。`.github/workflows/crawl-funders.yml` 每週跑一次：
 
-- `ncaf/`：國藝會（`crawl-ncaf.mjs`）
+- `ncaf/`：國藝會（`crawl-ncaf.mjs`）。申請者名稱看得出是演出團體的（`scripts/ncaf_groups.py`）在網站上當成藝人、建藝人頁，人工修正寫在 `groups.csv`
 - `moc-306/`：文化部影視及流行音樂發展司（`crawl-awards.mjs --unit 306 --out data/funders/moc-306 --match ...`），只留標題有「流行音樂」或「金曲」、不含駐村的公告
 - `moc-53/`、`moc-47/`、`moc-35/`、`moc-37/`：文化部藝術發展司、國立傳統藝術中心、人文及出版司、文化交流司（`--match` 見 `.github/workflows/crawl-funders.yml`）。這些單位的公告混有大量非音樂案子，標題先排除駐村、視覺藝術、文學、漫畫等，再由 `scripts/build_moc_units.py` 逐案挑出音樂寫成 `grants.csv`（各公告共幾案、收幾案看 `report.csv`）：
   - 傳藝中心「傳統音樂」類別、族群音樂／原住民族音樂調查推廣專案整類收；「傳統戲劇」類別與戲曲專案不收。

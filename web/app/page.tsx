@@ -122,7 +122,7 @@ export default function HomePage() {
           </p>
         </div>
         <div className="relative flex flex-wrap gap-2.5 px-5.5 pt-5">
-          <ListenButton artist={{ id: cover.id, name: cover.name, work: coverWork }} label="來聽聽你支持的作品" className="flex-1" />
+          <ListenButton artist={{ id: cover.id, name: cover.name, work: coverWork }} label="聽聽你支持的作品" className="flex-1 whitespace-nowrap" />
           <HeardButton id={cover.id} name={cover.name} className="flex-1" />
         </div>
         <p className="relative px-5.5 pt-3 pb-5.5 text-sm">

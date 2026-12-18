@@ -40,7 +40,7 @@ export default function LivePage() {
         }
         footer={
           <p className="text-xs text-dim">
-            這裡收的是 KKTIX、iNDIEVOX 上獲得補助的藝人的售票演出，每天更新。票卡上「獲得大家多少補助」是這組藝人歷年獲得的補助加起來，不是這場演出的收入。場館座標來自臺北市門牌資料與
+            這裡收的是獲得補助的藝人的售票演出，來自 KKTIX、iNDIEVOX，和文化部藝文活動資料（國家音樂廳、衛武營這類場館，票多在 OPENTIX），每天更新。票卡上「獲得大家多少補助」是這組藝人歷年獲得的補助加起來，不是這場演出的收入。場館座標來自文化部藝文活動資料、臺北市門牌資料與
             OpenStreetMap（© OpenStreetMap contributors）。
           </p>
         }
