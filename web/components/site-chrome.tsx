@@ -182,9 +182,7 @@ export function PlayerBar({ total }: { total: number }) {
           <p className="flex flex-1 items-center gap-3 text-sm text-dim">
             <MoonMark id="mark-player" className="size-11 shrink-0" />
             耳機還空著耶，要不要隨便聽一組？
-            <Link href="/radio?sort=random" className="font-bold text-apricot hover:underline">
-              幫我挑一組
-            </Link>
+            <ShuffleLink />
           </p>
         )}
         <p className="shrink-0 text-[0.8125rem] text-dim">
@@ -224,5 +222,26 @@ export function PlayerBar({ total }: { total: number }) {
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * 播放列的「幫我挑一組」：點下去才產生隨機種子（lib/wall 的 seed），每次挑到的都不一樣；
+ * 種子不能在畫面上先決定，否則伺服器和瀏覽器產生的連結會對不上。用新分頁開的就是固定的種子 1。
+ */
+function ShuffleLink() {
+  const router = useRouter();
+  return (
+    <Link
+      href="/radio?sort=random"
+      onClick={(e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        router.push(`/radio?sort=random&seed=${Math.floor(Math.random() * 1e6) + 1}`);
+      }}
+      className="font-bold text-apricot hover:underline"
+    >
+      幫我挑一組
+    </Link>
   );
 }

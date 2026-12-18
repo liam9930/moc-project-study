@@ -14,7 +14,12 @@ export type WallQuery = Scope & {
   program: string | null;
   nominated: boolean;
   sort: SortKey;
+  /** 隨機排序的種子，寫在網址上：伺服器和瀏覽器洗出同一個順序，同一個連結也是同一個順序 */
+  seed: number;
 };
+
+/** 新的隨機種子（按「幫我挑一組」、選「隨機」排序時）。 */
+export const newSeed = () => Math.floor(Math.random() * 1e6) + 1;
 
 export const SORT_LABELS: Record<SortKey, string> = {
   default: "有作品的優先",
@@ -30,6 +35,7 @@ export function parseQuery(p: URLSearchParams): WallQuery {
   const f = p.get("funder");
   const y = p.get("year");
   const ad = Number(y);
+  const seed = Number(p.get("seed"));
   return {
     funder: f && FUNDER_KEYS.has(f) ? (f as FunderChoice) : DEFAULT_FUNDER,
     year: y === "all" ? null : Number.isInteger(ad) && ad > 1911 ? ad - 1911 : LAST_YEAR,
@@ -37,6 +43,7 @@ export function parseQuery(p: URLSearchParams): WallQuery {
     program: p.get("program"),
     nominated: p.get("nom") === "1",
     sort: sort && sort in SORT_LABELS ? sort : "default",
+    seed: Number.isInteger(seed) && seed > 0 ? seed : 1,
   };
 }
 
@@ -49,6 +56,7 @@ export function toSearch(q: WallQuery): string {
   if (q.program) p.set("program", q.program);
   if (q.nominated) p.set("nom", "1");
   if (q.sort !== "default") p.set("sort", q.sort);
+  if (q.sort === "random") p.set("seed", String(q.seed));
   const s = p.toString();
   return s ? `?${s}` : "";
 }
@@ -142,7 +150,6 @@ export function applyQuery(
   list: ArtistSummary[],
   q: WallQuery,
   search: (q: string) => Set<string>,
-  seed: number,
 ): ArtistSummary[] {
   const hits = q.q.trim() ? search(q.q.trim()) : null;
   const out = list.filter((a) => {
@@ -159,7 +166,7 @@ export function applyQuery(
     case "amount":
       return out.sort((a, b) => amt(b) - amt(a));
     case "random":
-      return shuffle(out, seed);
+      return shuffle(out, q.seed);
     default:
       return out.sort((a, b) => Number(!!workIn(b, q)) - Number(!!workIn(a, q)) || amt(b) - amt(a));
   }
