@@ -32,7 +32,29 @@ async function fetchFont(family: Family, weight: Weight, text: string): Promise<
   if (!url) throw new Error(`Google Fonts 沒有回傳 truetype：${family} ${weight}`);
   const res = await fetch(url);
   if (!res.ok) throw new Error(`字型檔 ${res.status}`);
-  return res.arrayBuffer();
+  const data = await res.arrayBuffer();
+  if (!isCompleteFont(data)) throw new Error(`字型檔不完整：${family} ${weight}（${data.byteLength} bytes）`);
+  return data;
+}
+
+/**
+ * 檢查 truetype／opentype 檔是不是完整的：檔頭對、每個表格都在檔案範圍內。
+ * CI 偶爾會拿到被截斷的字型，ImageResponse 讀到一半才報 DataView 越界，整個 build 就停了。
+ */
+function isCompleteFont(data: ArrayBuffer): boolean {
+  if (data.byteLength < 12) return false;
+  const view = new DataView(data);
+  const tag = view.getUint32(0);
+  // 0x00010000＝truetype，OTTO＝opentype（CFF），true＝舊版 Mac truetype
+  if (tag !== 0x00010000 && tag !== 0x4f54544f && tag !== 0x74727565) return false;
+  const numTables = view.getUint16(4);
+  if (numTables === 0 || 12 + numTables * 16 > data.byteLength) return false;
+  for (let i = 0; i < numTables; i++) {
+    const offset = view.getUint32(12 + i * 16 + 8);
+    const length = view.getUint32(12 + i * 16 + 12);
+    if (offset + length > data.byteLength) return false;
+  }
+  return true;
 }
 
 /** 只含 text 裡這些字的字型。先找本機快取，沒有才抓，失敗會重試兩次。 */
@@ -44,6 +66,7 @@ async function loadFont(family: Family, weight: Weight, text: string): Promise<F
   try {
     const buf = await readFile(file);
     data = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
+    if (!isCompleteFont(data)) throw new Error("快取的字型檔不完整，重抓");
   } catch {
     for (let i = 0; ; i++) {
       try {
