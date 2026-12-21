@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { SITE_DESCRIPTION, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { AuroraScene } from "@/components/three/aurora-scene";
 import { HeardButton, HeardCount, ListenButton } from "@/components/listen-controls";
@@ -9,6 +11,8 @@ import { getArtistList, getStats, getUpcomingShows } from "@/lib/data";
 import { amountParts, formatAmount, perPerson, shortProgram } from "@/lib/format";
 import type { UpcomingShow } from "@/lib/types";
 import { amountIn, cellsIn, workIn } from "@/lib/wall";
+
+export const metadata: Metadata = pageMetadata({ description: SITE_DESCRIPTION, path: "/" });
 
 /** 目錄列幾組（封面故事之外）。 */
 const TOC_COUNT = 12;

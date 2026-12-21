@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ISSUE_URL, POPULATION, REPO_URL, YEAR_COUNT } from "@/lib/constants";
 import { getRiver, getStats } from "@/lib/data";
 import { formatAmount } from "@/lib/format";
 
-export const metadata: Metadata = {
-  title: "資料來源與排序",
-  description: "網站上的補助、得獎、演出資料從哪裡來，年份怎麼算，各頁的清單又是照什麼排的。",
-};
+export const metadata: Metadata = pageMetadata({ title: "資料來源與排序", description: "網站上的補助、得獎、演出資料從哪裡來，年份怎麼算，各頁的清單又是照什麼排的。", path: "/about", ogPath: "/" });
 
 /** 資料從哪裡來：一列一種資料。 */
 const SOURCES: { what: string; from: { label: string; href?: string }[]; note: string }[] = [

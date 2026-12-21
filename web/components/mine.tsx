@@ -12,6 +12,7 @@ import { TocRow } from "@/components/toc-row";
 import { LAST_YEAR, SITE_NAME, toAD } from "@/lib/constants";
 import { amountParts, perPerson } from "@/lib/format";
 import { listenActions, useListen } from "@/lib/listen-store";
+import { drawShareCard } from "@/lib/share-card";
 import type { ArtistLite, UpcomingShow } from "@/lib/types";
 
 /**
@@ -22,6 +23,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
   const { heard, follow } = useListen();
   const params = useSearchParams();
   const [copied, setCopied] = useState(false);
+  const [card, setCard] = useState<"idle" | "making" | "saved" | "failed">("idle");
   const byId = useMemo(() => new Map(list.map((a) => [a.id, a])), [list]);
 
   const mine = heard.map((id) => byId.get(id)).filter((a): a is ArtistLite => !!a);
@@ -41,6 +43,29 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
       else await navigator.clipboard.writeText(url);
       setCopied(true);
     } catch {}
+  }
+
+  /** 直式圖卡：能分享檔案的（多半是手機）叫出分享選單，其他的直接下載。 */
+  async function saveCard() {
+    setCard("making");
+    try {
+      const home = `${location.host}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`;
+      const blob = await drawShareCard({ artists: mine, year: toAD(LAST_YEAR), siteName: SITE_NAME, siteUrl: home });
+      const file = new File([blob], `${SITE_NAME}-${toAD(LAST_YEAR)}.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: `我的${SITE_NAME}` });
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      setCard("saved");
+    } catch (e) {
+      // 使用者自己關掉分享選單不算失敗
+      setCard(e instanceof DOMException && e.name === "AbortError" ? "idle" : "failed");
+    }
   }
 
   return (
@@ -152,8 +177,16 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
         >
           {copied ? "已複製連結 ✓" : "分享我的稅金歌單"}
         </button>
+        <button
+          type="button"
+          disabled={mine.length === 0 || card === "making"}
+          onClick={saveCard}
+          className="press glass -mt-2 min-h-12 rounded-full font-bold text-paper disabled:opacity-40"
+        >
+          {card === "making" ? "圖卡畫好中⋯⋯" : card === "saved" ? "圖卡好了 ✓" : card === "failed" ? "沒畫成功，再試一次？" : "存成直式圖卡"}
+        </button>
         <p className="text-xs text-dim" aria-live="polite">
-          放心，紀錄只存在你自己的瀏覽器，不用登入。分享出去的連結，只會帶著音樂人名單。
+          放心，紀錄只存在你自己的瀏覽器，不用登入。分享出去的連結和圖卡，只會帶著音樂人名單。
         </p>
 
         <section>

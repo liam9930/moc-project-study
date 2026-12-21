@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
+import { jsonLd, musicEventLd, pageMetadata } from "@/lib/seo";
 import { LiveList } from "@/components/live-list";
 import { StatStrip } from "@/components/stat-strip";
 import { getMapVenues, getUpcomingShows } from "@/lib/data";
 import { shortCity } from "@/lib/format";
 
-export const metadata: Metadata = {
-  title: "現場",
-  description: "曲終耳畔，再會臺前。獲得補助的臺灣音樂人，近期在哪裡演出。",
-};
+export const metadata: Metadata = pageMetadata({ title: "現場", description: "曲終耳畔，再會臺前。獲得補助的臺灣音樂人，近期在哪裡演出。", path: "/live" });
 
 export default function LivePage() {
   const shows = getUpcomingShows();
   const bands = new Set(shows.flatMap((s) => s.artists.map((a) => a.id)));
   const cities = new Set(shows.map((s) => shortCity(s.city)));
 
+  // 搜尋引擎用：近期演出各是一個 MusicEvent
+  const eventsLd = { "@context": "https://schema.org", "@graph": shows.map((s) => musicEventLd(s, s.artists)) };
+
   return (
     <main className="mx-auto max-w-[90rem] px-5 pt-5 md:px-10 md:pt-7">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(eventsLd) }} />
       <LiveList
         shows={shows}
         venues={getMapVenues()}
