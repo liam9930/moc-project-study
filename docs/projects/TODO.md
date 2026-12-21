@@ -17,7 +17,7 @@
 
 ### 資料確認（填 confirm 欄）
 
-確認後依序重跑：`build_site_data.py` → `build_artist_aliases.py` → `build_site_data.py` → `build_band_members.py` → `build_site_data.py`。
+確認後依序重跑：`build_site_data.py` → `build_artist_aliases.py` → `compare_funders_awards.py` → `build_site_data.py` → `build_band_members.py` → `build_site_data.py`。
 
 - [ ] [data/awards/artist_review.csv](../../data/awards/artist_review.csv)：補助案屬於哪組藝人，70 筆（建議採用 46、不確定 7、不是藝人 17），目前只確認了張璿 1 筆
   - 不確定的 7 筆：《People：客家人物音樂誌》、數日子、GX（Thailand First Knock）、《桃樂市》、「我一無是處的人生」、「人生換場」、「夕陽無限好聽」七吋（可能是落日飛車）。網路查不到的，可以問申請公司或查影視局效益評估表
