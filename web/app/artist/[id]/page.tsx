@@ -1,6 +1,7 @@
 import { ViewTransition } from "react";
 import { MORPH } from "@/lib/nav";
 import type { Metadata } from "next";
+import { cn } from "cn";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BandArt } from "@/components/band-art";
@@ -48,6 +49,17 @@ function artistLd(a: NonNullable<ReturnType<typeof getArtist>>, upcoming: Show[]
   };
 }
 
+/**
+ * 名字的字級：主視覺的高度是固定的，名字太長會往上長出去被裁掉（「← 全部音樂人」也會被擠出去），
+ * 所以依字數分三級。884 位裡 12 字以上的約一百位，最長的五十字。
+ */
+function nameClass(name: string): string {
+  const n = [...name].length;
+  if (n <= 12) return "text-5xl md:text-[5.75rem]";
+  if (n <= 24) return "text-[2.25rem] md:text-[4rem]";
+  return "text-[1.75rem] md:text-5xl";
+}
+
 function Kicker({ children }: { children: React.ReactNode }) {
   return <h2 className="kicker mb-1 text-soft">{children}</h2>;
 }
@@ -80,7 +92,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
               </Link>
               {tag && <span>　{tag}</span>}
             </p>
-            <h1 className="rise rise-1 mt-1.5 font-serif text-5xl leading-[1.08] font-black tracking-[-0.02em] [overflow-wrap:anywhere] md:text-[5.75rem] md:leading-none md:tracking-[-0.03em]">
+            <h1 className={cn("rise rise-1 mt-1.5 font-serif leading-[1.08] font-black tracking-[-0.02em] [overflow-wrap:anywhere] md:leading-none md:tracking-[-0.03em]", nameClass(a.name))}>
               {a.name}
             </h1>
           </div>
