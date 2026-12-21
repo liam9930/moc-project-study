@@ -2006,6 +2006,21 @@
   ]
  },
  {
+  "artist": "Robot Swing",
+  "aliases": [
+   "Robot Swing"
+  ],
+  "totalAmount": 2600000,
+  "years": [
+   "109",
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "Robot Swing"
+  ]
+ },
+ {
   "artist": "黃珮舒",
   "aliases": [
    "黃珮舒"
@@ -3601,20 +3616,6 @@
   ],
   "namesOnSite": [
    "魚條 Fish Stick"
-  ]
- },
- {
-  "artist": "Robot Swing",
-  "aliases": [
-   "Robot Swing"
-  ],
-  "totalAmount": 1400000,
-  "years": [
-   "109",
-   "113"
-  ],
-  "namesOnSite": [
-   "Robot Swing"
   ]
  },
  {
