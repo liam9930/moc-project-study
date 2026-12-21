@@ -19,9 +19,8 @@
 
 確認後依序重跑：`build_site_data.py` → `build_artist_aliases.py` → `compare_funders_awards.py` → `build_site_data.py` → `build_band_members.py` → `build_site_data.py`。
 
-- [ ] [data/awards/artist_review.csv](../../data/awards/artist_review.csv)：補助案屬於哪組藝人，70 筆，已確認 8 筆（張璿、陳竹昇、K6 劉家凱、Fann 芳怡、GX、落日飛車、庸俗救星、葉穎），2026-12-21 用網路搜尋查完原本不確定的 7 筆與不是藝人的 17 筆
+- [ ] [data/awards/artist_review.csv](../../data/awards/artist_review.csv)：補助案屬於哪組藝人，70 筆，已確認 11 筆（張璿、陳竹昇、K6 劉家凱、Fann 芳怡、GX、落日飛車、庸俗救星、葉穎、程杰、黃文萱、黃少雍），2026-12-21 用網路搜尋查完原本不確定的 7 筆與不是藝人的 17 筆
   - 還沒確認：數日子音樂工作室「海外演出推廣暨EP」推測是 Robot Swing（工作室負責人是鄭昭元）；《People：客家人物音樂誌》查不到，可能是合輯
-  - 幕後音樂人的個人進修（程杰、黃文萱、黃少雍，都入圍過金曲製作或編曲類）改為不確定：要決定網站收不收製作人、編曲人
   - 落日飛車只確認了「夕陽無限好聽」，2019 巡迴那筆（第 42 行，建議採用）還沒填 Y
   - 「淺堤（十年有成）」是推測，填 Y 前再想一下
 - [ ] [data/music_awards/band_members.csv](../../data/music_awards/band_members.csv)：團員對照，149 組（建議採用 82、不確定 10、不是團員 57），還沒確認
@@ -80,6 +79,7 @@
 - [ ] 「平均每人出了」的分母：目前用全國人口（`lib/constants.ts`，約 2,340 萬），要不要改成納稅人或補上各年人口
 - [ ] 電台與藝人頁是否只放影視局（企劃書建議只放影視局）
 - [ ] 藝人照片：Spotify 照片授權確認前，維持依名字自動配色
+- [x] 幕後音樂人：製作人、編曲人、混音師也建藝人頁，和歌手、樂團一樣（2026-12-21）
 
 ## 專案 2：有補助嗎？（尚未開始）
 
