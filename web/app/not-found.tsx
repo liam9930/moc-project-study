@@ -21,14 +21,14 @@ export default function NotFound() {
         他處<span className="text-grad">有聲</span>。
       </h1>
       <p className="rise rise-2 mt-3.5 max-w-xl text-soft">
-        這個網址找不到頁面耶。可能是網址打錯了，也可能是藝人的名字改了寫法，舊的連結就跟著換掉了。換個地方聽聽看吧。
+        這個網址找不到頁面耶。可能是網址打錯了，也可能是音樂人的名字改了寫法，舊的連結就跟著換掉了。換個地方聽聽看吧。
       </p>
       <nav aria-label="接下來去哪" className="rise rise-3 mt-8 flex flex-wrap gap-x-6 gap-y-2 font-bold">
         <Link href="/" className="tap text-apricot hover:underline">
           回首頁 →
         </Link>
         <Link href="/radio" className="tap text-apricot hover:underline">
-          找找藝人 →
+          找找音樂人 →
         </Link>
         <a href={ISSUE_URL} className="tap text-dim hover:text-paper">
           覺得這裡應該有東西？告訴我們

@@ -95,7 +95,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
     <main className="mx-auto max-w-[90rem] px-5 pt-5 md:px-10 md:pt-7">
       <section className="flex flex-wrap items-end justify-between gap-5">
         <div>
-          <p className="rise kicker text-grad">全部藝人・依年份與單位</p>
+          <p className="rise kicker text-grad">全部音樂人・依年份與單位</p>
           <h1 className="rise rise-1 mt-1.5 font-serif whitespace-nowrap text-5xl leading-[1.08] font-black tracking-[-0.02em] lg:text-7xl">
             {/* 平仄：隨意點播（平仄仄仄），側耳傾聽（仄仄平平）；點播對傾聽。 */}
             隨意點播，<br />
@@ -114,7 +114,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
 
       <p className="mt-4 max-w-3xl text-soft">
         {split.total > 0
-          ? `${yearLabel}，${who}共補助 ${split.grantCount.toLocaleString("zh-TW")} 筆、${formatAmount(split.total)}元，其中 ${split.artistCount} 組藝人收錄在這裡。`
+          ? `${yearLabel}，${who}共補助 ${split.grantCount.toLocaleString("zh-TW")} 筆、${formatAmount(split.total)}元，其中 ${split.artistCount} 組音樂人收錄在這裡。`
           : `${yearLabel}還沒有${who}的補助資料喔。`}{" "}
         <Link href="/ledger" className="font-bold text-apricot hover:underline">
           想看明細？看補助總覽
@@ -170,8 +170,8 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
             type="search"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="搜尋藝人或作品"
-            aria-label="搜尋藝人或作品"
+            placeholder="搜尋音樂人或作品"
+            aria-label="搜尋音樂人或作品"
             className="min-h-11 w-full rounded-full border border-white/14 bg-white/5 px-4 text-base outline-none placeholder:text-dim sm:w-72 sm:text-sm"
           />
           <label className="flex items-center gap-2 text-sm text-soft">
@@ -211,7 +211,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
       {results.length === 0 ? (
         <SwapItem>
           <p className="py-16 text-center text-dim">
-            {filtered ? "咦，這樣篩好像找不到人。清掉篩選，或換個年份試試看？" : "這個範圍的補助，還沒對應到網站上的藝人。"}
+            {filtered ? "咦，這樣篩好像找不到人。清掉篩選，或換個年份試試看？" : "這個範圍的補助，還沒對應到網站上的音樂人。"}
           </p>
         </SwapItem>
       ) : (

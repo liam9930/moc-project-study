@@ -1,7 +1,7 @@
 /** 主選單的順序，也決定換頁時往哪邊滑（app/template.tsx）。 */
 export const NAV = [
   { href: "/", name: "首頁" },
-  { href: "/radio", name: "藝人" },
+  { href: "/radio", name: "音樂人" },
   { href: "/river", name: "稅金之河" },
   { href: "/live", name: "現場" },
   { href: "/mine", name: "我的" },

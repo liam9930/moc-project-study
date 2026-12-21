@@ -76,7 +76,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
           </div>
           <p className="mt-1.5 flex justify-between text-xs text-dim sm:text-[0.8125rem]">
             <span>
-              {mine.length} / {list.length} 組臺灣藝人
+              {mine.length} / {list.length} 組臺灣音樂人
             </span>
             <span>還有 {list.length - mine.length} 組在等你</span>
           </p>
@@ -84,7 +84,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
 
         <StatStrip
           stats={[
-            { ...amountParts(total), label: "聽過的這些藝人，歷年補助合計" },
+            { ...amountParts(total), label: "聽過的這些音樂人，歷年補助合計" },
             { value: perPerson(total), unit: "元", label: "按人口換算，你出了約", grad: true },
           ]}
         />
@@ -95,7 +95,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
             <p className="py-6 text-dim">
               這裡還空空的。去
               <Link href="/radio" className="mx-1 font-bold text-apricot hover:underline">
-                藝人
+                音樂人
               </Link>
               挑一組來聽，聽完按「聽過了」，就會記在這裡。
             </p>
@@ -153,13 +153,13 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
           {copied ? "已複製連結 ✓" : "分享我的稅金歌單"}
         </button>
         <p className="text-xs text-dim" aria-live="polite">
-          放心，紀錄只存在你自己的瀏覽器，不用登入。分享出去的連結，只會帶著藝人名單。
+          放心，紀錄只存在你自己的瀏覽器，不用登入。分享出去的連結，只會帶著音樂人名單。
         </p>
 
         <section>
           <h2 className="kicker text-soft">追蹤的現場</h2>
           {followed.length === 0 ? (
-            <p className="mt-2 text-sm text-dim">在藝人頁按「追蹤演出」，他們有新場次就會出現在這裡。</p>
+            <p className="mt-2 text-sm text-dim">在音樂人頁按「追蹤演出」，他們有新場次就會出現在這裡。</p>
           ) : (
             followed.map((s) => <TicketStub key={s.url} show={s} className="mt-2.5" />)
           )}

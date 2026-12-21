@@ -88,8 +88,8 @@ export function SiteHeader({ issue }: { issue: string }) {
               name="q"
               value={text}
               onChange={(e) => setSearchText(e.target.value)}
-              aria-label="搜尋藝人或作品"
-              placeholder="搜尋藝人、作品"
+              aria-label="搜尋音樂人或作品"
+              placeholder="搜尋音樂人、作品"
               className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-dim"
             />
             <button type="submit" className="shine press bg-grad min-h-10 rounded-full px-4 text-[0.8125rem] font-bold text-white">

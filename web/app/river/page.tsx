@@ -5,7 +5,7 @@ import { getRiver } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "稅金之河",
-  description: "源自萬戶，流向千家。歷年的音樂補助從各單位流向哪些音樂：選一個年度，看每個單位的補助流向哪些藝人。",
+  description: "源自萬戶，流向千家。歷年的音樂補助從各單位流向哪些音樂：選一個年度，看每個單位的補助流向哪些音樂人。",
 };
 
 export default function RiverPage() {

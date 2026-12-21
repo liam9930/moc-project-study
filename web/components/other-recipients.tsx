@@ -18,7 +18,7 @@ export function OtherRecipients({ data, title, className }: { data: OtherList; t
   return (
     <section className={className}>
       <h2 className="kicker text-soft">{title}</h2>
-      <p className="mt-1 text-xs text-dim">這些補助的申請者不在網站的藝人名單裡，或還沒對應到，多半是音樂節、廠牌、經紀公司、培訓課程或出國計畫。點一下可以看案名。</p>
+      <p className="mt-1 text-xs text-dim">這些補助的申請者不在網站的音樂人名單裡，或還沒對應到，多半是音樂節、廠牌、經紀公司、培訓課程或出國計畫。點一下可以看案名。</p>
       <ul className="mt-2">
         {shown.map((r) => (
           <li key={r.applicant} className="border-b border-paper/14 last:border-0">

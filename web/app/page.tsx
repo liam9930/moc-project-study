@@ -117,7 +117,7 @@ export default function HomePage() {
             ]}
           />
           <p className="mt-2 text-xs text-soft">
-            本期焦點：{toAD(LAST_YEAR)} 年獲得{funder.name}補助的作品{cover.won ? "，這組藝人也曾在金曲／金音得獎" : cover.nominated ? "，這組藝人也曾入圍金曲／金音" : ""}。
+            本期焦點：{toAD(LAST_YEAR)} 年獲得{funder.name}補助的作品{cover.won ? "，這組音樂人也曾在金曲／金音得獎" : cover.nominated ? "，這組音樂人也曾入圍金曲／金音" : ""}。
             {coverProgram && <>補助項目：{shortProgram(coverProgram)}。</>}
           </p>
         </div>

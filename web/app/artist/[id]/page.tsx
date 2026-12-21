@@ -50,7 +50,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           <div className="min-w-0">
             <p className="kicker text-moon">
               <Link href="/radio" className="tap hover:underline underline-offset-4">
-                ← 全部藝人
+                ← 全部音樂人
               </Link>
               {tag && <span>　{tag}</span>}
             </p>
@@ -146,9 +146,9 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           )}
 
           <p className="text-xs text-dim">
-            金額都出自各單位的補助公告。哪個案子是哪組藝人的，是用名字比對推出來的，難免會認錯人。每人金額只是按人口比例換算，稅金不是專款專用。
+            金額都出自各單位的補助公告。哪個案子是哪組音樂人的，是用名字比對推出來的，難免會認錯人。每人金額只是按人口比例換算，稅金不是專款專用。
             發現哪裡怪怪的？
-            <a href={issueUrl("artist.yml", { artist: a.name, title: `藝人資料：${a.name}` })} className="ml-1 font-bold text-apricot hover:underline">
+            <a href={issueUrl("artist.yml", { artist: a.name, title: `音樂人資料：${a.name}` })} className="ml-1 font-bold text-apricot hover:underline">
               回報錯誤
             </a>
           </p>
@@ -184,7 +184,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                 </a>
               ))}
             </div>
-            <p className="mt-2 text-xs text-dim">我們還沒對上各平台的藝人頁，先帶你去搜尋結果找找。</p>
+            <p className="mt-2 text-xs text-dim">我們還沒對上各平台的音樂人頁面，先帶你去搜尋結果找找。</p>
           </section>
 
           {a.similar.length > 0 && (

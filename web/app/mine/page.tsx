@@ -7,7 +7,7 @@ import { getArtistLite, getRiver, getUpcomingShows } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "我的",
-  description: "心意早到，歌慢慢聽。記下你聽過的臺灣藝人，分享你的稅金歌單。",
+  description: "心意早到，歌慢慢聽。記下你聽過的臺灣音樂人，分享你的稅金歌單。",
 };
 
 export default function MinePage() {
