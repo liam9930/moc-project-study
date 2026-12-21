@@ -44,4 +44,11 @@ export const TAX_REVENUE = { year: 2025, amount: 3_787_900_000_000 } as const;
 export const SITE_NAME = "臺灣稅金歌單";
 
 export const REPO_URL = "https://github.com/liam9930/moc-project-study";
-export const ISSUE_URL = `${REPO_URL}/issues/new`;
+/** 回報錯誤：先選範本（.github/ISSUE_TEMPLATE/）。 */
+export const ISSUE_URL = `${REPO_URL}/issues/new/choose`;
+
+/** 直接開某個範本，fields 用範本欄位的 id 預先填好，例如 issueUrl("artist.yml", { artist: "淺堤" })。 */
+export function issueUrl(template: string, fields: Record<string, string> = {}): string {
+  const q = new URLSearchParams({ template, ...fields });
+  return `${REPO_URL}/issues/new?${q}`;
+}

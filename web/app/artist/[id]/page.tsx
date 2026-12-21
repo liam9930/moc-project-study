@@ -7,9 +7,11 @@ import { BandArt } from "@/components/band-art";
 import { FollowButton, HeardButton, ListenButton } from "@/components/listen-controls";
 import { StatStrip } from "@/components/stat-strip";
 import { TicketStub } from "@/components/ticket-stub";
-import { ISSUE_URL, toAD } from "@/lib/constants";
+import { issueUrl, toAD } from "@/lib/constants";
 import { artBackground, artGlyph } from "@/lib/art";
 import { buildTime, getArtist, getArtistIds } from "@/lib/data";
+import { absoluteUrl, jsonLd, musicEventLd, pageMetadata } from "@/lib/seo";
+import type { Show } from "@/lib/types";
 import { amountParts, formatAmount, formatYears, listenLinks, perPerson, shortProgram } from "@/lib/format";
 
 export const dynamicParams = false;
@@ -19,8 +21,31 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/artist/[id]">): Promise<Metadata> {
-  const a = getArtist((await params).id);
-  return a ? { title: a.name, description: `${a.name}的作品、演出，和這些年獲得的音樂補助。來聽聽你支持的作品。` } : {};
+  const { id } = await params;
+  const a = getArtist(id);
+  return a
+    ? pageMetadata({ title: a.name, description: `${a.name}的作品、演出，和這些年獲得的音樂補助。來聽聽你支持的作品。`, path: `/artist/${id}` })
+    : {};
+}
+
+/** 搜尋引擎用的結構化資料：音樂人、得過的獎，和近期演出。 */
+function artistLd(a: NonNullable<ReturnType<typeof getArtist>>, upcoming: Show[]) {
+  const url = absoluteUrl(`/artist/${a.id}`);
+  // 只列這組自己得的獎；團員個人以這個團的作品得的獎不算進來
+  const awards = [...new Set(a.nominations.filter((n) => n.winner && !n.member).map((n) => `${n.year + 1911} 年${n.award}${n.category}`))];
+  return {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    name: a.name,
+    url,
+    image: `${url}og.png`,
+    ...(awards.length ? { award: awards } : {}),
+    ...(upcoming.length
+      ? {
+          event: upcoming.map((s) => musicEventLd(s, [a])),
+        }
+      : {}),
+  };
 }
 
 function Kicker({ children }: { children: React.ReactNode }) {
@@ -40,6 +65,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(artistLd(a, upcoming)) }} />
       <ViewTransition name={`art-${a.id}`} share={MORPH} default="none">
       <section className="relative mx-0 mt-0 h-[26rem] overflow-hidden md:mx-5 md:mt-5 md:h-[22.5rem] md:rounded-[2rem]" style={{ background: artBackground(a.name) }}>
         <p aria-hidden className="rise rise-2 absolute -right-8 -bottom-20 font-serif text-[18rem] leading-none font-black text-white/14 md:right-10 md:-bottom-28 md:text-[27rem]">
@@ -50,7 +76,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           <div className="min-w-0">
             <p className="kicker text-moon">
               <Link href="/radio" className="tap hover:underline underline-offset-4">
-                ← 全部藝人
+                ← 全部音樂人
               </Link>
               {tag && <span>　{tag}</span>}
             </p>
@@ -146,9 +172,9 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           )}
 
           <p className="text-xs text-dim">
-            金額都出自各單位的補助公告。哪個案子是哪組藝人的，是用名字比對推出來的，難免會認錯人。每人金額只是按人口比例換算，稅金不是專款專用。
+            金額都出自各單位的補助公告。哪個案子是哪組音樂人的，是用名字比對推出來的，難免會認錯人。每人金額只是按人口比例換算，稅金不是專款專用。
             發現哪裡怪怪的？
-            <a href={ISSUE_URL} className="ml-1 font-bold text-apricot hover:underline">
+            <a href={issueUrl("artist.yml", { artist: a.name, title: `音樂人資料：${a.name}` })} className="ml-1 font-bold text-apricot hover:underline">
               回報錯誤
             </a>
           </p>
@@ -184,7 +210,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                 </a>
               ))}
             </div>
-            <p className="mt-2 text-xs text-dim">我們還沒對上各平台的藝人頁，先帶你去搜尋結果找找。</p>
+            <p className="mt-2 text-xs text-dim">我們還沒對上各平台的音樂人頁面，先帶你去搜尋結果找找。</p>
           </section>
 
           {a.similar.length > 0 && (

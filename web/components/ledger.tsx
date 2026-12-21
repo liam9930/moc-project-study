@@ -154,7 +154,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
             <StatStrip
               size="md"
               stats={[
-                { ...amountParts(y.matched), label: "已對應到藝人" },
+                { ...amountParts(y.matched), label: "已對應到音樂人" },
                 { ...amountParts(y.total - y.matched), label: "其他申請者" },
                 { value: y.grantCount, unit: "筆", label: "補助案" },
               ]}
@@ -177,10 +177,10 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
             </section>
             <section className="glass rounded-[1.75rem] px-5 pt-4.5 pb-3">
               <h2 className="kicker text-soft">
-                {y.ad} {f.name}・獲得最多補助的藝人
+                {y.ad} {f.name}・獲得最多補助的音樂人
               </h2>
               {tops.length === 0 ? (
-                <p className="py-3 text-sm text-dim">這一年的補助，還沒對應到網站上的藝人。</p>
+                <p className="py-3 text-sm text-dim">這一年的補助，還沒對應到網站上的音樂人。</p>
               ) : (
                 <ol>
                   {tops.map((a, i) => (
@@ -194,7 +194,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
                   ))}
                 </ol>
               )}
-              <p className="py-2 text-xs text-dim">這裡只列找得到藝人的補助；公司、工作室申請的案子，列在下面的「其他申請者」。</p>
+              <p className="py-2 text-xs text-dim">這裡只列找得到音樂人的補助；公司、工作室申請的案子，列在下面的「其他申請者」。</p>
             </section>
             {others[`${fk}-${y.year}`] && (
               <OtherRecipients

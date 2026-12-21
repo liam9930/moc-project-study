@@ -12,6 +12,7 @@ import { TocRow } from "@/components/toc-row";
 import { LAST_YEAR, SITE_NAME, toAD } from "@/lib/constants";
 import { amountParts, perPerson } from "@/lib/format";
 import { listenActions, useListen } from "@/lib/listen-store";
+import { drawShareCard } from "@/lib/share-card";
 import type { ArtistLite, UpcomingShow } from "@/lib/types";
 
 /**
@@ -22,6 +23,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
   const { heard, follow } = useListen();
   const params = useSearchParams();
   const [copied, setCopied] = useState(false);
+  const [card, setCard] = useState<"idle" | "making" | "saved" | "failed">("idle");
   const byId = useMemo(() => new Map(list.map((a) => [a.id, a])), [list]);
 
   const mine = heard.map((id) => byId.get(id)).filter((a): a is ArtistLite => !!a);
@@ -41,6 +43,29 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
       else await navigator.clipboard.writeText(url);
       setCopied(true);
     } catch {}
+  }
+
+  /** 直式圖卡：能分享檔案的（多半是手機）叫出分享選單，其他的直接下載。 */
+  async function saveCard() {
+    setCard("making");
+    try {
+      const home = `${location.host}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`;
+      const blob = await drawShareCard({ artists: mine, year: toAD(LAST_YEAR), siteName: SITE_NAME, siteUrl: home });
+      const file = new File([blob], `${SITE_NAME}-${toAD(LAST_YEAR)}.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: `我的${SITE_NAME}` });
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      setCard("saved");
+    } catch (e) {
+      // 使用者自己關掉分享選單不算失敗
+      setCard(e instanceof DOMException && e.name === "AbortError" ? "idle" : "failed");
+    }
   }
 
   return (
@@ -76,7 +101,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
           </div>
           <p className="mt-1.5 flex justify-between text-xs text-dim sm:text-[0.8125rem]">
             <span>
-              {mine.length} / {list.length} 組臺灣藝人
+              {mine.length} / {list.length} 組臺灣音樂人
             </span>
             <span>還有 {list.length - mine.length} 組在等你</span>
           </p>
@@ -84,7 +109,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
 
         <StatStrip
           stats={[
-            { ...amountParts(total), label: "聽過的這些藝人，歷年補助合計" },
+            { ...amountParts(total), label: "聽過的這些音樂人，歷年補助合計" },
             { value: perPerson(total), unit: "元", label: "按人口換算，你出了約", grad: true },
           ]}
         />
@@ -95,7 +120,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
             <p className="py-6 text-dim">
               這裡還空空的。去
               <Link href="/radio" className="mx-1 font-bold text-apricot hover:underline">
-                藝人
+                音樂人
               </Link>
               挑一組來聽，聽完按「聽過了」，就會記在這裡。
             </p>
@@ -152,14 +177,22 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
         >
           {copied ? "已複製連結 ✓" : "分享我的稅金歌單"}
         </button>
+        <button
+          type="button"
+          disabled={mine.length === 0 || card === "making"}
+          onClick={saveCard}
+          className="press glass -mt-2 min-h-12 rounded-full font-bold text-paper disabled:opacity-40"
+        >
+          {card === "making" ? "圖卡畫好中⋯⋯" : card === "saved" ? "圖卡好了 ✓" : card === "failed" ? "沒畫成功，再試一次？" : "存成直式圖卡"}
+        </button>
         <p className="text-xs text-dim" aria-live="polite">
-          放心，紀錄只存在你自己的瀏覽器，不用登入。分享出去的連結，只會帶著藝人名單。
+          放心，紀錄只存在你自己的瀏覽器，不用登入。分享出去的連結和圖卡，只會帶著音樂人名單。
         </p>
 
         <section>
           <h2 className="kicker text-soft">追蹤的現場</h2>
           {followed.length === 0 ? (
-            <p className="mt-2 text-sm text-dim">在藝人頁按「追蹤演出」，他們有新場次就會出現在這裡。</p>
+            <p className="mt-2 text-sm text-dim">在音樂人頁按「追蹤演出」，他們有新場次就會出現在這裡。</p>
           ) : (
             followed.map((s) => <TicketStub key={s.url} show={s} className="mt-2.5" />)
           )}

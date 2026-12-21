@@ -18,6 +18,9 @@ compare_music_awards.py 是從影視局的受補助藝人出發（靠 artist_map
 - 有共同別名的入圍者合併成同一位（「Suming 舒米恩」「舒米恩・魯碧」）；別名包含另一位的別名（至少 3 字）
   也合併（「羅思容」「羅思容與孤毛頭樂團」）。
 
+人工確認過藝人的補助（data/awards/artist_review.csv、data/funders/artist_review.csv 填 Y 的列，套用 artist_names.csv）：
+案名沒寫藝人名也算，只要確認的藝人和入圍者有共同別名（funder_matches.csv 的 where 記為「人工確認」）。
+
 補助年度限 107–115 年，和獎項範圍一致。
 
 輸出到 data/music_awards/：
@@ -234,6 +237,34 @@ def load_grants():
     return out
 
 
+def load_reviewed():
+    """人工確認的藝人（build_site_data.py 也採用的兩份清單），回傳 {補助的鍵: 藝人}。
+    案名沒寫藝人名的（「人生換場」行銷企劃是陳竹昇），用名字比對找不到，靠這裡補上。
+    影視局 107–108 年網站的申請者、案名欄位錯置，artist_review 記的是修正後的，所以兩欄不分順序；
+    年度從公告標題取，和 artist_map 可能差一年（赴國外的計畫年度），在 manual_artist() 容許。"""
+    canon = {r['variant']: r['canonical'].strip()
+             for r in csv.DictReader(open(ROOT / 'data/awards/artist_names.csv', encoding='utf-8-sig'))}
+    out = {}
+    def add(funder, year, a, b, artist):
+        artist = canon.get(artist, artist)
+        if artist and str(year).strip().isdigit():
+            out[(funder, int(year), frozenset((a.strip(), b.strip())))] = artist
+    for r in csv.DictReader(open(ROOT / 'data/awards/artist_review.csv', encoding='utf-8-sig')):
+        if r['confirm'].strip().upper() == 'Y':
+            add('影視局', r['year'], r['applicant'], r['caseName'], r['suggested'].strip())
+    folder = {path.parent.name: f for f, (path, _) in FUNDERS.items() if path.parent.parent.name == 'funders'}
+    for r in csv.DictReader(open(ROOT / 'data/funders/artist_review.csv', encoding='utf-8-sig')):
+        if r['confirm'].strip().upper() == 'Y' and r['funder'].strip() in folder:
+            add(folder[r['funder'].strip()], r['year'], r['applicant'], r['caseName'], r['artist'].strip())
+    return out
+
+
+def manual_artist(reviewed, g):
+    pair = frozenset((g['applicant'], g['caseName']))
+    dys = (0, 1, -1) if g['funder'] == '影視局' else (0,)
+    return next((reviewed[k] for dy in dys if (k := (g['funder'], g['year'] + dy, pair)) in reviewed), None)
+
+
 def pct(a, b):
     return f'{a / b:.1%}' if b else '—'
 
@@ -243,6 +274,10 @@ def main():
     grants = load_grants()
     for e in ents:
         e['match'] = [(a, matcher(a)) for a in e['aliases'] if a not in EXCLUDE]  # 排除的別名只是不比對，入圍者仍算在人數裡
+    # 人工確認過藝人的補助：藝人的別名和入圍者的別名有交集就算，不必在申請者或案名裡出現
+    reviewed = load_reviewed()
+    manual = {gi: set(make_aliases(a)) | {a} for gi, g in enumerate(grants) if (a := manual_artist(reviewed, g))}
+    print(f'人工確認的補助 {len(reviewed)} 筆，對回 {len(manual)} 筆', file=sys.stderr)
     matches = []
     grant_hit = collections.defaultdict(set)  # grant index → 入圍者
     for e in ents:
@@ -250,9 +285,12 @@ def main():
         for gi, g in enumerate(grants):
             text = g['applicant'] + ' | ' + g['caseName']
             a = next((a for a, m in e['match'] if m(text)), None)
-            if not a:
+            if a:
+                where = '申請者' if matcher(a)(g['applicant']) else '案名'
+            elif gi in manual and (common := manual[gi] & {x for x, _ in e['match']}):
+                a, where = max(common, key=len), '人工確認'
+            else:
                 continue
-            where = '申請者' if matcher(a)(g['applicant']) else '案名'
             matches.append({'nominee': e['name'], 'alias': a, 'where': where, **g})
             e.setdefault('grants', []).append(g)
             f = e['funded'][g['funder']]

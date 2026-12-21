@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { River } from "@/components/river";
 import { TaxDrop } from "@/components/tax-drop";
 import { getRiver } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "稅金之河",
-  description: "源自萬戶，流向千家。歷年的音樂補助從各單位流向哪些音樂：選一個年度，看每個單位的補助流向哪些藝人。",
-};
+export const metadata: Metadata = pageMetadata({ title: "稅金之河", description: "源自萬戶，流向千家。歷年的音樂補助從各單位流向哪些音樂：選一個年度，看每個單位的補助流向哪些音樂人。", path: "/river" });
 
 export default function RiverPage() {
   const years = getRiver();

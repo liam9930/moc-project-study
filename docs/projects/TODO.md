@@ -1,6 +1,6 @@
 # 待辦清單
 
-整理日期：2026-12-15，2026-12-18 更新。依據 [README.md](README.md)、三個專案文件與 [稅金歌單企劃書](01-tax-playlist-proposal.md)，對照 `web/` 與 `data/` 目前的實際狀態。完成一項就打勾，新的決定也記進來。
+整理日期：2026-12-15，2026-12-21 更新。依據 [README.md](README.md)、三個專案文件與 [稅金歌單企劃書](01-tax-playlist-proposal.md)，對照 `web/` 與 `data/` 目前的實際狀態。完成一項就打勾，新的決定也記進來。
 
 ## 專案 1：臺灣稅金歌單
 
@@ -17,10 +17,11 @@
 
 ### 資料確認（填 confirm 欄）
 
-確認後依序重跑：`build_site_data.py` → `build_artist_aliases.py` → `build_site_data.py` → `build_band_members.py` → `build_site_data.py`。
+確認後依序重跑：`build_site_data.py` → `build_artist_aliases.py` → `compare_funders_awards.py` → `build_site_data.py` → `build_band_members.py` → `build_site_data.py`。
 
-- [ ] [data/awards/artist_review.csv](../../data/awards/artist_review.csv)：補助案屬於哪組藝人，70 筆（建議採用 46、不確定 7、不是藝人 17），目前只確認了張璿 1 筆
-  - 不確定的 7 筆：《People：客家人物音樂誌》、數日子、GX（Thailand First Knock）、《桃樂市》、「我一無是處的人生」、「人生換場」、「夕陽無限好聽」七吋（可能是落日飛車）。網路查不到的，可以問申請公司或查影視局效益評估表
+- [ ] [data/awards/artist_review.csv](../../data/awards/artist_review.csv)：補助案屬於哪組藝人，70 筆，已確認 11 筆（張璿、陳竹昇、K6 劉家凱、Fann 芳怡、GX、落日飛車、庸俗救星、葉穎、程杰、黃文萱、黃少雍），2026-12-21 用網路搜尋查完原本不確定的 7 筆與不是藝人的 17 筆
+  - 還沒確認：數日子音樂工作室「海外演出推廣暨EP」推測是 Robot Swing（工作室負責人是鄭昭元）；《People：客家人物音樂誌》查不到，可能是合輯
+  - 落日飛車只確認了「夕陽無限好聽」，2019 巡迴那筆（第 42 行，建議採用）還沒填 Y
   - 「淺堤（十年有成）」是推測，填 Y 前再想一下
 - [ ] [data/music_awards/band_members.csv](../../data/music_awards/band_members.csv)：團員對照，149 組（建議採用 82、不確定 10、不是團員 57），還沒確認
 - [ ] [data/awards/artist_names.csv](../../data/awards/artist_names.csv)：22 條名稱統一規則，**已生效**，看有沒有不同意的（例如《N2：那屋瓦二號》判為不是藝人、YILITH 與鹿比 ∞ 吠陀的寫法）
@@ -35,8 +36,9 @@
 
 ### 其他 P0
 
-- [ ] build 前資料檢查：各年金額加總要和原始資料相符、藝人 id 不能重複，不符就讓 build 失敗
-- [ ] 錯誤回報：`lib/constants.ts` 已連到 GitHub issue，還缺 issue 範本（`.github/ISSUE_TEMPLATE/`）
+- [x] build 前資料檢查：`scripts/check_site_data.py`，各單位各年的筆數與金額對帳、藝人與網址 id 不重複，不通過 pages workflow 就停下（2026-12-21）
+- [x] 錯誤回報：issue 範本（藝人資料、演出或場館、網站），藝人頁直接開藝人範本並帶入名稱（2026-12-21）
+- [x] 404 頁：`web/app/not-found.tsx`，部署時複製到 Pages 根目錄（2026-12-21）
 - [ ] 同步更新規格文件：[README.md](README.md) 的「目前進度」、[01-tax-playlist-flow.md](01-tax-playlist-flow.md) 還停在功能初版，沒寫到改版（電台、稅金歌單、現場地圖、稅金之河）
 
 ### 開發流程上還沒做的階段
@@ -48,8 +50,9 @@
 
 ### P1（上線後的優化）
 
-- [ ] 分享圖卡：稅金歌單產生 1080×1920 直式圖；各頁的社群預覽圖（OG image）
-- [ ] SEO：`sitemap.xml`、每頁的 title／description、藝人頁 `MusicGroup`、演出 `MusicEvent` 結構化資料
+- [x] 分享圖卡：稅金歌單產生 1080×1920 直式圖（「存成直式圖卡」）；各頁與每位音樂人的社群預覽圖（`og.png`）（2026-12-21）
+- [x] SEO：`sitemap.xml`、每頁的 title／description／canonical、音樂人頁 `MusicGroup`、演出 `MusicEvent` 結構化資料（2026-12-21）
+- [ ] 上線後到 Google Search Console 提交 sitemap（網站在子路徑時 robots.txt 不會生效）
 - [ ] 流量統計與事件（`play_click`、`ticket_click`、`share_click` 等），每週報表
 - [ ] 電台的滑動手勢與鍵盤快捷鍵
 - [ ] 現場頁：加入行事曆（.ics）
@@ -77,6 +80,7 @@
 - [ ] 「平均每人出了」的分母：目前用全國人口（`lib/constants.ts`，約 2,340 萬），要不要改成納稅人或補上各年人口
 - [ ] 電台與藝人頁是否只放影視局（企劃書建議只放影視局）
 - [ ] 藝人照片：Spotify 照片授權確認前，維持依名字自動配色
+- [x] 幕後音樂人：製作人、編曲人、混音師也建藝人頁，和歌手、樂團一樣（2026-12-21）
 
 ## 專案 2：有補助嗎？（尚未開始）
 

@@ -1,0 +1,6 @@
+# 回報錯誤的選單。網站的「回報錯誤」連到 /issues/new/choose，藝人頁直接開 artist.yml 並帶入藝人名稱（web/lib/constants.ts 的 issueUrl）
+blank_issues_enabled: true
+contact_links:
+  - name: 資料從哪裡來
+    url: https://liam9930.github.io/moc-project-study/web/about/
+    about: 補助、得獎、演出資料的來源，年份怎麼算、清單怎麼排。回報前可以先看看。

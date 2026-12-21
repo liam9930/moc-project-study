@@ -159,7 +159,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
           />
         )}
       </div>
-      {L.vertical && <p className="mt-1 px-2 text-[0.6875rem] text-dim">淡掉的部分：流向團體、活動與還沒對到藝人的申請者</p>}
+      {L.vertical && <p className="mt-1 px-2 text-[0.6875rem] text-dim">淡掉的部分：流向團體、活動與還沒對到音樂人的申請者</p>}
     </div>
   );
 
@@ -174,7 +174,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
             <br />
             一曲成歌。
           </h2>
-          <p className="mt-3 max-w-xl text-soft">點一下水滴，看它順著歷年的補助比例流下去，最後停在哪一組藝人身上。也可以直接點一個單位，讓它走那一條。</p>
+          <p className="mt-3 max-w-xl text-soft">點一下水滴，看它順著歷年的補助比例流下去，最後停在哪一組音樂人身上。也可以直接點一個單位，讓它走那一條。</p>
         </div>
 
         {river(TALL, "-mx-2 rounded-[1.75rem] border border-white/12 bg-[radial-gradient(80%_50%_at_50%_0%,#2a1736_0%,#120a17_75%)] px-3 pt-2.5 pb-3 lg:hidden")}
@@ -213,7 +213,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
         {log.length > 0 && (
           <section aria-label="你滴過的">
             <p className="text-[0.8125rem] font-bold">
-              你滴過 <span className="font-display text-lg font-normal text-grad">{log.length}</span> 滴，流到 <span className="font-display text-lg font-normal text-grad">{heard}</span> 組藝人
+              你滴過 <span className="font-display text-lg font-normal text-grad">{log.length}</span> 滴，流到 <span className="font-display text-lg font-normal text-grad">{heard}</span> 組音樂人
             </p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {[...log].reverse().slice(0, 16).map((l, i) => (
@@ -229,7 +229,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
         )}
 
         <p className="text-xs text-dim">
-          示意：稅金統籌運用，不是專款專用。水滴依 {year.from}–{year.to} 各單位音樂補助的比例分流；橘色核心只算對得到網站藝人的補助，合計約 {((matched / total) * 100).toFixed(0)}%，水滴會順著這一段流到藝人身上，落在哪一組也依金額比例決定。
+          示意：稅金統籌運用，不是專款專用。水滴依 {year.from}–{year.to} 各單位音樂補助的比例分流；橘色核心只算對得到網站音樂人的補助，合計約 {((matched / total) * 100).toFixed(0)}%，水滴會順著這一段流到音樂人身上，落在哪一組也依金額比例決定。
         </p>
       </div>
 
@@ -253,7 +253,7 @@ function RiverSvg({ L, fs, fi, phase, t, pctText }: { L: Layout; fs: RiverFunder
   const mask = L.vertical ? { x: 0, y: L.node[1], width: L.w, height: L.tail } : { x: L.node[1], y: 0, width: L.tail, height: L.h };
 
   return (
-    <svg role="img" aria-label="稅金依各補助單位歷年比例分流，橘色的核心是對得到網站藝人的部分，匯進藝人池" viewBox={`0 0 ${L.w} ${L.h}`} className="block h-auto w-full">
+    <svg role="img" aria-label="稅金依各補助單位歷年比例分流，橘色的核心是對得到網站音樂人的部分，匯進音樂人池" viewBox={`0 0 ${L.w} ${L.h}`} className="block h-auto w-full">
       <defs>
         <linearGradient id={id("src")} x1="0" x2={L.vertical ? 1 : 0} y1="0" y2={L.vertical ? 0 : 1}>
           <stop offset="0" stopColor="#c08bff" />
@@ -329,17 +329,17 @@ function RiverSvg({ L, fs, fi, phase, t, pctText }: { L: Layout; fs: RiverFunder
         <>
           <ellipse cx={px} cy={py + 8} rx="70" ry="16" fill={`url(#${id("pool")})`} opacity={poolO} />
           <text x={px} y={L.h - 4} textAnchor="middle" fill="#ffd9a8" fontSize="11">
-            網站上的藝人
+            網站上的音樂人
           </text>
         </>
       ) : (
         <>
           <text x="470" y={L.h - 10} fill="#b7a9c2" fontSize="12">
-            淡掉的部分：流向團體、活動與還沒對到藝人的申請者
+            淡掉的部分：流向團體、活動與還沒對到音樂人的申請者
           </text>
           <ellipse cx={px + 12} cy={py} rx="26" ry="96" fill={`url(#${id("pool")})`} opacity={poolO} />
           <text x={px} y={py + 120} textAnchor="middle" fill="#ffd9a8" fontSize="12">
-            網站上的藝人
+            網站上的音樂人
           </text>
         </>
       )}
@@ -361,8 +361,8 @@ function HitCard({ hit, f, onAgain }: { hit: Hit; f: RiverFunder; onAgain: () =>
   const p = (f.matched / f.total) * 100;
   const note =
     p >= 5
-      ? `${f.name}的音樂補助裡，約 ${p.toFixed(0)}% 對得到網站上的藝人；其餘支持了活動、團體與其他申請者。`
-      : `${f.name}的音樂補助多半給了團體、活動和個人創作者，只有約 ${p.toFixed(p < 1 ? 2 : 1)}% 對得到網站上的藝人，所以這一滴比較少見。`;
+      ? `${f.name}的音樂補助裡，約 ${p.toFixed(0)}% 對得到網站上的音樂人；其餘支持了活動、團體與其他申請者。`
+      : `${f.name}的音樂補助多半給了團體、活動和個人創作者，只有約 ${p.toFixed(p < 1 ? 2 : 1)}% 對得到網站上的音樂人，所以這一滴比較少見。`;
   return (
     <section className="drop-land flex flex-col gap-3.5 rounded-[1.75rem] border border-white/14 bg-white/5 p-5 lg:px-6">
       <div className="grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-4 lg:grid-cols-[7rem_minmax(0,1fr)] lg:gap-5">

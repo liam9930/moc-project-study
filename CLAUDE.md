@@ -19,10 +19,11 @@ python3 scripts/build_artist_aliases.py   # artist_map.csv → data/awards/artis
 python3 scripts/fetch_music_awards.py     # 金曲獎、金音創作獎入圍名單（中文維基百科）→ data/music_awards/nominees.csv
 python3 scripts/compare_music_awards.py   # 受補助藝人 × 金曲／金音入圍 → data/music_awards/summary.md 等
 python3 scripts/build_band_members.py      # 受補助樂團的團員候選 → data/music_awards/band_members.csv（confirm 填 Y）；已確認的團員獎項 → member_awards.json，要在 build_site_data.py 之後跑，再重跑一次 build_site_data.py 才會進網站
+python3 scripts/check_site_data.py        # 檢查 build_site_data.py 的輸出：金額和原始資料對帳、藝人與網址 id 不重複；不通過就非零結束，pages workflow 會停下不發布
 python3 scripts/compare_funders_awards.py # 金曲／金音入圍者 × 各補助單位（影視局、文化部其他司處、國藝會、客委會、原民會、八個地方政府單位）→ funders_summary.md 等
 ```
 
-網站新版在 `web/`（Next.js 靜態輸出，專案提案與開發流程見 `docs/projects/`）。只有 `web/` 裝套件，用 pnpm（在 `web/` 裡 `pnpm install`、`pnpm build`），它在 build 時讀 `site/data/*.json`；上面的資料腳本仍然不裝套件。`.github/workflows/pages.yml` 會把舊版 `site/` 發布在 GitHub Pages 根目錄、`web/` 的輸出放在 `/web/` 底下一起發布（用環境變數 `BASE_PATH` 設子路徑），所以 `public/` 檔案的路徑要接上 `process.env.NEXT_PUBLIC_BASE_PATH`。`web/` 的 Next.js 版本有不少新改動，寫程式前先讀 `web/node_modules/next/dist/docs/` 對應的文件。
+網站新版在 `web/`（Next.js 靜態輸出，專案提案與開發流程見 `docs/projects/`）。只有 `web/` 裝套件，用 pnpm（在 `web/` 裡 `pnpm install`、`pnpm build`），它在 build 時讀 `site/data/*.json`；上面的資料腳本仍然不裝套件。`.github/workflows/pages.yml` 會把舊版 `site/` 發布在 GitHub Pages 根目錄、`web/` 的輸出放在 `/web/` 底下一起發布（用環境變數 `BASE_PATH` 設子路徑），所以 `public/` 檔案的路徑要接上 `process.env.NEXT_PUBLIC_BASE_PATH`；og:image、sitemap 的絕對網址用環境變數 `SITE_URL`（`web/lib/seo.ts`）。社群預覽圖是各頁資料夾裡的 `og.png/route.tsx`（不用 `opengraph-image`，因為輸出的檔案沒有副檔名，GitHub Pages 不會當成圖片），build 時向 Google Fonts 只抓用到的字（需要網路，快取在 `web/node_modules/.cache/og-fonts`）。`web/` 的 Next.js 版本有不少新改動，寫程式前先讀 `web/node_modules/next/dist/docs/` 對應的文件。
 
 `scripts/build_artists.py`、`fest.py`、`parse2.py` 用寫死的相對路徑讀 `awards.csv` 或 `zip/eval_unique/*.pdf`，是一次性的整理腳本，要在放那些檔案的目錄執行（`build_artists.py` 可以傳 CSV 路徑當參數）。`parse2.py` 需要 `pdfplumber`。
 
@@ -30,7 +31,7 @@ python3 scripts/compare_funders_awards.py # 金曲／金音入圍者 × 各補�
 
 兩條獨立的管線，在「受補助藝人」交會：
 
-1. **補助**：`crawl-awards.mjs` → `data/awards.csv`（原始，`data/raw/` 是 HTML 快取，不進版控）→ `scripts/build_artists.py` 推出申請案對應哪位藝人（`artist_map.csv`，含 confidence：high/medium/low/none，並修正網站 107–108 年欄位錯置）→ `build_artist_aliases.py` 只取 high/medium 產生比對別名。誤判的短名字加進該腳本的 `AMBIGUOUS` 再重跑。比對漏掉或信心太低的，在 `data/awards/artist_review.csv` 人工確認：`confirm` 填 Y 的列，`build_site_data.py` 與 `build_artist_aliases.py` 會採用 `suggested` 當藝人（用公告 id＋申請者＋案名對回，重跑 `build_artists.py` 不會洗掉）。其他補助單位只用申請者名稱比對藝人，申請者是公司、藝人寫在案名裡的（臺中市新聞局），在 `data/funders/artist_review.csv` 人工確認（funder 填 `data/funders/` 底下的資料夾名，confirm 填 Y），兩支腳本都會採用。同一組藝人的不同寫法、案名殘字，在 `data/awards/artist_names.csv` 統一（variant → canonical，canonical 留空＝不算藝人）；兩支腳本都會套用，舊寫法保留為別名。國藝會的申請者名稱看得出是演出團體的（樂團、合唱團、樂集……，規則在 `scripts/ncaf_groups.py`，兩支腳本共用）也當成藝人；人工修正寫在 `data/funders/ncaf/groups.csv`（include 填 N 排除、Y 強制收，name 可合併寫法）。這些團體只用完整團名比對演出，也不會因為合作案接上別人的金曲入圍紀錄。
+1. **補助**：`crawl-awards.mjs` → `data/awards.csv`（原始，`data/raw/` 是 HTML 快取，不進版控）→ `scripts/build_artists.py` 推出申請案對應哪位藝人（`artist_map.csv`，含 confidence：high/medium/low/none，並修正網站 107–108 年欄位錯置）→ `build_artist_aliases.py` 只取 high/medium 產生比對別名。誤判的短名字加進該腳本的 `AMBIGUOUS` 再重跑。比對漏掉或信心太低的，在 `data/awards/artist_review.csv` 人工確認：`confirm` 填 Y 的列，`build_site_data.py`、`build_artist_aliases.py`、`compare_funders_awards.py`（接上金曲／金音入圍紀錄）會採用 `suggested` 當藝人（用公告 id＋申請者＋案名對回，重跑 `build_artists.py` 不會洗掉）。其他補助單位只用申請者名稱比對藝人，申請者是公司、藝人寫在案名裡的（臺中市新聞局），在 `data/funders/artist_review.csv` 人工確認（funder 填 `data/funders/` 底下的資料夾名，confirm 填 Y），同樣三支腳本都會採用。確認之後要重跑 `compare_funders_awards.py` 再跑 `build_site_data.py`，入圍紀錄才會連到藝人頁。同一組藝人的不同寫法、案名殘字，在 `data/awards/artist_names.csv` 統一（variant → canonical，canonical 留空＝不算藝人）；兩支腳本都會套用，舊寫法保留為別名。國藝會的申請者名稱看得出是演出團體的（樂團、合唱團、樂集……，規則在 `scripts/ncaf_groups.py`，兩支腳本共用）也當成藝人；人工修正寫在 `data/funders/ncaf/groups.csv`（include 填 N 排除、Y 強制收，name 可合併寫法）。這些團體只用完整團名比對演出，也不會因為合作案接上別人的金曲入圍紀錄。
 2. **演出**：`crawl-shows.mjs` 的四個來源，依序：
    - `venues.json` 中場館自己的 KKTIX（`<slug>.kktix.cc/events.json`）與 iNDIEVOX 頁面：全部收。
    - KKTIX 全站最新活動：只留地點對得上場館的，並把它的主辦單位子網域自動加進 `organizers.json` 的 `discovered`。

@@ -109,6 +109,9 @@ function build(): Built {
     }
 
     const id = artistId(a.name);
+    // 撞號會讓兩位藝人共用一頁；scripts/check_site_data.py 部署前也查過，這裡是 build 的最後一道
+    const dup = details.get(id);
+    if (dup) throw new Error(`音樂人網址 id ${id} 重複：「${dup.name}」與「${a.name}」`);
     details.set(id, {
       id,
       name: a.name,

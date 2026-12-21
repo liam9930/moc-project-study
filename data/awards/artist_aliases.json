@@ -684,6 +684,33 @@
   ]
  },
  {
+  "artist": "K6 劉家凱",
+  "aliases": [
+   "K6 劉家凱",
+   "劉家凱"
+  ],
+  "totalAmount": 8000000,
+  "years": [
+   "111"
+  ],
+  "namesOnSite": [
+   "K6 劉家凱"
+  ]
+ },
+ {
+  "artist": "落日飛車",
+  "aliases": [
+   "落日飛車"
+  ],
+  "totalAmount": 8000000,
+  "years": [
+   "110"
+  ],
+  "namesOnSite": [
+   "落日飛車"
+  ]
+ },
+ {
   "artist": "新竹青年國樂團",
   "aliases": [
    "新竹青年國樂團"
@@ -1750,6 +1777,21 @@
   ]
  },
  {
+  "artist": "庸俗救星",
+  "aliases": [
+   "庸俗救星"
+  ],
+  "totalAmount": 3150000,
+  "years": [
+   "112",
+   "113",
+   "115"
+  ],
+  "namesOnSite": [
+   "庸俗救星"
+  ]
+ },
+ {
   "artist": "洪佩瑜",
   "aliases": [
    "洪佩瑜"
@@ -2418,21 +2460,6 @@
   ]
  },
  {
-  "artist": "庸俗救星",
-  "aliases": [
-   "庸俗救星"
-  ],
-  "totalAmount": 2150000,
-  "years": [
-   "112",
-   "113",
-   "115"
-  ],
-  "namesOnSite": [
-   "庸俗救星"
-  ]
- },
- {
   "artist": "琵琶雅集",
   "aliases": [
    "琵琶雅集"
@@ -2924,6 +2951,30 @@
   ]
  },
  {
+  "artist": "魔笛單簧管四重奏",
+  "aliases": [
+   "魔笛單簧管四重奏"
+  ],
+  "totalAmount": 1788000,
+  "years": [
+   "110",
+   "115",
+   "86",
+   "87",
+   "88",
+   "89",
+   "90",
+   "92",
+   "94",
+   "95",
+   "97",
+   "99"
+  ],
+  "namesOnSite": [
+   "魔笛單簧管四重奏"
+  ]
+ },
+ {
   "artist": "Everydaze",
   "aliases": [
    "Everydaze"
@@ -3078,30 +3129,6 @@
   ]
  },
  {
-  "artist": "魔笛單簧管四重奏",
-  "aliases": [
-   "魔笛單簧管四重奏"
-  ],
-  "totalAmount": 1678000,
-  "years": [
-   "110",
-   "115",
-   "86",
-   "87",
-   "88",
-   "89",
-   "90",
-   "92",
-   "94",
-   "95",
-   "97",
-   "99"
-  ],
-  "namesOnSite": [
-   "魔笛單簧管四重奏"
-  ]
- },
- {
   "artist": "黃宇寒HAN",
   "aliases": [
    "黃宇寒",
@@ -3188,6 +3215,21 @@
   ],
   "namesOnSite": [
    "凡響管絃樂團暨青少年管絃樂團"
+  ]
+ },
+ {
+  "artist": "葉穎",
+  "aliases": [
+   "葉穎"
+  ],
+  "totalAmount": 1600569,
+  "years": [
+   "109",
+   "113",
+   "114"
+  ],
+  "namesOnSite": [
+   "葉穎"
   ]
  },
  {
@@ -3289,6 +3331,19 @@
   ],
   "namesOnSite": [
    "台北青年國樂團"
+  ]
+ },
+ {
+  "artist": "GX",
+  "aliases": [
+   "GX"
+  ],
+  "totalAmount": 1500000,
+  "years": [
+   "115"
+  ],
+  "namesOnSite": [
+   "GX"
   ]
  },
  {
@@ -3451,20 +3506,6 @@
   ],
   "namesOnSite": [
    "丹楓樂集室內樂團"
-  ]
- },
- {
-  "artist": "葉穎",
-  "aliases": [
-   "葉穎"
-  ],
-  "totalAmount": 1434581,
-  "years": [
-   "109",
-   "113"
-  ],
-  "namesOnSite": [
-   "葉穎"
   ]
  },
  {
@@ -5406,6 +5447,19 @@
   ]
  },
  {
+  "artist": "陳竹昇",
+  "aliases": [
+   "陳竹昇"
+  ],
+  "totalAmount": 1100000,
+  "years": [
+   "111"
+  ],
+  "namesOnSite": [
+   "陳竹昇"
+  ]
+ },
+ {
   "artist": "孩子王樂團",
   "aliases": [
    "孩子王",
@@ -5532,6 +5586,22 @@
   ],
   "namesOnSite": [
    "MANAGONA草本藥師樂團"
+  ]
+ },
+ {
+  "artist": "拾音人樂集",
+  "aliases": [
+   "拾音人樂集"
+  ],
+  "totalAmount": 1047000,
+  "years": [
+   "112",
+   "113",
+   "114",
+   "115"
+  ],
+  "namesOnSite": [
+   "拾音人樂集"
   ]
  },
  {
@@ -5846,22 +5916,6 @@
   ],
   "namesOnSite": [
    "台灣合唱團"
-  ]
- },
- {
-  "artist": "拾音人樂集",
-  "aliases": [
-   "拾音人樂集"
-  ],
-  "totalAmount": 972000,
-  "years": [
-   "112",
-   "113",
-   "114",
-   "115"
-  ],
-  "namesOnSite": [
-   "拾音人樂集"
   ]
  },
  {
@@ -10452,6 +10506,21 @@
   ]
  },
  {
+  "artist": "Fann 芳怡",
+  "aliases": [
+   "Fann",
+   "Fann 芳怡",
+   "芳怡"
+  ],
+  "totalAmount": 536557,
+  "years": [
+   "112"
+  ],
+  "namesOnSite": [
+   "Fann 芳怡"
+  ]
+ },
+ {
   "artist": "台灣竹樂團",
   "aliases": [
    "台灣竹樂團",
@@ -12510,6 +12579,32 @@
   ]
  },
  {
+  "artist": "程杰",
+  "aliases": [
+   "程杰"
+  ],
+  "totalAmount": 173976,
+  "years": [
+   "108"
+  ],
+  "namesOnSite": [
+   "程杰"
+  ]
+ },
+ {
+  "artist": "黃文萱",
+  "aliases": [
+   "黃文萱"
+  ],
+  "totalAmount": 173606,
+  "years": [
+   "108"
+  ],
+  "namesOnSite": [
+   "黃文萱"
+  ]
+ },
+ {
   "artist": "閑弦室內樂集",
   "aliases": [
    "閑弦室內樂集"
@@ -14462,6 +14557,19 @@
   ]
  },
  {
+  "artist": "黃少雍",
+  "aliases": [
+   "黃少雍"
+  ],
+  "totalAmount": 86941,
+  "years": [
+   "113"
+  ],
+  "namesOnSite": [
+   "黃少雍"
+  ]
+ },
+ {
   "artist": "雲彩室內樂團",
   "aliases": [
    "雲彩室內樂團"
@@ -14472,19 +14580,6 @@
   ],
   "namesOnSite": [
    "雲彩室內樂團"
-  ]
- },
- {
-  "artist": "藝心弦樂四重奏",
-  "aliases": [
-   "藝心弦樂四重奏"
-  ],
-  "totalAmount": 80000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "藝心弦樂四重奏"
   ]
  },
  {
@@ -14501,6 +14596,19 @@
   ]
  },
  {
+  "artist": "藝心弦樂四重奏",
+  "aliases": [
+   "藝心弦樂四重奏"
+  ],
+  "totalAmount": 80000,
+  "years": [
+   "114"
+  ],
+  "namesOnSite": [
+   "藝心弦樂四重奏"
+  ]
+ },
+ {
   "artist": "半線室內樂",
   "aliases": [
    "半線室內樂"
@@ -14514,19 +14622,6 @@
   ]
  },
  {
-  "artist": "拉縴人藝象女聲合唱團",
-  "aliases": [
-   "拉縴人藝象女聲合唱團"
-  ],
-  "totalAmount": 80000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "拉縴人藝象女聲合唱團"
-  ]
- },
- {
   "artist": "嘉頌重奏團",
   "aliases": [
    "嘉頌重奏團"
@@ -14537,6 +14632,19 @@
   ],
   "namesOnSite": [
    "嘉頌重奏團"
+  ]
+ },
+ {
+  "artist": "拉縴人藝象女聲合唱團",
+  "aliases": [
+   "拉縴人藝象女聲合唱團"
+  ],
+  "totalAmount": 80000,
+  "years": [
+   "113"
+  ],
+  "namesOnSite": [
+   "拉縴人藝象女聲合唱團"
   ]
  },
  {
@@ -15020,19 +15128,6 @@
   ]
  },
  {
-  "artist": "宸箏樂團",
-  "aliases": [
-   "宸箏樂團"
-  ],
-  "totalAmount": 60000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "宸箏樂團"
-  ]
- },
- {
   "artist": "FALABIBO 樂團",
   "aliases": [
    "FALABIBO 樂團"
@@ -15043,6 +15138,19 @@
   ],
   "namesOnSite": [
    "FALABIBO 樂團"
+  ]
+ },
+ {
+  "artist": "宸箏樂團",
+  "aliases": [
+   "宸箏樂團"
+  ],
+  "totalAmount": 60000,
+  "years": [
+   "114"
+  ],
+  "namesOnSite": [
+   "宸箏樂團"
   ]
  },
  {

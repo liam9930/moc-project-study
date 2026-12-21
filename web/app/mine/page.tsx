@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { Mine } from "@/components/mine";
 import { YourShare } from "@/components/your-share";
 import { TAX_REVENUE } from "@/lib/constants";
 import { getArtistLite, getRiver, getUpcomingShows } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "我的",
-  description: "心意早到，歌慢慢聽。記下你聽過的臺灣藝人，分享你的稅金歌單。",
-};
+export const metadata: Metadata = pageMetadata({ title: "我的", description: "心意早到，歌慢慢聽。記下你聽過的臺灣音樂人，分享你的稅金歌單。", path: "/mine" });
 
 export default function MinePage() {
   // 「你的那一份」用和全國稅收同一年的補助

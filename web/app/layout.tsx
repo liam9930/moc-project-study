@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_DESCRIPTION, absoluteUrl, jsonLd, rootMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Anton, Inter, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import { AuroraGlow } from "@/components/aurora-glow";
@@ -14,8 +15,19 @@ const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"
 const inter = Inter({ variable: "--font-inter", weight: ["500", "600"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  ...rootMetadata,
   title: { default: SITE_NAME, template: `%s｜${SITE_NAME}` },
-  description: "涓滴成海，處處弦歌。你有沒有想過，每年繳的稅，有一小份變成了臺灣的歌？來這裡慢慢聽，聽到喜歡的，就去現場見他們。",
+  description: SITE_DESCRIPTION,
+};
+
+/** 全站的結構化資料：告訴搜尋引擎這是什麼網站。 */
+const WEBSITE_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: absoluteUrl("/"),
+  inLanguage: "zh-Hant-TW",
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${notoSans.variable} ${notoSerif.variable} ${anton.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col pb-40 md:pb-28">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(WEBSITE_LD) }} />
         <AuroraGlow />
         <SiteHeader issue={`VOL. ${toAD(LAST_YEAR)}　ISSUE ${LAST_YEAR}`} />
         <div className="flex-1">{children}</div>
@@ -42,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </a>
           </nav>
           <p className="mt-3 text-xs">
-            金額都出自各單位的補助公告。先說好，稅金不是專款專用，每人金額只是按人口比例換算，讓大數字變得好想像一點。藝人圖片是照名字自動畫的，不是本人照片喔。
+            金額都出自各單位的補助公告。先說好，稅金不是專款專用，每人金額只是按人口比例換算，讓大數字變得好想像一點。音樂人圖片是照名字自動畫的，不是本人照片喔。
           </p>
         </footer>
         <TabBar />
