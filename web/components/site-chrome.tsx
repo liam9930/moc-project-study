@@ -80,7 +80,11 @@ export function SiteHeader({ issue }: { issue: string }) {
         </nav>
         {/* 期號與搜尋一起靠右。中等寬度放不下期號，先收起來（手機和 1280px 以上才顯示）；搜尋框可以縮窄，刊頭才維持一行 */}
         <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-8 md:max-lg:hidden">
-          <p className="shrink-0 font-en text-[0.6875rem] font-semibold tracking-[0.14em] whitespace-nowrap text-soft md:text-xs lg:max-xl:hidden">{issue}</p>
+          <p className="shrink-0 font-en text-[0.6875rem] font-semibold tracking-[0.14em] whitespace-nowrap text-soft md:text-xs lg:max-xl:hidden">
+            {/* 最窄的手機（375px 以下）放不下整串，只留卷號，否則會壓到網站名稱 */}
+            {issue.split("　")[0]}
+            <span className="max-[374px]:hidden">　{issue.split("　").slice(1).join("　")}</span>
+          </p>
           <form onSubmit={submit} role="search" className="hidden w-72 min-w-40 items-center gap-2 rounded-full border border-white/14 bg-white/5 py-1 pr-1 pl-3.5 lg:flex">
             <Search className="size-4 text-dim" aria-hidden />
             <input
