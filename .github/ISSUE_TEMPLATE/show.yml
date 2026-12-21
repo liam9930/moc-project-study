@@ -1,0 +1,32 @@
+name: 演出或場館
+description: 漏了某場演出、場館的位置或資訊不對，或是想推薦一個常有現場演出的地方
+title: "演出：<演出或場館名稱>"
+labels: ["資料缺漏"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        現場頁的演出每天從 KKTIX、iNDIEVOX 與文化部藝文活動資料自動更新，只收得到這幾個地方賣票的場次。
+        其他售票平台或不賣票的演出，需要人工補，告訴我們在哪裡找得到就好。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 是哪一種
+      options:
+        - 漏了某場演出
+        - 演出資訊不對（時間、場館、藝人）
+        - 場館的位置或名稱不對
+        - 推薦一個常有現場演出的場館
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 演出或場館的網址
+      description: 售票頁、場館官網或粉絲專頁
+  - type: textarea
+    id: detail
+    attributes:
+      label: 說說看
+    validations:
+      required: true

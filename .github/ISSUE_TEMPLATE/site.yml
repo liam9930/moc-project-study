@@ -1,0 +1,24 @@
+name: 網站怪怪的
+description: 頁面打不開、畫面跑版、按鈕沒反應、文字看不懂
+title: "網站："
+labels: ["網站"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 哪一頁
+      description: 貼上網址，或寫頁面名稱（首頁、藝人、稅金之河、現場、我的、補助總覽）
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 發生了什麼
+      description: 你做了什麼、看到什麼、原本以為會怎樣。有截圖更好，直接貼上就行。
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 用什麼裝置和瀏覽器（可不填）
+      placeholder: 例如 iPhone 15 Safari、Windows Chrome

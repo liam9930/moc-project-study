@@ -1,6 +1,6 @@
 # 待辦清單
 
-整理日期：2026-12-15，2026-12-18 更新。依據 [README.md](README.md)、三個專案文件與 [稅金歌單企劃書](01-tax-playlist-proposal.md)，對照 `web/` 與 `data/` 目前的實際狀態。完成一項就打勾，新的決定也記進來。
+整理日期：2026-12-15，2026-12-21 更新。依據 [README.md](README.md)、三個專案文件與 [稅金歌單企劃書](01-tax-playlist-proposal.md)，對照 `web/` 與 `data/` 目前的實際狀態。完成一項就打勾，新的決定也記進來。
 
 ## 專案 1：臺灣稅金歌單
 
@@ -35,8 +35,9 @@
 
 ### 其他 P0
 
-- [ ] build 前資料檢查：各年金額加總要和原始資料相符、藝人 id 不能重複，不符就讓 build 失敗
-- [ ] 錯誤回報：`lib/constants.ts` 已連到 GitHub issue，還缺 issue 範本（`.github/ISSUE_TEMPLATE/`）
+- [x] build 前資料檢查：`scripts/check_site_data.py`，各單位各年的筆數與金額對帳、藝人與網址 id 不重複，不通過 pages workflow 就停下（2026-12-21）
+- [x] 錯誤回報：issue 範本（藝人資料、演出或場館、網站），藝人頁直接開藝人範本並帶入名稱（2026-12-21）
+- [x] 404 頁：`web/app/not-found.tsx`，部署時複製到 Pages 根目錄（2026-12-21）
 - [ ] 同步更新規格文件：[README.md](README.md) 的「目前進度」、[01-tax-playlist-flow.md](01-tax-playlist-flow.md) 還停在功能初版，沒寫到改版（電台、稅金歌單、現場地圖、稅金之河）
 
 ### 開發流程上還沒做的階段

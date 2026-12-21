@@ -19,6 +19,7 @@ python3 scripts/build_artist_aliases.py   # artist_map.csv → data/awards/artis
 python3 scripts/fetch_music_awards.py     # 金曲獎、金音創作獎入圍名單（中文維基百科）→ data/music_awards/nominees.csv
 python3 scripts/compare_music_awards.py   # 受補助藝人 × 金曲／金音入圍 → data/music_awards/summary.md 等
 python3 scripts/build_band_members.py      # 受補助樂團的團員候選 → data/music_awards/band_members.csv（confirm 填 Y）；已確認的團員獎項 → member_awards.json，要在 build_site_data.py 之後跑，再重跑一次 build_site_data.py 才會進網站
+python3 scripts/check_site_data.py        # 檢查 build_site_data.py 的輸出：金額和原始資料對帳、藝人與網址 id 不重複；不通過就非零結束，pages workflow 會停下不發布
 python3 scripts/compare_funders_awards.py # 金曲／金音入圍者 × 各補助單位（影視局、文化部其他司處、國藝會、客委會、原民會、八個地方政府單位）→ funders_summary.md 等
 ```
 

@@ -1,0 +1,47 @@
+name: 藝人資料有誤
+description: 補助認錯人、名字寫法不對、作品或入圍紀錄有錯，或是同一組藝人被分成兩頁
+title: "藝人資料：<藝人名稱>"
+labels: ["資料有誤"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        謝謝你幫忙看！網站上哪個補助案屬於哪組藝人，是用名字比對推出來的，難免會認錯人。
+        如果你就是這位音樂人或團隊的一員，也很歡迎直接告訴我們，我們會優先處理。
+  - type: input
+    id: artist
+    attributes:
+      label: 藝人名稱
+      description: 網站上顯示的名字
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 哪裡不對
+      multiple: true
+      options:
+        - 這筆補助不是這組藝人的
+        - 漏了這組藝人獲得的補助
+        - 名字寫法不對，或同一組藝人被分成兩頁
+        - 作品名稱或試聽連結不對
+        - 金曲／金音入圍紀錄不對
+        - 演出場次不對
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 說說看
+      description: 哪一年、哪一筆、應該是什麼。有原始公告或報導的連結更好。
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: 你和這組藝人的關係（可不填）
+      options:
+        - 我是本人或團員
+        - 我是經紀或唱片公司
+        - 我是聽眾

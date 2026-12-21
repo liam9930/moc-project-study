@@ -7,7 +7,7 @@ import { BandArt } from "@/components/band-art";
 import { FollowButton, HeardButton, ListenButton } from "@/components/listen-controls";
 import { StatStrip } from "@/components/stat-strip";
 import { TicketStub } from "@/components/ticket-stub";
-import { ISSUE_URL, toAD } from "@/lib/constants";
+import { issueUrl, toAD } from "@/lib/constants";
 import { artBackground, artGlyph } from "@/lib/art";
 import { buildTime, getArtist, getArtistIds } from "@/lib/data";
 import { amountParts, formatAmount, formatYears, listenLinks, perPerson, shortProgram } from "@/lib/format";
@@ -148,7 +148,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
           <p className="text-xs text-dim">
             金額都出自各單位的補助公告。哪個案子是哪組藝人的，是用名字比對推出來的，難免會認錯人。每人金額只是按人口比例換算，稅金不是專款專用。
             發現哪裡怪怪的？
-            <a href={ISSUE_URL} className="ml-1 font-bold text-apricot hover:underline">
+            <a href={issueUrl("artist.yml", { artist: a.name, title: `藝人資料：${a.name}` })} className="ml-1 font-bold text-apricot hover:underline">
               回報錯誤
             </a>
           </p>
