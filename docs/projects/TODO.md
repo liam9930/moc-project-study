@@ -50,8 +50,9 @@
 
 ### P1（上線後的優化）
 
-- [ ] 分享圖卡：稅金歌單產生 1080×1920 直式圖；各頁的社群預覽圖（OG image）
-- [ ] SEO：`sitemap.xml`、每頁的 title／description、藝人頁 `MusicGroup`、演出 `MusicEvent` 結構化資料
+- [x] 分享圖卡：稅金歌單產生 1080×1920 直式圖（「存成直式圖卡」）；各頁與每位音樂人的社群預覽圖（`og.png`）（2026-12-21）
+- [x] SEO：`sitemap.xml`、每頁的 title／description／canonical、音樂人頁 `MusicGroup`、演出 `MusicEvent` 結構化資料（2026-12-21）
+- [ ] 上線後到 Google Search Console 提交 sitemap（網站在子路徑時 robots.txt 不會生效）
 - [ ] 流量統計與事件（`play_click`、`ticket_click`、`share_click` 等），每週報表
 - [ ] 電台的滑動手勢與鍵盤快捷鍵
 - [ ] 現場頁：加入行事曆（.ics）

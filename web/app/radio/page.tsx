@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { Radio } from "@/components/radio";
 import { getArtistList, getStats } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "音樂人",
-  description: "隨意點播，側耳傾聽。獲得補助的臺灣音樂人，可依補助類型、單位、年份與金曲／金音入圍篩選。",
-};
+export const metadata: Metadata = pageMetadata({ title: "音樂人", description: "隨意點播，側耳傾聽。獲得補助的臺灣音樂人，可依補助類型、單位、年份與金曲／金音入圍篩選。", path: "/radio" });
 
 export default function RadioPage() {
   return (

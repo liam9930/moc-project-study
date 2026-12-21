@@ -59,6 +59,8 @@ jobs:
         working-directory: web
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/web
+          # og:image、sitemap 要絕對網址；換成自己的網域時 configure-pages 會給新的 base_url
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/web
         run: |
           pnpm install --frozen-lockfile
           pnpm build
