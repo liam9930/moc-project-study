@@ -78,7 +78,9 @@ def main():
             a = ok.get((r['announcementId'], r['applicant'], r['caseName']))
             if a:
                 r['artist_guess'], r['confidence'] = a, 'high'
-    # 其他單位人工確認的藝人（臺中市新聞局這類申請者是公司、藝人寫在案名的），和上面一樣當成 high
+    # 其他單位人工確認的藝人（臺中市新聞局這類申請者是公司、藝人寫在案名的），和上面一樣當成 high。
+    # 等國藝會團體處理完才併進去：確認的若是國藝會團體（台灣揚琴樂團），要照團體的方式只用完整團名、收臺／台兩種寫法
+    funder_rows = []
     if FUNDER_REVIEW.exists():
         amounts = {}  # 金額從各單位的 grants.csv 查回來
         for r in csv.DictReader(open(FUNDER_REVIEW, encoding='utf-8-sig')):
@@ -90,11 +92,11 @@ def main():
                 amounts[f] = {(g['year'].strip(), g['applicant'].strip(), g['caseName'].strip()): g['amount']
                               for g in (csv.DictReader(open(src, encoding='utf-8-sig')) if src.exists() else [])}
             amt = amounts[f].get((r['year'].strip(), r['applicant'].strip(), r['caseName'].strip()), '0')
-            rows.append({'artist_guess': r['artist'].strip(), 'confidence': 'high', 'amount': str(int(float(amt or 0))), 'year': r['year']})
+            funder_rows.append({'artist_guess': r['artist'].strip(), 'confidence': 'high', 'amount': str(int(float(amt or 0))), 'year': r['year']})
     # 名稱統一（artist_names.csv）：canonical 留空＝不算藝人
     if NAMES.exists():
         canon = {r['variant']: r['canonical'].strip() for r in csv.DictReader(open(NAMES, encoding='utf-8-sig'))}
-        for r in rows:
+        for r in rows + funder_rows:
             g = re.sub(r'\s+', ' ', r['artist_guess']).strip()
             if g in canon:
                 r['artist_guess'], r['variant'] = canon[g], g  # 舊寫法留著當別名
@@ -133,6 +135,21 @@ def main():
             years[a].add(r['year'])
             names[a].add(g)
             names[a].add(r['applicant'].strip())
+    for r in funder_rows:
+        if r['confidence'] != 'high' or not r['artist_guess']:
+            continue
+        a = clean(r['artist_guess'].strip()) or r['artist_guess'].strip()
+        a = display.setdefault(a.lower().replace(' ', ''), a)
+        total[a] += int(r['amount'] or 0)
+        years[a].add(r['year'])
+        names[a].add(r['artist_guess'].strip())
+    # 名稱統一的舊寫法也當別名：其他單位的申請者寫法（「iColor愛客樂樂團」「聯合民族管絃樂團」）
+    # 不會出現在影視局的案名裡，要在這裡補上，用申請者比對時才對得上
+    if NAMES.exists():
+        for v, c in canon.items():
+            k = (clean(c) or c).lower().replace(' ', '') if c else ''
+            if k in display:
+                names[display[k]].add(v)
     out = []
     for a, amt in total.most_common():
         if a in whole:

@@ -9,7 +9,7 @@
 
 執行：python3 scripts/build_site_data.py
 """
-import csv, json, re, collections, difflib, urllib.parse
+import csv, json, re, collections, difflib, unicodedata, urllib.parse
 from pathlib import Path
 
 from ncaf_groups import group_names
@@ -219,7 +219,8 @@ def add_other(row, funder, unit, src):
     year = int(row['year']) if str(row['year']).isdigit() else None
     applicant = row['applicant'].strip()
     manual = funder_reviewed.get((src, str(row['year']).strip(), applicant, row['caseName'].strip()), '')
-    artist = manual or alias_to_artist.get(norm(applicant), '')
+    # 別名是半形（build_artist_aliases.py 做過 NFKC），申請者可能寫全形（「林浩汝ＤＵＮＧＩＳＡＰＯＲ」）
+    artist = manual or alias_to_artist.get(norm(applicant)) or alias_to_artist.get(norm(unicodedata.normalize('NFKC', applicant)), '')
     from_group = not artist and src == 'ncaf' and applicant in ncaf_group
     if from_group:
         artist = ncaf_group[applicant]
