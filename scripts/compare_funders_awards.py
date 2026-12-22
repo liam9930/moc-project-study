@@ -20,6 +20,9 @@ compare_music_awards.py 是從影視局的受補助藝人出發（靠 artist_map
 
 人工確認過藝人的補助（data/awards/artist_review.csv、data/funders/artist_review.csv 填 Y 的列，套用 artist_names.csv）：
 案名沒寫藝人名也算，只要確認的藝人和入圍者有共同別名（funder_matches.csv 的 where 記為「人工確認」）。
+網站自動判定藝人的補助也一樣（影視局：artist_map.csv 的 high／medium 套用 artist_names.csv；其他單位：
+申請者對得上 artist_aliases.json 的別名），用這位藝人在別名檔裡的全部別名比（where 記為「網站藝人」）：
+大支的補助寫「Dwagie」、案名寫專輯名的，靠這裡接上入圍紀錄。
 
 補助年度限 107–115 年，和獎項範圍一致。
 
@@ -66,7 +69,8 @@ FUNDERS = {
 }
 COLS = list(dict.fromkeys(c for _, c in FUNDERS.values()))
 # 會比中別的東西的入圍者別名（人工確認過）：一般英文字、嵌在別的詞裡的短名、和劇目同名的專輯名
-EXCLUDE = {'Friends', 'Peter', 'Sarah', 'Slow', 'SHOU', 'small',
+EXCLUDE = {'Faye',      # Faye 飛（詹雯婷）和飛鴻 FayeHong 不是同一組
+           'Friends', 'Peter', 'Sarah', 'Slow', 'SHOU', 'small',
            'Junior',    # SUPER JUNIOR
            '陳冠宇',    # 同名的古典鋼琴家（國藝會、交流司、新竹）比金曲入圍的陳冠宇常見得多
            '小米',      # 小米收穫祭
@@ -259,6 +263,31 @@ def load_reviewed():
     return out
 
 
+def norm_site(s):
+    """和 build_site_data.py 的 norm 一樣（申請者比對別名用），先做 NFKC。"""
+    return re.sub(r'[\s　「」《》〈〉()（）\-_.,，、:：!！?？\'"]', '', unicodedata.normalize('NFKC', s or '')).lower()
+
+
+def load_site_artists():
+    """網站自動判定的藝人，規則和 build_site_data.py 相同。
+    回傳 (影視局 {補助的鍵: 藝人}, 其他單位 {申請者: 藝人}, {藝人: 別名})。"""
+    canon = {r['variant']: r['canonical'].strip()
+             for r in csv.DictReader(open(ROOT / 'data/awards/artist_names.csv', encoding='utf-8-sig'))}
+    moc = {}
+    for r in csv.DictReader(open(ROOT / 'data/awards/artist_map.csv', encoding='utf-8-sig')):
+        if r['confidence'] not in ('high', 'medium') or not r['artist_guess'].strip():
+            continue
+        a = canon.get(r['artist_guess'].strip(), r['artist_guess'].strip())
+        if a and r['year'].strip().isdigit():
+            moc[('影視局', int(r['year']), frozenset((r['applicant'].strip(), r['caseName'].strip())))] = a
+    by_applicant, alias_of = {}, {}
+    for e in json.load(open(ROOT / 'data/awards/artist_aliases.json', encoding='utf-8')):
+        alias_of[e['artist']] = set(e['aliases']) | {e['artist']}
+        for n in e['aliases'] + [e['artist']]:
+            by_applicant[norm_site(n)] = e['artist']
+    return moc, by_applicant, alias_of
+
+
 def manual_artist(reviewed, g):
     pair = frozenset((g['applicant'], g['caseName']))
     dys = (0, 1, -1) if g['funder'] == '影視局' else (0,)
@@ -276,8 +305,17 @@ def main():
         e['match'] = [(a, matcher(a)) for a in e['aliases'] if a not in EXCLUDE]  # 排除的別名只是不比對，入圍者仍算在人數裡
     # 人工確認過藝人的補助：藝人的別名和入圍者的別名有交集就算，不必在申請者或案名裡出現
     reviewed = load_reviewed()
-    manual = {gi: set(make_aliases(a)) | {a} for gi, g in enumerate(grants) if (a := manual_artist(reviewed, g))}
-    print(f'人工確認的補助 {len(reviewed)} 筆，對回 {len(manual)} 筆', file=sys.stderr)
+    site_moc, by_applicant, alias_of = load_site_artists()
+    manual, manual_where = {}, {}
+    for gi, g in enumerate(grants):
+        a, where = manual_artist(reviewed, g), '人工確認'
+        if not a:
+            a = manual_artist(site_moc, g) if g['funder'] == '影視局' else by_applicant.get(norm_site(g['applicant']))
+            where = '網站藝人'
+        if a:
+            manual[gi] = alias_of.get(a, set()) | set(make_aliases(a)) | {a}
+            manual_where[gi] = where
+    print(f'人工確認的補助 {len(reviewed)} 筆；有藝人的補助共對回 {len(manual)} 筆', file=sys.stderr)
     matches = []
     grant_hit = collections.defaultdict(set)  # grant index → 入圍者
     for e in ents:
@@ -287,8 +325,9 @@ def main():
             a = next((a for a, m in e['match'] if m(text)), None)
             if a:
                 where = '申請者' if matcher(a)(g['applicant']) else '案名'
-            elif gi in manual and (common := manual[gi] & {x for x, _ in e['match']}):
-                a, where = max(common, key=len), '人工確認'
+            elif gi in manual and (common := {x for x in manual[gi] & {x for x, _ in e['match']}
+                                              if not any(v in text for v in ROW_VETO.get(x, []))}):
+                a, where = max(common, key=len), manual_where[gi]
             else:
                 continue
             matches.append({'nominee': e['name'], 'alias': a, 'where': where, **g})
