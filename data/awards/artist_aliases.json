@@ -641,6 +641,23 @@
   ]
  },
  {
+  "artist": "Deca Joins",
+  "aliases": [
+   "Deca Joins",
+   "Deca Joins樂團"
+  ],
+  "totalAmount": 10613145,
+  "years": [
+   "107",
+   "112",
+   "114"
+  ],
+  "namesOnSite": [
+   "Deca Joins",
+   "Deca Joins樂團"
+  ]
+ },
+ {
   "artist": "落日飛車",
   "aliases": [
    "落日飛車"
@@ -1865,6 +1882,24 @@
   ]
  },
  {
+  "artist": "黃子軒與山平快",
+  "aliases": [
+   "黃子軒",
+   "黃子軒樂團",
+   "黃子軒與山平快"
+  ],
+  "totalAmount": 3317176,
+  "years": [
+   "108",
+   "109",
+   "112"
+  ],
+  "namesOnSite": [
+   "黃子軒樂團",
+   "黃子軒與山平快"
+  ]
+ },
+ {
   "artist": "吉那罐子樂團",
   "aliases": [
    "吉那罐子",
@@ -2214,7 +2249,8 @@
  {
   "artist": "The Fur.",
   "aliases": [
-   "The Fur."
+   "The Fur.",
+   "The Fur.樂團"
   ],
   "totalAmount": 2729786,
   "years": [
@@ -2222,7 +2258,8 @@
    "109"
   ],
   "namesOnSite": [
-   "The Fur."
+   "The Fur.",
+   "The Fur.樂團"
   ]
  },
  {
@@ -2823,20 +2860,6 @@
   ]
  },
  {
-  "artist": "黃子軒與山平快",
-  "aliases": [
-   "黃子軒與山平快"
-  ],
-  "totalAmount": 2017176,
-  "years": [
-   "108",
-   "109"
-  ],
-  "namesOnSite": [
-   "黃子軒與山平快"
-  ]
- },
- {
   "artist": "來者何人 Whoou!樂團",
   "aliases": [
    "Whoou",
@@ -3153,6 +3176,31 @@
   ]
  },
  {
+  "artist": "台北創世紀室內暨吉他樂團",
+  "aliases": [
+   "台北創世紀室內暨吉他",
+   "台北創世紀室內暨吉他樂團"
+  ],
+  "totalAmount": 1816278,
+  "years": [
+   "101",
+   "106",
+   "107",
+   "108",
+   "109",
+   "113",
+   "114",
+   "115",
+   "96",
+   "97",
+   "98",
+   "99"
+  ],
+  "namesOnSite": [
+   "台北創世紀室內暨吉他樂團"
+  ]
+ },
+ {
   "artist": "饒棣華",
   "aliases": [
    "饒棣華"
@@ -3232,30 +3280,6 @@
   ],
   "namesOnSite": [
    "落差草原WWWW"
-  ]
- },
- {
-  "artist": "台北創世紀室內暨吉他樂團",
-  "aliases": [
-   "台北創世紀室內暨吉他樂團",
-   "臺北創世紀室內暨吉他樂團"
-  ],
-  "totalAmount": 1800000,
-  "years": [
-   "101",
-   "106",
-   "107",
-   "108",
-   "109",
-   "114",
-   "115",
-   "96",
-   "97",
-   "98",
-   "99"
-  ],
-  "namesOnSite": [
-   "台北創世紀室內暨吉他樂團"
   ]
  },
  {
@@ -11504,6 +11528,35 @@
   ]
  },
  {
+  "artist": "周岳澄",
+  "aliases": [
+   "周岳澄"
+  ],
+  "totalAmount": 308647,
+  "years": [
+   "108",
+   "113",
+   "114"
+  ],
+  "namesOnSite": [
+   "周岳澄"
+  ]
+ },
+ {
+  "artist": "仙樂隊SEN",
+  "aliases": [
+   "仙樂隊",
+   "仙樂隊SEN"
+  ],
+  "totalAmount": 307868,
+  "years": [
+   "108"
+  ],
+  "namesOnSite": [
+   "仙樂隊SEN"
+  ]
+ },
+ {
   "artist": "MOTIF HIVE",
   "aliases": [
    "MOTIF HIVE"
@@ -11909,6 +11962,20 @@
   ]
  },
  {
+  "artist": "星願烏克麗麗樂團",
+  "aliases": [
+   "星願烏克麗麗",
+   "星願烏克麗麗樂團"
+  ],
+  "totalAmount": 259386,
+  "years": [
+   "108"
+  ],
+  "namesOnSite": [
+   "星願烏克麗麗樂團"
+  ]
+ },
+ {
   "artist": "步行者",
   "aliases": [
    "步行者"
@@ -12006,20 +12073,6 @@
   ],
   "namesOnSite": [
    "傅晨娟"
-  ]
- },
- {
-  "artist": "周岳澄",
-  "aliases": [
-   "周岳澄"
-  ],
-  "totalAmount": 240068,
-  "years": [
-   "113",
-   "114"
-  ],
-  "namesOnSite": [
-   "周岳澄"
   ]
  },
  {
@@ -14160,6 +14213,20 @@
   ]
  },
  {
+  "artist": "破繭而出樂團",
+  "aliases": [
+   "破繭而出",
+   "破繭而出樂團"
+  ],
+  "totalAmount": 124638,
+  "years": [
+   "108"
+  ],
+  "namesOnSite": [
+   "破繭而出樂團"
+  ]
+ },
+ {
   "artist": "嵐天樂集",
   "aliases": [
    "嵐天樂集"
@@ -14603,6 +14670,20 @@
   ],
   "namesOnSite": [
    "和風雅集團"
+  ]
+ },
+ {
+  "artist": "桐響爵士樂團",
+  "aliases": [
+   "桐響爵士",
+   "桐響爵士樂團"
+  ],
+  "totalAmount": 98709,
+  "years": [
+   "109"
+  ],
+  "namesOnSite": [
+   "桐響爵士樂團"
   ]
  },
  {
@@ -15162,21 +15243,6 @@
   ],
   "namesOnSite": [
    "台北優藝三重奏團"
-  ]
- },
- {
-  "artist": "K-POP MIX MASTERCLASS混音大師班",
-  "aliases": [
-   "K-POP MIX MASTERCLASS",
-   "K-POP MIX MASTERCLASS混音大師班",
-   "混音大師班"
-  ],
-  "totalAmount": 68579,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "K-POP MIX MASTERCLASS混音大師班"
   ]
  },
  {
