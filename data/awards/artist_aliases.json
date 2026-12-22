@@ -538,6 +538,22 @@
   ]
  },
  {
+  "artist": "大象體操",
+  "aliases": [
+   "大象體操"
+  ],
+  "totalAmount": 16278368,
+  "years": [
+   "108",
+   "110",
+   "112",
+   "114"
+  ],
+  "namesOnSite": [
+   "大象體操"
+  ]
+ },
+ {
   "artist": "美秀集團",
   "aliases": [
    "美秀集團"
@@ -574,6 +590,21 @@
   ],
   "namesOnSite": [
    "巴洛克獨奏家樂團"
+  ]
+ },
+ {
+  "artist": "拍謝少年",
+  "aliases": [
+   "拍謝少年"
+  ],
+  "totalAmount": 12415000,
+  "years": [
+   "110",
+   "111",
+   "114"
+  ],
+  "namesOnSite": [
+   "拍謝少年"
   ]
  },
  {
@@ -620,6 +651,20 @@
   ],
   "namesOnSite": [
    "落日飛車"
+  ]
+ },
+ {
+  "artist": "溫蒂漫步",
+  "aliases": [
+   "溫蒂漫步"
+  ],
+  "totalAmount": 10300000,
+  "years": [
+   "112",
+   "114"
+  ],
+  "namesOnSite": [
+   "溫蒂漫步"
   ]
  },
  {
@@ -673,6 +718,20 @@
   ]
  },
  {
+  "artist": "傷心欲絕",
+  "aliases": [
+   "傷心欲絕"
+  ],
+  "totalAmount": 10200000,
+  "years": [
+   "111",
+   "113"
+  ],
+  "namesOnSite": [
+   "傷心欲絕"
+  ]
+ },
+ {
   "artist": "黃宣",
   "aliases": [
    "黃宣"
@@ -698,6 +757,34 @@
   ],
   "namesOnSite": [
    "康士坦的變化球"
+  ]
+ },
+ {
+  "artist": "八三夭",
+  "aliases": [
+   "八三夭"
+  ],
+  "totalAmount": 8000000,
+  "years": [
+   "113"
+  ],
+  "namesOnSite": [
+   "八三夭"
+  ]
+ },
+ {
+  "artist": "小春Kenzy",
+  "aliases": [
+   "Kenzy",
+   "小春",
+   "小春Kenzy"
+  ],
+  "totalAmount": 8000000,
+  "years": [
+   "112"
+  ],
+  "namesOnSite": [
+   "小春Kenzy"
   ]
  },
  {
@@ -955,6 +1042,23 @@
   ],
   "namesOnSite": [
    "龍潭愛樂管弦樂團"
+  ]
+ },
+ {
+  "artist": "小島大歌",
+  "aliases": [
+   "小島大歌"
+  ],
+  "totalAmount": 5195911,
+  "years": [
+   "108",
+   "111",
+   "112",
+   "113",
+   "114"
+  ],
+  "namesOnSite": [
+   "小島大歌"
   ]
  },
  {
@@ -1244,6 +1348,23 @@
   ],
   "namesOnSite": [
    "臺北爵士大樂隊"
+  ]
+ },
+ {
+  "artist": "?te壞特",
+  "aliases": [
+   "?te壞特",
+   "壞特"
+  ],
+  "totalAmount": 4240000,
+  "years": [
+   "110",
+   "111",
+   "114"
+  ],
+  "namesOnSite": [
+   "?te壞特",
+   "？te壞特"
   ]
  },
  {
@@ -1600,22 +1721,6 @@
   ]
  },
  {
-  "artist": "?te壞特",
-  "aliases": [
-   "?te壞特",
-   "壞特"
-  ],
-  "totalAmount": 3400000,
-  "years": [
-   "110",
-   "111"
-  ],
-  "namesOnSite": [
-   "?te壞特",
-   "？te壞特"
-  ]
- },
- {
   "artist": "春麵樂隊",
   "aliases": [
    "春麵樂隊"
@@ -1807,6 +1912,19 @@
   ],
   "namesOnSite": [
    "洪佩瑜"
+  ]
+ },
+ {
+  "artist": "回聲樂團",
+  "aliases": [
+   "回聲樂團"
+  ],
+  "totalAmount": 3000000,
+  "years": [
+   "115"
+  ],
+  "namesOnSite": [
+   "回聲樂團"
   ]
  },
  {
@@ -2210,6 +2328,23 @@
   ],
   "namesOnSite": [
    "戴曉君"
+  ]
+ },
+ {
+  "artist": "舞思愛",
+  "aliases": [
+   "Likat",
+   "Likat・光",
+   "舞思愛"
+  ],
+  "totalAmount": 2400000,
+  "years": [
+   "111",
+   "113"
+  ],
+  "namesOnSite": [
+   "Likat・光",
+   "舞思愛"
   ]
  },
  {
@@ -2624,6 +2759,19 @@
   ]
  },
  {
+  "artist": "GENBLUE",
+  "aliases": [
+   "GENBLUE"
+  ],
+  "totalAmount": 2000000,
+  "years": [
+   "114"
+  ],
+  "namesOnSite": [
+   "GENBLUE"
+  ]
+ },
+ {
   "artist": "王彙筑",
   "aliases": [
    "王彙筑"
@@ -2648,6 +2796,22 @@
   ],
   "namesOnSite": [
    "何芸娜"
+  ]
+ },
+ {
+  "artist": "Mary See the Future/先知瑪莉",
+  "aliases": [
+   "Mary See Future",
+   "Mary See the Future/先知瑪莉",
+   "先知瑪莉"
+  ],
+  "totalAmount": 2000000,
+  "years": [
+   "107",
+   "108"
+  ],
+  "namesOnSite": [
+   "Mary See the Future/先知瑪莉"
   ]
  },
  {
@@ -3080,6 +3244,20 @@
   ]
  },
  {
+  "artist": "粗大BAND",
+  "aliases": [
+   "粗大BAND"
+  ],
+  "totalAmount": 1700000,
+  "years": [
+   "110",
+   "114"
+  ],
+  "namesOnSite": [
+   "粗大BAND"
+  ]
+ },
+ {
   "artist": "JADE",
   "aliases": [
    "JADE"
@@ -3249,6 +3427,21 @@
   ],
   "namesOnSite": [
    "葉穎"
+  ]
+ },
+ {
+  "artist": "愛客樂iColor",
+  "aliases": [
+   "iColor",
+   "愛客樂",
+   "愛客樂iColor"
+  ],
+  "totalAmount": 1600000,
+  "years": [
+   "109"
+  ],
+  "namesOnSite": [
+   "愛客樂iColor"
   ]
  },
  {
@@ -4109,6 +4302,19 @@
   ]
  },
  {
+  "artist": "馬曉安",
+  "aliases": [
+   "馬曉安"
+  ],
+  "totalAmount": 1300000,
+  "years": [
+   "114"
+  ],
+  "namesOnSite": [
+   "馬曉安"
+  ]
+ },
+ {
   "artist": "何芸娜&何芝蓉",
   "aliases": [
    "何芝蓉",
@@ -4322,6 +4528,21 @@
   ]
  },
  {
+  "artist": "馬克 SAVAGE.M",
+  "aliases": [
+   "SAVAGE.M",
+   "馬克",
+   "馬克 SAVAGE.M"
+  ],
+  "totalAmount": 1300000,
+  "years": [
+   "113"
+  ],
+  "namesOnSite": [
+   "馬克 SAVAGE.M"
+  ]
+ },
+ {
   "artist": "謝銘祐",
   "aliases": [
    "謝銘祐"
@@ -4506,20 +4727,6 @@
   ],
   "namesOnSite": [
    "王榆鈞"
-  ]
- },
- {
-  "artist": "Likat・光",
-  "aliases": [
-   "Likat",
-   "Likat・光"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "111"
-  ],
-  "namesOnSite": [
-   "Likat・光"
   ]
  },
  {
@@ -4924,6 +5131,19 @@
   ]
  },
  {
+  "artist": "台客電力公司",
+  "aliases": [
+   "台客電力公司"
+  ],
+  "totalAmount": 1300000,
+  "years": [
+   "108"
+  ],
+  "namesOnSite": [
+   "台客電力公司"
+  ]
+ },
+ {
   "artist": "台灣英雄",
   "aliases": [
    "台灣英雄"
@@ -5177,6 +5397,19 @@
   ],
   "namesOnSite": [
    "浮生錄"
+  ]
+ },
+ {
+  "artist": "阿爆",
+  "aliases": [
+   "阿爆"
+  ],
+  "totalAmount": 1200000,
+  "years": [
+   "109"
+  ],
+  "namesOnSite": [
+   "阿爆"
   ]
  },
  {
@@ -5465,6 +5698,19 @@
   ]
  },
  {
+  "artist": "張伍",
+  "aliases": [
+   "張伍"
+  ],
+  "totalAmount": 1100000,
+  "years": [
+   "110"
+  ],
+  "namesOnSite": [
+   "張伍"
+  ]
+ },
+ {
   "artist": "孩子王樂團",
   "aliases": [
    "孩子王",
@@ -5574,6 +5820,19 @@
   ],
   "namesOnSite": [
    "破地獄 Scattered Purgatory"
+  ]
+ },
+ {
+  "artist": "陳建年",
+  "aliases": [
+   "陳建年"
+  ],
+  "totalAmount": 1050000,
+  "years": [
+   "110"
+  ],
+  "namesOnSite": [
+   "陳建年"
   ]
  },
  {
@@ -5901,6 +6160,21 @@
   ],
   "namesOnSite": [
    "印象三重奏團"
+  ]
+ },
+ {
+  "artist": "Makav真愛",
+  "aliases": [
+   "Makav",
+   "Makav真愛",
+   "真愛"
+  ],
+  "totalAmount": 980000,
+  "years": [
+   "115"
+  ],
+  "namesOnSite": [
+   "Makav真愛"
   ]
  },
  {
@@ -6360,6 +6634,19 @@
   ]
  },
  {
+  "artist": "吳汶芳",
+  "aliases": [
+   "吳汶芳"
+  ],
+  "totalAmount": 850000,
+  "years": [
+   "111"
+  ],
+  "namesOnSite": [
+   "吳汶芳"
+  ]
+ },
+ {
   "artist": "Codie",
   "aliases": [
    "Codie",
@@ -6512,21 +6799,6 @@
   ],
   "namesOnSite": [
    "陳穎達(陳穎達四重奏)"
-  ]
- },
- {
-  "artist": "Mary See the Future/先知瑪莉",
-  "aliases": [
-   "Mary See Future",
-   "Mary See the Future/先知瑪莉",
-   "先知瑪莉"
-  ],
-  "totalAmount": 800000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "Mary See the Future/先知瑪莉"
   ]
  },
  {
@@ -8982,19 +9254,6 @@
   ],
   "namesOnSite": [
    "無菌室Germ-Free Room"
-  ]
- },
- {
-  "artist": "粗大BAND",
-  "aliases": [
-   "粗大BAND"
-  ],
-  "totalAmount": 700000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "粗大BAND"
   ]
  },
  {
@@ -15803,6 +16062,21 @@
   ],
   "namesOnSite": [
    "結構弦樂四重奏"
+  ]
+ },
+ {
+  "artist": "克里夫 Cliff",
+  "aliases": [
+   "Cliff",
+   "克里夫",
+   "克里夫 Cliff"
+  ],
+  "totalAmount": 29316,
+  "years": [
+   "115"
+  ],
+  "namesOnSite": [
+   "克里夫 Cliff"
   ]
  },
  {

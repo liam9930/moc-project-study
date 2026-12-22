@@ -19,10 +19,11 @@
 
 確認後依序重跑：`build_site_data.py` → `build_artist_aliases.py` → `compare_funders_awards.py` → `build_site_data.py` → `build_band_members.py` → `build_site_data.py`。
 
-- [ ] [data/awards/artist_review.csv](../../data/awards/artist_review.csv)：補助案屬於哪組藝人，74 筆，已確認 18 筆（張璿、陳竹昇、K6 劉家凱、Fann 芳怡、GX、落日飛車（兩筆）、庸俗救星、葉穎、程杰、黃文萱、黃少雍、Robot Swing、淺堤（「十年有成」與 2026-12-22 補上的湯與海音樂 4 筆；臺中市新聞局那筆在 data/funders/artist_review.csv）），2026-12-21 用網路搜尋查完原本不確定的 7 筆與不是藝人的 17 筆
+- [ ] [data/awards/artist_review.csv](../../data/awards/artist_review.csv)：補助案屬於哪組藝人，74 筆，已確認 56 筆（張璿、陳竹昇、K6 劉家凱、Fann 芳怡、GX、落日飛車（兩筆）、庸俗救星、葉穎、程杰、黃文萱、黃少雍、Robot Swing、淺堤（「十年有成」與 2026-12-22 補上的湯與海音樂 4 筆；臺中市新聞局那筆在 data/funders/artist_review.csv）；2026-12-22 確認案名直接寫了藝人的 38 筆，大象體操、拍謝少年、八三夭、阿爆、小島大歌、溫蒂漫步等 21 組因此有了藝人頁），2026-12-21 用網路搜尋查完原本不確定的 7 筆與不是藝人的 17 筆
+  - 還沒確認 5 筆：Kivi、福祿壽 EP1、Elin Lee（要先確定是藝人）；林廣財、楊肅浩（案名只寫作品）
   - 《People：客家人物音樂誌》查不到演唱者，判為大賞門的企劃（不是藝人），日後查到可再改
 - [ ] [data/music_awards/band_members.csv](../../data/music_awards/band_members.csv)：團員對照，149 組（建議採用 82、不確定 10、不是團員 57），還沒確認
-- [ ] [data/awards/artist_names.csv](../../data/awards/artist_names.csv)：22 條名稱統一規則，**已生效**，看有沒有不同意的（例如《N2：那屋瓦二號》判為不是藝人、YILITH 與鹿比 ∞ 吠陀的寫法）
+- [ ] [data/awards/artist_names.csv](../../data/awards/artist_names.csv)：23 條名稱統一規則，**已生效**，看有沒有不同意的（例如《N2：那屋瓦二號》判為不是藝人、YILITH 與鹿比 ∞ 吠陀的寫法）
 - [ ] 陳穎達／陳穎達四重奏：要不要合併成同一組（謝明諺分別掛在兩邊的團員候選）
 
 ### 試聽（P0，目前最大缺口）
