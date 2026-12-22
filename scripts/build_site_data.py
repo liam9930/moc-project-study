@@ -215,6 +215,14 @@ funder_reviewed = {
     if r['confirm'].strip().upper() == 'Y' and r['artist'].strip()
 }
 
+def ncaf_source(row):
+    """國藝會的名單是補助查詢系統一次查出整年同一類，沒有個別公告：用申請要點＋年度＋期別當出處。"""
+    if not row.get('funder', '').startswith('國家文化藝術基金會'):
+        return ''
+    rnd = str(row.get('round', '')).strip()
+    return f"{row.get('basis', '').strip() or '國藝會補助'} {row['year']} 年" + (f'第 {rnd} 期' if rnd.isdigit() else '')
+
+
 def add_other(row, funder, unit, src):
     year = int(row['year']) if str(row['year']).isdigit() else None
     applicant = row['applicant'].strip()
@@ -241,7 +249,7 @@ def add_other(row, funder, unit, src):
         'artistGuess': '',
         'work': work_from_case(case),
         'publishDate': row.get('publishDate', ''),
-        'announcement': row.get('announcement', ''),
+        'announcement': row.get('announcement', '') or ncaf_source(row),
         'flags': (['關鍵字判定為音樂'] if row.get('matchedBy') == 'keyword' else [])
                  + (['金額為核定上限，實際撥款依核銷'] if row.get('note', '').startswith('核定上限') else []),
         'source': src,

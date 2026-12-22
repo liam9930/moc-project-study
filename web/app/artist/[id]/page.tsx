@@ -139,9 +139,12 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                     </span>
                     <span>你出了約 {perPerson(g.amount)} 元</span>
                   </p>
-                  <p className="mt-0.5 text-[0.6875rem] text-dim/80">
-                    出處：{g.announcement}（{g.publishDate}）
-                  </p>
+                  {g.announcement && (
+                    <p className="mt-0.5 text-[0.6875rem] text-dim/80">
+                      出處：{g.announcement}
+                      {g.publishDate && `（${g.publishDate}）`}
+                    </p>
+                  )}
                 </li>
               ))}
             </ol>
