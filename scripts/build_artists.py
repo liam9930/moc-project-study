@@ -20,6 +20,7 @@ src = sys.argv[1] if len(sys.argv) > 1 else 'awards.csv'
 rows = list(csv.DictReader(open(src, encoding='utf-8-sig')))
 
 COMPANY = re.compile(r'(股份有限公司|有限公司|工作室|企業社|商號|公司|基金會|協會|樂團管理|文創社|製作所|製樂所)$')
+BAND_APPLICANT = re.compile(r'(樂團|樂隊|合唱團|Band)$', re.I)
 
 # ---- 1. 修正網站把欄位標反的公告（107–108 年部分頁面） ----
 by_ann = collections.defaultdict(list)
@@ -28,6 +29,8 @@ for r in rows:
 # 自動判斷靠「案名欄像公司名的列過半」；申請者多是個人或樂團的公告判斷不出來，在這裡人工指定
 FORCE_SWAP = {
     'bdadaea652e1',  # 107 年赴國外參與國際活動：申請者欄是「參與Mix with Masters大師混音班」，案名欄是「王斯禹」
+    'b87db93393c3',  # 108 年赴國外參與國際活動：申請者欄是「星願烏克麗麗樂團赴夏威夷頒獎典禮計畫」，案名欄是「星願烏克麗麗樂團」
+    '0c0ea6c5c28c',  # 108 年人才培訓：申請者欄是「…中原大學流行音樂深根計畫…」，案名欄是「中原大學」
 }
 swapped_ann = set()
 for aid, rs in by_ann.items():
@@ -138,6 +141,9 @@ for r in rows:
         alias, _ = extract_from_case(r['caseName'])
         if alias and alias != applicant and judge(alias) == 'medium':
             method = f'individual_applicant (藝名可能是：{alias})'
+    elif (prog in RELEASE_PROGRAMS or prog in ARTIST_PROJECT_PROGRAMS) and BAND_APPLICANT.search(applicant) and not COMPANY.search(applicant):
+        # 樂團自己申請（多是赴國外演出：「Deca Joins樂團｜赴中國北京草莓音樂節演出」），申請者就是藝人，比從案名抽可靠
+        artist, method, conf = applicant, 'band_applicant', 'medium'
     elif prog in RELEASE_PROGRAMS or prog in ARTIST_PROJECT_PROGRAMS:
         artist, method = extract_from_case(r['caseName'], project=prog in ARTIST_PROJECT_PROGRAMS)
         conf = judge(artist)
