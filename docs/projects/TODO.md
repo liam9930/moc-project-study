@@ -23,7 +23,7 @@
   - 「建議採用」全部確認完（2026-12-22，最後 5 筆：Kivi、福祿壽、Elin Lee、林廣財、楊肅浩）；剩下的 13 筆是「不是藝人」
   - 《People：客家人物音樂誌》查不到演唱者，判為大賞門的企劃（不是藝人），日後查到可再改
 - [ ] [data/music_awards/band_members.csv](../../data/music_awards/band_members.csv)：團員對照，149 組（建議採用 82、不確定 10、不是團員 57），還沒確認
-- [ ] [data/awards/artist_names.csv](../../data/awards/artist_names.csv)：80 條名稱統一規則，**已生效**，看有沒有不同意的（例如《N2：那屋瓦二號》判為不是藝人、YILITH 與鹿比 ∞ 吠陀的寫法）
+- [ ] [data/awards/artist_names.csv](../../data/awards/artist_names.csv)：98 條名稱統一規則，**已生效**，看有沒有不同意的（例如《N2：那屋瓦二號》判為不是藝人、YILITH 與鹿比 ∞ 吠陀的寫法）
 - [ ] 入圍紀錄只認案名文字：`compare_funders_awards.py` 用入圍者名字比對補助的申請者／案名，案名寫英文藝名或專輯名的接不上（大支的補助寫 Dwagie、以莉·高露寫以莉高露）。要接上得讓它也採用 `artist_names.csv` 與網站已判定的藝人，會動到全站入圍統計
 - [ ] 陳穎達／陳穎達四重奏：要不要合併成同一組（謝明諺分別掛在兩邊的團員候選）
 
