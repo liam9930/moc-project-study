@@ -8781,7 +8781,7 @@
   ]
  },
  {
-  "artist": "Bremen entertainment inc.布萊梅",
+  "artist": "布萊梅",
   "aliases": [
    "Bremen entertainment inc",
    "Bremen entertainment inc.布萊梅",
@@ -8792,7 +8792,8 @@
    "112"
   ],
   "namesOnSite": [
-   "Bremen entertainment inc.布萊梅"
+   "Bremen entertainment inc.布萊梅",
+   "布萊梅"
   ]
  },
  {
@@ -11101,6 +11102,22 @@
   ]
  },
  {
+  "artist": "黃堂軒",
+  "aliases": [
+   "黃堂軒"
+  ],
+  "totalAmount": 420005,
+  "years": [
+   "107",
+   "109",
+   "113",
+   "114"
+  ],
+  "namesOnSite": [
+   "黃堂軒"
+  ]
+ },
+ {
   "artist": "市民管樂團",
   "aliases": [
    "市民管樂團"
@@ -11391,21 +11408,6 @@
   ],
   "namesOnSite": [
    "台灣愛樂合唱團"
-  ]
- },
- {
-  "artist": "黃堂軒",
-  "aliases": [
-   "黃堂軒"
-  ],
-  "totalAmount": 353025,
-  "years": [
-   "109",
-   "113",
-   "114"
-  ],
-  "namesOnSite": [
-   "黃堂軒"
   ]
  },
  {
@@ -12996,18 +12998,16 @@
   ]
  },
  {
-  "artist": "參與Mix with Masters大師混音班",
+  "artist": "王斯禹",
   "aliases": [
-   "Mix with Masters",
-   "參與Mix with Masters大師混音班",
-   "大師混音班"
+   "王斯禹"
   ],
   "totalAmount": 169367,
   "years": [
    "107"
   ],
   "namesOnSite": [
-   "參與Mix with Masters大師混音班"
+   "王斯禹"
   ]
  },
  {
@@ -15366,21 +15366,6 @@
   ],
   "namesOnSite": [
    "林芮帆"
-  ]
- },
- {
-  "artist": "柏林Benny Greb爵士鼓大師班",
-  "aliases": [
-   "Benny Greb",
-   "柏林Benny Greb爵士鼓大師班",
-   "爵士鼓大師班"
-  ],
-  "totalAmount": 66980,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "柏林Benny Greb爵士鼓大師班"
   ]
  },
  {

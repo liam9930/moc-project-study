@@ -25,11 +25,15 @@ COMPANY = re.compile(r'(股份有限公司|有限公司|工作室|企業社|商�
 by_ann = collections.defaultdict(list)
 for r in rows:
     by_ann[r['announcementId']].append(r)
+# 自動判斷靠「案名欄像公司名的列過半」；申請者多是個人或樂團的公告判斷不出來，在這裡人工指定
+FORCE_SWAP = {
+    'bdadaea652e1',  # 107 年赴國外參與國際活動：申請者欄是「參與Mix with Masters大師混音班」，案名欄是「王斯禹」
+}
 swapped_ann = set()
 for aid, rs in by_ann.items():
     case_like_company = sum(bool(COMPANY.search(r['caseName'].strip())) for r in rs)
     app_like_company = sum(bool(COMPANY.search(r['applicant'].strip())) for r in rs)
-    if case_like_company > len(rs) / 2 and app_like_company < case_like_company:
+    if aid in FORCE_SWAP or (case_like_company > len(rs) / 2 and app_like_company < case_like_company):
         swapped_ann.add(aid)
         for r in rs:
             r['applicant'], r['caseName'] = r['caseName'], r['applicant']
