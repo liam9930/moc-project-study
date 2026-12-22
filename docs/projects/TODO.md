@@ -19,7 +19,7 @@
 
 確認後依序重跑：`build_site_data.py` → `build_artist_aliases.py` → `compare_funders_awards.py` → `build_site_data.py` → `build_band_members.py` → `build_site_data.py`。
 
-- [ ] [data/awards/artist_review.csv](../../data/awards/artist_review.csv)：補助案屬於哪組藝人，70 筆，已確認 14 筆（張璿、陳竹昇、K6 劉家凱、Fann 芳怡、GX、落日飛車（兩筆）、庸俗救星、葉穎、程杰、黃文萱、黃少雍、Robot Swing、淺堤），2026-12-21 用網路搜尋查完原本不確定的 7 筆與不是藝人的 17 筆
+- [ ] [data/awards/artist_review.csv](../../data/awards/artist_review.csv)：補助案屬於哪組藝人，74 筆，已確認 18 筆（張璿、陳竹昇、K6 劉家凱、Fann 芳怡、GX、落日飛車（兩筆）、庸俗救星、葉穎、程杰、黃文萱、黃少雍、Robot Swing、淺堤（「十年有成」與 2026-12-22 補上的湯與海音樂 4 筆；臺中市新聞局那筆在 data/funders/artist_review.csv）），2026-12-21 用網路搜尋查完原本不確定的 7 筆與不是藝人的 17 筆
   - 還沒確認：《People：客家人物音樂誌》查不到，可能是合輯
 - [ ] [data/music_awards/band_members.csv](../../data/music_awards/band_members.csv)：團員對照，149 組（建議採用 82、不確定 10、不是團員 57），還沒確認
 - [ ] [data/awards/artist_names.csv](../../data/awards/artist_names.csv)：22 條名稱統一規則，**已生效**，看有沒有不同意的（例如《N2：那屋瓦二號》判為不是藝人、YILITH 與鹿比 ∞ 吠陀的寫法）
