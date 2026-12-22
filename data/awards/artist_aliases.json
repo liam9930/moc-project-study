@@ -420,6 +420,23 @@
   ]
  },
  {
+  "artist": "大象體操",
+  "aliases": [
+   "大象體操"
+  ],
+  "totalAmount": 18678368,
+  "years": [
+   "108",
+   "110",
+   "112",
+   "114"
+  ],
+  "namesOnSite": [
+   "《世界》",
+   "大象體操"
+  ]
+ },
+ {
   "artist": "對位室內樂團",
   "aliases": [
    "對位室內樂團"
@@ -535,22 +552,6 @@
   ],
   "namesOnSite": [
    "木樓合唱團"
-  ]
- },
- {
-  "artist": "大象體操",
-  "aliases": [
-   "大象體操"
-  ],
-  "totalAmount": 16278368,
-  "years": [
-   "108",
-   "110",
-   "112",
-   "114"
-  ],
-  "namesOnSite": [
-   "大象體操"
   ]
  },
  {
@@ -855,6 +856,24 @@
   ]
  },
  {
+  "artist": "鄭宜農",
+  "aliases": [
+   "鄭宜農",
+   "鄭宜農首張全台語個人創作"
+  ],
+  "totalAmount": 7353000,
+  "years": [
+   "108",
+   "109",
+   "110",
+   "112"
+  ],
+  "namesOnSite": [
+   "鄭宜農",
+   "鄭宜農首張全台語個人創作"
+  ]
+ },
+ {
   "artist": "台北人室內樂團",
   "aliases": [
    "台北人室內樂團",
@@ -903,22 +922,6 @@
   ],
   "namesOnSite": [
    "雷擎"
-  ]
- },
- {
-  "artist": "鄭宜農",
-  "aliases": [
-   "鄭宜農"
-  ],
-  "totalAmount": 6053000,
-  "years": [
-   "108",
-   "109",
-   "110",
-   "112"
-  ],
-  "namesOnSite": [
-   "鄭宜農"
   ]
  },
  {
@@ -1265,6 +1268,22 @@
   ]
  },
  {
+  "artist": "黃瑞豐",
+  "aliases": [
+   "傳奇.雙擊",
+   "黃瑞豐"
+  ],
+  "totalAmount": 4650000,
+  "years": [
+   "110",
+   "113"
+  ],
+  "namesOnSite": [
+   "傳奇．雙擊",
+   "黃瑞豐"
+  ]
+ },
+ {
   "artist": "漢唐樂府南管古樂團",
   "aliases": [
    "漢唐樂府南管古樂團"
@@ -1580,6 +1599,26 @@
   ]
  },
  {
+  "artist": "黃宇寒HAN",
+  "aliases": [
+   "虛空 現下 流行",
+   "黃宇寒",
+   "黃宇寒 客家",
+   "黃宇寒HAN"
+  ],
+  "totalAmount": 3666000,
+  "years": [
+   "109",
+   "110",
+   "113"
+  ],
+  "namesOnSite": [
+   "虛空 現下 流行",
+   "黃宇寒 客家",
+   "黃宇寒HAN"
+  ]
+ },
+ {
   "artist": "格式塔少女",
   "aliases": [
    "ゲシュタルト乙女",
@@ -1663,6 +1702,23 @@
   ]
  },
  {
+  "artist": "戴曉君",
+  "aliases": [
+   "One by One",
+   "戴曉君"
+  ],
+  "totalAmount": 3500000,
+  "years": [
+   "108",
+   "112",
+   "115"
+  ],
+  "namesOnSite": [
+   "One by One",
+   "戴曉君"
+  ]
+ },
+ {
   "artist": "許哲珮",
   "aliases": [
    "許哲珮"
@@ -1675,6 +1731,45 @@
   ],
   "namesOnSite": [
    "許哲珮"
+  ]
+ },
+ {
+  "artist": "PiA吳蓓雅",
+  "aliases": [
+   "PiA吳蓓雅",
+   "PiA吳蓓雅 首部本土原創音樂故事",
+   "吳蓓雅",
+   "首部本土原創音樂故事"
+  ],
+  "totalAmount": 3500000,
+  "years": [
+   "108",
+   "109",
+   "113"
+  ],
+  "namesOnSite": [
+   "PiA吳蓓雅",
+   "PiA吳蓓雅 首部本土原創⾳樂故事"
+  ]
+ },
+ {
+  "artist": "大支",
+  "aliases": [
+   "Dwagie",
+   "台灣英雄",
+   "台灣隊長",
+   "大支"
+  ],
+  "totalAmount": 3500000,
+  "years": [
+   "108",
+   "109"
+  ],
+  "namesOnSite": [
+   "Dwagie",
+   "台灣英雄",
+   "台灣隊長",
+   "大支"
   ]
  },
  {
@@ -1753,20 +1848,6 @@
   ]
  },
  {
-  "artist": "黃瑞豐",
-  "aliases": [
-   "黃瑞豐"
-  ],
-  "totalAmount": 3350000,
-  "years": [
-   "110",
-   "113"
-  ],
-  "namesOnSite": [
-   "黃瑞豐"
-  ]
- },
- {
   "artist": "我是機車少女",
   "aliases": [
    "我是機車少女"
@@ -1810,6 +1891,22 @@
   ],
   "namesOnSite": [
    "呂允"
+  ]
+ },
+ {
+  "artist": "桑布伊",
+  "aliases": [
+   "年度桑布伊",
+   "桑布伊"
+  ],
+  "totalAmount": 3300000,
+  "years": [
+   "108",
+   "112"
+  ],
+  "namesOnSite": [
+   "2023年度桑布伊",
+   "桑布伊"
   ]
  },
  {
@@ -1945,7 +2042,7 @@
   ]
  },
  {
-  "artist": "周自從 自從彼時陣",
+  "artist": "周自從",
   "aliases": [
    "周自從",
    "周自從 自從彼時陣",
@@ -1957,6 +2054,7 @@
    "113"
   ],
   "namesOnSite": [
+   "周自從",
    "周自從 自從彼時陣"
   ]
  },
@@ -1989,6 +2087,24 @@
   ],
   "namesOnSite": [
    "Vast & Hazy"
+  ]
+ },
+ {
+  "artist": "鄭雙雙",
+  "aliases": [
+   "SherryZ",
+   "SherryZ 鄭",
+   "鄭雙雙"
+  ],
+  "totalAmount": 2850000,
+  "years": [
+   "112",
+   "115"
+  ],
+  "namesOnSite": [
+   "SherryZ 鄭",
+   "鄭",
+   "鄭雙雙"
   ]
  },
  {
@@ -2034,8 +2150,9 @@
   ]
  },
  {
-  "artist": "以莉高露",
+  "artist": "以莉·高露",
   "aliases": [
+   "以莉·高露",
    "以莉高露"
   ],
   "totalAmount": 2800000,
@@ -2044,6 +2161,7 @@
    "114"
   ],
   "namesOnSite": [
+   "以莉·高露",
    "以莉高露",
    "以莉高露2019"
   ]
@@ -2142,6 +2260,23 @@
   ],
   "namesOnSite": [
    "GIGO"
+  ]
+ },
+ {
+  "artist": "熊仔",
+  "aliases": [
+   "熊仔",
+   "熊仔 第五張錄音室",
+   "第五張錄音室"
+  ],
+  "totalAmount": 2600000,
+  "years": [
+   "114",
+   "115"
+  ],
+  "namesOnSite": [
+   "熊仔",
+   "熊仔 第五張錄音室"
   ]
  },
  {
@@ -2334,20 +2469,6 @@
   ]
  },
  {
-  "artist": "戴曉君",
-  "aliases": [
-   "戴曉君"
-  ],
-  "totalAmount": 2400000,
-  "years": [
-   "108",
-   "115"
-  ],
-  "namesOnSite": [
-   "戴曉君"
-  ]
- },
- {
   "artist": "舞思愛",
   "aliases": [
    "Likat",
@@ -2492,19 +2613,6 @@
   ]
  },
  {
-  "artist": "桑布伊",
-  "aliases": [
-   "桑布伊"
-  ],
-  "totalAmount": 2300000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "桑布伊"
-  ]
- },
- {
   "artist": "草山樂坊",
   "aliases": [
    "草山樂坊"
@@ -2598,21 +2706,6 @@
   ],
   "namesOnSite": [
    "甜約翰 Sweet John"
-  ]
- },
- {
-  "artist": "PiA吳蓓雅",
-  "aliases": [
-   "PiA吳蓓雅",
-   "吳蓓雅"
-  ],
-  "totalAmount": 2200000,
-  "years": [
-   "108",
-   "109"
-  ],
-  "namesOnSite": [
-   "PiA吳蓓雅"
   ]
  },
  {
@@ -2770,7 +2863,8 @@
    "115"
   ],
   "namesOnSite": [
-   "Itih⾼郅程⾸張"
+   "Itih⾼郅程⾸張",
+   "Itih高郅程"
   ]
  },
  {
@@ -3318,7 +3412,7 @@
   ]
  },
  {
-  "artist": "王榆鈞與時間樂隊 原始的嚮往",
+  "artist": "王榆鈞與時間樂隊",
   "aliases": [
    "原始的嚮往",
    "王榆鈞與時間",
@@ -3330,6 +3424,7 @@
    "107"
   ],
   "namesOnSite": [
+   "王榆鈞與時間樂隊",
    "王榆鈞與時間樂隊 原始的嚮往"
   ]
  },
@@ -3354,20 +3449,6 @@
    "問題總部 It's Your Fault",
    "問題總部 It's your fault",
    "問題總部It's Your Fault"
-  ]
- },
- {
-  "artist": "黃宇寒HAN",
-  "aliases": [
-   "黃宇寒",
-   "黃宇寒HAN"
-  ],
-  "totalAmount": 1666000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "黃宇寒HAN"
   ]
  },
  {
@@ -3554,6 +3635,26 @@
   ]
  },
  {
+  "artist": "Theseus忒修斯",
+  "aliases": [
+   "Theseus",
+   "Theseus忒修斯",
+   "反勢我",
+   "忒修斯",
+   "未擇之路",
+   "未擇之路(反勢我)"
+  ],
+  "totalAmount": 1523570,
+  "years": [
+   "108",
+   "114"
+  ],
+  "namesOnSite": [
+   "Theseus忒修斯",
+   "《未擇之路(反勢我)》"
+  ]
+ },
+ {
   "artist": "台北青年國樂團",
   "aliases": [
    "台北青年國樂團",
@@ -3633,7 +3734,7 @@
   ]
  },
  {
-  "artist": "黃浩庭 首張個人全",
+  "artist": "黃浩庭",
   "aliases": [
    "首張個人全",
    "黃浩庭",
@@ -3644,6 +3745,7 @@
    "110"
   ],
   "namesOnSite": [
+   "黃浩庭",
    "黃浩庭 首張個人全"
   ]
  },
@@ -3677,9 +3779,11 @@
   ]
  },
  {
-  "artist": "城市。獵人|保卜.巴督路吉他",
+  "artist": "保卜.巴督路",
   "aliases": [
+   "保卜.巴督路",
    "城市。獵人|保卜.巴督路吉他",
+   "巴督路",
    "巴督路吉他"
   ],
   "totalAmount": 1500000,
@@ -3687,6 +3791,7 @@
    "108"
   ],
   "namesOnSite": [
+   "保卜．巴督路",
    "城市。獵人｜保卜．巴督路吉他"
   ]
  },
@@ -3847,8 +3952,9 @@
   ]
  },
  {
-  "artist": "張育瑞首張跨界鋼琴",
+  "artist": "張育瑞",
   "aliases": [
+   "張育瑞",
    "張育瑞首張跨界鋼琴"
   ],
   "totalAmount": 1400000,
@@ -3856,6 +3962,7 @@
    "112"
   ],
   "namesOnSite": [
+   "張育瑞",
    "張育瑞首張跨界鋼琴"
   ]
  },
@@ -3901,19 +4008,6 @@
   ],
   "namesOnSite": [
    "笑琴 Chill Qin"
-  ]
- },
- {
-  "artist": "美式教育",
-  "aliases": [
-   "美式教育"
-  ],
-  "totalAmount": 1400000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "《美式教育》"
   ]
  },
  {
@@ -4157,10 +4251,12 @@
   ]
  },
  {
-  "artist": "POTAL 布達樂首張跨語系",
+  "artist": "POTAL 布達樂",
   "aliases": [
    "POTAL",
+   "POTAL 布達樂",
    "POTAL 布達樂首張跨語系",
+   "布達樂",
    "布達樂首張跨語系"
   ],
   "totalAmount": 1300000,
@@ -4168,6 +4264,7 @@
    "115"
   ],
   "namesOnSite": [
+   "POTAL 布達樂",
    "POTAL 布達樂首張跨語系"
   ]
  },
@@ -4237,7 +4334,7 @@
   ]
  },
  {
-  "artist": "20's謝曉艾",
+  "artist": "謝曉艾",
   "aliases": [
    "20's謝曉艾",
    "謝曉艾"
@@ -4247,7 +4344,8 @@
    "115"
   ],
   "namesOnSite": [
-   "20's謝曉艾"
+   "20's謝曉艾",
+   "謝曉艾"
   ]
  },
  {
@@ -4274,34 +4372,6 @@
   ],
   "namesOnSite": [
    "BCW"
-  ]
- },
- {
-  "artist": "熊仔 第五張錄音室",
-  "aliases": [
-   "熊仔 第五張錄音室",
-   "第五張錄音室"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "115"
-  ],
-  "namesOnSite": [
-   "熊仔 第五張錄音室"
-  ]
- },
- {
-  "artist": "SherryZ 鄭",
-  "aliases": [
-   "SherryZ",
-   "SherryZ 鄭"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "115"
-  ],
-  "namesOnSite": [
-   "SherryZ 鄭"
   ]
  },
  {
@@ -4417,31 +4487,20 @@
   ]
  },
  {
-  "artist": "咱的跤跡",
+  "artist": "DIKA豚足姬",
   "aliases": [
-   "咱的跤跡"
+   "DIKA",
+   "DIKA豚足姬",
+   "咱的跤跡",
+   "豚足姬"
   ],
   "totalAmount": 1300000,
   "years": [
    "114"
   ],
   "namesOnSite": [
+   "DIKA豚足姬",
    "咱的跤跡"
-  ]
- },
- {
-  "artist": "未擇之路(反勢我)",
-  "aliases": [
-   "反勢我",
-   "未擇之路",
-   "未擇之路(反勢我)"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "《未擇之路(反勢我)》"
   ]
  },
  {
@@ -4460,9 +4519,11 @@
   ]
  },
  {
-  "artist": "阿堤Artie首張本土原創",
+  "artist": "阿堤Artie",
   "aliases": [
    "Artie",
+   "阿堤",
+   "阿堤Artie",
    "阿堤Artie首張本土原創",
    "首張本土原創"
   ],
@@ -4471,11 +4532,12 @@
    "114"
   ],
   "namesOnSite": [
+   "阿堤Artie",
    "阿堤Artie首張本土原創"
   ]
  },
  {
-  "artist": "Jocelyn 9.4.0首張正式",
+  "artist": "Jocelyn 9.4.0",
   "aliases": [
    "Jocelyn 9.4.0",
    "Jocelyn 9.4.0首張正式",
@@ -4486,24 +4548,12 @@
    "114"
   ],
   "namesOnSite": [
+   "Jocelyn 9.4.0",
    "Jocelyn 9.4.0首張正式"
   ]
  },
  {
-  "artist": "熊仔",
-  "aliases": [
-   "熊仔"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "熊仔"
-  ]
- },
- {
-  "artist": "Feng E: Redefining",
+  "artist": "Feng E",
   "aliases": [
    "Feng E",
    "Feng E: Redefining",
@@ -4514,20 +4564,8 @@
    "114"
   ],
   "namesOnSite": [
+   "Feng E",
    "Feng E: Redefining"
-  ]
- },
- {
-  "artist": "最佳嘻哈",
-  "aliases": [
-   "最佳嘻哈"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "114"
-  ],
-  "namesOnSite": [
-   "最佳嘻哈"
   ]
  },
  {
@@ -4541,21 +4579,6 @@
   ],
   "namesOnSite": [
    "張慶琳"
-  ]
- },
- {
-  "artist": "PiA吳蓓雅 首部本土原創音樂故事",
-  "aliases": [
-   "PiA吳蓓雅 首部本土原創音樂故事",
-   "吳蓓雅",
-   "首部本土原創音樂故事"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "PiA吳蓓雅 首部本土原創⾳樂故事"
   ]
  },
  {
@@ -4626,19 +4649,6 @@
   ]
  },
  {
-  "artist": "傳奇.雙擊",
-  "aliases": [
-   "傳奇.雙擊"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "傳奇．雙擊"
-  ]
- },
- {
   "artist": "LÜCY",
   "aliases": [
    "LÜCY"
@@ -4694,7 +4704,7 @@
   ]
  },
  {
-  "artist": "蕭閎仁-爵氏再現",
+  "artist": "蕭閎仁",
   "aliases": [
    "爵氏再現",
    "蕭閎仁",
@@ -4705,6 +4715,7 @@
    "112"
   ],
   "namesOnSite": [
+   "蕭閎仁",
    "蕭閎仁-爵氏再現"
   ]
  },
@@ -4796,6 +4807,7 @@
    "111"
   ],
   "namesOnSite": [
+   "曾立馨",
    "曾立馨2022本土"
   ]
  },
@@ -4852,9 +4864,10 @@
   ]
  },
  {
-  "artist": "呂薔Amuyi首張母語",
+  "artist": "呂薔",
   "aliases": [
    "Amuyi",
+   "呂薔",
    "呂薔Amuyi首張母語",
    "首張母語"
   ],
@@ -4863,6 +4876,7 @@
    "111"
   ],
   "namesOnSite": [
+   "呂薔",
    "呂薔Amuyi首張母語"
   ]
  },
@@ -4877,21 +4891,6 @@
   ],
   "namesOnSite": [
    "農村武裝青年"
-  ]
- },
- {
-  "artist": "空喙是 閩南語",
-  "aliases": [
-   "空喙是",
-   "空喙是 閩南語",
-   "閩南語"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "111"
-  ],
-  "namesOnSite": [
-   "空喙是 閩南語"
   ]
  },
  {
@@ -4931,20 +4930,6 @@
   ],
   "namesOnSite": [
    "楊乃文"
-  ]
- },
- {
-  "artist": "UP IN THE AIR",
-  "aliases": [
-   "UP IN AIR",
-   "UP IN THE AIR"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "111"
-  ],
-  "namesOnSite": [
-   "《UP IN THE AIR》"
   ]
  },
  {
@@ -5032,19 +5017,6 @@
   ]
  },
  {
-  "artist": "簡單不簡單",
-  "aliases": [
-   "簡單不簡單"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "《簡單不簡單》"
-  ]
- },
- {
   "artist": "林沛蕎",
   "aliases": [
    "林沛蕎"
@@ -5058,8 +5030,9 @@
   ]
  },
  {
-  "artist": "黃連煜第六號",
+  "artist": "黃連煜",
   "aliases": [
+   "黃連煜",
    "黃連煜第六號"
   ],
   "totalAmount": 1300000,
@@ -5067,20 +5040,8 @@
    "110"
   ],
   "namesOnSite": [
+   "黃連煜",
    "黃連煜第六號"
-  ]
- },
- {
-  "artist": "鄭宜農首張全台語個人創作",
-  "aliases": [
-   "鄭宜農首張全台語個人創作"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "鄭宜農首張全台語個人創作"
   ]
  },
  {
@@ -5188,19 +5149,6 @@
   ]
  },
  {
-  "artist": "台灣英雄",
-  "aliases": [
-   "台灣英雄"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "台灣英雄"
-  ]
- },
- {
   "artist": "張為智",
   "aliases": [
    "張為智"
@@ -5211,19 +5159,6 @@
   ],
   "namesOnSite": [
    "張為智"
-  ]
- },
- {
-  "artist": "臺語爵士",
-  "aliases": [
-   "臺語爵士"
-  ],
-  "totalAmount": 1300000,
-  "years": [
-   "107"
-  ],
-  "namesOnSite": [
-   "臺語爵士專輯"
   ]
  },
  {
@@ -5457,19 +5392,6 @@
   ]
  },
  {
-  "artist": "台灣隊長",
-  "aliases": [
-   "台灣隊長"
-  ],
-  "totalAmount": 1200000,
-  "years": [
-   "108"
-  ],
-  "namesOnSite": [
-   "台灣隊長"
-  ]
- },
- {
   "artist": "MAMA'AN",
   "aliases": [
    "MAMA'AN"
@@ -5483,7 +5405,7 @@
   ]
  },
  {
-  "artist": "我是Kerekelj",
+  "artist": "Kerekelj",
   "aliases": [
    "Kerekelj",
    "我是Kerekelj"
@@ -5493,6 +5415,7 @@
    "108"
   ],
   "namesOnSite": [
+   "Kerekelj",
    "我是Kerekelj"
   ]
  },
@@ -5699,19 +5622,6 @@
   ],
   "namesOnSite": [
    "阿跨面、寶寶熊"
-  ]
- },
- {
-  "artist": "One by One",
-  "aliases": [
-   "One by One"
-  ],
-  "totalAmount": 1100000,
-  "years": [
-   "112"
-  ],
-  "namesOnSite": [
-   "One by One"
   ]
  },
  {
@@ -5947,20 +5857,6 @@
   ]
  },
  {
-  "artist": "黃宇寒 客家",
-  "aliases": [
-   "黃宇寒",
-   "黃宇寒 客家"
-  ],
-  "totalAmount": 1000000,
-  "years": [
-   "113"
-  ],
-  "namesOnSite": [
-   "黃宇寒 客家"
-  ]
- },
- {
   "artist": "FunkyMo",
   "aliases": [
    "FunkyMo"
@@ -6000,21 +5896,9 @@
   ]
  },
  {
-  "artist": "年度桑布伊",
+  "artist": "拉卡.巫茂",
   "aliases": [
-   "年度桑布伊"
-  ],
-  "totalAmount": 1000000,
-  "years": [
-   "112"
-  ],
-  "namesOnSite": [
-   "2023年度桑布伊"
-  ]
- },
- {
-  "artist": "飛翔傳說",
-  "aliases": [
+   "拉卡.巫茂",
    "飛翔傳說"
   ],
   "totalAmount": 1000000,
@@ -6022,11 +5906,12 @@
    "111"
   ],
   "namesOnSite": [
+   "拉卡.巫茂",
    "飛翔傳說"
   ]
  },
  {
-  "artist": "潘子爵 Ruby Pan 融合",
+  "artist": "潘子爵",
   "aliases": [
    "Ruby Pan",
    "潘子爵",
@@ -6037,6 +5922,7 @@
    "111"
   ],
   "namesOnSite": [
+   "潘子爵",
    "潘子爵 Ruby Pan 融合"
   ]
  },
@@ -6110,7 +5996,7 @@
   ]
  },
  {
-  "artist": "大地之歌樂團-行樂千山",
+  "artist": "大地之歌樂團",
   "aliases": [
    "大地之歌",
    "大地之歌樂團",
@@ -6122,33 +6008,8 @@
    "109"
   ],
   "namesOnSite": [
+   "大地之歌樂團",
    "大地之歌樂團-行樂千山"
-  ]
- },
- {
-  "artist": "Dwagie",
-  "aliases": [
-   "Dwagie"
-  ],
-  "totalAmount": 1000000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "Dwagie"
-  ]
- },
- {
-  "artist": "虛空 現下 流行",
-  "aliases": [
-   "虛空 現下 流行"
-  ],
-  "totalAmount": 1000000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "虛空 現下 流行"
   ]
  },
  {
@@ -6330,24 +6191,12 @@
   ]
  },
  {
-  "artist": "我有話要唱",
-  "aliases": [
-   "我有話要唱"
-  ],
-  "totalAmount": 900000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "《我有話要唱》"
-  ]
- },
- {
-  "artist": "人生廣播電台-恆春兮&男子漢樂團",
+  "artist": "恆春兮&男子漢樂團",
   "aliases": [
    "人生廣播電台",
    "人生廣播電台-恆春兮&男子漢樂團",
    "恆春兮",
+   "恆春兮&男子漢樂團",
    "男子漢",
    "男子漢樂團"
   ],
@@ -6356,20 +6205,8 @@
    "109"
   ],
   "namesOnSite": [
-   "人生廣播電台-恆春兮＆男子漢樂團"
-  ]
- },
- {
-  "artist": "他鄉尋客",
-  "aliases": [
-   "他鄉尋客"
-  ],
-  "totalAmount": 900000,
-  "years": [
-   "109"
-  ],
-  "namesOnSite": [
-   "《他鄉尋客》"
+   "人生廣播電台-恆春兮＆男子漢樂團",
+   "恆春兮＆男子漢樂團"
   ]
  },
  {
@@ -6750,9 +6587,11 @@
   ]
  },
  {
-  "artist": "KE柯蕭首張全",
+  "artist": "KE柯蕭",
   "aliases": [
+   "KE柯蕭",
    "KE柯蕭首張全",
+   "柯蕭",
    "柯蕭首張全"
   ],
   "totalAmount": 800000,
@@ -6760,6 +6599,7 @@
    "113"
   ],
   "namesOnSite": [
+   "KE柯蕭",
    "KE柯蕭首張全"
   ]
  },
@@ -12265,22 +12105,6 @@
   ],
   "namesOnSite": [
    "頌音合唱團"
-  ]
- },
- {
-  "artist": "Theseus忒修斯",
-  "aliases": [
-   "Theseus",
-   "Theseus忒修斯",
-   "忒修斯"
-  ],
-  "totalAmount": 223570,
-  "years": [
-   "108",
-   "114"
-  ],
-  "namesOnSite": [
-   "Theseus忒修斯"
   ]
  },
  {
