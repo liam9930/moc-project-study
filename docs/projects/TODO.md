@@ -40,6 +40,14 @@
 - [x] 錯誤回報：issue 範本（藝人資料、演出或場館、網站），藝人頁直接開藝人範本並帶入名稱（2026-12-21）
 - [x] 404 頁：`web/app/not-found.tsx`，部署時複製到 Pages 根目錄（2026-12-21）
 - [ ] 同步更新規格文件：[README.md](README.md) 的「目前進度」、[01-tax-playlist-flow.md](01-tax-playlist-flow.md) 還停在功能初版，沒寫到改版（電台、稅金歌單、現場地圖、稅金之河）
+- [ ] 網址不帶 GitHub 帳號名稱：改用 Cloudflare Pages 發布，之後在 Cloudflare 買網域（2026-12-22 決定）
+  - 發布流程：Cloudflare Pages 連 repo，或在 GitHub Actions 用 wrangler 上傳；build 前一樣要跑 `build_site_data.py`、`check_site_data.py`；爬蟲 bot 的 commit 要能觸發重新發布（現在靠 `pages.yml` 的 `workflow_run`）
+  - 新站放網域根目錄（`BASE_PATH` 留空），舊版 `site/` 決定要不要保留；`SITE_URL` 改成新網域，og:image、sitemap、canonical 跟著變
+  - 404：Cloudflare Pages 會直接用根目錄的 `404.html`
+  - 要改的寫死網址：`web/lib/seo.ts` 的預設 `SITE_URL`、`.github/ISSUE_TEMPLATE/config.yml`、`web/README.md`、`CLAUDE.md` 與規格文件裡的 GitHub Pages 說明
+  - 舊網址 `liam9930.github.io/moc-project-study/web/` 導到新網域（GitHub Pages 不能設伺服器轉址，要留一個轉址頁），已分享出去的連結才不會失效
+  - 「回報錯誤」仍開到 `github.com/liam9930/moc-project-study` 的 issue（`web/lib/constants.ts` 的 `REPO_URL`）：要不要改成組織帳號或表單
+  - 上線後到 Google Search Console 提交的是新網域的 sitemap
 
 ### 開發流程上還沒做的階段
 
