@@ -4,6 +4,8 @@ on:
   schedule:
     # 每天臺北時間 03:17（UTC 19:17），避開整點尖峰
     - cron: '17 19 * * *'
+    # 臺北時間 15:17 只補抓文化部藝文活動：清晨常只拿到一部分（見 crawl-shows.mjs 的 CULTURE_MIN）
+    - cron: '17 7 * * *'
   workflow_dispatch: {}   # 也可以在 Actions 頁面手動按 Run
 
 permissions:
@@ -16,7 +18,7 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
 
@@ -29,7 +31,12 @@ jobs:
         continue-on-error: true
 
       - name: 抓演出資料
-        run: node crawl-shows.mjs
+        run: |
+          if [ "${{ github.event.schedule }}" = '17 7 * * *' ]; then
+            node crawl-shows.mjs --only culture
+          else
+            node crawl-shows.mjs
+          fi
 
       - name: 有變動才 commit
         run: |
