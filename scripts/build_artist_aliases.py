@@ -67,6 +67,10 @@ def aliases(name: str):
     return sorted(a for a in out if a not in AMBIGUOUS and len(re.sub(r'\W', '', a)) >= 2)
 
 
+STEM_TYPE = re.compile(r'(室內|交響|管弦|管絃|管|國|打擊|擊|絃|弦|爵士|合唱|民族|青年|少年|兒童|銅|木|鋼琴|吉他|家)$')
+STEM_SKIP = {'方圓之間', '玩樂家族', '台灣揚琴', '台北手風琴', '台灣音樂世紀'}  # 太普通的詞，演出簡介裡常出現
+
+
 def main():
     rows = list(csv.DictReader(open(SRC, encoding='utf-8-sig')))
     # 人工確認過的比對（artist_review.csv 的 confirm＝Y）也算，當成 high
@@ -159,6 +163,20 @@ def main():
             al = sorted({x for n in names[a] for x in aliases(n)})
         if al:
             out.append({'artist': a, 'aliases': al, 'totalAmount': amt, 'years': sorted(years[a]), 'namesOnSite': sorted(names[a])})
+    # 國藝會團體的演出標題常省略結尾的「樂團」（「小巨人絲竹室內樂系列」）：去掉「樂團」的主幹也當別名。
+    # 主幹要至少 4 個字、不以樂種字結尾（「高雄市交響」「藝術室內」會撞到別團），也不能是別人名字的一部分
+    every = {x: o['artist'] for o in out for x in o['aliases']}
+    for o in out:
+        if o['artist'] not in whole:
+            continue
+        for x in list(o['aliases']):
+            m = re.fullmatch(r'(.{4,}?)樂團', x)
+            if not m or not re.search(r'[\u4e00-\u9fff]', m.group(1)) or STEM_TYPE.search(m.group(1)):
+                continue
+            stem = m.group(1)
+            if stem not in o['aliases'] and stem.replace('臺', '台') not in STEM_SKIP and not any(stem in y and a != o['artist'] for y, a in every.items()):
+                o['aliases'].append(stem)
+        o['aliases'].sort()
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{len(out)} 位藝人 → {OUT.relative_to(ROOT)}')
 

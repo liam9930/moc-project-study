@@ -205,13 +205,23 @@ async function crawlIndievox(venue) {
 const CULTURE_URL = 'https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=1';
 const flat = (v) => (Array.isArray(v) ? v.join(' ') : String(v || '')).replace(/[\[\]']/g, '').trim();
 
+// 臺北清晨抓常只拿到十幾筆（平常三、四百筆），像是對方還在重建資料：太少就等 5 分鐘再抓，最多三次，留筆數最多的
+const CULTURE_MIN = 100;
 async function crawlCulture(match, matchArtists, places) {
-  const raw = await get(CULTURE_URL);
-  const rep = { slug: 'cloud.culture.tw', title: '文化部藝文活動（音樂類）', entries: 0, kept: 0, status: raw ? 'ok' : '抓不到' };
+  const rep = { slug: 'cloud.culture.tw', title: '文化部藝文活動（音樂類）', entries: 0, kept: 0, status: '抓不到' };
   feedReport.push(rep);
-  if (!raw) return [];
-  let list;
-  try { list = JSON.parse(raw); } catch { rep.status = '不是 JSON'; return []; }
+  let list = null;
+  for (let i = 0; i < 3; i++) {
+    if (i) await sleep(5 * 60 * 1000);
+    const raw = await get(CULTURE_URL);
+    let l = null;
+    try { l = raw ? JSON.parse(raw) : null; } catch { rep.status = '不是 JSON'; }
+    if (Array.isArray(l) && (!list || l.length > list.length)) list = l;
+    console.log(`  文化部藝文活動第 ${i + 1} 次：${Array.isArray(l) ? l.length : 0} 筆`);
+    if (list && list.length >= CULTURE_MIN) break;
+  }
+  if (!list) return [];
+  rep.status = list.length >= CULTURE_MIN ? 'ok' : '筆數太少';
   rep.entries = list.length;
   const out = [];
   for (const e of list) {
