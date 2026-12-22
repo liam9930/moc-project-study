@@ -61,7 +61,8 @@
 - [x] 分享圖卡：稅金歌單產生 1080×1920 直式圖（「存成直式圖卡」）；各頁與每位音樂人的社群預覽圖（`og.png`）（2026-12-21）
 - [x] SEO：`sitemap.xml`、每頁的 title／description／canonical、音樂人頁 `MusicGroup`、演出 `MusicEvent` 結構化資料（2026-12-21）
 - [ ] 上線後到 Google Search Console 提交 sitemap（網站在子路徑時 robots.txt 不會生效）
-- [ ] 流量統計與事件（`play_click`、`ticket_click`、`share_click` 等），每週報表
+- [ ] 流量統計：Cloudflare Web Analytics 看瀏覽量、訪客、熱門頁面、來源（搬到 Cloudflare Pages 時在後台開啟，不用改程式）
+- [ ] 事件統計：Umami Cloud 免費方案記 `play_click`、`ticket_click`、`share_click` 等（Cloudflare 記不到自訂事件）；沒有每週 email 報表，自己上後台看，或之後用 Umami API 產生
 - [ ] 電台的滑動手勢與鍵盤快捷鍵
 - [ ] 現場頁：加入行事曆（.ics）
 - [ ] 精選設定檔：首頁推薦與主題電台（例如金曲季「今年入圍台」）用 JSON 手動指定
@@ -84,7 +85,7 @@
 - [x] OPENTIX：改用文化部藝文活動開放資料（售票連結多是 OPENTIX），國藝會的音樂團體建了藝人頁。原本的說明：國藝會 6,540 筆補助中 4,099 筆是演出類，受補助的樂團多在國家音樂廳、衛武營、臺中歌劇院演出，票在 OPENTIX 賣；現有演出資料（KKTIX、iNDIEVOX）只對到 1 位國藝會受補助者
 - [ ] 稅金之河頁面約 528 KB（「其他受補助者」清單占大半），要不要改成點了單位才載入
 
-- [ ] 流量統計用 GA4，還是 Plausible／Umami？
+- [x] 流量統計工具：Cloudflare Web Analytics＋Umami Cloud（免費、不用 cookie、不用跳同意視窗）；不用 GA4（要 cookie 同意）；Plausible 有每週報表、Search Console 整合，但要付費，之後需要再考慮（2026-12-22）
 - [ ] 「平均每人出了」的分母：目前用全國人口（`lib/constants.ts`，約 2,340 萬），要不要改成納稅人或補上各年人口
 - [ ] 電台與藝人頁是否只放影視局（企劃書建議只放影視局）
 - [ ] 藝人照片：Spotify 照片授權確認前，維持依名字自動配色
