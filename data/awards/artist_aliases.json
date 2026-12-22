@@ -1109,6 +1109,25 @@
   ]
  },
  {
+  "artist": "楊肅浩",
+  "aliases": [
+   "家內事",
+   "家內事 楊肅浩",
+   "楊肅浩"
+  ],
+  "totalAmount": 4940000,
+  "years": [
+   "108",
+   "112",
+   "114",
+   "115"
+  ],
+  "namesOnSite": [
+   "家內事】楊肅浩",
+   "楊肅浩"
+  ]
+ },
+ {
   "artist": "台東回響樂團",
   "aliases": [
    "台東回響樂團",
@@ -1434,24 +1453,6 @@
   ]
  },
  {
-  "artist": "楊肅浩",
-  "aliases": [
-   "家內事",
-   "家內事 楊肅浩",
-   "楊肅浩"
-  ],
-  "totalAmount": 3800000,
-  "years": [
-   "108",
-   "112",
-   "115"
-  ],
-  "namesOnSite": [
-   "家內事】楊肅浩",
-   "楊肅浩"
-  ]
- },
- {
   "artist": "老王樂隊",
   "aliases": [
    "老王樂隊"
@@ -1612,6 +1613,22 @@
   ],
   "namesOnSite": [
    "台灣愛樂民族管絃樂團"
+  ]
+ },
+ {
+  "artist": "林廣財",
+  "aliases": [
+   "林廣財",
+   "浮生錄"
+  ],
+  "totalAmount": 3600000,
+  "years": [
+   "110",
+   "111"
+  ],
+  "namesOnSite": [
+   "林廣財",
+   "浮生錄"
   ]
  },
  {
@@ -2655,6 +2672,20 @@
   ],
   "namesOnSite": [
    "九歌民族管絃樂團"
+  ]
+ },
+ {
+  "artist": "Kivi",
+  "aliases": [
+   "Kivi"
+  ],
+  "totalAmount": 2100000,
+  "years": [
+   "110",
+   "112"
+  ],
+  "namesOnSite": [
+   "Kivi"
   ]
  },
  {
@@ -4556,6 +4587,19 @@
   ]
  },
  {
+  "artist": "Elin Lee",
+  "aliases": [
+   "Elin Lee"
+  ],
+  "totalAmount": 1300000,
+  "years": [
+   "113"
+  ],
+  "namesOnSite": [
+   "Elin Lee"
+  ]
+ },
+ {
   "artist": "古樂樂良春",
   "aliases": [
    "古樂樂良春"
@@ -5361,6 +5405,19 @@
   ]
  },
  {
+  "artist": "福祿壽",
+  "aliases": [
+   "福祿壽"
+  ],
+  "totalAmount": 1200000,
+  "years": [
+   "111"
+  ],
+  "namesOnSite": [
+   "福祿壽"
+  ]
+ },
+ {
   "artist": "邵大倫",
   "aliases": [
    "邵大倫"
@@ -5384,19 +5441,6 @@
   ],
   "namesOnSite": [
    "彭佳慧"
-  ]
- },
- {
-  "artist": "浮生錄",
-  "aliases": [
-   "浮生錄"
-  ],
-  "totalAmount": 1200000,
-  "years": [
-   "110"
-  ],
-  "namesOnSite": [
-   "浮生錄"
   ]
  },
  {
