@@ -125,6 +125,15 @@ let PRINT_SCALE = 1;
 export function setPrintScale(k = 1) { PRINT_SCALE = Math.max(0.25, Number(k) || 1); }
 export function printScale() { return PRINT_SCALE; }
 
+/** 本專案加的修正：外框有三點共線時，會切出面積為 0 的三角形，法向量是 (0,0,0)，著色器正規化後變成 NaN，
+ *  畫面上偶爾閃一格白斑。這種頂點改用所在那一面的方向（前面 +z、背面 -z）。 */
+function fixZeroNormals(geo) {
+  const n = geo.attributes.normal, p = geo.attributes.position;
+  for (let i = 0; i < n.count; i++) {
+    if (Math.hypot(n.getX(i), n.getY(i), n.getZ(i)) < 0.5) n.setXYZ(i, 0, 0, p.getZ(i) < 0 ? -1 : 1);
+  }
+}
+
 /**
  * Build a card from a closed outline (paperkit-2d shape, y up, fold line on y = 0) and a paint function.
  * The card stands in the XY plane facing +Z. Options:
@@ -149,6 +158,7 @@ export function makeCard(pts, { paint = null, paper, thickness = 0.08, edgeWidth
   if (holes && holes.length) shapeTHREE.holes = holes.map((h) => new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y))));
   const geo = new THREE.ExtrudeGeometry(shapeTHREE, { depth: thickness, bevelEnabled: false, curveSegments: 1 });
   geo.translate(0, 0, -thickness / 2);
+  fixZeroNormals(geo);
   const splitLids = () => { // ExtrudeGeometry: back lid first, then front lid; sides last
     const lids = geo.groups.find((g) => g.materialIndex === 0), sides = geo.groups.find((g) => g.materialIndex === 1);
     geo.clearGroups();
@@ -1137,13 +1147,17 @@ float hash12( vec2 p ) { vec3 p3 = fract( vec3( p.xyx ) * 0.1031 ); p3 += dot( p
 
 const DOF_FRAG = COMMON + /* glsl */`
 uniform float uBoost;
+// 本專案加的防護：NaN、無限大或大得不合理的像素（正常畫面不到 10；取樣會內插，門檻要低）不參與模糊，免得一個壞點暈成一整塊白斑
+bool okPx( vec3 c ) { return all( greaterThan( c, vec3( -1.0 ) ) ) && all( lessThan( c, vec3( 32.0 ) ) ); }
 void main() {
   vec2 texel = 1.0 / uRes;
   vec3 base = textureLod( tColor, vUv, 0.0 ).rgb;
+  float wsum = 1.0;
+  if ( ! okPx( base ) ) { base = vec3( 0.0 ); wsum = 1e-4; }
   float c = coc( vUv );
   if ( c < 0.6 ) { gl_FragColor = vec4( base, 1.0 ); return; }
   float phi = hash12( gl_FragCoord.xy ) * 6.2831853;
-  vec3 acc = base; float wsum = 1.0;
+  vec3 acc = base * wsum;
   for ( int i = 0; i < TAPS; i ++ ) {
     float tr = pow( ( float( i ) + 0.5 ) / float( TAPS ), 0.75 );   // centre-dense radii ...
     float t = float( i ) * 2.39996323 + phi;
@@ -1151,7 +1165,9 @@ void main() {
     vec2 uv = vUv + o * texel;
     float d = length( o );
     float w = smoothstep( d - 1.0, d + 1.0, coc( uv ) ) * pow( tr, 0.6667 ); // ... re-weighted to the area; tap must reach us
-    vec3 s = min( textureLod( tColor, uv, 0.0 ).rgb, vec3( 24.0 ) );
+    vec3 s = textureLod( tColor, uv, 0.0 ).rgb;
+    if ( ! okPx( s ) ) continue;
+    s = min( s, vec3( 24.0 ) );
     w *= 1.0 + uBoost * min( dot( s, vec3( 0.2126, 0.7152, 0.0722 ) ), 6.0 );
     acc += s * w; wsum += w;
   }
