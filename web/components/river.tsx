@@ -114,7 +114,7 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
       </Swap>
 
       <Swap name="river-mini" k={y.key}>
-      <section aria-label={`${title}的稅金之河`} className="-mx-2.5 rounded-[1.75rem] border border-white/12 bg-[radial-gradient(80%_60%_at_15%_0%,#2a1736_0%,#120a17_70%)] px-3 pt-3.5 pb-2.5 lg:hidden">
+      <section aria-label={`${title}的稅金之河`} className="paper-card relative -mx-2.5 rounded-[1.75rem] border border-white/12 bg-[radial-gradient(80%_60%_at_15%_0%,#2a1736_0%,#120a17_70%)] px-3 pt-3.5 pb-2.5 lg:hidden">
         <div className="flex justify-between text-[0.6875rem] text-dim">
           <span>
             {title} <b className="text-paper">{formatAmount(total)}</b>
@@ -152,7 +152,7 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
             key={`${y.key}-${cur.name}`}
             data={cur.others}
             title={`${cur.name}・${title}・其他申請者`}
-            className="glass rounded-[1.75rem] px-5 pt-4.5 pb-4"
+            className="paper-card glass relative rounded-[1.75rem] px-5 pt-4.5 pb-4"
           />
         </div>
         </Swap>
@@ -347,7 +347,7 @@ function BigRiver({
   const flowing = useOnScreen(box);
 
   return (
-    <section aria-label={`${title}的稅金之河`} className="relative hidden h-[39.5rem] rounded-[2rem] border border-white/12 bg-[radial-gradient(60%_70%_at_15%_0%,#2a1736_0%,#120a17_60%,#0b0710_100%)] lg:block">
+    <section aria-label={`${title}的稅金之河`} className="paper-card relative hidden h-[39.5rem] rounded-[2rem] border border-white/12 bg-[radial-gradient(60%_70%_at_15%_0%,#2a1736_0%,#120a17_60%,#0b0710_100%)] lg:block">
       <p className="absolute top-4.5 left-6.5 text-xs font-bold tracking-[0.16em] text-apricot">{title}</p>
       <div ref={box} data-flow={flowing ? "on" : "off"} className="absolute top-7.5 right-56 left-40 h-[33.75rem]">
         <svg role="img" aria-label={summary} viewBox="0 0 1000 540" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
@@ -509,7 +509,7 @@ function FunderCard({ f, title }: { f: RiverFunder; title: string }) {
   const ratio = f.total ? f.matched / f.total : 0;
   const max = f.top[0]?.amount ?? 1;
   return (
-    <section aria-labelledby="river-funder" className="glass flex flex-col gap-3 rounded-[1.75rem] p-5">
+    <section aria-labelledby="river-funder" className="paper-card glass relative flex flex-col gap-3 rounded-[1.75rem] p-5">
       <h2 id="river-funder" className="text-xs font-bold tracking-[0.16em]" style={{ color: COLOR[f.name] }}>
         ● {f.name}・{title}
       </h2>

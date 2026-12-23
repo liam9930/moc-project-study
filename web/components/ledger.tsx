@@ -159,7 +159,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
                 { value: y.grantCount, unit: "筆", label: "補助案" },
               ]}
             />
-            <section className="glass rounded-[1.75rem] px-5 py-4.5">
+            <section className="paper-card glass relative rounded-[1.75rem] px-5 py-4.5">
               <h2 className="kicker mb-2 text-soft">
                 {y.ad} {f.name}・補助了哪些項目
               </h2>
@@ -175,7 +175,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
                 ))}
               </ul>
             </section>
-            <section className="glass rounded-[1.75rem] px-5 pt-4.5 pb-3">
+            <section className="paper-card glass relative rounded-[1.75rem] px-5 pt-4.5 pb-3">
               <h2 className="kicker text-soft">
                 {y.ad} {f.name}・獲得最多補助的音樂人
               </h2>
@@ -201,7 +201,7 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
                 key={`${fk}-${y.year}`}
                 data={others[`${fk}-${y.year}`]}
                 title={`${y.ad} ${f.name}・其他申請者`}
-                className="glass rounded-[1.75rem] px-5 pt-4.5 pb-4"
+                className="paper-card glass relative rounded-[1.75rem] px-5 pt-4.5 pb-4"
               />
             )}
           </>

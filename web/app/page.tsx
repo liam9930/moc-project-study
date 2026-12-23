@@ -95,7 +95,7 @@ export default function HomePage() {
       </section>
 
       {/* 年度焦點（設計稿上的封面故事）：本年度補助最多、有作品名稱的一組 */}
-      <aside className="bg-aurora relative row-start-2 flex flex-col overflow-hidden rounded-[2rem] border border-white/12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-[42rem]">
+      <aside className="paper-card bg-aurora relative row-start-2 flex flex-col overflow-hidden rounded-[2rem] border border-white/12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-[42rem]">
         <AuroraScene />
         <div className="relative flex justify-between border-b border-paper/40 px-5.5 py-4 text-xs font-bold tracking-[0.16em]">
           <span>{toAD(LAST_YEAR)} 年度焦點</span>

@@ -72,7 +72,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
     <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-5 md:px-10 md:pt-7">
       <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
         {shared.length > 0 && (
-          <section className="glass rounded-[1.75rem] p-5">
+          <section className="paper-card glass relative rounded-[1.75rem] p-5">
             <p className="kicker text-grad">朋友分享的稅金歌單</p>
             <h2 className="mt-1 font-serif text-2xl font-black">朋友聽了這 {shared.length} 組，換你聽聽看？</h2>
             <ol className="mt-2 grid grid-cols-1 gap-x-8 lg:grid-cols-2">
@@ -152,7 +152,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
 
       <aside className="flex flex-[1_1_360px] flex-col gap-5 lg:max-w-[440px]">
         <h2 className="kicker text-soft">分享預覽</h2>
-        <div className="bg-aurora relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/14">
+        <div className="paper-card bg-aurora relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/14">
           <AuroraScene />
           <div className="absolute inset-x-5.5 top-4.5 flex justify-between border-b border-paper/45 pb-2.5 text-xs font-bold">
             <span className="font-serif text-[0.9375rem] font-black">{SITE_NAME}</span>

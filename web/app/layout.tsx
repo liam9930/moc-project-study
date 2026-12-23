@@ -37,9 +37,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="zh-Hant-TW"
       className={`${notoSans.variable} ${notoSerif.variable} ${anton.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="relative flex min-h-full flex-col pb-40 md:pb-28">
+      <body className="paper relative flex min-h-full flex-col pb-40 md:pb-28">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(WEBSITE_LD) }} />
         <AuroraGlow />
+        {/* 夜空的紙紋，和開場立體書同一個材質（globals.css 的 .paper-grain） */}
+        <div aria-hidden className="paper-grain" />
         <SiteHeader issue={`VOL. ${toAD(LAST_YEAR)}　ISSUE ${LAST_YEAR}`} />
         <div className="flex-1">{children}</div>
         <footer className="mx-auto w-full max-w-[90rem] px-5 pt-12 pb-6 text-sm text-dim md:px-10">

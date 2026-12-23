@@ -103,7 +103,7 @@ export function LiveMap({
     <section
       aria-label="臺灣現場地圖"
       className={cn(
-        "relative flex flex-col overflow-hidden rounded-[2rem] border border-white/12",
+        "paper-card relative flex flex-col overflow-hidden rounded-[2rem] border border-white/12",
         "bg-[radial-gradient(80%_55%_at_70%_12%,#2a1b45_0%,#120a17_60%,#0b0710_100%)]",
         className,
       )}

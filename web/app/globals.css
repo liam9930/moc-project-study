@@ -623,6 +623,51 @@ html {
   }
 }
 
+/* ───────── 紙質感（body 加 .paper；大卡片加 .paper-card，重複的小元素不加） ─────────
+   和開場立體書同一個材質：夜空像印在一張深色卡紙上，卡片像裁下來疊上去的紙片。
+   紋理是 SVG 雜訊，只取最亮的點當纖維，不用 mix-blend，捲動時不必重算混色。 */
+:root {
+  /* 細顆粒：紙的毛面 */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .92 0 0 0 0 1 1.6 0 0 0 -.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* 纖維：一橫一直兩層短絲交錯，不偏一個方向（只有橫的會像螢幕掃描線） */
+  --paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='turbulence' baseFrequency='.045 .3' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .94 0 0 0 0 .86 2.8 0 0 0 -1.65'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='turbulence' baseFrequency='.3 .045' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .94 0 0 0 0 .86 2.8 0 0 0 -1.65'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+/* 夜空的紙紋：疊在頂端光暈（-z-10）之上、內容之下 */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  pointer-events: none;
+  background-image: var(--paper-fibre), var(--paper-grain);
+  opacity: 0.09;
+}
+/* 裁下來的紙片：左上切口亮、右下切口暗；右下露出底下另一張深梅色的紙（夜空太黑，純影子看不見），再一圈柔影 */
+.paper .paper-card {
+  border-color: rgb(255 236 214 / 26%) rgb(10 4 24 / 45%) rgb(10 4 24 / 55%) rgb(255 236 214 / 18%);
+  box-shadow:
+    inset 1px 1px 0 rgb(255 240 222 / 16%),
+    7px 9px 0 -2px #2b1a3d,
+    8px 10px 0 -2px rgb(255 236 214 / 10%),
+    0 34px 60px -26px rgb(139 92 246 / 40%);
+}
+.paper .paper-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--paper-fibre), var(--paper-grain);
+  opacity: 0.2;
+}
+/* 手機上滿版的卡片（藝人頁頭圖）沒有邊可以疊，只留纖維 */
+@media (width < 48rem) {
+  .paper .paper-card.paper-bleed {
+    box-shadow: none;
+  }
+}
+/* 目錄列滑過的霧面光維持原樣：試過換成紙片，列表一多就顯得雜亂 */
+
 /* 我的：聽過的作品一張張翻開（components/flip-card.tsx）。
    背面是極光夜空與月亮；data-flip="wait" 時背面朝上，捲進畫面變成 "in" 才翻過來 */
 .flip-card {

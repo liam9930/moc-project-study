@@ -331,7 +331,7 @@ function HitCard({ hit, f, onAgain }: { hit: Hit; f: RiverFunder; onAgain: () =>
       ? `${f.name}的音樂補助裡，約 ${p.toFixed(0)}% 對得到網站上的音樂人；其餘支持了活動、團體與其他申請者。`
       : `${f.name}的音樂補助多半給了團體、活動和個人創作者，只有約 ${p.toFixed(p < 1 ? 2 : 1)}% 對得到網站上的音樂人，所以這一滴比較少見。`;
   return (
-    <section className="drop-land flex flex-col gap-3.5 rounded-[1.75rem] border border-white/14 bg-white/5 p-5 lg:px-6">
+    <section className="paper-card drop-land relative flex flex-col gap-3.5 rounded-[1.75rem] border border-white/14 bg-white/5 p-5 lg:px-6">
       <div className="grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-4 lg:grid-cols-[7rem_minmax(0,1fr)] lg:gap-5">
         <div className="relative aspect-square">
           <span aria-hidden className="drop-ring absolute inset-0 rounded-[1.375rem] border-2 border-moon" />
