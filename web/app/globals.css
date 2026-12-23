@@ -145,6 +145,21 @@
   button {
     -webkit-tap-highlight-color: transparent;
   }
+  /* Tailwind v4 拿掉了按鈕的手指游標，這裡統一補回：可以點的都顯示手指，停用的顯示禁止 */
+  button,
+  [role="button"],
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  input[type="submit"] {
+    cursor: pointer;
+  }
+  :is(button, input, select):disabled {
+    cursor: not-allowed;
+  }
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
