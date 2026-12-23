@@ -1,0 +1,1264 @@
+<!-- Card Stack Portfolio，作者 Sumit（sumit011）
+     https://codepen.io/editor/sumit011/pen/01a256af-1241-74f1-9b00-c59a7aca31b9
+     使用者從 CodePen 複製貼上，2026-12-22 存檔。程式全在這個 HTML 裡；
+     CodePen 的 CSS／JS 面板是範本預設內容，沒用到，沒存。 -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #fafafa;
+  }
+</style>
+
+<div id="root"></div>
+
+<script type="text/babel">
+  const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+  const DEFAULT_SHEET_URL =
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_084005_ab0d1fcf-a93f-4e32-a277-1523e1768fbe.png&w=2400&q=88";
+
+  const SW = 2336;
+  const SH = 1744;
+  const CW = 0.2425;
+  const CG = 0.01;
+  const RH = 0.3244;
+  const RG = 0.0134;
+
+  const REPEAT = 3;
+  const GAP = 0.375;
+  const BE = 4 / 3;
+  const SC = 1 - (BE - 1) * 0.5;
+  const H0 = 1.5 * SC;
+  const W0 = 1.5 * BE * SC;
+
+  const DEFAULT_CATEGORIES = [
+    "All",
+    "Graphic identity",
+    "Site design",
+    "AI",
+    "Video",
+    "3D"
+  ];
+
+  const DEFAULT_PROJECTS = [
+    {
+      name: "Velvet Mouth",
+      category: "Graphic identity",
+      year: "2025",
+      description:
+        "A campaign built from close-up texture and saturated colour, shot and graded in-house."
+    },
+    {
+      name: "Cumulus",
+      category: "Site design",
+      year: "2025",
+      description:
+        "Site design and art direction for an atmospheric weather brand, all soft light and slow motion."
+    },
+    {
+      name: "No Signal",
+      category: "Video",
+      year: "2024",
+      description:
+        "A night-time film series exploring signal, noise and the glow of the city after dark."
+    },
+    {
+      name: "Still Life",
+      category: "3D",
+      year: "2024",
+      description:
+        "Still lifes rendered in 3D, mixing studio light with synthetic materials."
+    },
+    {
+      name: "Memories",
+      category: "AI",
+      year: "2025",
+      description:
+        "An AI-assisted portrait series about memory, distortion and the faces we half remember."
+    },
+    {
+      name: "Shadowplay",
+      category: "Graphic identity",
+      year: "2024",
+      description:
+        "Visual identity built from shadow and warm light, for a theatre collective."
+    },
+    {
+      name: "Mercury",
+      category: "3D",
+      year: "2025",
+      description:
+        "Liquid-metal forms for a product launch, modelled, lit and animated in 3D."
+    },
+    {
+      name: "Abyss",
+      category: "Site design",
+      year: "2024",
+      description:
+        "An immersive site for a deep-sea research lab, glowing in the dark."
+    },
+    {
+      name: "Concrete Poem",
+      category: "Graphic identity",
+      year: "2023",
+      description:
+        "A typographic identity cast in concrete for an architecture biennale."
+    },
+    {
+      name: "Prism",
+      category: "AI",
+      year: "2025",
+      description: "Generative colour studies trained on refracted light."
+    },
+    {
+      name: "Headlights",
+      category: "Video",
+      year: "2023",
+      description:
+        "A short film shot entirely in fog, following two headlights through the night."
+    },
+    {
+      name: "Tide",
+      category: "Site design",
+      year: "2024",
+      description:
+        "An editorial site for a surf brand, built around the rhythm of the tide."
+    }
+  ];
+
+  const PAGE_BLOCKS = [
+    { crop: [0, 0.08, 1, 0.84], out: [1200, 1000], full: false, ratio: 1.2 },
+    { crop: [0.18, 0, 0.64, 1], out: [900, 1400], full: false, ratio: 0.64 },
+    { crop: [0, 0.2, 1, 0.6], out: [1800, 1080], full: true, ratio: 1.67 },
+    { crop: [0.05, 0.05, 0.5, 0.5], out: [1000, 1000], full: false, ratio: 1 },
+    { crop: [0.45, 0.45, 0.5, 0.5], out: [1000, 1000], full: false, ratio: 1 }
+  ];
+
+  const VERTEX_SHADER = `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `;
+
+  const FRAGMENT_SHADER = `
+    uniform vec2 uMeshSize;
+    uniform vec2 uImageSize;
+    uniform sampler2D uImageTexture;
+    uniform sampler2D uBlurTexture;
+    uniform float uOpacity;
+    varying vec2 vUv;
+
+    void main() {
+      vec2 ratio = vec2(
+        min((uMeshSize.x / uMeshSize.y) / (uImageSize.x / uImageSize.y), 1.0),
+        min((uMeshSize.y / uMeshSize.x) / (uImageSize.y / uImageSize.x), 1.0)
+      );
+      vec2 uvCover = vUv * ratio + (1.0 - ratio) * 0.5;
+
+      vec4 sharp = texture2D(uImageTexture, uvCover);
+      vec4 blur = texture2D(uBlurTexture, uvCover);
+
+      vec3 progress = vec3(1.0);
+      float margin = 0.15;
+      progress *= smoothstep(0.0, margin, vUv.x);
+      progress *= smoothstep(0.0, margin, 1.0 - vUv.x);
+      progress *= smoothstep(0.0, margin, vUv.y);
+      progress *= smoothstep(0.0, margin, 1.0 - vUv.y);
+
+      blur.a *= 0.75;
+      vec4 color = mix(sharp, blur, 1.0 - progress.r);
+      color.a *= uOpacity;
+      gl_FragColor = color;
+    }
+  `;
+
+  function wrap(min, max, v) {
+    const range = max - min;
+    return ((((v - min) % range) + range) % range) + min;
+  }
+
+  function getCellRect(img, i) {
+    const c = i % 4;
+    const r = Math.floor(i / 4);
+    const k = (img.naturalWidth || img.width) / SW;
+    return {
+      x: c * (CW + CG) * SW * k,
+      y: r * (RH + RG) * SH * k,
+      w: CW * SW * k,
+      h: RH * SH * k
+    };
+  }
+
+  function cellCanvas(img, i, size) {
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    const rect = getCellRect(img, i);
+    ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h, 0, 0, size, size);
+    return canvas;
+  }
+
+  function cropCellDataUrl(img, i, crop, outSize) {
+    const [cx, cy, cw, ch] = crop;
+    const [ow, oh] = outSize;
+    const canvas = document.createElement("canvas");
+    canvas.width = ow;
+    canvas.height = oh;
+    const ctx = canvas.getContext("2d");
+    const rect = getCellRect(img, i);
+    ctx.drawImage(
+      img,
+      rect.x + cx * rect.w,
+      rect.y + cy * rect.h,
+      cw * rect.w,
+      ch * rect.h,
+      0,
+      0,
+      ow,
+      oh
+    );
+    return canvas.toDataURL("image/jpeg", 0.85);
+  }
+
+  // Fallback contact sheet if remote image is blocked by CORS/network
+  function buildFallbackSheet() {
+    const canvas = document.createElement("canvas");
+    canvas.width = SW / 2;
+    canvas.height = SH / 2;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const palettes = [
+      ["#5e0b15", "#c1121f", "#e0a96d"],
+      ["#4a90d9", "#9cc5f0", "#ffffff"],
+      ["#09090d", "#ff1744", "#4a0415"],
+      ["#d6d4cf", "#232323", "#f7f6f2"],
+      ["#0a1d44", "#2b59c3", "#9cc4ff"],
+      ["#120804", "#f97316", "#ffbe76"],
+      ["#16171a", "#9ca3af", "#f8fafc"],
+      ["#020617", "#0ea5e9", "#67e8f9"],
+      ["#6b7280", "#1f2937", "#d1d5db"],
+      ["#111827", "#ec4899", "#38bdf8"],
+      ["#1e293b", "#64748b", "#fef08a"],
+      ["#0f172a", "#475569", "#f8fafc"]
+    ];
+
+    for (let i = 0; i < 12; i++) {
+      const r = getCellRect(canvas, i);
+      const [c1, c2, c3] = palettes[i];
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(r.x, r.y, r.w, r.h);
+      ctx.clip();
+
+      const g = ctx.createLinearGradient(r.x, r.y, r.x + r.w, r.y + r.h);
+      g.addColorStop(0, c1);
+      g.addColorStop(0.55, c2);
+      g.addColorStop(1, c1);
+      ctx.fillStyle = g;
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+
+      const rg = ctx.createRadialGradient(
+        r.x + r.w * (0.35 + (i % 3) * 0.15),
+        r.y + r.h * 0.45,
+        r.w * 0.04,
+        r.x + r.w * 0.5,
+        r.y + r.h * 0.5,
+        r.w * 0.65
+      );
+      rg.addColorStop(0, c3);
+      rg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+      ctx.restore();
+    }
+    return canvas;
+  }
+
+  function PageImageBlock({ src, alt, ratio, full }) {
+    const [loaded, setLoaded] = useState(false);
+
+    useEffect(() => {
+      setLoaded(false);
+    }, [src]);
+
+    return (
+      <div
+        className={`relative overflow-hidden bg-[#f1f1f0] ${
+          full ? "col-span-2" : "col-span-1"
+        }`}
+        style={{ aspectRatio: String(ratio) }}
+      >
+        {src && (
+          <img
+            src={src}
+            alt={alt}
+            onLoad={() => setLoaded(true)}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[600ms] ease-[cubic-bezier(0.215,0.61,0.355,1)] ${
+              loaded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        )}
+      </div>
+    );
+  }
+
+  function OpaqueStack({
+    projects = DEFAULT_PROJECTS,
+    categories = DEFAULT_CATEGORIES,
+    sheetUrl = DEFAULT_SHEET_URL,
+    brandName = "OPAQUE",
+    brandSuffix = "PROJECTS",
+    navLinks = ["Research", "Studio", "Contact"],
+    initialThumbIndex = 4,
+    className = ""
+  }) {
+    const containerRef = useRef(null);
+    const canvasRef = useRef(null);
+    const labelRef = useRef(null);
+    const pageRef = useRef(null);
+
+    const [activeCategory, setActiveCategory] = useState("All");
+    const [mode, setMode] = useState("overview");
+    const [thumbIndex, setThumbIndex] = useState(initialThumbIndex);
+    const [thumbUrls, setThumbUrls] = useState([]);
+    const [hoverState, setHoverState] = useState({ active: false, name: "" });
+    const [isDragging, setIsDragging] = useState(false);
+    const [openedIndex, setOpenedIndex] = useState(null);
+    const [pageBlocks, setPageBlocks] = useState([]);
+
+    const engineRef = useRef({
+      renderer: null,
+      scene: null,
+      camera: null,
+      world: null,
+      size: { w: 1, h: 1 },
+      tiles: [],
+      sheetImg: null,
+      pageCache: {},
+      scroll: { current: 0, previous: 0 },
+      mouse: {
+        x: -1,
+        y: -1,
+        down: false,
+        downX: 0,
+        downY: 0,
+        lastX: 0,
+        lastY: 0,
+        dragging: false
+      },
+      intro: { x: 0 },
+      hovered: null,
+      opened: null,
+      raycaster: new THREE.Raycaster(),
+      ndc: new THREE.Vector2()
+    });
+
+    const categoryCounts = useMemo(() => {
+      const counts = { All: projects.length };
+      categories.forEach((cat) => {
+        if (cat !== "All") {
+          counts[cat] = projects.filter((p) => p.category === cat).length;
+        }
+      });
+      return counts;
+    }, [projects, categories]);
+
+    const getBlocksForProject = useCallback((projectIndex) => {
+      const eng = engineRef.current;
+      if (!eng.sheetImg) return [];
+      if (eng.pageCache[projectIndex]) return eng.pageCache[projectIndex];
+      const urls = PAGE_BLOCKS.map((b) =>
+        cropCellDataUrl(eng.sheetImg, projectIndex, b.crop, b.out)
+      );
+      eng.pageCache[projectIndex] = urls;
+      return urls;
+    }, []);
+
+    const getZSlope = useCallback((aspect) => {
+      return aspect < 1 ? 5 : Math.min(aspect, 1.85) * 1.5;
+    }, []);
+
+    const placeCamera = useCallback(() => {
+      const { camera, size } = engineRef.current;
+      if (!camera) return;
+      const aspect = size.w / Math.max(size.h, 1);
+      camera.position.set(0, 100 / 7.5, aspect < 1 ? 55 : 35);
+      camera.lookAt(0, 0, 0);
+    }, []);
+
+    const openTile = useCallback(
+      (t) => {
+        const eng = engineRef.current;
+        if (!t || eng.opened) return;
+
+        eng.opened = t;
+        setOpenedIndex(t.i);
+
+        if (eng.hovered) {
+          gsap.killTweensOf(eng.hovered.inner.position);
+          eng.hovered.inner.position.set(0, 0, 0);
+          eng.hovered = null;
+        }
+        setHoverState({ active: false, name: "" });
+
+        eng.tiles.forEach((tile) => {
+          if (tile !== t) tile.holder.visible = false;
+        });
+        t.holder.visible = true;
+        t.mesh.material.uniforms.uOpacity.value = 1;
+
+        gsap.killTweensOf(t.inner.position);
+        t.inner.position.set(0, 0, 0);
+
+        const aspect = eng.size.w / Math.max(eng.size.h, 1);
+        const zSlope = getZSlope(aspect);
+
+        gsap.to(t.holder.position, {
+          x: 0,
+          y: 0,
+          duration: (1.25 / 3) * 2,
+          ease: "expo.out",
+          overwrite: true,
+          onUpdate: () => {
+            t.holder.position.z = -t.holder.position.x * zSlope;
+          }
+        });
+
+        gsap.to(t.holder.rotation, {
+          y: 0,
+          duration: 1.25,
+          ease: "expo.inOut",
+          overwrite: true
+        });
+
+        gsap.to(t.mesh.scale, {
+          x: W0 / H0,
+          duration: 1.25,
+          ease: "expo.inOut",
+          overwrite: true
+        });
+
+        gsap.to(t.mesh.material.uniforms.uMeshSize.value, {
+          x: W0,
+          duration: 1.25,
+          ease: "expo.inOut",
+          overwrite: true
+        });
+
+        const targetZ = eng.size.w < 640 ? 35 : 30;
+        gsap.to(eng.camera.position, {
+          x: 0,
+          y: 0,
+          z: targetZ,
+          duration: 1.25,
+          ease: "expo.inOut",
+          overwrite: true,
+          onUpdate: () => {
+            eng.camera.lookAt(0, 0, 0);
+          },
+          onComplete: () => {
+            if (eng.opened !== t) return;
+            setPageBlocks(getBlocksForProject(t.i));
+            const pageEl = pageRef.current;
+            if (pageEl) {
+              pageEl.scrollTop = 0;
+              gsap.killTweensOf(pageEl);
+              gsap.set(pageEl, { visibility: "visible", opacity: 0 });
+              gsap.to(pageEl, {
+                opacity: 1,
+                duration: 0.5,
+                ease: "power1.inOut",
+                onComplete: () => {
+                  if (eng.opened === t) t.holder.visible = false;
+                }
+              });
+            }
+          }
+        });
+      },
+      [getBlocksForProject, getZSlope]
+    );
+
+    const closeTile = useCallback(() => {
+      const eng = engineRef.current;
+      if (!eng.opened) return;
+
+      const t = eng.opened;
+      const pageEl = pageRef.current;
+
+      gsap.killTweensOf(eng.camera.position);
+      gsap.killTweensOf(t.holder.position);
+      gsap.killTweensOf(t.holder.rotation);
+      gsap.killTweensOf(t.mesh.scale);
+      gsap.killTweensOf(t.mesh.material.uniforms.uMeshSize.value);
+
+      if (pageEl) {
+        gsap.killTweensOf(pageEl);
+        gsap.set(pageEl, { opacity: 0, visibility: "hidden" });
+      }
+
+      t.holder.rotation.y = -Math.PI / 6;
+      t.mesh.scale.set(1, 1, 1);
+      t.mesh.material.uniforms.uMeshSize.value.set(H0, W0);
+      placeCamera();
+
+      eng.opened = null;
+      setOpenedIndex(null);
+
+      eng.intro.x = -20;
+      gsap.to(eng.intro, {
+        x: 0,
+        duration: 2,
+        ease: "expo.out",
+        overwrite: true
+      });
+    }, [placeCamera]);
+
+    const handleNextProject = useCallback(() => {
+      const eng = engineRef.current;
+      const pageEl = pageRef.current;
+      if (openedIndex === null || !pageEl) return;
+
+      const nextIdx = (openedIndex + 1) % projects.length;
+      gsap.killTweensOf(pageEl);
+      gsap.to(pageEl, {
+        opacity: 0,
+        duration: 0.25,
+        ease: "power1.inOut",
+        onComplete: () => {
+          setOpenedIndex(nextIdx);
+          setThumbIndex(nextIdx);
+          setPageBlocks(getBlocksForProject(nextIdx));
+          const matchingTile = eng.tiles.find((tile) => tile.i === nextIdx);
+          if (matchingTile) {
+            matchingTile.holder.visible = false;
+            eng.opened = matchingTile;
+          }
+          pageEl.scrollTop = 0;
+          gsap.to(pageEl, {
+            opacity: 1,
+            duration: 0.5,
+            ease: "power1.inOut"
+          });
+        }
+      });
+    }, [openedIndex, projects.length, getBlocksForProject]);
+
+    const handleCategoryChange = useCallback(
+      (cat) => {
+        setActiveCategory(cat);
+        const eng = engineRef.current;
+        eng.tiles.forEach((tile) => {
+          tile.on = cat === "All" || projects[tile.i].category === cat;
+        });
+      },
+      [projects]
+    );
+
+    const scrollToProject = useCallback((projectIdx) => {
+      const eng = engineRef.current;
+      setThumbIndex(projectIdx);
+
+      const active = eng.tiles.filter((t) => t.on);
+      const candidates = active.filter((t) => t.i === projectIdx);
+      if (!candidates.length) return;
+
+      const N = active.length || 1;
+      const len = Math.max(N, 24);
+      const F = (len * GAP) / 2;
+      const J = eng.scroll.previous / 25 + eng.intro.x;
+
+      let bestX = Infinity;
+      candidates.forEach((t) => {
+        const x = wrap(-F, F, (t.order - J) * GAP);
+        if (Math.abs(x) < Math.abs(bestX)) bestX = x;
+      });
+
+      if (Number.isFinite(bestX)) {
+        eng.scroll.current = eng.scroll.previous + (bestX / GAP) * 25;
+      }
+    }, []);
+
+    const openProjectFromIndex = useCallback(
+      (projectIdx) => {
+        const eng = engineRef.current;
+        let candidates = eng.tiles.filter(
+          (t) => t.i === projectIdx && t.holder.visible && t.on
+        );
+        if (!candidates.length) {
+          handleCategoryChange("All");
+          candidates = eng.tiles.filter((t) => t.i === projectIdx);
+        }
+        if (!candidates.length) return;
+
+        let best = candidates[0];
+        candidates.forEach((t) => {
+          if (
+            Math.abs(t.holder.position.x) < Math.abs(best.holder.position.x)
+          ) {
+            best = t;
+          }
+        });
+        setMode("overview");
+        openTile(best);
+      },
+      [handleCategoryChange, openTile]
+    );
+
+    useEffect(() => {
+      const container = containerRef.current;
+      const canvas = canvasRef.current;
+      if (!container || !canvas) return;
+      const eng = engineRef.current;
+
+      const w0 = container.clientWidth || window.innerWidth;
+      const h0 = container.clientHeight || window.innerHeight;
+      eng.size = { w: w0, h: h0 };
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: false
+      });
+      renderer.setClearColor(0xfafafa, 1);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w0, h0, false);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        5,
+        w0 / Math.max(h0, 1),
+        0.1,
+        1000
+      );
+      const world = new THREE.Group();
+      scene.add(world);
+
+      eng.renderer = renderer;
+      eng.scene = scene;
+      eng.camera = camera;
+      eng.world = world;
+      placeCamera();
+
+      const cardGeo = new THREE.BoxGeometry(H0, W0, 0.0175);
+      const hitMat = new THREE.MeshBasicMaterial({
+        opacity: 0,
+        transparent: true,
+        depthWrite: false
+      });
+
+      const createdTextures = [];
+      const applySheetToCards = (sourceImg) => {
+        eng.sheetImg = sourceImg;
+        eng.pageCache = {};
+        const sharpTexList = [];
+        const blurTexList = [];
+        const urls = [];
+
+        for (let i = 0; i < projects.length; i++) {
+          const sharpCanvas = cellCanvas(sourceImg, i, 512);
+          const sharpTex = new THREE.CanvasTexture(sharpCanvas);
+          sharpTex.minFilter = THREE.LinearMipmapLinearFilter;
+          sharpTex.magFilter = THREE.LinearFilter;
+
+          const blurCanvas = cellCanvas(sourceImg, i, 24);
+          const blurTex = new THREE.CanvasTexture(blurCanvas);
+          blurTex.minFilter = THREE.LinearFilter;
+          blurTex.magFilter = THREE.LinearFilter;
+          blurTex.generateMipmaps = false;
+
+          sharpTexList.push(sharpTex);
+          blurTexList.push(blurTex);
+          createdTextures.push(sharpTex, blurTex);
+          urls.push(sharpCanvas.toDataURL("image/jpeg", 0.7));
+        }
+
+        eng.tiles.forEach((tile) => {
+          tile.mesh.material.uniforms.uImageTexture.value =
+            sharpTexList[tile.i];
+          tile.mesh.material.uniforms.uBlurTexture.value = blurTexList[tile.i];
+        });
+        setThumbUrls(urls);
+      };
+
+      // Start immediately with rich procedural fallback so cards are visible from frame 1
+      const fallbackSheet = buildFallbackSheet();
+      const total = projects.length * REPEAT;
+      const tiles = [];
+
+      for (let n = 0; n < total; n++) {
+        const i = n % projects.length;
+        const mat = new THREE.ShaderMaterial({
+          vertexShader: VERTEX_SHADER,
+          fragmentShader: FRAGMENT_SHADER,
+          transparent: true,
+          uniforms: {
+            uMeshSize: { value: new THREE.Vector2(H0, W0) },
+            uImageSize: { value: new THREE.Vector2(1, 1) },
+            uImageTexture: { value: null },
+            uBlurTexture: { value: null },
+            uOpacity: { value: 1 }
+          }
+        });
+
+        const mesh = new THREE.Mesh(cardGeo, mat);
+        const hit = new THREE.Mesh(cardGeo, hitMat);
+        hit.scale.x = 1.5;
+
+        const inner = new THREE.Group();
+        inner.add(mesh);
+
+        const holder = new THREE.Group();
+        holder.add(inner);
+        holder.add(hit);
+        world.add(holder);
+
+        const tile = {
+          n,
+          i,
+          mesh,
+          hit,
+          inner,
+          holder,
+          order: n,
+          visK: 1,
+          on: true
+        };
+        hit.userData.tile = tile;
+        tiles.push(tile);
+      }
+      eng.tiles = tiles;
+      applySheetToCards(fallbackSheet);
+
+      // Load real contact sheet and swap in seamlessly once ready
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => applySheetToCards(img);
+      img.src = sheetUrl;
+
+      // Infinite Carousel Layout (Container & Camera remain locked in place)
+      const layout = () => {
+        const aspect = eng.size.w / Math.max(eng.size.h, 1);
+        const zSlope = getZSlope(aspect);
+
+        eng.scroll.previous +=
+          (eng.scroll.current - eng.scroll.previous) * 0.14;
+        const J = eng.scroll.previous / 25 + eng.intro.x;
+
+        const active = eng.tiles.filter((t) => t.on);
+        const N = active.length || 1;
+        const len = Math.max(N, 24);
+        const F = (len * GAP) / 2;
+        const step = len / N;
+
+        for (let k = 0; k < active.length; k++) {
+          active[k].order = k * step;
+        }
+
+        for (let idx = 0; idx < eng.tiles.length; idx++) {
+          const t = eng.tiles[idx];
+          t.visK += ((t.on ? 1 : 0) - t.visK) * 0.12;
+
+          if (!eng.opened) {
+            const x = wrap(-F, F, (t.order - J) * GAP);
+            const y = -(1 - t.visK) * 1.2;
+            const z = -x * zSlope;
+
+            // Smooth carousel fade at both ends of the loop (no abrupt popping)
+            const edgeFade = Math.max(
+              0,
+              Math.min(1, (F - Math.abs(x)) / (GAP * 2.5))
+            );
+            const alpha = t.visK * edgeFade;
+
+            t.holder.position.set(x, y, z);
+            t.holder.rotation.x = 0;
+            t.holder.rotation.y = -Math.PI / 6;
+            t.mesh.material.uniforms.uOpacity.value = alpha;
+            t.holder.visible = alpha > 0.02;
+          }
+        }
+      };
+
+      const raycastTileAt = (clientX, clientY) => {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return null;
+
+        const hitMeshes = [];
+        for (let idx = 0; idx < eng.tiles.length; idx++) {
+          const t = eng.tiles[idx];
+          if (t.holder.visible && t.on) hitMeshes.push(t.hit);
+        }
+        if (!hitMeshes.length) return null;
+
+        eng.ndc.set(
+          ((clientX - rect.left) / rect.width) * 2 - 1,
+          -((clientY - rect.top) / rect.height) * 2 + 1
+        );
+        eng.raycaster.setFromCamera(eng.ndc, eng.camera);
+        const hits = eng.raycaster.intersectObjects(hitMeshes, false);
+        return hits.length ? hits[0].object.userData.tile : null;
+      };
+
+      const pick = () => {
+        if (
+          eng.opened ||
+          eng.mouse.dragging ||
+          eng.mouse.x < 0 ||
+          eng.mouse.y < 0
+        ) {
+          return;
+        }
+
+        const hitTile = raycastTileAt(eng.mouse.x, eng.mouse.y);
+        if (hitTile !== eng.hovered) {
+          if (eng.hovered) {
+            gsap.to(eng.hovered.inner.position, {
+              x: 0,
+              y: 0,
+              duration: 0.5,
+              ease: "expo.out",
+              overwrite: true
+            });
+          }
+          eng.hovered = hitTile;
+          if (hitTile) {
+            gsap.to(hitTile.inner.position, {
+              x: 2 / 3,
+              y: -0.1,
+              duration: 0.5,
+              ease: "expo.out",
+              overwrite: true
+            });
+            setHoverState({ active: true, name: projects[hitTile.i].name });
+            setThumbIndex(hitTile.i);
+          } else {
+            setHoverState({ active: false, name: "" });
+          }
+        }
+      };
+
+      const stopDrag = () => {
+        if (!eng.mouse.down && !eng.mouse.dragging) return;
+        eng.mouse.down = false;
+        eng.mouse.dragging = false;
+        setIsDragging(false);
+      };
+
+      const resizeObserver = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const { width, height } = entry.contentRect;
+        if (width <= 0 || height <= 0) return;
+        eng.size = { w: width, h: height };
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        if (!eng.opened) placeCamera();
+      });
+      resizeObserver.observe(container);
+
+      const onWheel = (e) => {
+        if (eng.opened) return;
+        if (e.target.closest?.("[data-opaque-index]")) return;
+        e.preventDefault();
+        eng.scroll.current += (e.deltaY + e.deltaX) / 20;
+      };
+
+      const onKeyDown = (e) => {
+        if (e.key === "Escape" && eng.opened) {
+          closeTile();
+          return;
+        }
+        if (eng.opened) return;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          eng.scroll.current += 12;
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          eng.scroll.current -= 12;
+        }
+      };
+
+      const onPointerDown = (e) => {
+        if (eng.opened) return;
+        e.preventDefault();
+        eng.mouse.down = true;
+        eng.mouse.downX = e.clientX;
+        eng.mouse.downY = e.clientY;
+        eng.mouse.lastX = e.clientX;
+        eng.mouse.lastY = e.clientY;
+        eng.mouse.x = e.clientX;
+        eng.mouse.y = e.clientY;
+        eng.mouse.dragging = false;
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      };
+
+      const onPointerMove = (e) => {
+        eng.mouse.x = e.clientX;
+        eng.mouse.y = e.clientY;
+
+        if (labelRef.current) {
+          const rect = container.getBoundingClientRect();
+          labelRef.current.style.transform = `translate3d(${
+            e.clientX - rect.left + 14
+          }px, ${e.clientY - rect.top + 12}px, 0)`;
+        }
+
+        if (!eng.mouse.down || eng.opened) return;
+
+        if (e.pointerType === "mouse" && e.buttons === 0) {
+          stopDrag();
+          return;
+        }
+
+        const totalDist = Math.hypot(
+          e.clientX - eng.mouse.downX,
+          e.clientY - eng.mouse.downY
+        );
+
+        if (!eng.mouse.dragging && totalDist > 3) {
+          eng.mouse.dragging = true;
+          setIsDragging(true);
+          setHoverState({ active: false, name: "" });
+          if (eng.hovered) {
+            gsap.to(eng.hovered.inner.position, {
+              x: 0,
+              y: 0,
+              duration: 0.5,
+              ease: "expo.out",
+              overwrite: true
+            });
+            eng.hovered = null;
+          }
+        }
+
+        if (eng.mouse.dragging) {
+          const dx = e.clientX - eng.mouse.lastX;
+          const dy = e.clientY - eng.mouse.lastY;
+          eng.mouse.lastX = e.clientX;
+          eng.mouse.lastY = e.clientY;
+          // Slide ONLY the cards smoothly along the infinite carousel loop
+          eng.scroll.current -= (dx - dy * 0.5) * 0.16;
+        }
+      };
+
+      const onPointerUp = (e) => {
+        if (!eng.mouse.down) return;
+        const wasDragging = eng.mouse.dragging;
+        stopDrag();
+
+        try {
+          if (canvas.hasPointerCapture(e.pointerId)) {
+            canvas.releasePointerCapture(e.pointerId);
+          }
+        } catch (_) {}
+
+        if (!wasDragging && !eng.opened) {
+          const target = eng.hovered || raycastTileAt(e.clientX, e.clientY);
+          if (target) openTile(target);
+        }
+      };
+
+      const onPointerLeave = () => {
+        eng.mouse.x = -1;
+        eng.mouse.y = -1;
+        if (eng.hovered && !eng.opened) {
+          gsap.to(eng.hovered.inner.position, {
+            x: 0,
+            y: 0,
+            duration: 0.5,
+            ease: "expo.out",
+            overwrite: true
+          });
+          eng.hovered = null;
+        }
+        setHoverState({ active: false, name: "" });
+      };
+
+      container.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("keydown", onKeyDown);
+      canvas.addEventListener("pointerdown", onPointerDown);
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerUp);
+      window.addEventListener("blur", stopDrag);
+      container.addEventListener("pointerleave", onPointerLeave);
+
+      let rafId = 0;
+      const tick = () => {
+        rafId = requestAnimationFrame(tick);
+        layout();
+        pick();
+        renderer.render(scene, camera);
+      };
+      tick();
+
+      return () => {
+        cancelAnimationFrame(rafId);
+        resizeObserver.disconnect();
+        container.removeEventListener("wheel", onWheel);
+        window.removeEventListener("keydown", onKeyDown);
+        canvas.removeEventListener("pointerdown", onPointerDown);
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("pointerup", onPointerUp);
+        window.removeEventListener("pointercancel", onPointerUp);
+        window.removeEventListener("blur", stopDrag);
+        container.removeEventListener("pointerleave", onPointerLeave);
+
+        cardGeo.dispose();
+        hitMat.dispose();
+        tiles.forEach((t) => t.mesh.material.dispose());
+        createdTextures.forEach((tex) => tex.dispose());
+        renderer.dispose();
+      };
+    }, [projects, sheetUrl, getZSlope, placeCamera, openTile, closeTile]);
+
+    const isOpened = openedIndex !== null;
+    const currentProject = isOpened ? projects[openedIndex] : null;
+    const nextProject = isOpened
+      ? projects[(openedIndex + 1) % projects.length]
+      : null;
+
+    const canvasCursor = isDragging
+      ? "cursor-grabbing"
+      : hoverState.active
+        ? "cursor-pointer"
+        : "cursor-grab";
+
+    const glassTile =
+      "bg-[rgba(242,242,241,0.5)] backdrop-blur-[14px] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]";
+    const glassChip =
+      "bg-[rgba(242,242,241,0.9)] backdrop-blur-[14px] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]";
+
+    return (
+      <div
+        ref={containerRef}
+        className={`relative w-full h-full overflow-hidden overscroll-none select-none bg-[#fafafa] text-[#141414] font-['Inter','Helvetica_Neue',Arial,sans-serif] antialiased ${className}`}
+      >
+        <canvas
+          ref={canvasRef}
+          className={`absolute inset-0 w-full h-full block touch-none ${canvasCursor}`}
+        />
+
+        <div
+          ref={labelRef}
+          className={`absolute top-0 left-0 z-20 pointer-events-none text-[11px] font-medium uppercase tracking-[0.02em] text-[#141414] transition-opacity duration-200 ${
+            hoverState.active && !isOpened && !isDragging
+              ? "opacity-100"
+              : "opacity-0"
+          }`}
+          style={{ transform: "translate3d(-999px, -999px, 0)" }}
+        >
+          {hoverState.name}
+        </div>
+
+        <nav className="absolute left-[6px] top-[6px] z-10 flex gap-[3px] text-[11px] tracking-[0.02em] uppercase transition-opacity duration-[600ms]">
+          <button
+            type="button"
+            onClick={() => {
+              if (isOpened) {
+                closeTile();
+              } else {
+                setMode("overview");
+                handleCategoryChange("All");
+              }
+            }}
+            className={`${glassTile} w-[135px] min-[761px]:w-[198px] h-[58px] px-[10px] pb-[10px] flex items-end justify-start text-left rounded-[4px] text-[#141414] hover:bg-[#ececeb] transition-colors cursor-pointer`}
+          >
+            <span>
+              {brandName}
+              <sup>®</sup>&nbsp;{brandSuffix}
+            </span>
+          </button>
+
+          {navLinks.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => {
+                if (isOpened) closeTile();
+              }}
+              className={`${glassTile} w-[76px] min-[761px]:w-[122px] h-[58px] px-[10px] pb-[10px] flex items-end justify-start text-left rounded-[4px] text-[#a9a9a9] hover:text-[#141414] hover:bg-[#ececeb] transition-colors cursor-pointer`}
+            >
+              {item}
+            </button>
+          ))}
+        </nav>
+
+        <div
+          className={`hidden min-[460px]:block absolute top-[10px] right-[10px] z-[5] w-[58px] h-[58px] rounded-[3px] bg-cover bg-center bg-[#ececeb] transition-opacity duration-[600ms] ${
+            isOpened ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+          style={{
+            backgroundImage: thumbUrls[thumbIndex]
+              ? `url(${thumbUrls[thumbIndex]})`
+              : undefined,
+            filter: "grayscale(1) contrast(1.1)"
+          }}
+        />
+
+        {mode === "index" && (
+          <aside
+            data-opaque-index
+            className={`absolute left-[10px] top-[96px] z-[5] w-[80vw] min-[761px]:w-[min(420px,40vw)] max-h-[calc(100%-120px)] overflow-y-auto overscroll-contain transition-opacity duration-[600ms] ${
+              isOpened ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
+          >
+            {projects.map((proj, idx) => (
+              <button
+                key={proj.name}
+                type="button"
+                onMouseEnter={() => scrollToProject(idx)}
+                onClick={() => openProjectFromIndex(idx)}
+                className="w-full grid grid-cols-[28px_1fr_auto_auto] gap-x-3 items-baseline py-[9px] text-left border-t border-[rgba(0,0,0,0.08)] text-[11px] tracking-[0.02em] uppercase text-[#a9a9a9] hover:text-[#141414] hover:pl-[12px] transition-all duration-300 cursor-pointer bg-[rgba(250,250,250,0.65)] backdrop-blur-[8px]"
+              >
+                <span>{String(idx + 1).padStart(2, "0")}</span>
+                <span className="font-medium text-[#141414] truncate">
+                  {proj.name}
+                </span>
+                <span className="hidden sm:inline">{proj.category}</span>
+                <span>{proj.year}</span>
+              </button>
+            ))}
+          </aside>
+        )}
+
+        <div
+          className={`absolute right-[10px] bottom-[62px] z-[5] flex flex-col items-end gap-[5px] transition-opacity duration-[600ms] ${
+            isOpened ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          {categories.map((cat) => {
+            const active = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => handleCategoryChange(cat)}
+                className={`${glassChip} h-[30px] px-[13px] rounded-[30px] flex items-center text-[10px] font-medium uppercase tracking-[0.02em] transition-colors cursor-pointer ${
+                  active
+                    ? "text-[#141414]"
+                    : "text-[#a9a9a9] hover:text-[#141414]"
+                }`}
+              >
+                <span>{cat}</span>
+                <sup className="text-[7px] ml-[2px] leading-none">
+                  {categoryCounts[cat]}
+                </sup>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          className={`${glassTile} absolute right-[10px] bottom-[10px] z-[5] p-[3px] rounded-[4px] flex gap-[2px] transition-opacity duration-[600ms] ${
+            isOpened ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          {[
+            { id: "overview", label: "Overview" },
+            { id: "index", label: "Index" }
+          ].map((btn) => {
+            const active = mode === btn.id;
+            return (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setMode(btn.id)}
+                className={`h-[34px] px-[12px] rounded-[3px] text-[11px] uppercase tracking-[0.02em] transition-colors cursor-pointer ${
+                  active
+                    ? "bg-white text-[#141414] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
+                    : "bg-transparent text-[#a9a9a9] hover:text-[#141414]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <article
+          ref={pageRef}
+          className="absolute inset-0 z-[8] overflow-y-auto overscroll-contain bg-[#fafafa] flex flex-col select-text"
+          style={{ opacity: 0, visibility: "hidden" }}
+        >
+          {currentProject && (
+            <>
+              <header className="min-h-[20rem] h-[50vh] mt-[3.75rem] flex items-center text-[11px] leading-[1.0909]">
+                <div className="w-full px-[14px] py-[5rem] flex flex-col sm:flex-row items-start gap-4 sm:gap-0">
+                  <h1 className="w-[12.5rem] shrink-0 font-medium text-[11px] uppercase tracking-[0.02em] text-[#141414]">
+                    {currentProject.name}
+                  </h1>
+                  <p className="max-w-[287px] px-[2px] text-[#141414]">
+                    {currentProject.description}
+                  </p>
+                </div>
+              </header>
+
+              <section className="grid grid-cols-2 gap-0 w-full">
+                {PAGE_BLOCKS.map((block, idx) => (
+                  <PageImageBlock
+                    key={`${openedIndex}-${idx}`}
+                    src={pageBlocks[idx]}
+                    alt={`${currentProject.name} detail ${idx + 1}`}
+                    ratio={block.ratio}
+                    full={block.full}
+                  />
+                ))}
+              </section>
+
+              <footer className="min-h-[20rem] h-[50vh] flex flex-col justify-center px-[14px] gap-4 text-[11px] tracking-[0.02em] uppercase">
+                <div className="flex items-baseline">
+                  <span className="w-[8.25rem] shrink-0 opacity-30">
+                    Category
+                  </span>
+                  <span>{currentProject.category}</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleNextProject}
+                  className="group w-full flex items-baseline text-left text-[11px] tracking-[0.02em] uppercase cursor-pointer bg-transparent border-0 p-0"
+                >
+                  <span className="w-[8.25rem] shrink-0 opacity-30 group-hover:opacity-100 transition-opacity duration-500">
+                    Next project
+                  </span>
+                  <span className="font-medium">{nextProject.name}</span>
+                </button>
+              </footer>
+            </>
+          )}
+        </article>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<OpaqueStack />);
+</script>

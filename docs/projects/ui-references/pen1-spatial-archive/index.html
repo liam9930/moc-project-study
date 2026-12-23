@@ -1,0 +1,36 @@
+<!-- Spatial Archive — 3D Interactive Gallery，作者 Sumit（sumit011）
+     https://codepen.io/editor/sumit011/pen/01a29228-1a9b-70be-8445-b584d459a5c4
+     使用者從 CodePen 複製貼上，2026-12-22 存檔。CodePen 會把 script.jsx 編譯成 script.js。 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic React Template</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19",
+          "react-dom": "https://esm.sh/react-dom@19",
+          "react-dom/client": "https://esm.sh/react-dom@19/client",
+          "react/jsx-runtime": "https://esm.sh/react@19/jsx-runtime",
+          "three": "https://esm.sh/three@0.174.0",
+          "framer-motion": "https://esm.sh/framer-motion@12?external=react,react-dom"
+        }
+      }
+    </script>
+    <div id="root"></div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

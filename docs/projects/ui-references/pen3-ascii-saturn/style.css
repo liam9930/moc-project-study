@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap");
+
+:root {
+  /* the face the characters are set in, read by the script */
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  /* the empty sky of the scene (its ground with its own glow over it), under
+     it until its first frame is drawn, so the sky never changes as it appears */
+  --sky: #060811;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sky);
+}
+
+/* The whole window, the scene over all of it. */
+.stage {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hidden until its first frame is drawn, then shown at once. */
+.stage canvas:not([data-in]) {
+  visibility: hidden;
+}
