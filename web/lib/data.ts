@@ -396,6 +396,7 @@ function buildRiver(): RiverYear[] {
         total: own.reduce((s, g) => s + g.amount, 0),
         matched: [...byArtist.values()].reduce((s, v) => s + v, 0),
         top: top(byArtist, 5),
+        pool: key === "all" ? top(new Map([...byArtist].filter(([n]) => link(n))), 20) : undefined,
         others: groupOthers(own.filter((g) => !g.artist).map((g) => ({ applicant: g.applicant, program: g.program, caseName: g.case, amount: g.amount })), 20, 4),
       };
     }).filter((f) => f.total > 0);

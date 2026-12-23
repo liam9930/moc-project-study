@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BandArt } from "@/components/band-art";
+import { DropSphere, type SphereItem } from "@/components/drop-sphere";
 import { COLOR } from "@/components/river";
 import { formatAmount } from "@/lib/format";
 import type { RiverArtist, RiverFunder, RiverYear } from "@/lib/types";
@@ -101,8 +102,15 @@ type Hit = { artist: RiverArtist; fi: number };
 type Phase = "idle" | "fall" | "land";
 
 export function TaxDrop({ year }: { year: RiverYear }) {
-  // 只收有藝人頁的藝人，水滴落地後才有地方聽
-  const fs = year.funders.map((f) => ({ ...f, top: f.top.filter((a) => a.id) })).filter((f) => f.top.length > 0);
+  // 只收有藝人頁的藝人，水滴落地後才有地方聽；有 pool（前 20 組）就從 pool 挑，球上才夠多張
+  const fs = year.funders.map((f) => ({ ...f, top: (f.pool ?? f.top).filter((a) => a.id) })).filter((f) => f.top.length > 0);
+  // 唱片球：各單位候選的聯集，同一組只放一張
+  const sphere = useMemo<SphereItem[]>(() => {
+    const seen = new Map<string, SphereItem>();
+    for (const f of fs) for (const a of f.top) if (a.id && !seen.has(a.id)) seen.set(a.id, { id: a.id, name: a.name });
+    return [...seen.values()];
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- year 不變，fs 每次重算但內容一樣
+  }, [year]);
   const total = sum(fs, "total");
   const matched = sum(fs, "matched");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -110,6 +118,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
   const [fi, setFi] = useState(-1);
   const [hit, setHit] = useState<Hit | null>(null);
   const [log, setLog] = useState<Hit[]>([]);
+  const [land, setLand] = useState<{ id: string; n: number } | null>(null);
   const raf = useRef(0);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
@@ -121,6 +130,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
       setT(1);
       setHit(next);
       setLog((l) => [...l, next]);
+      setLand((p) => ({ id: next.artist.id!, n: (p?.n ?? 0) + 1 }));
     };
     setFi(i);
     setHit(null);
@@ -167,17 +177,19 @@ export function TaxDrop({ year }: { year: RiverYear }) {
     <section aria-labelledby="tax-drop-title" className="grid gap-5 lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:items-start lg:gap-x-12">
       <div className="flex min-w-0 flex-col gap-4">
         <div>
-          <p className="kicker text-grad">跟著一滴稅走</p>
+          <p className="rise kicker text-grad">稅金之河・跟著一滴稅走</p>
           {/* 平仄：一滴入河（仄仄仄平），一曲成歌（仄仄平平）；滴對曲，河對歌。 */}
-          <h2 id="tax-drop-title" className="mt-1.5 font-serif text-[2.625rem] leading-[1.12] font-black tracking-[-0.02em] lg:text-6xl">
+          <h1 id="tax-drop-title" className="rise rise-1 mt-1.5 font-serif text-5xl leading-[1.1] font-black tracking-[-0.02em] lg:text-[4.75rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
             一滴入河，
             <br />
-            一曲成歌。
-          </h2>
-          <p className="mt-3 max-w-xl text-soft">點一下水滴，看它順著歷年的補助比例流下去，最後停在哪一組音樂人身上。也可以直接點一個單位，讓它走那一條。</p>
+            一曲<span className="text-grad">成歌</span>。
+          </h1>
+          <p className="rise rise-2 mt-3 max-w-xl text-soft">點一下水滴，看它順著歷年的補助比例流下去，流進音樂人的唱片球，停在哪一組身上。也可以直接點一個單位，讓它走那一條；球也可以拖著轉，點封面聽聽看。</p>
         </div>
 
         {river(TALL, "-mx-2 rounded-[1.75rem] border border-white/12 bg-[radial-gradient(80%_50%_at_50%_0%,#2a1736_0%,#120a17_75%)] px-3 pt-2.5 pb-3 lg:hidden")}
+        {/* 河的盡頭：網站上的音樂人排成一顆球，水滴流到誰，球就轉到那張 */}
+        <DropSphere items={sphere} land={land} className="-mx-5 h-[24rem] lg:hidden" />
 
         <div role="group" aria-label="選一個單位，讓水滴走那一條" className="flex flex-wrap gap-1.5">
           {fs.map((f, i) => (
@@ -233,7 +245,10 @@ export function TaxDrop({ year }: { year: RiverYear }) {
         </p>
       </div>
 
-      {river(WIDE, "hidden rounded-[2rem] border border-white/12 bg-[radial-gradient(70%_70%_at_0%_50%,#2a1736_0%,#120a17_75%)] px-5 pt-4 pb-3 lg:block")}
+      <div className="hidden min-w-0 flex-col gap-2 lg:flex">
+        {river(WIDE, "rounded-[2rem] border border-white/12 bg-[radial-gradient(70%_70%_at_0%_50%,#2a1736_0%,#120a17_75%)] px-5 pt-4 pb-3")}
+        <DropSphere items={sphere} land={land} className="h-[32rem]" />
+      </div>
     </section>
   );
 }

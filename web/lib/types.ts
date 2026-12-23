@@ -162,6 +162,8 @@ export type RiverFunder = {
   matched: number;
   /** 這個單位拿最多的藝人，最多 5 組 */
   top: RiverArtist[];
+  /** 只有「全部」年度有：有音樂人頁的前 20 組，水滴從這裡挑，也是唱片球上的封面 */
+  pool?: RiverArtist[];
   /** 沒對到藝人的錢流向哪些申請者 */
   others: OtherList;
 };

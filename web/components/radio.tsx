@@ -1,33 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Shuffle } from "lucide-react";
 import { Chip } from "@/components/chip";
-import { RadioStage, type StageItem } from "@/components/radio-stage";
 import { SWAP, SwapItem } from "@/components/swap";
 import { TocRow } from "@/components/toc-row";
 import { ALL, FUNDERS, funderInfo, type FunderChoice } from "@/lib/constants";
 import { formatAmount } from "@/lib/format";
 import { setSearchText as setText, useSearchText } from "@/lib/search-store";
 import type { ArtistSummary, SiteStats } from "@/lib/types";
-import { amountIn, applyQuery, cellsIn, makeSearcher, newSeed, OTHER_GROUP, parseQuery, programGroups, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type ViewKey, type WallQuery } from "@/lib/wall";
+import { amountIn, applyQuery, cellsIn, makeSearcher, newSeed, OTHER_GROUP, parseQuery, programGroups, SORT_LABELS, splitIn, toSearch, workIn, type SortKey, type WallQuery } from "@/lib/wall";
 
 const PAGE = 40;
-/** 唱片球、唱片架最多放幾張（一兩百張每幀改 transform 還順，再多手機會卡）；全部看目錄 */
-const STAGE_MAX = 240;
-const VIEWS: { key: ViewKey; name: string }[] = [
-  { key: "sphere", name: "唱片球" },
-  { key: "shelf", name: "唱片架" },
-  { key: "index", name: "目錄" },
-];
-const motionQuery = "(prefers-reduced-motion: reduce)";
-const subscribeMotion = (cb: () => void) => {
-  const mq = matchMedia(motionQuery);
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-};
 /** 補助類型先列幾個，其餘收在「更多類型」 */
 const TYPES_SHOWN = 8;
 
@@ -76,19 +62,9 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
 
   const split = useMemo(() => splitIn(stats.funders, list, scope), [stats.funders, list, scope]);
   const results = useMemo(() => applyQuery(list, query, search), [list, query, search]);
-  // 排列：網址沒指定時預設唱片球；系統設了減少動態就直接開目錄
-  const still = useSyncExternalStore(subscribeMotion, () => matchMedia(motionQuery).matches, () => false);
-  const view: ViewKey = query.view ?? (still ? "index" : "sphere");
-  const stageItems = useMemo<StageItem[]>(
-    () => results.slice(0, STAGE_MAX).map((a) => ({ id: a.id, name: a.name, work: workIn(a, scope) })),
-    [results, scope],
-  );
-  const [seekId, setSeekId] = useState<string | null>(null);
 
   function update(patch: Partial<WallQuery>) {
-    // 換排列不走 SWAP 的頁面轉場：封面自己會飛到新位置
-    const swap = !("view" in patch && Object.keys(patch).length === 1);
-    router.replace(`${pathname}${toSearch({ ...query, ...patch })}`, { scroll: false, transitionTypes: swap ? [SWAP] : undefined });
+    router.replace(`${pathname}${toSearch({ ...query, ...patch })}`, { scroll: false, transitionTypes: [SWAP] });
     setShown(PAGE);
   }
 
@@ -218,30 +194,6 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="排列方式" className="relative flex rounded-full border border-white/14 bg-white/6 p-1 backdrop-blur-md">
-          <span
-            aria-hidden
-            className="bg-grad absolute top-1 left-1 h-11 w-24 rounded-full transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-            style={{ transform: `translateX(${VIEWS.findIndex((v) => v.key === view) * 100}%)` }}
-          />
-          {VIEWS.map((v) => (
-            <button
-              key={v.key}
-              type="button"
-              aria-pressed={view === v.key}
-              onClick={() => update({ view: v.key })}
-              className={`relative h-11 w-24 rounded-full text-[0.9375rem] font-bold transition-colors ${view === v.key ? "text-white" : "text-soft hover:text-paper"}`}
-            >
-              {v.name}
-            </button>
-          ))}
-        </div>
-        {view !== "index" && results.length > STAGE_MAX && (
-          <p className="text-sm text-dim">先放前 {STAGE_MAX} 組，全部請看目錄</p>
-        )}
-      </div>
-
       <p className="py-4 text-sm text-dim" aria-live="polite">
         {results.length} 組，合計 {formatAmount(results.reduce((s, a) => s + amountIn(a, scope), 0))}元
         {filtered && (
@@ -263,50 +215,34 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
           </p>
         </SwapItem>
       ) : (
-        // 三種排列共用同一個 RadioStage（key 固定），換排列時封面從原本的位置飛過去；
-        // 目錄模式它縮成右邊的小唱片架，滑過哪一列就轉到那張（小螢幕只留清單）
-        <div className={view === "index" ? "grid items-start gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]" : ""}>
-          {view === "index" && (
-            <div onPointerLeave={() => setSeekId(null)}>
-              <ol className="grid grid-cols-1 gap-x-8">
-                {results.slice(0, shown).map((a, i) => (
-                  <SwapItem key={a.id}>
-                    <li onPointerEnter={() => setSeekId(a.id)} onFocusCapture={() => setSeekId(a.id)}>
-                      <TocRow
-                        morph
-                        no={String(i + 1).padStart(2, "0")}
-                        id={a.id}
-                        name={a.name}
-                        work={workIn(a, scope)}
-                        note={a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : undefined}
-                        amount={amountIn(a, scope)}
-                      />
-                    </li>
-                  </SwapItem>
-                ))}
-              </ol>
-              {shown < results.length && (
-                <div className="py-8 text-center">
-                  <button
-                    type="button"
-                    onClick={() => setShown((s) => s + PAGE)}
-                    className="inline-flex min-h-13 items-center rounded-full border border-white/30 bg-white/10 px-6 font-bold hover:bg-white/16"
-                  >
-                    再看更多（還有 {results.length - shown} 組）
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-          <div key="stage" className={view === "index" ? "sticky top-24 hidden h-[min(70vh,36rem)] lg:block" : "-mx-5 h-[clamp(28rem,72vh,48rem)] md:-mx-10"}>
-            <RadioStage
-              items={stageItems}
-              view={view}
-              seekId={view === "index" ? seekId : null}
-              label={query.year === null ? `${who}・${yearLabel}` : `${who}・${yearLabel}補助`}
-              className="h-full"
-            />
-          </div>
+        <ol className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
+          {results.slice(0, shown).map((a, i) => (
+            <SwapItem key={a.id}>
+              <li>
+                <TocRow
+                  morph
+                  no={String(i + 1).padStart(2, "0")}
+                  id={a.id}
+                  name={a.name}
+                  work={workIn(a, scope)}
+                  note={a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍" : undefined}
+                  amount={amountIn(a, scope)}
+                />
+              </li>
+            </SwapItem>
+          ))}
+        </ol>
+      )}
+
+      {shown < results.length && (
+        <div className="py-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShown((s) => s + PAGE)}
+            className="inline-flex min-h-13 items-center rounded-full border border-white/30 bg-white/10 px-6 font-bold hover:bg-white/16"
+          >
+            再看更多（還有 {results.length - shown} 組）
+          </button>
         </div>
       )}
     </main>

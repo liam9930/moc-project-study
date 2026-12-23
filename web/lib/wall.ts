@@ -5,9 +5,6 @@ import { shortProgram } from "./format";
 import type { ArtistSummary, Cell, FunderStat, OtherGrant } from "./types";
 
 export type SortKey = "default" | "amount" | "random";
-/** /radio 的排列：唱片球、唱片架、目錄。null＝沒指定（預設唱片球，減少動態時改目錄）。 */
-export type ViewKey = "sphere" | "shelf" | "index";
-export const VIEW_KEYS: ViewKey[] = ["sphere", "shelf", "index"];
 
 /** 看的範圍：哪個單位（或全部）、哪一年（null 是九年合計）。 */
 export type Scope = { funder: FunderChoice; year: number | null };
@@ -19,7 +16,6 @@ export type WallQuery = Scope & {
   sort: SortKey;
   /** 隨機排序的種子，寫在網址上：伺服器和瀏覽器洗出同一個順序，同一個連結也是同一個順序 */
   seed: number;
-  view: ViewKey | null;
 };
 
 /** 新的隨機種子（按「幫我挑一組」、選「隨機」排序時）。 */
@@ -48,7 +44,6 @@ export function parseQuery(p: URLSearchParams): WallQuery {
     nominated: p.get("nom") === "1",
     sort: sort && sort in SORT_LABELS ? sort : "default",
     seed: Number.isInteger(seed) && seed > 0 ? seed : 1,
-    view: VIEW_KEYS.includes(p.get("view") as ViewKey) ? (p.get("view") as ViewKey) : null,
   };
 }
 
@@ -62,7 +57,6 @@ export function toSearch(q: WallQuery): string {
   if (q.nominated) p.set("nom", "1");
   if (q.sort !== "default") p.set("sort", q.sort);
   if (q.sort === "random") p.set("seed", String(q.seed));
-  if (q.view) p.set("view", q.view);
   const s = p.toString();
   return s ? `?${s}` : "";
 }
