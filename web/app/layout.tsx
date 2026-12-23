@@ -6,6 +6,7 @@ import { AuroraGlow } from "@/components/aurora-glow";
 import { PlayerBar, SiteHeader, TabBar } from "@/components/site-chrome";
 import { ISSUE_URL, LAST_YEAR, REPO_URL, SITE_NAME, toAD } from "@/lib/constants";
 import { getArtistList } from "@/lib/data";
+import { INTRO_REPLAY_HREF } from "@/lib/intro";
 import "./globals.css";
 
 // 中文字型沒有中文子集可預載，preload 關掉，由瀏覽器按需下載。
@@ -33,9 +34,12 @@ const WEBSITE_LD = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const total = getArtistList().length;
   return (
+    // suppressHydrationWarning：首頁的開場導覽在 React 接手前就在 <html> 標上 data-intro（lib/intro.ts），
+    // 是刻意的；只略過 <html> 這一層的屬性比對，裡面照常檢查
     <html
       lang="zh-Hant-TW"
       className={`${notoSans.variable} ${notoSerif.variable} ${anton.variable} ${inter.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="paper relative flex min-h-full flex-col pb-40 md:pb-28">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(WEBSITE_LD) }} />
@@ -54,6 +58,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </a>
             <a href={REPO_URL} className="tap hover:text-paper">
               原始碼
+            </a>
+            {/* 整頁重新載入：首頁上的開場導覽才會重新判斷要不要放 */}
+            <a href={INTRO_REPLAY_HREF} className="tap hover:text-paper">
+              重看開場
             </a>
           </nav>
           <p className="mt-3 text-xs">

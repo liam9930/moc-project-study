@@ -798,14 +798,15 @@ $('next').addEventListener('click', () => { if (step === 5) enterSite(); else go
 $('prev').addEventListener('click', () => go(step - 1));
 $('skip').addEventListener('click', () => enterSite());
 $('sound').addEventListener('click', () => { setAudio(!audioOn); $('sound').setAttribute('aria-pressed', String(!audioOn)); $('sound').querySelector('span').textContent = audioOn ? '聲音開' : '聲音關'; if (audioOn && !audioStarted) startAudio(); });
-$('again').addEventListener('click', () => { $('end').hidden = true; document.body.classList.remove('ended'); for (let i = 4; i >= 1; i--) closeStation(i); flyTo(COVER, 2); step = 0; show(0); if (audioStarted) music.start(); });
 addEventListener('keydown', (e) => {
-  if (!$('end').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (done || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight' || (e.key === 'Enter' && step > 0 && document.activeElement === document.body)) { if (step === 0) $('open').click(); else $('next').click(); }
   else if (e.key === 'ArrowLeft') go(step - 1);
   else if (e.key === 'Escape') enterSite();
 });
-function enterSite() { music.stop(); document.body.classList.add('ended'); $('end').hidden = false; $('again').focus(); }
+// 看完或略過：音樂停掉，交給頁面（index.html 的 introDone）決定回首頁還是通知外層的網站
+let done = false;
+function enterSite() { if (done) return; done = true; music.stop(); window.introDone?.(); }
 
 // 最後的音樂延遲一點才淡出，避免中斷翻頁聲
 H.start();

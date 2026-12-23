@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>夜晚立體書導覽樣張</title>
-<meta name="claude:search" content="一個網站開場導覽的互動樣張：夜晚的紙做立體書，一條印著五線譜的小巷，從寫歌的小屋、錄音室一路走到舞台，每按一次下一步，下一站就從紙上立起來，燈一盞盞亮，配上毛氈鋼琴和翻紙聲。像立體書、紙模型、分步驟的導覽或入場動畫。">
+<title>開場導覽｜臺灣稅金歌單</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1a1440;color:var(--in
 canvas{display:block;width:100%;height:100%;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:2px solid var(--moon);outline-offset:3px}
-.bar{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));z-index:5;pointer-events:none}
+.bar{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));z-index:11;pointer-events:none}
 .bar>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;font:700 15px/1 "Noto Serif TC",serif;letter-spacing:.04em;text-shadow:0 1px 8px rgba(10,6,20,.8)}
 .brand svg{width:26px;height:26px}
@@ -68,14 +68,10 @@ p{margin:0;color:var(--dim);font-size:16.5px}
 @keyframes rise{0%,6%{transform:scaleY(.04)}24%,72%{transform:scaleY(1)}90%,100%{transform:scaleY(.04)}}
 @keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 @keyframes glow{0%,100%{opacity:.85}50%{opacity:1}}
-.end{position:fixed;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(180deg,#8a7fc9 0%,#3c4f9a 24%,#16224f 48%,#0c0812 72%,#0c0812 100%);animation:fade .9s ease both}
-.end h2{font-size:clamp(30px,6vw,46px)}
-.end p{max-width:30em;margin:0 auto}
-.end .primary{background:var(--ink)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 [hidden]{display:none!important}
 @media (max-width:600px){.sheet{padding:18px 18px 14px}.brand span{display:none}.chip{padding:0 13px}}
-@media (prefers-reduced-motion:reduce){.end,.moonbg,.bar2 i{animation:none}.card{animation:none;transform:none}.slow{animation:none;opacity:1}.sheet,.dots i{transition:none}}
+@media (prefers-reduced-motion:reduce){.moonbg,.bar2 i{animation:none}.card{animation:none;transform:none}.slow{animation:none;opacity:1}.sheet,.dots i{transition:none}}
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
 </head>
@@ -125,15 +121,16 @@ p{margin:0;color:var(--dim);font-size:16.5px}
   </div>
 </div>
 
-<div class="end" id="end" hidden>
-  <div>
-    <h2>涓滴成海，處處弦歌</h2>
-    <p>樣張到這裡結束。正式版會在這裡接進網站首頁，極光從這一頁的夜色裡接著亮起來。</p>
-    <button class="primary" id="again">再看一次</button>
-  </div>
-</div>
-
 <script type="module">
+// 看完或略過：嵌在網站首頁裡（iframe）就通知外層淡出；直接開這一頁就回首頁。摺紙還沒好也能略過
+let finished = false;
+window.introDone = () => {
+  if (finished) return;
+  finished = true;
+  if (window.parent !== window) window.parent.postMessage({ type: 'intro-done' }, location.origin);
+  else location.href = '../';
+};
+document.getElementById('skip').addEventListener('click', () => window.introDone());
 // 先讓 loading 畫面畫出來，再開始抓 three.js、摺紙；摺好且第一幀畫完（著色器編譯完）才淡出
 const loader = document.getElementById('loader');
 const frame = () => new Promise((r) => requestAnimationFrame(() => r()));

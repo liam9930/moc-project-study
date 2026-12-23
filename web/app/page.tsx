@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SITE_DESCRIPTION, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { AuroraScene } from "@/components/three/aurora-scene";
+import { IntroOverlay } from "@/components/intro-overlay";
 import { HeardButton, HeardCount, ListenButton } from "@/components/listen-controls";
 import { StatStrip } from "@/components/stat-strip";
 import { TicketStub } from "@/components/ticket-stub";
@@ -10,6 +11,7 @@ import { DEFAULT_FUNDER, LAST_YEAR, funderInfo, toAD } from "@/lib/constants";
 import { getArtistList, getStats, getUpcomingShows } from "@/lib/data";
 import { amountParts, formatAmount, perPerson, shortProgram } from "@/lib/format";
 import type { UpcomingShow } from "@/lib/types";
+import { INTRO_SHOW_SCRIPT } from "@/lib/intro";
 import { amountIn, cellsIn, workIn } from "@/lib/wall";
 
 export const metadata: Metadata = pageMetadata({ description: SITE_DESCRIPTION, path: "/" });
@@ -43,6 +45,9 @@ export default function HomePage() {
   return (
     // 小螢幕的順序：標題與數字 → 封面故事（01）→ 目錄（02 起）；大螢幕封面故事在右欄
     <main className="mx-auto grid max-w-[90rem] grid-cols-1 gap-x-10 gap-y-6 px-5 pt-5 md:px-10 md:pt-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:grid-rows-[auto_1fr]">
+      {/* 開場導覽：第一次來先看夜晚立體書。腳本要在首頁內容之前跑，才不會先閃一下首頁 */}
+      <script dangerouslySetInnerHTML={{ __html: INTRO_SHOW_SCRIPT }} />
+      <IntroOverlay />
       <div className="flex min-w-0 flex-col gap-6 lg:col-start-1">
         <section>
           <p className="rise kicker text-grad">本期特輯・稅與歌</p>
