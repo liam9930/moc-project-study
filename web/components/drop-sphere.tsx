@@ -121,7 +121,7 @@ export function DropSphere({
       }
 
       const M = Math.max(1, L.items.length);
-      const R = Math.min(W, H) * (W < 720 ? 0.4 : 0.38);
+      const R = Math.min(W, H) * (W < 720 ? 0.42 : 0.44);
       const size = clamp((R * Math.sqrt((4 * Math.PI) / M) * 0.72) / CARD, 0.3, 0.62);
       const cy = Math.cos(r.yaw), sy = Math.sin(r.yaw), cp = Math.cos(r.pitch), sp = Math.sin(r.pitch);
       // 一開始從中心長出來
