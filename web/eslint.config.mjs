@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 開場導覽用的 papercraft 套件（xikhar/papercraft，MIT）原樣保留，不照本專案的規則改
+    "public/intro/papercraft/**",
+    "public/intro/harness.js",
   ]),
 ]);
 

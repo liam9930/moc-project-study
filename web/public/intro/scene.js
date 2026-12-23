@@ -25,7 +25,7 @@
 // QA       每一站的定格、立起一半的畫面、最後的全景，橫式 1600x900 與直式 900x1600。
 
 import * as P2 from './papercraft/lib/paperkit-2d.js';
-import { makeCard, boxFold, platform, layeredCard, clusterLayout } from './papercraft/lib/paperkit-3d.js';
+import { makeCard, boxFold, platform, clusterLayout } from './papercraft/lib/paperkit-3d.js';
 import { createHarness, MOODS } from './harness.js';
 
 const C = {
@@ -643,8 +643,8 @@ const floats = [];
     floats.push(fl);
   }
 }
-let floatsOn = false, floatsT0 = 0;
-function setFloats(on) { if (on === floatsOn) return; floatsOn = on; floatsT0 = cam.now; floats.forEach((f, i) => { if (on) { f.born = cam.now + (REDUCED ? 0 : 0.3 + i * 0.12); f.die = -1; } else f.die = cam.now + i * 0.03; }); }
+let floatsOn = false;
+function setFloats(on) { if (on === floatsOn) return; floatsOn = on; floats.forEach((f, i) => { if (on) { f.born = cam.now + (REDUCED ? 0 : 0.3 + i * 0.12); f.die = -1; } else f.die = cam.now + i * 0.03; }); }
 H.onStep((t, dt) => {
   for (const f of floats) {
     if (f.born < 0 || t < f.born) { f.m.scale.setScalar(0); continue; }
