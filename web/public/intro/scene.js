@@ -776,7 +776,8 @@ function show(n) {
   document.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i === n - 1));
   $('dots').hidden = n === 0;
   $('prev').hidden = n <= 1; $('next').hidden = n === 0;
-  $('next').textContent = n === 5 ? '開始探索' : '下一步';
+  $('next').querySelector('.lbl').textContent = n === 5 ? '開始探索' : '下一步';
+  $('next').classList.toggle('final', n === 5);
   $('sheet').dataset.at = n;
 }
 function go(n) {

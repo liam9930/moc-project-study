@@ -39,7 +39,8 @@ p{margin:0;color:var(--dim);font-size:16.5px}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(243,236,247,.28);transition:width .3s,background .3s}
 .dots i.on{width:22px;border-radius:4px;background:var(--moon)}
 .nav{display:flex;gap:8px;margin-inline-start:auto}
-.nav button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line)}
+.nav button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line)}
+.nav .ico{display:none;width:20px;height:20px}
 #next{background:var(--ink);color:#1a0f22;font-weight:700;border-color:transparent}
 /* loading：場景是同步摺的，摺紙時 JS 不會動，所以動畫只用 transform／opacity，交給合成執行緒跑 */
 .loader{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse 80% 60% at 50% 40%,#3b2f7e 0%,#1a1440 58%,#0e0a24 100%);transition:opacity .9s ease,visibility .9s}
@@ -70,7 +71,24 @@ p{margin:0;color:var(--dim);font-size:16.5px}
 @keyframes glow{0%,100%{opacity:.85}50%{opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 [hidden]{display:none!important}
-@media (max-width:600px){.sheet{padding:18px 18px 14px}.brand span{display:none}.chip{padding:0 13px}}
+/* 手機：字小一號、按鈕改成圓形箭頭，卡片少佔一點畫面 */
+@media (max-width:600px){
+  .brand span{display:none}.chip{padding:0 12px;font-size:13px}
+  .sheet{padding:15px 16px 12px;border-radius:18px;bottom:max(12px,env(safe-area-inset-bottom))}
+  .sheet[data-at="0"]{padding-top:16px}
+  h1{font-size:25px;margin-bottom:6px;letter-spacing:.03em}
+  h2{font-size:21px;margin-bottom:6px;letter-spacing:.03em}
+  p{font-size:14px;line-height:1.6}
+  .hint{margin-bottom:8px;font-size:12.5px}
+  .primary{margin-top:12px;min-height:44px;padding:0 24px;font-size:15px}
+  .foot{margin-top:10px}
+  .nav button{width:44px;padding:0}
+  .nav .ico{display:block}
+  .nav .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .nav #next.final{width:auto;padding:0 18px}
+  .nav #next.final .lbl{position:static;width:auto;height:auto;clip-path:none}
+  .nav #next.final .ico{display:none}
+}
 @media (prefers-reduced-motion:reduce){.moonbg,.bar2 i{animation:none}.card{animation:none;transform:none}.slow{animation:none;opacity:1}.sheet,.dots i{transition:none}}
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
@@ -102,7 +120,11 @@ p{margin:0;color:var(--dim);font-size:16.5px}
   <div data-step="5" hidden><h2>按圖索驥，側耳傾聽</h2><p>就讓我們循著這些補助與標案的名單，一起去聽聽臺灣音樂人親手做出來的作品吧。</p></div>
   <div class="foot" id="dots" hidden>
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="nav"><button id="prev" hidden>上一步</button><button id="next">下一步</button></div>
+    <!-- 小螢幕只留箭頭（字留給讀螢幕的人）；最後一步「開始探索」照樣寫字 -->
+    <div class="nav">
+      <button id="prev" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">上一步</span></button>
+      <button id="next"><span class="lbl">下一步</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
 </section>
 
