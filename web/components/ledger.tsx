@@ -95,12 +95,12 @@ export function Ledger({ funders, top, others }: { funders: FunderStat[]; top: R
                   className="group relative flex h-full flex-col items-center justify-end pb-6"
                 >
                   <span
-                    className={cn("bar-grow relative block w-[62%] rounded-t-[4px] transition-[height,background-color] duration-500 ease-out", i === yi ? "" : "bg-bar group-hover:bg-lilac")}
+                    className={cn("bar-grow relative block w-[62%] rounded-t-[4px] transition-[height,background-color] duration-500 ease-out", i === yi ? "" : "bg-bar group-hover:bg-moonlight")}
                     style={{
                       animationDelay: `${i * 60}ms`,
                       height: `${(v.total / max) * 100}%`,
                       minHeight: v.total ? 2 : 0,
-                      background: i === yi ? "linear-gradient(180deg, #ff8a5c, #c0567a)" : undefined,
+                      background: i === yi ? "linear-gradient(180deg, #ffcf8a, #ff7a45)" : undefined,
                     }}
                   >
                     {i === yi && v.total > 0 && (

@@ -137,7 +137,7 @@ export async function drawShareCard({
 
   const X = 84;
   const R = W - 84;
-  ctx.fillStyle = "#f3ecf7";
+  ctx.fillStyle = "#f4f0fc";
   ctx.textBaseline = "alphabetic";
 
   // 刊頭
@@ -149,22 +149,22 @@ export async function drawShareCard({
   ctx.letterSpacing = "4px";
   ctx.fillText(`MY ${year}`, R, 128);
   ctx.letterSpacing = "0px";
-  ctx.fillStyle = "rgba(243,236,247,.45)";
+  ctx.fillStyle = "rgba(212,208,240,.45)";
   ctx.fillRect(X, 160, R - X, 2);
 
   // 聽了幾組
   ctx.textAlign = "left";
-  ctx.fillStyle = "#e6daf0";
+  ctx.fillStyle = "#e4e0f8";
   ctx.font = `500 38px ${sans}`;
   ctx.fillText(lead, X, 860);
-  ctx.fillStyle = "#f3ecf7";
+  ctx.fillStyle = "#f4f0fc";
   ctx.font = `400 300px ${display}`;
   const n = String(artists.length);
   ctx.fillText(n, X - 6, 1150);
   const nw = ctx.measureText(n).width;
   ctx.font = `900 84px ${serif}`;
   ctx.fillText(" 組", X + nw, 1146);
-  ctx.fillStyle = "rgba(243,236,247,.45)";
+  ctx.fillStyle = "rgba(212,208,240,.45)";
   ctx.fillRect(X, 1200, R - X, 2);
 
   // 前幾組的名字與作品
@@ -173,31 +173,31 @@ export async function drawShareCard({
   for (const a of shown) {
     drawArt(ctx, a.name, X, y, size, serif);
     const tx = X + size + 32;
-    ctx.fillStyle = "#f3ecf7";
+    ctx.fillStyle = "#f4f0fc";
     ctx.font = `900 46px ${serif}`;
     ctx.textAlign = "left";
     ctx.fillText(fit(ctx, a.name, R - tx), tx, y + (a.work ? 50 : 66));
     if (a.work) {
-      ctx.fillStyle = "#d4c7de";
+      ctx.fillStyle = "#d4d0f0";
       ctx.font = `500 32px ${sans}`;
       ctx.fillText(fit(ctx, `《${a.work}》`, R - tx), tx, y + 94);
     }
     y += size + 24;
   }
   if (more) {
-    ctx.fillStyle = "#d4c7de";
+    ctx.fillStyle = "#d4d0f0";
     ctx.font = `500 32px ${sans}`;
     ctx.fillText(more, X, y + 30);
   }
 
   // 頁尾
-  ctx.fillStyle = "rgba(243,236,247,.45)";
+  ctx.fillStyle = "rgba(212,208,240,.45)";
   ctx.fillRect(X, H - 170, R - X, 2);
   ctx.textAlign = "left";
   ctx.fillStyle = "#ffb28a";
   ctx.font = `500 40px ${sans}`;
   ctx.fillText(cta, X, H - 100);
-  ctx.fillStyle = "#b7a9c2";
+  ctx.fillStyle = "#aaa5d4";
   ctx.font = `500 28px ${sans}`;
   ctx.textAlign = "right";
   ctx.fillText(fit(ctx, siteUrl, R - X - 320), R, H - 102);

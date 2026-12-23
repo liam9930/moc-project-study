@@ -39,39 +39,47 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* 配色「月夜紙巷」：跟開場導覽同一個夜晚。
+   冷的一半是月光（藍紫夜色、長春花色的月光），暖的一半只來自燈火與月亮（琥珀、杏、焰橘）。
+   品牌漸層（lilac → peach）是 logo 與大標的顏色，維持不變。 */
 @theme {
-  --color-night: #0e0a24;
-  --color-ink: #120a17;
-  --color-plum: #43204f;
-  --color-paper: #f3ecf7;
-  --color-soft: #d4c7de;
-  --color-dim: #b7a9c2;
+  --color-night: #0e0a24; /* 最深的夜，漸層收尾 */
+  --color-midnight: #1a1440; /* 頁面底色（不能叫 base，會和 text-base 字級撞名）*/
+  --color-surface: #231b52; /* 實心卡片、彈出選單 */
+  --color-raised: #2e2672; /* 浮起的一層 */
+  --color-ink: #160f38; /* 淺色按鈕上的深色字 */
+  --color-plum: #2e2672;
+  --color-paper: #f4f0fc;
+  --color-soft: #d4d0f0;
+  --color-dim: #aaa5d4;
+  --color-moonlight: #c9c8ff; /* 開場的主光 */
   --color-lilac: #c08bff;
   --color-peach: #ff8a5c;
   --color-apricot: #ffb28a;
-  --color-violet: #8b5cf6;
+  --color-amber: #ffcf8a; /* 窗裡的燈 */
+  --color-violet: #8f78e8;
   --color-flame: #ff7a45;
   --color-moon: #ffd9a8;
-  --color-bar: #7d68b8;
+  --color-bar: #9b95ec; /* 圖表的一般長條：月光色，在夜色上要看得清楚 */
 }
 
 :root {
   --background: #1a1440;
-  --foreground: #f3ecf7;
-  --card: rgb(255 255 255 / 6%);
-  --card-foreground: #f3ecf7;
+  --foreground: #f4f0fc;
+  --card: rgb(201 200 255 / 7%);
+  --card-foreground: #f4f0fc;
   --popover: #231b52;
-  --popover-foreground: #f3ecf7;
-  --primary: #f3ecf7;
-  --primary-foreground: #120a17;
+  --popover-foreground: #f4f0fc;
+  --primary: #f4f0fc;
+  --primary-foreground: #160f38;
   --secondary: rgb(255 255 255 / 8%);
-  --secondary-foreground: #f3ecf7;
+  --secondary-foreground: #f4f0fc;
   --muted: rgb(255 255 255 / 8%);
-  --muted-foreground: #b7a9c2;
+  --muted-foreground: #aaa5d4;
   --accent: rgb(255 255 255 / 10%);
-  --accent-foreground: #f3ecf7;
+  --accent-foreground: #f4f0fc;
   --destructive: #ff6b6b;
-  --border: rgb(243 236 247 / 16%);
+  --border: rgb(201 200 255 / 16%);
   --input: rgb(255 255 255 / 14%);
   --ring: #c08bff;
   --radius: 0.75rem;
@@ -86,18 +94,18 @@
 }
 
 @utility bg-grad {
-  background: linear-gradient(90deg, #8b5cf6, #ff7a45);
+  background: linear-gradient(90deg, #8f78e8, #ff7a45);
 }
 
 @utility glass {
-  background: rgb(255 255 255 / 6%);
-  border: 1px solid rgb(255 255 255 / 12%);
+  background: rgb(201 200 255 / 7%);
+  border: 1px solid rgb(201 200 255 / 14%);
 }
 
 /* 雜誌的分隔線 */
 @utility rule-y {
-  border-top: 1px solid rgb(243 236 247 / 35%);
-  border-bottom: 1px solid rgb(243 236 247 / 35%);
+  border-top: 1px solid rgb(212 208 240 / 35%);
+  border-bottom: 1px solid rgb(212 208 240 / 35%);
 }
 
 @utility kicker {
@@ -126,7 +134,7 @@
 
 /* 極光夜空：封面故事、播放面板用 */
 @utility bg-aurora {
-  background: linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 24%, #16224f 48%, #0e0a24 72%, #0e0a24 100%);
+  background: linear-gradient(180deg, #8a80d0 0%, #4a3e9a 26%, #2e2672 50%, #1f1856 76%, #1c1550 100%);
 }
 
 @layer base {
@@ -245,7 +253,7 @@
 .play-btn:focus-visible {
   transform: scale(1.12);
   border-color: transparent;
-  background: linear-gradient(135deg, #8b5cf6, #ff7a45);
+  background: linear-gradient(135deg, #8f78e8, #ff7a45);
 }
 .play-btn:active {
   transform: scale(0.94);
@@ -723,7 +731,7 @@ html[data-intro] .intro-cover.intro-leaving {
     radial-gradient(circle at 68% 30%, #fff4dc 0 9%, rgb(255 217 168 / 45%) 10%, transparent 24%),
     radial-gradient(120% 40% at 50% 78%, rgb(255 138 92 / 45%), transparent 60%),
     radial-gradient(120% 40% at 50% 70%, rgb(192 139 255 / 40%), transparent 62%),
-    linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 38%, #16224f 70%, #0e0a24 100%);
+    linear-gradient(180deg, #8a80d0 0%, #4a3e9a 38%, #2e2672 70%, #1c1550 100%);
 }
 .flip-text {
   transition: opacity 0.5s ease calc(var(--flip-delay, 0ms) + 0.35s);

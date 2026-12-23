@@ -120,7 +120,7 @@ export function LiveMap({
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary} className="absolute inset-0 size-full overflow-visible">
           <path d={TAIWAN} fill="rgb(138 127 201 / 12%)" stroke="rgb(233 214 255 / 45%)" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           {venues.map((v) => (
-            <circle key={v.name} cx={v.x} cy={v.y} r={2.2} fill="#b7a9c2" opacity={0.55} />
+            <circle key={v.name} cx={v.x} cy={v.y} r={2.2} fill="#aaa5d4" opacity={0.55} />
           ))}
           {[...spots.values()].map((sp) => {
             const on = !!selected && sp.shows.includes(selected);

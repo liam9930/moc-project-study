@@ -81,13 +81,13 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
             </span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 18, flex: 1, minWidth: 0 }}>
-            <span style={{ fontSize: 26, letterSpacing: 6, color: "#e0b8ff" }}>{kicker}</span>
+            <span style={{ fontSize: 26, letterSpacing: 6, color: "#d9c4ff" }}>{kicker}</span>
             <span style={{ fontFamily: OG_FAMILY.serif, fontWeight: 900, fontSize: nameSize(a.name), lineHeight: 1.08, letterSpacing: -1 }}>{a.name}</span>
-            {work && <span style={{ fontSize: 34, color: "#f3ecf7" }}>{work}</span>}
-            <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, color: "#d4c7de" }}>
+            {work && <span style={{ fontSize: 34, color: "#f4f0fc" }}>{work}</span>}
+            <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, color: "#d4d0f0" }}>
               <span>{years}</span>
               {tag && (
-                <span style={{ padding: "6px 18px", borderRadius: 999, background: "linear-gradient(90deg, #8b5cf6, #ff7a45)", color: "#fff" }}>{tag}</span>
+                <span style={{ padding: "6px 18px", borderRadius: 999, background: "linear-gradient(90deg, #8f78e8, #ff7a45)", color: "#fff" }}>{tag}</span>
               )}
             </div>
           </div>

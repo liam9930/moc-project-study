@@ -136,7 +136,7 @@ export function River({ years, heading }: { years: RiverYear[]; heading: React.R
             aria-pressed={f === cur}
             onClick={() => setPick(f.name)}
             className="press inline-flex min-h-11 shrink-0 items-baseline gap-1.5 self-center rounded-full border px-3.5 py-2.5 text-[0.8125rem] font-bold whitespace-nowrap"
-            style={f === cur ? { background: COLOR[f.name], borderColor: COLOR[f.name], color: "#120a17" } : { borderColor: "rgb(255 255 255 / 20%)", background: "rgb(255 255 255 / 6%)" }}
+            style={f === cur ? { background: COLOR[f.name], borderColor: COLOR[f.name], color: "#160f38" } : { borderColor: "rgb(255 255 255 / 20%)", background: "rgb(255 255 255 / 6%)" }}
           >
             {f.name}
             <span className="font-display font-normal">{formatAmount(f.total)}</span>
@@ -267,7 +267,7 @@ function layoutBig(y: RiverYear, cur: RiverFunder, K: number, rest: number) {
   let yc2 = otherY;
   nodes.push({ x: XA, y: 60, w: W, h: total * K, c: "url(#river-grad)" });
   nodes.push({ x: XC, y: 40, w: W, h: Math.max(matched * K, 1.5), c: "url(#river-grad)" });
-  nodes.push({ x: XC, y: otherY, w: W, h: (total - matched) * K, c: "rgb(243 236 247 / 35%)" });
+  nodes.push({ x: XC, y: otherY, w: W, h: (total - matched) * K, c: "rgb(212 208 240 / 35%)" });
   const labels: { f: RiverFunder; mid: number }[] = [];
   for (const f of fs) {
     const h = f.total * K;
@@ -317,7 +317,7 @@ function layoutBig(y: RiverYear, cur: RiverFunder, K: number, rest: number) {
         o: 0.35,
       });
     }
-    nodes.push({ x: XD, y: yd, w: W, h: hd, c: "rgb(243 236 247 / 50%)" });
+    nodes.push({ x: XD, y: yd, w: W, h: hd, c: "rgb(212 208 240 / 50%)" });
     bands.push({ a: null, name: `其他 ${y.artists - y.bands.length} 組`, amount: rest, mid: yd + hd / 2 });
   }
   spread(bands, 24);
@@ -381,7 +381,7 @@ function BigRiver({
             type="button"
             aria-pressed={f === cur}
             onClick={() => onPick(f.name)}
-            className="absolute left-[31.5%] flex min-h-7.5 -translate-y-1/2 items-baseline gap-1.5 rounded-full border bg-[rgb(18_10_23/85%)] px-2.5 py-0.5 text-xs font-bold whitespace-nowrap hover:border-white/50"
+            className="absolute left-[31.5%] flex min-h-7.5 -translate-y-1/2 items-baseline gap-1.5 rounded-full border bg-[rgb(22_16_58/85%)] px-2.5 py-0.5 text-xs font-bold whitespace-nowrap hover:border-white/50"
             style={{ top: mid, borderColor: f === cur ? COLOR[f.name] : "rgb(255 255 255 / 20%)" }}
           >
             {f.name}
@@ -392,10 +392,10 @@ function BigRiver({
         ))}
 
         {/* 兩個節點旁的小標籤：只寫名稱與金額，說明放在河流下方，避免和單位標籤撞在一起 */}
-        <p className="absolute right-[calc(38%+0.375rem)] -translate-y-1/2 rounded-full bg-[rgb(18_10_23/85%)] px-2.5 py-0.5 text-xs font-bold whitespace-nowrap" style={{ top: 40 + (matched * K) / 2 }}>
+        <p className="absolute right-[calc(38%+0.375rem)] -translate-y-1/2 rounded-full bg-[rgb(22_16_58/85%)] px-2.5 py-0.5 text-xs font-bold whitespace-nowrap" style={{ top: 40 + (matched * K) / 2 }}>
           已對應到音樂人 <span className="font-display text-grad text-[0.9375rem] font-normal">{formatAmount(matched)}</span>
         </p>
-        <p className="absolute right-[calc(38%+0.375rem)] rounded-full bg-[rgb(18_10_23/85%)] px-2.5 py-0.5 text-xs font-bold whitespace-nowrap" style={{ top: otherY + 4 }}>
+        <p className="absolute right-[calc(38%+0.375rem)] rounded-full bg-[rgb(22_16_58/85%)] px-2.5 py-0.5 text-xs font-bold whitespace-nowrap" style={{ top: otherY + 4 }}>
           其他申請者 <span className="font-display text-[0.9375rem] font-normal text-soft">{formatAmount(total - matched)}</span>
         </p>
 
@@ -432,7 +432,7 @@ function MiniRiver({ fs, cur, k, matched, total, summary }: { fs: RiverFunder[];
   let yc2 = 6 + matched * k + 14;
   nodes.push({ x: 0, y: 10, w: 5, h: total * k, c: "url(#river-mini-grad)" });
   nodes.push({ x: 455, y: 6, w: 5, h: Math.max(matched * k, 1), c: "url(#river-mini-grad)" });
-  nodes.push({ x: 455, y: yc2, w: 5, h: (total - matched) * k, c: "rgb(243 236 247 / 35%)" });
+  nodes.push({ x: 455, y: yc2, w: 5, h: (total - matched) * k, c: "rgb(212 208 240 / 35%)" });
   for (const f of fs) {
     const h = f.total * k;
     const hm = f.matched * k;

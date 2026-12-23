@@ -83,7 +83,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
         <p aria-hidden className="rise rise-2 absolute -right-8 -bottom-20 font-serif text-[18rem] leading-none font-black text-white/14 md:right-10 md:-bottom-28 md:text-[27rem]">
           {artGlyph(a.name)}
         </p>
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-b from-transparent to-night/90" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-b from-transparent via-[#231b5c]/50 to-night/88" />
         <div className="absolute inset-x-5 bottom-5 flex flex-wrap items-end justify-between gap-5 md:inset-x-9 md:bottom-7">
           <div className="min-w-0">
             <p className="kicker text-moon">

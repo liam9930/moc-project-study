@@ -159,7 +159,7 @@ export function Mine({ list, shows }: { list: ArtistLite[]; shows: UpcomingShow[
             <span className="font-en tracking-[0.14em]">MY {toAD(LAST_YEAR)}</span>
           </div>
           <div className="absolute inset-x-5.5 bottom-5.5">
-            <p className="text-[0.8125rem] text-[#e6daf0]">我的 {toAD(LAST_YEAR)} 稅金歌單，至今聽了</p>
+            <p className="text-[0.8125rem] text-[#e4e0f8]">我的 {toAD(LAST_YEAR)} 稅金歌單，至今聽了</p>
             <p className="font-display text-[7.5rem] leading-[0.95]">
               {mine.length}
               <span className="font-serif text-3xl font-black"> 組</span>

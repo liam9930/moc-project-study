@@ -147,18 +147,18 @@ export function OgFrame({ children, cta = true }: { children: React.ReactNode; c
         flexDirection: "column",
         position: "relative",
         background: "radial-gradient(circle at 12% 0%, #3b2f7e 0%, #1a1440 45%, #0e0a24 85%)",
-        color: "#f3ecf7",
+        color: "#f4f0fc",
         fontFamily: SANS,
         padding: "48px 64px",
       }}
     >
       <Bands />
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "2px solid rgba(243,236,247,.35)", paddingBottom: 20 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "2px solid rgba(212,208,240,.35)", paddingBottom: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <MoonMark size={56} />
           <span style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 36 }}>{SITE_NAME}</span>
         </div>
-        <span style={{ fontSize: 22, letterSpacing: 4, color: "#d4c7de" }}>{OG_ISSUE}</span>
+        <span style={{ fontSize: 22, letterSpacing: 4, color: "#d4d0f0" }}>{OG_ISSUE}</span>
       </div>
       <div style={{ display: "flex", flex: 1, position: "relative" }}>{children}</div>
       {cta && (
@@ -187,9 +187,9 @@ export async function pageOgImage({ kicker, lines, sub }: { kicker: string; line
     (
       <OgFrame>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 22, maxWidth: 1040 }}>
-          <span style={{ fontSize: 26, letterSpacing: 6, color: "#e0b8ff", fontWeight: 500 }}>{kicker}</span>
+          <span style={{ fontSize: 26, letterSpacing: 6, color: "#d9c4ff", fontWeight: 500 }}>{kicker}</span>
           <OgHeadline lines={lines} />
-          <span style={{ fontSize: 30, lineHeight: 1.5, color: "#d4c7de" }}>{sub}</span>
+          <span style={{ fontSize: 30, lineHeight: 1.5, color: "#d4d0f0" }}>{sub}</span>
         </div>
       </OgFrame>
     ),
