@@ -146,7 +146,7 @@ export function OgFrame({ children, cta = true }: { children: React.ReactNode; c
         display: "flex",
         flexDirection: "column",
         position: "relative",
-        background: "radial-gradient(circle at 12% 0%, #4a2a7a 0%, #1d1030 38%, #07050a 75%)",
+        background: "radial-gradient(circle at 12% 0%, #3b2f7e 0%, #1a1440 45%, #0e0a24 85%)",
         color: "#f3ecf7",
         fontFamily: SANS,
         padding: "48px 64px",

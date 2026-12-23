@@ -32,7 +32,7 @@ function drawArt(ctx: CanvasRenderingContext2D, name: string, x: number, y: numb
   const sky = ctx.createLinearGradient(x, y, x + size * 0.3, y + size);
   sky.addColorStop(0, light);
   sky.addColorStop(0.78, dark);
-  sky.addColorStop(1, "#07050a");
+  sky.addColorStop(1, "#0e0a24");
   ctx.fillStyle = sky;
   ctx.fillRect(x, y, size, size);
   const mx = x + (moon.x / 100) * size;
@@ -57,8 +57,8 @@ function drawSky(ctx: CanvasRenderingContext2D) {
   bg.addColorStop(0, "#8a7fc9");
   bg.addColorStop(0.18, "#3c4f9a");
   bg.addColorStop(0.36, "#16224f");
-  bg.addColorStop(0.56, "#0c0812");
-  bg.addColorStop(1, "#0c0812");
+  bg.addColorStop(0.56, "#0e0a24");
+  bg.addColorStop(1, "#0e0a24");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 

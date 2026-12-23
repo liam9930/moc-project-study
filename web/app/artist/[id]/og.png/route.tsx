@@ -50,7 +50,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
               flexShrink: 0,
               borderRadius: 44,
               overflow: "hidden",
-              background: `linear-gradient(165deg, ${light} 0%, ${dark} 78%, #07050a 100%)`,
+              background: `linear-gradient(165deg, ${light} 0%, ${dark} 78%, #0e0a24 100%)`,
               border: "2px solid rgba(255,255,255,.14)",
             }}
           >

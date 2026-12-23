@@ -35,7 +35,7 @@ export function artMoon(name: string): { x: number; y: number } {
 /** 只有夜空的漸層，月亮另外畫（才能單獨動）。 */
 export function artSky(name: string): string {
   const [a, b] = artColors(name);
-  return `linear-gradient(165deg, ${a} 0%, ${b} 78%, #07050a 100%)`;
+  return `linear-gradient(165deg, ${a} 0%, ${b} 78%, #0e0a24 100%)`;
 }
 
 /** 名字對應的 CSS background（夜空＋月亮），給不需要動的大圖用。 */

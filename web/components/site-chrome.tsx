@@ -58,7 +58,7 @@ export function SiteHeader({ issue }: { issue: string }) {
     // 刊頭黏在頂端。縮小時上下留白變少，少掉的高度補成 margin，下面的內容才不會跟著跳
     <header
       data-shrunk={shrunk || undefined}
-      className="site-head group sticky top-0 z-30 border-b border-paper/35 data-shrunk:mb-3 data-shrunk:border-paper/15 data-shrunk:bg-[rgb(18_10_23/82%)] data-shrunk:backdrop-blur-md md:data-shrunk:mb-4"
+      className="site-head group sticky top-0 z-30 border-b border-paper/35 data-shrunk:mb-3 data-shrunk:border-paper/15 data-shrunk:bg-[rgb(22_16_58/82%)] data-shrunk:backdrop-blur-md md:data-shrunk:mb-4"
     >
       <div className="site-head-bar mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3 group-data-shrunk:py-1.5 md:px-10 md:py-3.5 md:group-data-shrunk:py-1.5">
         <Link href="/" className="site-head-name flex items-center gap-2.5 font-serif text-xl font-black group-data-shrunk:text-lg md:gap-3 md:text-[1.75rem] md:group-data-shrunk:text-[1.375rem]">
@@ -113,7 +113,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="主選單"
-      className="vt-bar fixed [view-transition-name:tab-bar] inset-x-3 bottom-3.5 z-40 grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr_1.45fr] rounded-full border border-white/12 bg-[#1e1624]/90 p-1 backdrop-blur-md md:hidden"
+      className="vt-bar fixed [view-transition-name:tab-bar] inset-x-3 bottom-3.5 z-40 grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr_1.45fr] rounded-full border border-white/12 bg-[#231b52]/90 p-1 backdrop-blur-md md:hidden"
     >
       {NAV.map((n, i) => (
         <Link
@@ -143,7 +143,7 @@ export function PlayerBar({ total }: { total: number }) {
   const isHeard = now ? heard.includes(now.id) : false;
   return (
     <>
-      <div className="vt-bar fixed [view-transition-name:player-bar] inset-x-5 bottom-5 z-40 hidden items-center gap-6 rounded-full border border-white/10 bg-[#1e1624]/90 py-2.5 pr-6 pl-3 backdrop-blur-md md:flex">
+      <div className="vt-bar fixed [view-transition-name:player-bar] inset-x-5 bottom-5 z-40 hidden items-center gap-6 rounded-full border border-white/10 bg-[#231b52]/90 py-2.5 pr-6 pl-3 backdrop-blur-md md:flex">
         {now ? (
           <>
             <Link href={`/artist/${now.id}`} className="flex min-w-0 flex-1 items-center gap-3">
@@ -198,7 +198,7 @@ export function PlayerBar({ total }: { total: number }) {
       </div>
 
       {now && (
-        <div className="vt-bar fixed [view-transition-name:player-bar-m] inset-x-3 bottom-[5.25rem] z-40 flex items-center gap-2 rounded-full border border-white/12 bg-[#2a1d33]/95 py-1.5 pr-1.5 pl-4 backdrop-blur-md md:hidden">
+        <div className="vt-bar fixed [view-transition-name:player-bar-m] inset-x-3 bottom-[5.25rem] z-40 flex items-center gap-2 rounded-full border border-white/12 bg-[#2a2262]/95 py-1.5 pr-1.5 pl-4 backdrop-blur-md md:hidden">
           <Link href={`/artist/${now.id}`} className="min-w-0 flex-1 truncate text-sm">
             <EqBars className="mr-2 align-[-0.1em] text-apricot" />
             <span className="text-dim">正在聽　</span>

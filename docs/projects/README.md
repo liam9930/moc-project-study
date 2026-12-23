@@ -142,7 +142,7 @@
 尚未完成的項目整理在 [TODO.md](TODO.md)。
 
 - [x] 三個專案提案（本資料夾）
-- [x] 專案 1 開場動畫雛型（`prototypes/intro/index.html`，純 HTML，之後改寫成 Next 的 `<CoinIntro />` 元件）
+- [x] 專案 1 開場導覽（夜晚立體書，`web/public/intro/`；早期的投幣雛型已移除）
 - [x] 確認技術架構
 - [x] 專案 1 階段 1：流程草圖（[01-tax-playlist-flow.md](01-tax-playlist-flow.md)，文末有待決定事項）
 - [x] 專案 1 階段 2：功能初版（`web/`）

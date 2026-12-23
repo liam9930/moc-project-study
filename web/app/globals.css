@@ -40,7 +40,7 @@
 }
 
 @theme {
-  --color-night: #07050a;
+  --color-night: #0e0a24;
   --color-ink: #120a17;
   --color-plum: #43204f;
   --color-paper: #f3ecf7;
@@ -56,11 +56,11 @@
 }
 
 :root {
-  --background: #07050a;
+  --background: #1a1440;
   --foreground: #f3ecf7;
   --card: rgb(255 255 255 / 6%);
   --card-foreground: #f3ecf7;
-  --popover: #1e1624;
+  --popover: #231b52;
   --popover-foreground: #f3ecf7;
   --primary: #f3ecf7;
   --primary-foreground: #120a17;
@@ -126,7 +126,7 @@
 
 /* 極光夜空：封面故事、播放面板用 */
 @utility bg-aurora {
-  background: linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 24%, #16224f 48%, #0c0812 72%, #0c0812 100%);
+  background: linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 24%, #16224f 48%, #0e0a24 72%, #0e0a24 100%);
 }
 
 @layer base {
@@ -135,11 +135,13 @@
   }
   body {
     @apply text-foreground;
-    /* 頂端的紫色光暈另外畫在 .aurora-glow，才能做視差 */
-    background: #07050a;
+    /* 頂端的紫色光暈另外畫在 .aurora-glow，才能做視差。
+       底色跟開場的夜空一樣越往下越深；html 自己有底色，body 的背景才不會被搬到整張畫布、每個視窗高度重複一次 */
+    background: linear-gradient(180deg, #1a1440 0, #1a1440 36rem, #0e0a24 100%);
   }
   html {
     @apply font-sans;
+    background: #0e0a24;
   }
   a,
   button {
@@ -607,7 +609,7 @@ html {
 
 /* 全站頂端的紫色光暈（components/aurora-glow.tsx）：捲動時比內容慢一點，滑鼠移動時微微偏移 */
 .aurora-glow {
-  background: radial-gradient(1100px 720px at 18% 0%, #43204f 0%, #120a17 55%, transparent 100%) no-repeat;
+  background: radial-gradient(1100px 720px at 18% 0%, #3b2f7e 0%, #1a1440 58%, transparent 100%) no-repeat;
   transition: translate 1.4s var(--ease-out);
 }
 @supports (animation-timeline: scroll()) {
@@ -646,7 +648,7 @@ html {
   border-color: rgb(255 236 214 / 26%) rgb(10 4 24 / 45%) rgb(10 4 24 / 55%) rgb(255 236 214 / 18%);
   box-shadow:
     inset 1px 1px 0 rgb(255 240 222 / 16%),
-    7px 9px 0 -2px #2b1a3d,
+    7px 9px 0 -2px #2a2266,
     8px 10px 0 -2px rgb(255 236 214 / 10%),
     0 34px 60px -26px rgb(139 92 246 / 40%);
 }
@@ -721,7 +723,7 @@ html[data-intro] .intro-cover.intro-leaving {
     radial-gradient(circle at 68% 30%, #fff4dc 0 9%, rgb(255 217 168 / 45%) 10%, transparent 24%),
     radial-gradient(120% 40% at 50% 78%, rgb(255 138 92 / 45%), transparent 60%),
     radial-gradient(120% 40% at 50% 70%, rgb(192 139 255 / 40%), transparent 62%),
-    linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 38%, #16224f 70%, #0c0812 100%);
+    linear-gradient(180deg, #8a7fc9 0%, #3c4f9a 38%, #16224f 70%, #0e0a24 100%);
 }
 .flip-text {
   transition: opacity 0.5s ease calc(var(--flip-delay, 0ms) + 0.35s);

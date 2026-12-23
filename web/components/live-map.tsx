@@ -104,7 +104,7 @@ export function LiveMap({
       aria-label="臺灣現場地圖"
       className={cn(
         "paper-card relative flex flex-col overflow-hidden rounded-[2rem] border border-white/12",
-        "bg-[radial-gradient(80%_55%_at_70%_12%,#2a1b45_0%,#120a17_60%,#0b0710_100%)]",
+        "bg-[radial-gradient(80%_55%_at_70%_12%,#2e2672_0%,#15103a_60%,#0e0a24_100%)]",
         className,
       )}
     >
