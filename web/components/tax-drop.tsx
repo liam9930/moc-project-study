@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { BandArt } from "@/components/band-art";
 import { DropSphere, type SphereItem } from "@/components/drop-sphere";
 import { COLOR } from "@/components/river";
@@ -28,6 +28,13 @@ function pick<T>(xs: T[], weight: (x: T) => number): T {
   return xs[xs.length - 1];
 }
 
+const MOTION = "(prefers-reduced-motion: reduce)";
+const subscribeMotion = (cb: () => void) => {
+  const mq = matchMedia(MOTION);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+
 type Hit = { artist: RiverArtist; fi: number };
 type Phase = "idle" | "fall" | "land";
 
@@ -52,9 +59,31 @@ export function TaxDrop({ year }: { year: RiverYear }) {
   const raf = useRef(0);
   const bar = useRef<HTMLDivElement>(null);
   const ball = useRef<HTMLDivElement>(null);
-  // 分流帶與唱片球中心的高度：按下時量一次（在 render 裡不能讀 ref）
-  const [geo, setGeo] = useState({ barY: 0, ballY: 0 });
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  // 量版面：分流帶的位置、唱片球的中心與半徑（支流、水滴、漣漪都照這個畫；render 裡不能讀 ref）
+  const wrap = useRef<HTMLDivElement>(null);
+  const [geo, setGeo] = useState({ w: 0, barY: 0, barB: 0, ballY: 0, R: 0 });
+  const measure = () => {
+    const b = bar.current, s = ball.current, w = wrap.current;
+    if (!b || !s || !w) return;
+    const bw = s.offsetWidth, bh = s.offsetHeight;
+    setGeo({
+      w: w.offsetWidth,
+      barY: b.offsetTop + b.offsetHeight / 2,
+      barB: b.offsetTop + b.offsetHeight,
+      ballY: s.offsetTop + bh / 2,
+      R: Math.min(bw, bh) * (bw < 720 ? 0.42 : 0.44),
+    });
+  };
+  useEffect(() => {
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (wrap.current) ro.observe(wrap.current);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf.current);
+    };
+  }, []);
+  const still = useSyncExternalStore(subscribeMotion, () => matchMedia(MOTION).matches, () => false);
 
   function go(i: number) {
     if (phase === "fall") return;
@@ -68,8 +97,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
     };
     setFi(i);
     setHit(null);
-    if (bar.current && ball.current)
-      setGeo({ barY: bar.current.offsetTop + bar.current.offsetHeight / 2, ballY: ball.current.offsetTop + ball.current.offsetHeight / 2 });
+    measure();
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
     setPhase("fall");
     setT(0);
@@ -94,18 +122,36 @@ export function TaxDrop({ year }: { year: RiverYear }) {
   // 每一段的中心（占分流帶寬度的百分比）
   const centers = fs.reduce<number[]>((acc, f, i) => [...acc, (i ? acc[i - 1] + pct(fs[i - 1]) / 2 : 0) + pct(f) / 2], []);
 
-  // 水滴的位置：從上方落到那一段 → 停一下 → 掉進唱片球的中心
+  // 支流：每一段的中心彎彎地流進唱片球，粗細照已對應到音樂人的金額
+  const maxMatched = Math.max(...fs.map((f) => f.matched), 1);
+  const streams = fs.map((f, i) => {
+    const x0 = (centers[i] / 100) * geo.w;
+    const y0 = geo.barB;
+    const x1 = geo.w / 2 + ((centers[i] - 50) / 50) * geo.R * 0.35;
+    const y1 = geo.ballY;
+    const c0 = y0 + (y1 - y0) * 0.55, c1 = y1 - (y1 - y0) * 0.55;
+    return {
+      f,
+      d: `M${x0} ${y0} C${x0} ${c0} ${x1} ${c1} ${x1} ${y1}`,
+      at: (k: number) => {
+        const u = 1 - k;
+        return { x: u * u * u * x0 + 3 * u * u * k * x0 + 3 * u * k * k * x1 + k * k * k * x1, y: u * u * u * y0 + 3 * u * u * k * c0 + 3 * u * k * k * c1 + k * k * k * y1 };
+      },
+      width: 2 + 14 * Math.sqrt(f.matched / maxMatched),
+    };
+  });
+
+  // 水滴：從上方落到那一段 → 停一下 → 順著那條支流流進唱片球
   const dropPos = (): { x: number; y: number; s: number } | null => {
-    if (phase !== "fall" || fi < 0) return null;
-    const { barY, ballY } = geo;
-    const x = centers[fi];
-    if (t < 0.32) {
-      const k = easeInOut(t / 0.32);
-      return { x: 50 + (x - 50) * k, y: 24 + (barY - 24) * k, s: 1 };
+    if (phase !== "fall" || fi < 0 || !geo.w) return null;
+    const x = (centers[fi] / 100) * geo.w;
+    if (t < 0.25) {
+      const k = easeInOut(t / 0.25);
+      return { x: geo.w / 2 + (x - geo.w / 2) * k, y: 24 + (geo.barY - 24) * k, s: 1 };
     }
-    if (t < 0.45) return { x, y: barY, s: 1.25 };
-    const k = easeIn((t - 0.45) / 0.55);
-    return { x: x + (50 - x) * k, y: barY + (ballY - barY) * k, s: 1 - 0.6 * k };
+    if (t < 0.36) return { x, y: geo.barY, s: 1.25 };
+    const p = streams[fi].at(easeIn((t - 0.36) / 0.64) * 0.6 + ((t - 0.36) / 0.64) * 0.4);
+    return { ...p, s: 1 - 0.55 * ((t - 0.36) / 0.64) };
   };
   const drop = dropPos();
 
@@ -123,7 +169,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
       </div>
 
       {/* 分流帶＋唱片球：小螢幕接在標題下面，大螢幕在右欄占滿兩列 */}
-      <div className="relative min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div ref={wrap} className="relative min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <div className="flex h-12 items-center justify-between text-xs text-dim">
           <span>你繳的稅，照歷年比例分流</span>
           <span className="hidden sm:inline">亮的一段：已對應到網站音樂人</span>
@@ -141,6 +187,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
               className="relative overflow-hidden rounded-full transition-opacity duration-500"
               style={{ flex: f.total, background: COLOR[f.name], opacity: fi >= 0 && i !== fi ? 0.28 : 0.9 }}
             >
+              <span aria-hidden className="river-sheen absolute inset-0" />
               <span
                 aria-hidden
                 className="absolute inset-y-2 left-1/2 -translate-x-1/2 rounded-full bg-[#fff4dc]/85"
@@ -149,7 +196,54 @@ export function TaxDrop({ year }: { year: RiverYear }) {
             </div>
           ))}
         </div>
-        <div ref={ball} className="mt-3">
+        {/* 支流與水面畫在球的後面：支流流進球裡、漣漪從球底下漾開 */}
+        {geo.w > 0 && (
+          <>
+            <svg aria-hidden className="pointer-events-none absolute top-0 left-0 overflow-visible" width={geo.w} height={geo.ballY}>
+              {streams.map((st, i) => (
+                <path
+                  key={st.f.name}
+                  d={st.d}
+                  fill="none"
+                  stroke={COLOR[st.f.name]}
+                  strokeWidth={st.width}
+                  strokeLinecap="round"
+                  opacity={fi < 0 ? 0.3 : i === fi ? 0.65 : 0.1}
+                  className="transition-opacity duration-500"
+                />
+              ))}
+              <g className="river-flow" fill="none" strokeLinecap="round" stroke="#fff4dc">
+                {streams.map((st, i) => (
+                  <path
+                    key={st.f.name}
+                    d={st.d}
+                    strokeWidth={Math.max(1.2, st.width * 0.35)}
+                    opacity={fi < 0 ? 0.35 : i === fi ? 0.8 : 0.08}
+                    style={{ animationDuration: `${1.6 + i * 0.25}s` }}
+                    className="transition-opacity duration-500"
+                  />
+                ))}
+              </g>
+            </svg>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+              style={{ left: geo.w / 2, top: geo.ballY + geo.R * 0.95, width: geo.R * 2.8, height: geo.R * 0.6 }}
+            >
+              <span className="absolute inset-[18%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(255_217_168/16%),transparent)]" />
+              <span className="river-ripple-idle absolute inset-0 rounded-[50%] border border-[#ffd9a8]/45 opacity-25" />
+              {land && !still &&
+                [0, 0.35, 0.7].map((d) => (
+                  <span
+                    key={`${land.n}-${d}`}
+                    className="river-ripple absolute inset-0 rounded-[50%] border-2 border-[#ffd9a8]/70"
+                    style={{ animationDelay: `${d}s` }}
+                  />
+                ))}
+            </div>
+          </>
+        )}
+        <div ref={ball} className="relative mt-3">
           <DropSphere items={sphere} land={land} className="-mx-5 h-[24rem] md:mx-0 lg:h-[clamp(22rem,calc(100svh-15rem),36rem)]" />
         </div>
 
@@ -167,7 +261,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
           <span
             aria-hidden
             className="pointer-events-none absolute z-10 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#fff4dc] shadow-[0_0_0_10px_rgba(255,217,168,.2),0_0_24px_rgba(255,217,168,.7)]"
-            style={{ left: `${drop.x}%`, top: drop.y, scale: String(drop.s) }}
+            style={{ left: drop.x, top: drop.y, scale: String(drop.s) }}
           />
         )}
       </div>

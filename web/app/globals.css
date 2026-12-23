@@ -711,6 +711,37 @@ html {
   animation: drop-ring 1.4s var(--ease-out) infinite;
 }
 
+/* 一滴入河：分流帶上流過的水光、唱片球下方水面的漣漪（入球時三圈，平常偶爾一圈） */
+.river-sheen {
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0%) 35%, rgb(255 255 255 / 38%) 50%, rgb(255 255 255 / 0%) 65%, transparent 100%);
+  background-size: 300% 100%;
+  animation: river-sheen 4.5s linear infinite;
+}
+@keyframes river-sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.river-ripple {
+  animation: river-ripple 2.4s var(--ease-out) both;
+}
+.river-ripple-idle {
+  animation: river-ripple 3.6s var(--ease-out) infinite;
+}
+@keyframes river-ripple {
+  from {
+    opacity: 0.85;
+    transform: scale(0.25);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
 /* 你的那一份：月亮上的人點換位置時滑過去，橘色的「你」一明一暗 */
 .share-dot {
   transition:
@@ -742,6 +773,9 @@ html {
   .map-ping,
   .drop-bob,
   .drop-ring,
+  .river-sheen,
+  .river-ripple,
+  .river-ripple-idle,
   .share-me,
   .eq > span,
   .river-reveal,
