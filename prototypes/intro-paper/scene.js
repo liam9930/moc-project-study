@@ -19,7 +19,7 @@
 // MOTION   每一站在鏡頭快到時立起來（近的先起），彈 10% 左右、約 1 秒停住；上一步時反向摺下。
 //          鏡頭在兩站之間滑行 2.8 秒，中途微微抬高；最後拉遠看整條巷子。
 // LIFE     從屋頂、錄音室、舞台背後飄起的紙音符；燈一盞盞亮起（帶一點閃爍）；植物隨風輕擺。
-// TYPES    小屋、錄音室、店屋：箱型摺（boxFold）；舞台：平台（platform）；樹：十字插片；人物、唱片、器材：單張或疊卡。
+// TYPES    小屋、錄音室、店屋：箱型摺（boxFold）；舞台：平台（platform）；樹：十字插片；人物、唱機、器材：單張或疊卡。
 // SOUND    紙張翻摺聲（範本內建）＋ 毛氈鋼琴，隨站數加厚：哼唱 → 加和弦 → 加低音；燈亮時一個豎琴音。
 // BANNED   look.md 的假紙特徵；硬幣、鈔票、金額、任何「算帳」的畫面；真實音樂人的長相。
 // QA       每一站的定格、立起一半的畫面、最後的全景，橫式 1600x900 與直式 900x1600。
@@ -281,29 +281,51 @@ forceStation = 2;
   glowable(h.group, 1.4, 2, 0.6);
   mark(x, z, 5.6);
 }
-// 門口立著的一張大唱片
+// 錄音室門口的小小演奏會：有人吹薩克斯風，有人放唱片，有人坐在凳子上聽
 {
-  const R = 1.9;
-  const pts = P2.fromDrawing((g) => { D.ell(g, 0, R + 0.25, R, R); D.rect(g, -0.9, 0, 1.8, 0.45, 0.1); }, { w: 2 * R + 0.2, h: 2 * R + 0.5, name: 'record' });
-  const paint = (P) => {
-    const cy = R + 0.25;
-    P.parts((g, ink) => {
-      g.fillStyle = ink('#8a5a3a'); D.rect(g, -0.9, 0, 1.8, 0.45, 0.1);
-      g.fillStyle = ink('#241a2e'); D.ell(g, 0, cy, R, R);
-      g.fillStyle = ink(C.apricot); D.ell(g, 0, cy, R * 0.34, R * 0.34);
-      g.fillStyle = ink(C.flame); D.ell(g, 0, cy, R * 0.2, R * 0.2);
-    });
-    P.draw((g) => {
-      for (let k = 0.42; k < 0.97; k += 0.07) { g.strokeStyle = P2.rgba(k % 0.21 < 0.07 ? '#5a4a74' : '#3a2e4a', 0.8); g.lineWidth = 0.02; g.beginPath(); g.arc(0, cy, R * k, 0, 7); g.stroke(); }
-      g.strokeStyle = P2.rgba('#b8a8e0', 0.35); g.lineWidth = 0.09; g.beginPath(); g.arc(0, cy, R * 0.7, 2.2, 2.9); g.stroke();       // 月光反在溝紋上
-      g.fillStyle = C.ink; g.beginPath(); g.arc(0, cy, 0.07, 0, 7); g.fill();
-      // 標籤上的小月牙（月升 logo 的意思）
-      g.fillStyle = C.moon; g.beginPath(); g.arc(-0.05, cy + 0.36, 0.17, 0, 7); g.fill(); g.fillStyle = C.flame; g.beginPath(); g.arc(0.03, cy + 0.4, 0.15, 0, 7); g.fill();
-    });
-    finish(P, 0.3);
+  // 吹薩克斯風的人
+  const sax = (g, ink) => {
+    figureDraw({ shirt: C.apricot, hair: HAIRS[3] })(g, ink);
+    g.fillStyle = ink('#e0b04a');
+    D.poly(g, [[0.06, 2.74], [0.2, 2.72], [0.44, 2.36], [0.32, 2.3]]);              // 吹嘴與脖子
+    D.poly(g, [[0.32, 2.36], [0.47, 2.38], [0.52, 1.26], [0.36, 1.22]]);            // 管身
+    D.ell(g, 0.58, 1.2, 0.24, 0.17);                                                 // 底部彎管
+    D.poly(g, [[0.62, 1.1], [0.82, 1.16], [0.96, 1.76], [0.72, 1.8]]);              // 往上翻的喇叭口
+    D.ell(g, 0.85, 1.82, 0.22, 0.1);
+    g.fillStyle = ink('#8a5a2a', 'print'); for (let i = 0; i < 5; i++) D.ell(g, 0.43 - i * 0.008, 2.1 - i * 0.18, 0.045, 0.035);
+    g.fillStyle = ink('#3a2418', 'print'); D.ell(g, 0.85, 1.82, 0.13, 0.05);
+    g.fillStyle = ink('#e8c2a8'); D.ell(g, 0.34, 2.1, 0.13, 0.12); D.ell(g, 0.5, 1.6, 0.13, 0.12);   // 手按著鍵
   };
-  put(pts, paint, { x: -1.3, z: -3.2, yaw: -0.15 });
-  mark(-1.3, -3.2, 2.2);
+  put(...piece(sax, { w: 2.7, h: 3.6, name: 'sax player' }), { x: -3.6, z: -4.3, scale: 1.25 });
+  mark(-3.6, -4.3, 1.6);
+  // 坐在凳子上聽的人（閉著眼睛，手擱在膝上）
+  const listener = ({ shirt, hair, pants = C.plumD }) => (g, ink) => {
+    g.fillStyle = ink('#8a5a3a'); D.rect(g, -0.55, 0, 0.12, 1.1); D.rect(g, 0.35, 0, 0.12, 1.1); D.rect(g, -0.65, 1.0, 1.25, 0.18, 0.05);   // 凳子
+    g.fillStyle = ink(pants); D.rect(g, -0.5, 1.12, 1.2, 0.34, 0.12); D.rect(g, 0.38, 0.15, 0.3, 1.2, 0.08);                             // 腿
+    g.fillStyle = ink(P2.shade(pants, -0.3)); D.rect(g, 0.32, 0.0, 0.46, 0.18, 0.06);
+    g.fillStyle = ink(shirt); D.rect(g, -0.5, 1.35, 0.95, 1.25, 0.22);                                                                    // 上衣
+    g.fillStyle = ink(P2.shade(shirt, -0.14)); D.poly(g, [[-0.08, 2.42], [0.14, 2.46], [0.64, 1.52], [0.46, 1.44]]);                   // 手臂擱到膝上
+    g.fillStyle = ink('#e8c2a8'); D.ell(g, 0.58, 1.46, 0.13, 0.12); D.rect(g, -0.12, 2.5, 0.24, 0.25); D.ell(g, -0.02, 2.98, 0.37, 0.4);
+    g.fillStyle = ink(hair); D.ell(g, -0.02, 3.18, 0.4, 0.27); D.rect(g, -0.42, 2.7, 0.18, 0.55, 0.08);
+    g.fillStyle = ink(C.ink, 'print'); D.ell(g, 0.12, 2.94, 0.05, 0.012); D.ell(g, -0.16, 2.94, 0.05, 0.012); D.ell(g, -0.02, 2.76, 0.07, 0.018);   // 閉眼、微笑
+  };
+  put(...piece(listener({ shirt: C.sageL, hair: HAIRS[1] }), { w: 2.0, h: 3.5, name: 'listener' }), { x: -0.9, z: -3.1, scale: 1.2 });
+  mark(-0.9, -3.1, 1.3);
+  put(...piece(listener({ shirt: '#d99ab0', hair: HAIRS[4] }), { w: 2.0, h: 3.5, name: 'listener 2' }), { x: -7.6, z: -2.7, scale: 1.15 });
+  mark(-7.6, -2.7, 1.3);
+  // 木箱上的手提唱機，掀開的蓋子朝後
+  const player = (g, ink) => {
+    g.fillStyle = ink('#8a5a3a'); D.rect(g, -0.85, 0, 1.7, 1.0, 0.06);                                                                   // 木箱
+    g.fillStyle = ink('#5a3a22', 'print'); D.rect(g, -0.8, 0.32, 1.6, 0.05); D.rect(g, -0.8, 0.66, 1.6, 0.05);
+    g.fillStyle = ink(P2.shade(C.plum, 0.15)); D.poly(g, [[-0.72, 1.35], [0.72, 1.35], [0.62, 2.25], [-0.62, 2.25]]);                   // 蓋子
+    g.fillStyle = ink(C.cream); D.rect(g, -0.75, 0.98, 1.5, 0.42, 0.06);                                                                  // 唱機
+    g.fillStyle = ink('#241a2e'); D.ell(g, -0.12, 1.46, 0.5, 0.13);                                                                       // 唱片
+    g.fillStyle = ink(C.flame, 'print'); D.ell(g, -0.12, 1.46, 0.14, 0.04);
+    g.fillStyle = ink('#c9c2d8'); D.poly(g, [[0.5, 1.42], [0.58, 1.42], [0.2, 1.62], [0.15, 1.58]]);                                   // 唱臂
+    g.fillStyle = ink(C.flame, 'print'); D.ell(g, 0.5, 1.15, 0.06, 0.06); D.ell(g, 0.32, 1.15, 0.06, 0.06);
+  };
+  put(...piece(player, { w: 1.9, h: 2.4, name: 'record player' }), { x: -5.7, z: -3.2, scale: 1.15 });
+  mark(-5.7, -3.2, 1.1);
   // 麥克風架、兩支喇叭
   const mic = (g, ink) => { g.fillStyle = ink('#3a2e4a'); D.rect(g, -0.06, 0.1, 0.12, 2.6); D.poly(g, [[-0.6, 0], [0.6, 0], [0.08, 0.25], [-0.08, 0.25]]); D.poly(g, [[0, 2.6], [0.7, 3.0], [0.66, 3.1], [-0.04, 2.7]]);
     g.fillStyle = ink('#c9c2d8'); D.ell(g, 0.78, 3.14, 0.16, 0.22, -0.5); };
@@ -490,7 +512,7 @@ const signV = variants(3, (i) => {
 const lampPost = variants(1, () => {
   const dr = (g, ink) => { g.fillStyle = ink('#2e2440'); D.rect(g, -0.08, 0, 0.16, 4.2); D.rect(g, -0.25, 0, 0.5, 0.2); D.poly(g, [[0, 4.1], [0.9, 4.35], [0.9, 4.45], [0, 4.25]]);
     g.fillStyle = ink(C.window); D.ell(g, 0.9, 4.2, 0.26, 0.16); };
-  const [pts, paint0] = piece(dr, { w: 1.4, h: 4.5, name: 'lamp post' });
+  const [pts, paint0] = piece(dr, { w: 2.5, h: 4.6, name: 'lamp post' });
   return [pts, (P) => { paint0(P); P.glow((g) => { g.beginPath(); g.ellipse(0.9, 4.2, 0.24, 0.15, 0, 0, 7); g.fill(); }); }];
 });
 // 店屋：遠一點的街廓，二樓有窗、一樓有騎樓的燈
