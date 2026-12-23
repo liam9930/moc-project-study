@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜晚立體書導覽樣張</title>
+<meta name="claude:search" content="一個網站開場導覽的互動樣張：夜晚的紙做立體書，一條印著五線譜的小巷，從寫歌的小屋、錄音室一路走到舞台，每按一次下一步，下一站就從紙上立起來，燈一盞盞亮，配上毛氈鋼琴和翻紙聲。像立體書、紙模型、分步驟的導覽或入場動畫。">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3ecf7;--dim:#c9bdd6;--glass:rgba(22,14,32,.62);--line:rgba(243,236,247,.16);--lilac:#c08bff;--peach:#ff8a5c;--moon:#ffd9a8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a1440;color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--moon);outline-offset:3px}
+.bar{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));z-index:5;pointer-events:none}
+.bar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px/1 "Noto Serif TC",serif;letter-spacing:.04em;text-shadow:0 1px 8px rgba(10,6,20,.8)}
+.brand svg{width:26px;height:26px}
+.tools{display:flex;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font-size:14px}
+.chip svg{width:18px;height:18px}
+.chip[aria-pressed=true] .wave{display:none}
+.sheet{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 28px));padding:22px 24px 18px;border-radius:22px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);box-shadow:0 18px 50px rgba(8,4,20,.45);z-index:4;transition:opacity .5s}
+.sheet[data-at="0"]{text-align:center;padding-top:26px}
+h1,h2{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.15;margin:0 0 10px;letter-spacing:.06em}
+h1{font-size:clamp(30px,6vw,42px)}
+h2{font-size:clamp(26px,5vw,34px)}
+p{margin:0;color:var(--dim);font-size:16.5px}
+.hint{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font-size:14px;color:var(--moon)}
+.hint svg{width:18px;height:18px}
+.primary{margin-top:18px;min-height:48px;padding:0 28px;border-radius:999px;background:linear-gradient(90deg,var(--lilac),var(--peach));color:#1a0f22;font-weight:700;font-size:17px;box-shadow:0 6px 22px rgba(255,138,92,.3)}
+.primary:disabled{opacity:.55;cursor:progress}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.dots{display:flex;gap:7px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(243,236,247,.28);transition:width .3s,background .3s}
+.dots i.on{width:22px;border-radius:4px;background:var(--moon)}
+.nav{display:flex;gap:8px;margin-inline-start:auto}
+.nav button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line)}
+#next{background:var(--ink);color:#1a0f22;font-weight:700;border-color:transparent}
+/* loading：場景是同步摺的，摺紙時 JS 不會動，所以動畫只用 transform／opacity，交給合成執行緒跑 */
+.loader{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse 80% 60% at 50% 40%,#3b2f7e 0%,#1a1440 58%,#0e0a24 100%);transition:opacity .9s ease,visibility .9s}
+.loader.gone{opacity:0;visibility:hidden}
+.loader h2{font-size:clamp(24px,5vw,32px);margin-top:6px}
+.loader p{max-width:22em;margin:0 auto;font-size:15px}
+.book{position:relative;width:280px;height:190px;margin:0 auto 18px;perspective:760px;perspective-origin:50% 0}
+.moonbg{position:absolute;left:50%;top:0;width:46px;height:46px;margin-left:58px;border-radius:50%;background:var(--moon);box-shadow:0 0 40px 8px rgba(255,217,168,.35);animation:glow 3.2s ease-in-out infinite}
+.moonbg::after{content:"";position:absolute;inset:-4px -10px 10px 12px;border-radius:50%;background:#2f2668}
+.page{position:absolute;left:10px;right:10px;bottom:6px;height:150px;transform-origin:50% 100%;transform:rotateX(60deg);border-radius:6px;
+  background:linear-gradient(90deg,transparent 49.3%,rgba(10,6,30,.45) 50%,transparent 50.7%),repeating-linear-gradient(180deg,transparent 0 13px,rgba(220,205,255,.22) 13px 14px) 0 52px/100% 70px no-repeat,linear-gradient(180deg,#4a3c96,#3a2f7c);
+  box-shadow:0 30px 40px -10px rgba(5,2,18,.7)}
+.card{position:absolute;transform-origin:50% 100%;transform:scaleY(.04);animation:rise 3.6s cubic-bezier(.34,1.5,.6,1) infinite;filter:drop-shadow(5px 3px 0 rgba(8,4,24,.35))}
+.card.house{left:28px;bottom:30px;width:62px;height:58px;clip-path:polygon(0 36%,50% 0,100% 36%,100% 100%,0 100%);
+  background:linear-gradient(#ffd27a,#ffd27a) 24% 66%/13px 13px no-repeat,linear-gradient(#ffd27a,#ffd27a) 76% 66%/13px 13px no-repeat,linear-gradient(#2f2668,#2f2668) 50% 0/100% 34% no-repeat,#8f7cc8}
+.card.tree{left:100px;bottom:58px;width:34px;height:46px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:#3e5f82;animation-delay:.18s}
+.card.disc{left:146px;bottom:22px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#1d1626 0 7%,#ff8a5c 8% 22%,#1d1626 23% 30%,#2a2236 31% 33%,#1d1626 34%);animation-delay:.36s}
+.card.stage{left:192px;bottom:62px;width:68px;height:44px;border-radius:3px 3px 0 0;
+  background:radial-gradient(circle,#ffd9a8 0 2px,transparent 2.6px) 2px 5px/10px 10px repeat-x,repeating-linear-gradient(90deg,#6a4fb6 0 7px,#55409c 7px 14px);animation-delay:.54s}
+.card.lamp{left:134px;bottom:64px;width:5px;height:40px;background:#c9bdd6;border-radius:2px;animation-delay:.27s}
+.card.lamp::before{content:"";position:absolute;left:-5px;top:-6px;width:14px;height:10px;border-radius:50%;background:#ffd27a;box-shadow:0 0 14px 4px rgba(255,210,122,.6)}
+.bar2{width:140px;height:3px;margin:18px auto 0;border-radius:3px;background:rgba(243,236,247,.14);overflow:hidden}
+.bar2 i{display:block;width:40%;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--lilac),var(--peach));animation:slide 1.6s ease-in-out infinite}
+.slow{margin-top:12px;font-size:13px;color:var(--dim);opacity:0;animation:fade .8s ease 9s both}
+.loader.err .card,.loader.err .bar2 i,.loader.err .moonbg{animation:none}
+@keyframes rise{0%,6%{transform:scaleY(.04)}24%,72%{transform:scaleY(1)}90%,100%{transform:scaleY(.04)}}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@keyframes glow{0%,100%{opacity:.85}50%{opacity:1}}
+.end{position:fixed;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(180deg,#8a7fc9 0%,#3c4f9a 24%,#16224f 48%,#0c0812 72%,#0c0812 100%);animation:fade .9s ease both}
+.end h2{font-size:clamp(30px,6vw,46px)}
+.end p{max-width:30em;margin:0 auto}
+.end .primary{background:var(--ink)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+[hidden]{display:none!important}
+@media (max-width:600px){.sheet{padding:18px 18px 14px}.brand span{display:none}.chip{padding:0 13px}}
+@media (prefers-reduced-motion:reduce){.end,.moonbg,.bar2 i{animation:none}.card{animation:none;transform:none}.slow{animation:none;opacity:1}.sheet,.dots i{transition:none}}
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="15" r="9" fill="#ffd9a8"/><circle cx="19.5" cy="12.5" r="7.6" fill="#7d68b8"/><ellipse cx="13" cy="20.5" rx="11" ry="1.6" fill="#ff7a45"/><ellipse cx="17" cy="24" rx="8" ry="1.3" fill="#c08bff"/></svg>
+    <span>臺灣稅金歌單</span>
+  </div>
+  <div class="tools">
+    <button class="chip" id="sound" aria-pressed="false" aria-label="切換聲音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>聲音開</span></button>
+    <button class="chip" id="skip">略過</button>
+  </div>
+</header>
+
+<section class="sheet" id="sheet" data-at="0" aria-live="polite">
+  <!-- 大標四字對句，上句仄收、下句平收：明(平)・歌(平)・河(平)・聞(平)・辰(平)・聽(平)；上句收字 靜・往・滴・遍・虎・驥 皆仄 -->
+  <div data-step="0">
+    <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>想聽聲音的話，請觸碰螢幕</div>
+    <h1>夜深人靜，燈火未明</h1>
+    <p>翻開這本書，聽一段關於臺灣音樂的故事。</p>
+    <button class="primary" id="open" disabled>翻開這本書</button>
+  </div>
+  <div data-step="1" hidden><h2>寒來暑往，有人護歌</h2><p>你知道嗎？文化部每年都有補助和標案，支持臺灣各地的音樂創作、錄音和演出喔。</p></div>
+  <div data-step="2" hidden><h2>千家涓滴，匯作長河</h2><p>所以你繳的稅，也像一滴水，和大家的匯在一起，悄悄撐著臺灣的音樂圈。</p></div>
+  <div data-step="3" hidden><h2>歌已唱遍，君可曾聞</h2><p>不過，這些歌你聽過嗎？說不定有一首，早就在哪個晚上跟你擦身而過了耶。</p></div>
+  <div data-step="4" hidden><h2>藏龍臥虎，滿目星辰</h2><p>臺灣有好多厲害的音樂人，有的在巷口的 live house，有的在你還沒走到的地方。好奇嗎？</p></div>
+  <div data-step="5" hidden><h2>按圖索驥，側耳傾聽</h2><p>就讓我們循著這些補助與標案的名單，一起去聽聽臺灣音樂人親手做出來的作品吧。</p></div>
+  <div class="foot" id="dots" hidden>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nav"><button id="prev" hidden>上一步</button><button id="next">下一步</button></div>
+  </div>
+</section>
+
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div>
+    <div class="book" aria-hidden="true">
+      <div class="moonbg"></div>
+      <div class="page"></div>
+      <div class="card house"></div><div class="card tree"></div><div class="card lamp"></div><div class="card stage"></div><div class="card disc"></div>
+    </div>
+    <!-- 頁(入聲，仄)・明(平) -->
+    <h2 id="loadTitle">裁紙摺頁，靜候燈明</h2>
+    <p id="loadText">正在把小巷、錄音室和舞台一張張摺好，第一次打開要等幾秒。</p>
+    <div class="bar2" aria-hidden="true"><i></i></div>
+    <div class="slow" id="loadSlow">紙比較多，再等一下下就好。</div>
+  </div>
+</div>
+
+<div class="end" id="end" hidden>
+  <div>
+    <h2>涓滴成海，處處弦歌</h2>
+    <p>樣張到這裡結束。正式版會在這裡接進網站首頁，極光從這一頁的夜色裡接著亮起來。</p>
+    <button class="primary" id="again">再看一次</button>
+  </div>
+</div>
+
+<script type="module">
+// 先讓 loading 畫面畫出來，再開始抓 three.js、摺紙；摺好且第一幀畫完（著色器編譯完）才淡出
+const loader = document.getElementById('loader');
+const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+frame().then(frame)
+  .then(() => import('./scene.js'))
+  .then(frame).then(frame)
+  .then(() => {
+    document.getElementById('open').disabled = false;
+    loader.classList.add('gone');
+    setTimeout(() => loader.remove(), 1000);
+  })
+  .catch((e) => {
+    loader.classList.add('err');
+    document.getElementById('loadTitle').textContent = '紙摺不起來了';
+    document.getElementById('loadText').textContent = '這台裝置打不開 3D 場景，換一個瀏覽器或電腦試試看。（' + e.message + '）';
+    document.getElementById('loadSlow').remove();
+    console.error(e);
+  });
+</script>
+</body>
+</html>
