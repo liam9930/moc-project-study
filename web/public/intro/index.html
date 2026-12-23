@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#f3ecf7;--dim:#c9bdd6;--glass:rgba(22,14,32,.62);--line:rgba(243,236,247,.16);--lilac:#c08bff;--peach:#ff8a5c;--moon:#ffd9a8}
+:root{color-scheme:dark;--ink:#f4f0fc;--dim:#d4d0f0;--glass:rgba(26,20,64,.62);--line:rgba(201,200,255,.16);--lilac:#c08bff;--peach:#ff8a5c;--moon:#ffd9a8}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1440;color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif}
 canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:2px solid var(--moon);outline-offset:3px}
 .bar{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));z-index:11;pointer-events:none}
 .bar>*{pointer-events:auto}
-.brand{display:flex;align-items:center;gap:10px;font:700 15px/1 "Noto Serif TC",serif;letter-spacing:.04em;text-shadow:0 1px 8px rgba(10,6,20,.8)}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px/1 "Noto Serif TC",serif;letter-spacing:.04em;text-shadow:0 1px 8px rgba(10,8,36,.8)}
 .brand svg{width:26px;height:26px}
 .tools{display:flex;gap:8px}
 .chip{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font-size:14px}
@@ -32,16 +32,16 @@ h2{font-size:clamp(26px,5vw,34px)}
 p{margin:0;color:var(--dim);font-size:16.5px}
 .hint{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font-size:14px;color:var(--moon)}
 .hint svg{width:18px;height:18px}
-.primary{margin-top:18px;min-height:48px;padding:0 28px;border-radius:999px;background:linear-gradient(90deg,var(--lilac),var(--peach));color:#1a0f22;font-weight:700;font-size:17px;box-shadow:0 6px 22px rgba(255,138,92,.3)}
+.primary{margin-top:18px;min-height:48px;padding:0 28px;border-radius:999px;background:linear-gradient(90deg,var(--lilac),var(--peach));color:#160f38;font-weight:700;font-size:17px;box-shadow:0 6px 22px rgba(255,138,92,.3)}
 .primary:disabled{opacity:.55;cursor:progress}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
 .dots{display:flex;gap:7px}
-.dots i{width:7px;height:7px;border-radius:50%;background:rgba(243,236,247,.28);transition:width .3s,background .3s}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(201,200,255,.3);transition:width .3s,background .3s}
 .dots i.on{width:22px;border-radius:4px;background:var(--moon)}
 .nav{display:flex;gap:8px;margin-inline-start:auto}
 .nav button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line)}
 .nav .ico{display:none;width:20px;height:20px}
-#next{background:var(--ink);color:#1a0f22;font-weight:700;border-color:transparent}
+#next{background:var(--ink);color:#160f38;font-weight:700;border-color:transparent}
 /* loading：場景是同步摺的，摺紙時 JS 不會動，所以動畫只用 transform／opacity，交給合成執行緒跑 */
 .loader{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse 80% 60% at 50% 40%,#3b2f7e 0%,#1a1440 58%,#0e0a24 100%);transition:opacity .9s ease,visibility .9s}
 .loader.gone{opacity:0;visibility:hidden}
@@ -57,12 +57,12 @@ p{margin:0;color:var(--dim);font-size:16.5px}
 .card.house{left:28px;bottom:30px;width:62px;height:58px;clip-path:polygon(0 36%,50% 0,100% 36%,100% 100%,0 100%);
   background:linear-gradient(#ffd27a,#ffd27a) 24% 66%/13px 13px no-repeat,linear-gradient(#ffd27a,#ffd27a) 76% 66%/13px 13px no-repeat,linear-gradient(#2f2668,#2f2668) 50% 0/100% 34% no-repeat,#8f7cc8}
 .card.tree{left:100px;bottom:58px;width:34px;height:46px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:#3e5f82;animation-delay:.18s}
-.card.disc{left:146px;bottom:22px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#1d1626 0 7%,#ff8a5c 8% 22%,#1d1626 23% 30%,#2a2236 31% 33%,#1d1626 34%);animation-delay:.36s}
+.card.disc{left:146px;bottom:22px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#15103a 0 7%,#ff8a5c 8% 22%,#15103a 23% 30%,#231b52 31% 33%,#15103a 34%);animation-delay:.36s}
 .card.stage{left:192px;bottom:62px;width:68px;height:44px;border-radius:3px 3px 0 0;
   background:radial-gradient(circle,#ffd9a8 0 2px,transparent 2.6px) 2px 5px/10px 10px repeat-x,repeating-linear-gradient(90deg,#6a4fb6 0 7px,#55409c 7px 14px);animation-delay:.54s}
-.card.lamp{left:134px;bottom:64px;width:5px;height:40px;background:#c9bdd6;border-radius:2px;animation-delay:.27s}
+.card.lamp{left:134px;bottom:64px;width:5px;height:40px;background:#c9c8ff;border-radius:2px;animation-delay:.27s}
 .card.lamp::before{content:"";position:absolute;left:-5px;top:-6px;width:14px;height:10px;border-radius:50%;background:#ffd27a;box-shadow:0 0 14px 4px rgba(255,210,122,.6)}
-.bar2{width:140px;height:3px;margin:18px auto 0;border-radius:3px;background:rgba(243,236,247,.14);overflow:hidden}
+.bar2{width:140px;height:3px;margin:18px auto 0;border-radius:3px;background:rgba(201,200,255,.16);overflow:hidden}
 .bar2 i{display:block;width:40%;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--lilac),var(--peach));animation:slide 1.6s ease-in-out infinite}
 .slow{margin-top:12px;font-size:13px;color:var(--dim);opacity:0;animation:fade .8s ease 9s both}
 .loader.err .card,.loader.err .bar2 i,.loader.err .moonbg{animation:none}
