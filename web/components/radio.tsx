@@ -30,6 +30,10 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   const text = useSearchText();
   // 最後一次由這裡寫進網址的 q：網址變回來時不要拿它蓋掉正在打的字
   const pushed = useRef<string | null>(null);
+  // 開始搜尋前看的範圍：搜尋時改找全部單位、所有年份，清掉搜尋文字再換回來
+  const before = useRef<Pick<WallQuery, "funder" | "year" | "program"> | null>(null);
+  // 目前網址上的條件，給延遲執行的搜尋用，才不會拿舊的條件蓋掉剛改的
+  const latest = useRef(query);
   const [shown, setShown] = useState(PAGE);
 
   const search = useMemo(() => makeSearcher(list), [list]);
@@ -64,8 +68,29 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   const results = useMemo(() => applyQuery(list, query, search), [list, query, search]);
 
   function update(patch: Partial<WallQuery>) {
-    router.replace(`${pathname}${toSearch({ ...query, ...patch })}`, { scroll: false, transitionTypes: [SWAP] });
+    // 先記下新條件，不等網址換好：換頁有動畫，這段時間內再改別的條件才會接著算
+    latest.current = { ...latest.current, ...patch };
+    router.replace(`${pathname}${toSearch(latest.current)}`, { scroll: false, transitionTypes: [SWAP] });
     setShown(PAGE);
+  }
+
+  useEffect(() => {
+    latest.current = query;
+  }, [query]);
+
+  /** 換搜尋文字時一起換的範圍：開始搜尋就找全部單位、所有年份；清空就回到原本的範圍（中途自己改過範圍就不動）。 */
+  function searchPatch(q: string): Partial<WallQuery> {
+    const now = latest.current;
+    if (q && !now.q) {
+      before.current = { funder: now.funder, year: now.year, program: now.program };
+      return { q, funder: ALL, year: null, program: null };
+    }
+    if (!q && now.q) {
+      const back = before.current;
+      before.current = null;
+      if (back && now.funder === ALL && now.year === null && !now.program) return { q, ...back };
+    }
+    return { q };
   }
 
   // 網址的 q 從外面改了（刊頭搜尋送出、上一頁、直接開連結），把文字同步回來
@@ -78,8 +103,9 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   useEffect(() => {
     if (text === query.q) return;
     const t = setTimeout(() => {
+      if (text === latest.current.q) return;
       pushed.current = text;
-      update({ q: text });
+      update(searchPatch(text));
     }, 250);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 只跟著輸入變
@@ -200,7 +226,7 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
           <button
             type="button"
             className="tap ml-3 font-bold text-apricot hover:underline"
-            onClick={() => (setText(""), update({ q: "", program: null, nominated: false }))}
+            onClick={() => (setText(""), update({ ...searchPatch(""), program: null, nominated: false }))}
           >
             清除篩選
           </button>
