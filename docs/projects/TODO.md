@@ -29,11 +29,11 @@
 
 ### 試聽（P0，目前最大缺口）
 
-- [ ] 申請 Spotify client credentials，執行 `scripts/fetch_spotify.py`，產生 `data/listen/spotify_map.csv`（目前是 40 列人工核對的專輯，`note` 是 `manual`）
+- [ ] 申請 Spotify client credentials，執行 `scripts/fetch_spotify.py`，產生 `data/listen/spotify_map.csv`（目前是 61 列人工核對的專輯，`note` 是 `manual`）
 - [ ] 人工檢查補助金額前 200 名的比對結果（企劃書原訂存成 `data/awards/artist_links.csv`，要決定和 `spotify_map.csv` 是否合併成一份）
 - [x] 把對應結果接進 `site/data/*.json`，讓 `web/` 在 build 時讀得到（`artists.json` 的 `spotify`，2026-12-24）
-- [x] 音樂人頁加入 Spotify 嵌入播放器，按下才載入，目前 40 張（2026-12-24）
-- [ ] 找過但 Spotify 連結還沒確認的：大支、青虫 aoi、黃玠瑋、彭佳慧、乩童秩序樂團、Dizparity
+- [x] 音樂人頁加入 Spotify 嵌入播放器，按下才載入，目前 61 張（2026-12-24）
+- [ ] 找過但 Spotify 連結還沒確認的：大支、青虫 aoi、黃玠瑋、彭佳慧、乩童秩序樂團、Dizparity；陳以恆《罐頭塔》找到同名專輯，但發行月份與曲數都和評估表不同（Spotify 2024-11、12 首，評估表 2024-06、14 首）
 - [ ] 鄭宜農《水星》（110 年）：Spotify 上找到的是《水逆》（2022-03，11 首），要確認是不是同一張改名
 - [ ] 電台、首頁也加入 Spotify 嵌入播放器：優先播受補助的那張作品，沒有作品名才退回熱門歌；沒有 Spotify ID 的維持三個平台的搜尋連結
 
