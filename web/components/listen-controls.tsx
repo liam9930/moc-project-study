@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Play } from "lucide-react";
 import { cn } from "cn";
+import { setOpenAlbum } from "@/lib/player-store";
 import { listenLinks } from "@/lib/format";
 import { listenActions, useListen, type NowPlaying } from "@/lib/listen-store";
 
@@ -19,17 +20,20 @@ export function EqBars({ className }: { className?: string }) {
 }
 
 /**
- * 「聽聽看」：還沒有站內播放器，另開 Spotify 搜尋，同時記成「正在聽」。
+ * 「聽聽看」：另開 Spotify 搜尋，同時記成「正在聽」。
+ * 有 albumId（藝人頁、核對過專輯的）就不離開網站，改成展開同一頁的 AlbumPlayer。
  * variant：pill 是白色大按鈕，icon 是目錄列尾的圓形播放鈕。
  * 正在聽的那一組，按鈕換成跳動的光條（網站看不到 Spotify 有沒有在播，所以說「正在聽」，不說「播放中」）。
  */
 export function ListenButton({
   artist,
+  albumId,
   variant = "pill",
   className,
   label = "聽聽看",
 }: {
   artist: NowPlaying;
+  albumId?: string;
   variant?: "pill" | "icon";
   className?: string;
   label?: string;
@@ -56,19 +60,34 @@ export function ListenButton({
       </a>
     );
   }
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      onClick={onClick}
-      className={cn(
-        "press inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-white px-6 font-bold text-ink hover:shadow-[0_0_32px_rgba(255,217,168,.45)]",
-        className,
-      )}
-    >
+  const pill = cn(
+    "press inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-white px-6 font-bold text-ink hover:shadow-[0_0_32px_rgba(255,217,168,.45)]",
+    className,
+  );
+  const face = (
+    <>
       {playing ? <EqBars className="text-base text-flame" /> : <Play className="size-4 fill-current" aria-hidden />}
       {playing ? "正在聽" : label}
+    </>
+  );
+  if (albumId) {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          setOpenAlbum(albumId);
+          onClick();
+        }}
+        className={pill}
+      >
+        {face}
+        <span className="sr-only">：{artist.name}，打開這一頁的播放器</span>
+      </button>
+    );
+  }
+  return (
+    <a href={href} target="_blank" rel="noreferrer" onClick={onClick} className={pill}>
+      {face}
       <span className="sr-only">{playing ? `：${artist.name}，再到 Spotify 聽（另開分頁）` : "（在 Spotify 搜尋，另開分頁）"}</span>
     </a>
   );

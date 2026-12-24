@@ -41,7 +41,7 @@ type RawGrant = {
   announcement: string;
   publishDate: string;
 };
-type RawArtist = { name: string; grants: number[]; shows: Show[]; nominees?: number[]; memberNoms?: (Nomination & { member: string })[] };
+type RawArtist = { name: string; spotify?: { album: string; name: string; grants: number[] }; grants: number[]; shows: Show[]; nominees?: number[]; memberNoms?: (Nomination & { member: string })[] };
 type RawNominee = { name: string; noms: Nomination[] };
 
 function readJson<T>(name: string): T {
@@ -121,6 +121,7 @@ function build(): Built {
       nominated: noms.length > 0,
       won: noms.some((n) => n.winner),
       cells: [...cells.values()],
+      album: a.spotify ? { id: a.spotify.album, name: a.spotify.name, year: toAD(grants[a.spotify.grants[0]].year!) } : null,
       grants: scoped.map(
         ({ g }): GrantRow => ({
           funder: SHORT_BY_NAME.get(g.funder) ?? g.funder,

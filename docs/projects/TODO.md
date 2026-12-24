@@ -29,10 +29,12 @@
 
 ### 試聽（P0，目前最大缺口）
 
-- [ ] 申請 Spotify client credentials，執行 `scripts/fetch_spotify.py`，產生 `data/listen/spotify_map.csv`（目前還沒有這個檔）
+- [ ] 申請 Spotify client credentials，執行 `scripts/fetch_spotify.py`，產生 `data/listen/spotify_map.csv`（目前只有 10 列人工核對的樣品，`note` 是 `manual`）
 - [ ] 人工檢查補助金額前 200 名的比對結果（企劃書原訂存成 `data/awards/artist_links.csv`，要決定和 `spotify_map.csv` 是否合併成一份）
-- [ ] 把對應結果接進 `site/data/*.json`，讓 `web/` 在 build 時讀得到
-- [ ] 電台、藝人頁、首頁加入 Spotify 嵌入播放器：優先播受補助的那張作品，沒有作品名才退回熱門歌；沒有 Spotify ID 的維持三個平台的搜尋連結
+- [x] 把對應結果接進 `site/data/*.json`，讓 `web/` 在 build 時讀得到（`artists.json` 的 `spotify`，2026-12-24）
+- [x] 音樂人頁加入 Spotify 嵌入播放器，按下才載入，先放 10 張樣品（2026-12-24）
+- [ ] 鄭宜農《水星》（110 年）：Spotify 上找到的是《水逆》（2022-03，11 首），要確認是不是同一張改名
+- [ ] 電台、首頁也加入 Spotify 嵌入播放器：優先播受補助的那張作品，沒有作品名才退回熱門歌；沒有 Spotify ID 的維持三個平台的搜尋連結
 
 ### 其他 P0
 

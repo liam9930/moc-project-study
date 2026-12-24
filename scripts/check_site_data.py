@@ -7,6 +7,7 @@
   3. 藝人不重複：名稱不重複，網站用的網址 id（名稱 sha1 前 10 碼，見 web/lib/data.ts 的 artistId）也不重複
   4. 藝人的補助總額等於他名下各案相加；每筆標了藝人的補助都在那位藝人名下，而且只在一位名下
   5. 入圍紀錄引用的補助與入圍者都存在
+  6. Spotify 專輯 id 的格式正確，而且只對到這位藝人名下的補助
 
 執行：python3 scripts/check_site_data.py（在 build_site_data.py 之後）
 """
@@ -147,6 +148,16 @@ if awards:
         bad = [i for i in a.get('nominees', []) if not 0 <= i < len(nominees)]
         if bad:
             fail(f'藝人「{a["name"]}」引用不存在的入圍紀錄 {bad}')
+
+# ---- 6. Spotify 專輯 ----
+for a in artists:
+    sp = a.get('spotify')
+    if not sp:
+        continue
+    if not re.fullmatch(r'[0-9A-Za-z]{22}', sp['album']):
+        fail(f'藝人「{a["name"]}」的 Spotify 專輯 id 格式不對：{sp["album"]!r}')
+    if not sp['name'].strip() or not sp['grants'] or not set(sp['grants']) <= set(a['grants']):
+        fail(f'藝人「{a["name"]}」的 Spotify 專輯沒有名稱，或對到不在他名下的補助')
 
 if errors:
     print(f'網站資料檢查沒有通過，{len(errors)} 個問題：', file=sys.stderr)
