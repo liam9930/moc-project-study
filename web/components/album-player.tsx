@@ -60,7 +60,7 @@ export function AlbumPlayer({ artist, album }: { artist: NowPlaying; album: Albu
         </div>
       )}
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 text-xs text-dim">
-        <p>{open ? "由 Spotify 提供。沒有登入 Spotify 時，可能只能聽到片段。" : "按下後才會連到 Spotify，載入官方播放器。"}</p>
+        <p>{open ? "由 Spotify 提供。用手機或沒有登入時，可能只能聽到片段。" : "按下後才會連到 Spotify，載入官方播放器。"}</p>
         <div className="flex gap-4">
           <a
             href={`https://open.spotify.com/album/${album.id}`}
