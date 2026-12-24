@@ -28,7 +28,7 @@ build 時讀 `../site/data/*.json`（由 `../scripts/build_site_data.py` 產生�
 - `components/`：畫面元件。`site-chrome.tsx` 是刊頭、手機底部選單、播放列；`toc-row.tsx`、`ticket-stub.tsx`、`stat-strip.tsx` 是目錄列、票根、數字列。
 - `components/ui/`：shadcn/ui 產生的元件，用 `pnpm dlx shadcn@latest add <name>` 新增。
 
-還沒有站內播放器：「聽聽看」另開 Spotify 搜尋，同時記成「正在聽」。樂團圖片沒有照片授權，先用自動配色的示意圖。
+在 `data/listen/spotify_map.csv` 核對過專輯的音樂人，音樂人頁有 Spotify 官方嵌入播放器（`components/album-player.tsx`），按下才載入；其他的「聽聽看」另開 Spotify 搜尋。兩種都會記成「正在聽」。樂團圖片沒有照片授權，先用自動配色的示意圖。
 
 ## 套件
 

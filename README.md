@@ -241,7 +241,7 @@ python3 scripts/compare_funders_awards.py   # → funder_matches.csv、nominees_
 - `tenders.json`：音樂相關標案，網站「標案」分頁用，和 `grants.json` 分開。
 - `awards.json`：網站「金曲／金音」分頁用，來自 `data/music_awards/` 的 `summary.json` 與 `funders_summary.json`（比對腳本的產出，改了比對規則要先重跑兩支比對腳本）。每位入圍者對到的補助案用「年度＋金額＋{申請者, 案名}」對回 `grants.json` 的 id（不分欄位順序，因為影視局 107–108 年有欄位錯置；年度容許差一年，因為「赴國外參與國際活動」在 `artist_map.csv` 記的是公告年）。入圍者的補助裡已標了藝人的，就連到該藝人頁，`artists.json` 的 `nominees` 是回指的入圍者索引。
 - `artists.json`：每位藝人（和 `artist_summary.csv` 同一套規則，只算 high / medium）的補助總額、案子與演出。
-- 試聽連結是 Spotify／StreetVoice／YouTube 的搜尋頁，不是確認過的專輯頁。
+- 試聽連結是 Spotify／StreetVoice／YouTube 的搜尋頁，不是確認過的專輯頁。核對過的專輯在 `data/listen/spotify_map.csv`（一位藝人一列），`build_site_data.py` 放進 `artists.json` 的 `spotify`，新版網站的音樂人頁會有嵌入播放器。人工新增：從 Spotify 專輯網址取 `albumId`，`work`、`workYear` 要和補助案一致，兩個信心欄填 `high`，`note` 以 `manual` 開頭（重跑 `fetch_spotify.py` 才不會被洗掉）。
 
 ## 注意
 

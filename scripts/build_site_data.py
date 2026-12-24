@@ -2,7 +2,7 @@
 
 輸出：
   site/data/grants.json   每一筆補助案（含作品、發行、效益說明、試聽搜尋連結）
-  site/data/artists.json  每位藝人：補助總額、案子清單、演出場次
+  site/data/artists.json  每位藝人：補助總額、案子清單、演出場次、Spotify 專輯（有核對過的才有）
   site/data/tenders.json  音樂相關的政府標案（採購），和補助分開，不算進補助總額
   site/data/awards.json   受補助藝人與金曲獎、金音創作獎的重疊（data/music_awards/ 的比對結果）
   site/data/venues.json   售票場館的座標（venues.json 與 data/culture_venues.json），現場頁的地圖用
@@ -304,6 +304,20 @@ for name, a in artists.items():
     a['shows'] = sorted(show_by_artist.get(name, []), key=lambda s: s['start'], reverse=True)
     a['years'] = sorted({grants[i]['year'] for i in a['grants'] if grants[i]['year']})
 
+# Spotify 專輯（data/listen/spotify_map.csv，人工填或 fetch_spotify.py 產生）：只收藝人與作品信心都是 high／medium 的，
+# 而且作品要對得回這位藝人名下的補助案（作品名＋年度）。對不回的只印警告，網站退回搜尋連結。
+SPOTIFY = D / 'listen' / 'spotify_map.csv'
+OK = ('high', 'medium')
+for r in read(SPOTIFY) if SPOTIFY.exists() else []:
+    if not r['albumId'] or r['artistConfidence'] not in OK or r['albumConfidence'] not in OK:
+        continue
+    a = artists.get(r['artist'])
+    ids = [i for i in a['grants'] if grants[i]['work'] == r['work'] and str(grants[i]['year']) == r['workYear']] if a else []
+    if not ids:
+        print(f'警告：spotify_map.csv 的「{r["artist"]}」《{r["work"]}》（{r["workYear"]} 年）對不到補助案，沒有放進網站')
+        continue
+    a['spotify'] = {'album': r['albumId'], 'name': r['albumName'], 'grants': ids}
+
 json.dump(grants, open(OUT / 'grants.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(sorted(artists.values(), key=lambda a: -a['total']), open(OUT / 'artists.json', 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
@@ -384,7 +398,7 @@ with_work = sum(bool(g['work']) for g in grants)
 released = sum(bool(g.get('eval', {}).get('release')) for g in grants)
 print(f'補助案 {len(grants)} 筆，對到效益評估表 {with_eval}，有作品名 {with_work}，有發行年月 {released}')
 print(f'標案 {len(tenders)} 筆，決標金額合計 {sum(t["amount"] for t in tenders):,} 元（不算進補助）')
-print(f'藝人 {len(artists)} 位，有演出紀錄 {sum(bool(a["shows"]) for a in artists.values())} 位')
+print(f'藝人 {len(artists)} 位，有演出紀錄 {sum(bool(a["shows"]) for a in artists.values())} 位，有 Spotify 專輯 {sum("spotify" in a for a in artists.values())} 位')
 if award_stats:
     ns = award_stats['nominees']
     print(f'金曲／金音入圍者 {len(ns)} 位，對到補助 {sum(bool(n["grants"] or n["otherGrants"]) for n in ns)} 位，'

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { cn } from "cn";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AlbumPlayer } from "@/components/album-player";
 import { BandArt } from "@/components/band-art";
 import { FollowButton, HeardButton, ListenButton } from "@/components/listen-controls";
 import { StatStrip } from "@/components/stat-strip";
@@ -74,6 +75,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
   const maxGrant = Math.max(...a.grants.map((g) => g.amount));
   const tag = a.won ? "金曲／金音得獎" : a.nominated ? "金曲／金音入圍過" : null;
   const work = a.work;
+  const album = a.album;
 
   return (
     <>
@@ -97,7 +99,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
             </h1>
           </div>
           <div className="flex w-full gap-2.5 md:w-auto">
-            <ListenButton artist={{ id: a.id, name: a.name, work }} className="flex-1 md:min-w-36" />
+            <ListenButton artist={{ id: a.id, name: a.name, work: album?.name ?? work }} albumId={album?.id} className="flex-1 md:min-w-36" />
             <HeardButton id={a.id} name={a.name} className="flex-1 md:min-w-36" />
           </div>
         </div>
@@ -106,6 +108,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
 
       <div className="mx-auto flex max-w-[90rem] flex-wrap gap-10 px-5 pt-6 md:px-10">
         <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
+          {album && <AlbumPlayer artist={{ id: a.id, name: a.name, work: album.name }} album={album} />}
           <StatStrip
             stats={[
               { ...amountParts(a.total), label: "歷年獲得補助" },
@@ -225,7 +228,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                 </a>
               ))}
             </div>
-            <p className="mt-2 text-xs text-dim">我們還沒對上各平台的音樂人頁面，先帶你去搜尋結果找找。</p>
+            <p className="mt-2 text-xs text-dim">{album ? "想聽更多作品，可以到各平台的搜尋結果找找。" : "我們還沒對上各平台的音樂人頁面，先帶你去搜尋結果找找。"}</p>
           </section>
 
           {a.similar.length > 0 && (

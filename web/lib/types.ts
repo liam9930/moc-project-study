@@ -106,7 +106,11 @@ export type Show = {
 
 export type OtherFunding = { funder: string; amount: number; count: number };
 
+/** 在 Spotify 上核對過的受補助專輯，藝人頁的播放器用。year 是獲得補助的年度（西元）。 */
+export type Album = { id: string; name: string; year: number };
+
 export type ArtistDetail = ArtistSummary & {
+  album: Album | null;
   grants: GrantRow[];
   nominations: Nomination[];
   shows: Show[];

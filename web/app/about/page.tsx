@@ -71,8 +71,8 @@ const SOURCES: { what: string; from: { label: string; href?: string }[]; note: s
   },
   {
     what: "聽聽看",
-    from: [{ label: "Spotify、StreetVoice、YouTube 的搜尋結果" }],
-    note: "還沒有對應到各平台的音樂人頁面，先帶你去搜尋結果。",
+    from: [{ label: "Spotify 嵌入播放器" }, { label: "Spotify、StreetVoice、YouTube 的搜尋結果" }],
+    note: "少數專輯已經核對過，音樂人頁可以直接試聽，按下後才會連到 Spotify。其他的還沒對應到，先帶你去搜尋結果。",
   },
   {
     what: "音樂標案",
