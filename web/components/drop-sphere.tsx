@@ -17,6 +17,11 @@ import { ListenButton } from "@/components/listen-controls";
 
 export type SphereItem = { id: string; name: string };
 
+/**
+ * 卡片原本的設計尺寸。實際排版大小是 --card（量版面後算出來），卡片裡的字、圓角、陰影都照它的比例，
+ * 不用 150px 畫好再縮小：每張卡是一塊獨立的圖層，手機上八十張大圖層會吃光顯示記憶體，
+ * 瀏覽器就會丟掉旁邊的分流帶和支流，看起來像閃爍。
+ */
 const CARD = 150;
 const GOLD = Math.PI * (3 - Math.sqrt(5));
 const TAU = Math.PI * 2;
@@ -97,6 +102,7 @@ export function DropSphere({
     L.born = performance.now();
     let raf = 0;
     let last = 0;
+    let cardPx = 0;
 
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
@@ -121,8 +127,15 @@ export function DropSphere({
       }
 
       const M = Math.max(1, L.items.length);
-      const R = Math.min(W, H) * (W < 720 ? 0.42 : 0.44);
+      // 小螢幕：最背面的卡本來就幾乎看不見，直接收掉，少占圖層
+      const small = W < 720;
+      const R = Math.min(W, H) * (small ? 0.42 : 0.44);
       const size = clamp((R * Math.sqrt((4 * Math.PI) / M) * 0.72) / CARD, 0.3, 0.62);
+      const px = Math.round(size * CARD);
+      if (px !== cardPx) {
+        cardPx = px;
+        el.style.setProperty("--card", `${px}px`);
+      }
       const cy = Math.cos(r.yaw), sy = Math.sin(r.yaw), cp = Math.cos(r.pitch), sp = Math.sin(r.pitch);
       // 一開始從中心長出來
       const grow = still ? 1 : easeOut(clamp((now - L.born) / 1100, 0, 1));
@@ -140,8 +153,8 @@ export function DropSphere({
         // 朝外的角度打個折，背面的卡才不會翻成鏡像
         const ry = (Math.atan2(x1, Math.abs(z2)) * 0.55 * 180) / Math.PI;
         const rx = (Math.asin(clamp(y2, -1, 1)) * 0.55 * 180) / Math.PI;
-        const s = size * (hit ? 1.9 : 1);
-        const o = L.open === it.id ? 0 : hit ? 1 : (0.1 + 0.9 * front ** 3) * (L.landed && !L.spin ? 0.55 : 1);
+        const s = hit ? 1.9 : 1;
+        const o = L.open === it.id ? 0 : hit ? 1 : (small ? clamp((front - 0.25) / 0.15, 0, 1) : 1) * (0.1 + 0.9 * front ** 3) * (L.landed && !L.spin ? 0.55 : 1);
         node.style.transform = `translate3d(${(x1 * rr).toFixed(1)}px,${(y2 * rr).toFixed(1)}px,${(z2 * rr + (hit ? 80 : 0)).toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${s.toFixed(3)})`;
         node.style.opacity = o.toFixed(3);
         node.style.visibility = o < 0.01 ? "hidden" : "visible";
@@ -295,7 +308,7 @@ export function DropSphere({
         role="region"
         aria-label="網站上的音樂人排成一顆球：拖曳轉動，點封面打開"
         className={`relative cursor-grab touch-pan-y overflow-hidden select-none ${className ?? ""}`}
-        style={{ perspective: 1100 }}
+        style={{ perspective: 1100, "--card": `${CARD * 0.35}px` } as React.CSSProperties}
       >
         <div className="absolute inset-0 transform-3d">
           {items.map((it) => (
@@ -308,12 +321,12 @@ export function DropSphere({
               }}
               onClick={() => openCard(it.id)}
               aria-label={it.name}
-              className="absolute top-1/2 left-1/2 overflow-hidden rounded-[10px] text-left opacity-0 shadow-[0_10px_30px_rgba(0,0,0,.45)] backface-hidden focus-visible:outline-2 focus-visible:outline-apricot data-hit:shadow-[0_0_0_3px_#ffd9a8,0_0_48px_rgba(255,217,168,.55)]"
-              style={{ width: CARD, height: CARD, margin: `${-CARD / 2}px 0 0 ${-CARD / 2}px` }}
+              className="absolute top-1/2 left-1/2 overflow-hidden rounded-[calc(var(--card)*0.067)] text-left opacity-0 shadow-[0_calc(var(--card)*0.03)_calc(var(--card)*0.08)_rgba(0,0,0,.45)] md:shadow-[0_calc(var(--card)*0.067)_calc(var(--card)*0.2)_rgba(0,0,0,.45)] backface-hidden focus-visible:outline-2 focus-visible:outline-apricot data-hit:shadow-[0_0_0_calc(var(--card)*0.02)_#ffd9a8,0_0_calc(var(--card)*0.32)_rgba(255,217,168,.55)]"
+              style={{ width: "var(--card)", height: "var(--card)", margin: "calc(var(--card) / -2) 0 0 calc(var(--card) / -2)" }}
             >
               <BandArt name={it.name} className="absolute inset-0" glyphClass="hidden" />
-              <span className="absolute inset-0 flex items-end bg-linear-to-t from-black/60 via-black/10 to-transparent p-3">
-                <span className="line-clamp-3 font-serif text-[2rem] leading-[1.08] font-black text-white [text-shadow:0_2px_10px_rgba(0,0,0,.6)]">{it.name}</span>
+              <span className="absolute inset-0 flex items-end bg-linear-to-t from-black/60 via-black/10 to-transparent p-[calc(var(--card)*0.08)]">
+                <span className="line-clamp-3 font-serif text-[length:calc(var(--card)*0.2133)] leading-[1.08] font-black text-white [text-shadow:0_calc(var(--card)*0.013)_calc(var(--card)*0.067)_rgba(0,0,0,.6)]">{it.name}</span>
               </span>
             </button>
           ))}
