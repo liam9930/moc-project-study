@@ -146,6 +146,8 @@
     /* 頂端的紫色光暈另外畫在 .aurora-glow，才能做視差。
        底色跟開場的夜空一樣越往下越深；html 自己有底色，body 的背景才不會被搬到整張畫布、每個視窗高度重複一次 */
     background: linear-gradient(180deg, #1a1440 0, #1a1440 36rem, #0e0a24 100%);
+    /* 自成一層：負 z-index 的光暈、墨紋、紙紋才會疊在 body 底色之上，不被它蓋掉 */
+    isolation: isolate;
   }
   html {
     @apply font-sans;
@@ -631,6 +633,22 @@ html {
   to {
     transform: translateY(480px);
   }
+}
+
+/* 若隱若現的墨紋（components/ink-backdrop.tsx）：疊在頂端光暈（-z-10）之上、紙紋（-5）之下。
+   透明度刻意壓低，只在夜空上浮出一點排線與墨痕；第一張畫好才淡入，避免閃一下 */
+.ink-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -8;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+.ink-backdrop[data-ready] {
+  opacity: 0.1;
 }
 
 /* ───────── 紙質感（body 加 .paper；大卡片加 .paper-card，重複的小元素不加） ─────────

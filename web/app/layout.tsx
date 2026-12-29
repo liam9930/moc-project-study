@@ -3,6 +3,7 @@ import { SITE_DESCRIPTION, absoluteUrl, jsonLd, rootMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Anton, Inter, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import { AuroraGlow } from "@/components/aurora-glow";
+import { InkBackdrop } from "@/components/ink-backdrop";
 import { PlayerBar, SiteHeader, TabBar } from "@/components/site-chrome";
 import { ISSUE_URL, LAST_YEAR, REPO_URL, SITE_NAME, toAD } from "@/lib/constants";
 import { getArtistList } from "@/lib/data";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="paper relative flex min-h-full flex-col pb-40 md:pb-28">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(WEBSITE_LD) }} />
         <AuroraGlow />
+        <InkBackdrop />
         {/* 夜空的紙紋，和開場立體書同一個材質（globals.css 的 .paper-grain） */}
         <div aria-hidden className="paper-grain" />
         <SiteHeader issue={`VOL. ${toAD(LAST_YEAR)}　ISSUE ${LAST_YEAR}`} />
