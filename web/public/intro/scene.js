@@ -705,7 +705,10 @@ const cam = { from: { ...COVER, t: [...COVER.t] }, to: { ...COVER, t: [...COVER.
 const smooth = (k) => k * k * k * (k * (k * 6 - 15) + 10);
 const tallK = () => (H.frame.tall ? 1.38 : H.frame.aspect < 1.3 ? 1.15 : 1);
 let shadowDirty = true;
-H.setCameraController((time, dt, { camera, target, lights, fitShadow, setFocus }) => {
+// 收場（按「開始探索」）：鏡頭從俯視抬到微微仰望夜空，霧氣變濃，小鎮沉進和網站首頁同色的夜色（haze #1a1440）
+const OUTRO = { t0: -1, dur: 1.2, haze: null };
+const _look = new THREE.Vector3();
+H.setCameraController((time, dt, { camera, target, lights, fitShadow, setFocus, post }) => {
   cam.now = time;
   const k = Math.min(1, Math.max(0, (time - cam.t0) / cam.dur)), e = smooth(k);
   const A = cam.from, B = cam.to, lerp = (a, b) => a + (b - a) * e;
@@ -718,6 +721,17 @@ H.setCameraController((time, dt, { camera, target, lights, fitShadow, setFocus }
   camera.position.set(tx + Math.sin(az) * Math.cos(pitch) * dist + drift, ty + Math.sin(pitch) * dist, tz + Math.cos(az) * Math.cos(pitch) * dist);
   camera.lookAt(target); cam.camX = camera.position.x; cam.camZ = camera.position.z;
   setFocus(tx, ty, tz - (H.frame.tall ? 5 : 0));
+  if (OUTRO.t0 >= 0) {
+    const o = smooth(Math.min(1, (time - OUTRO.t0) / OUTRO.dur));
+    if (!OUTRO.haze) OUTRO.haze = { a: post.o.hazeAmount, s: post.o.hazeStart, e: post.o.hazeEnd };
+    // 視線的仰角從 -47°（俯視）抬到 +8°，鏡頭同時升高一點；方位不變，像是抬頭看月亮
+    const p = (-47 + o * 55) * Math.PI / 180, hx = -Math.sin(az), hz = -Math.cos(az);
+    camera.position.y += o * 10;
+    _look.set(camera.position.x + hx * Math.cos(p) * 100, camera.position.y + Math.sin(p) * 100, camera.position.z + hz * Math.cos(p) * 100);
+    camera.lookAt(_look);
+    const h = OUTRO.haze, lerp2 = (a, b) => a + (b - a) * o;
+    post.o.hazeAmount = lerp2(h.a, 1); post.o.hazeStart = lerp2(h.s, 0); post.o.hazeEnd = lerp2(h.e, 30); post.apply();
+  }
   if (k < 1 || shadowDirty) { fitShadow(lights, target); shadowDirty = k < 1; }
 });
 function flyTo(v, dur = 2.8) {
@@ -829,7 +843,7 @@ function go(n) {
   if (n === 5) { flyTo(FINAL, 4.2); for (let i = 1; i <= 4; i++) openStation(i, 0.4); setLayer(3); }
 }
 $('open').addEventListener('click', async () => { await startAudio(); go(1); });
-$('next').addEventListener('click', () => { if (step === 5) enterSite(); else go(step + 1); });
+$('next').addEventListener('click', () => { if (step === 5) enterSite(true); else go(step + 1); });
 $('prev').addEventListener('click', () => go(step - 1));
 $('skip').addEventListener('click', () => enterSite());
 $('sound').addEventListener('click', () => { setAudio(!audioOn); $('sound').setAttribute('aria-pressed', String(!audioOn)); $('sound').querySelector('span').textContent = audioOn ? '聲音開' : '聲音關'; if (audioOn && !audioStarted) startAudio(); });
@@ -839,9 +853,18 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') go(step - 1);
   else if (e.key === 'Escape') enterSite();
 });
-// 看完或略過：音樂停掉，交給頁面（index.html 的 introDone）決定回首頁還是通知外層的網站
+// 看完或略過：音樂停掉，交給頁面（index.html 的 introDone）決定回首頁還是通知外層的網站。
+// 看完（「開始探索」）先走一段收場：文字卡淡出、鏡頭抬向夜空、新月降下來（index.html 的 body.outro），
+// 0.9 秒後才交棒，接上網站首頁的淡出；略過、Esc、減少動態效果則馬上交棒，想走的人不用多等
 let done = false;
-function enterSite() { if (done) return; done = true; music.stop(); window.introDone?.(); }
+function enterSite(outro = false) {
+  if (done) return; done = true;
+  if (!outro || REDUCED) { music.stop(); window.introDone?.(); return; }
+  document.body.classList.add('outro');
+  if (music.ctx && music.chain) music.chain.master.gain.setTargetAtTime(0, music.ctx.currentTime, 0.35);
+  OUTRO.t0 = cam.now;
+  setTimeout(() => { music.stop(); window.introDone?.(); }, 900);
+}
 
 // 最後的音樂延遲一點才淡出，避免中斷翻頁聲
 H.start();

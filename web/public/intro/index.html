@@ -72,6 +72,15 @@ p{margin:0;color:var(--dim);font-size:16.5px}
 @keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 @keyframes glow{0%,100%{opacity:.85}50%{opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+/* 收場（scene.js 的 enterSite(true) 加上 body.outro）：文字卡和按鈕淡出，新月從畫面上方降進來。
+   月牙用遮罩切（不是疊一個深色圓），背景從小鎮變成夜色的過程中都是真的月牙；光暈加在外層，才會跟著月牙的形狀 */
+.bar,.sheet{transition:opacity .4s ease}
+body.outro .bar,body.outro .sheet{opacity:0;pointer-events:none}
+.outro-moon{position:fixed;left:58%;top:18vh;z-index:3;width:min(18vmin,112px);aspect-ratio:1;pointer-events:none;opacity:0;transform:translateY(-55vh);
+  filter:drop-shadow(0 0 18px rgba(255,217,168,.55)) drop-shadow(0 0 48px rgba(255,190,140,.3))}
+.outro-moon i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 38% 42%,#fff0d8,var(--moon) 60%,#f3c58e);
+  -webkit-mask:radial-gradient(circle at 74% 30%,transparent 0 44%,#000 45%);mask:radial-gradient(circle at 74% 30%,transparent 0 44%,#000 45%)}
+body.outro .outro-moon{opacity:1;transform:none;transition:transform 1.2s cubic-bezier(.2,.75,.25,1) .15s,opacity .6s ease .15s}
 [hidden]{display:none!important}
 /* 手機：字小一號、按鈕改成圓形箭頭，卡片少佔一點畫面 */
 @media (max-width:600px){
@@ -136,6 +145,8 @@ p{margin:0;color:var(--dim);font-size:16.5px}
     </div>
   </div>
 </section>
+
+<div class="outro-moon" aria-hidden="true"><i></i></div>
 
 <div class="loader" id="loader" role="status" aria-live="polite">
   <div>
