@@ -876,10 +876,12 @@ html[data-intro="leaving"] .rise {
    0–0.9 秒：分流帶一段段展開 → 0.25–1.4 秒：支流從分流帶流向球心（描線）→
    0.85 秒起：唱片球從中心展開（drop-sphere 的 delay，GROW_DELAY）→ 1.4 秒：水面的流光、漣漪、水滴按鈕淡入。
    只用 backwards：播完就交回元素自己的樣式，點單位時的透明度轉場照常 */
+/* 分流帶的透明度寫在 inline style（點單位時要變），一般規則蓋不過，要 !important；
+   本地水合快、wait 只有一兩個畫格看不出來，線上等 JS 下載時就會先露出來 */
 [data-show="wait"] .drop-seg,
 [data-show="wait"] .drop-stream,
 [data-show="wait"] .drop-late {
-  opacity: 0;
+  opacity: 0 !important;
 }
 [data-show="play"] .drop-seg {
   animation: drop-seg 0.5s var(--ease-out) backwards;
