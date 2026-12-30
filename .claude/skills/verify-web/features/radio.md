@@ -4,6 +4,7 @@
 
 ## Sub-features
 
+- `radio-default` 沒帶條件就是全部單位、歷年合計。
 - `radio-search-header` 從任何一頁的刊頭搜尋。
 - `radio-search-page` 在音樂人頁邊打邊篩，兩個搜尋框同步。
 - `radio-filter` 依單位、年份、補助類型、入圍篩選。
@@ -16,15 +17,16 @@
 - 主選單的「音樂人」。
 - 刊頭的搜尋框，按 Enter 或「搜尋」。
 - 播放列的「幫我挑一組」，首頁的「全部 N 組」。
-- 直接開 `/radio?funder=ncaf&year=all` 這種網址。
+- 直接開 `/radio?funder=ncaf&year=2024` 這種網址。
 
 ## Driving it with drive.mjs
 
 Preconditions: 基本狀態。
 
+- **預設。** `$D goto /radio`。`$D snapshot` 裡「全部單位」是 `[pressed]`，年份是「歷年合計」。
 - **刊頭搜尋。** `$D goto /river`，`$D fill 大象體操`，`$D press Enter`，`$D wait --url q=大象體操`，`$D wait --text "1 組"`。`$D text 'main ol'` 只有大象體操。
 - **清空。** `$D fill "" --nth 2`，`$D wait --text 再看更多`。兩個搜尋框都空了，組數變回全部。
-- **換單位與年份。** `$D goto "/radio?funder=all"`，`$D click --role button --name 國藝會`，`$D wait --url funder=ncaf`，`$D select 歷年合計 --name 年份`，`$D wait --url year=all`。`$D text 'main p[aria-live]'` 的組數和金額兩次都有變，網址同時留著 `ncaf` 和 `all`。
+- **換單位與年份。** `$D goto /radio`，`$D click --role button --name 國藝會`，`$D wait --url funder=ncaf`，`$D select "2024 年" --name 年份`，`$D wait --url year=2024`。`$D text 'main p[aria-live]'` 的組數和金額兩次都有變，網址同時留著 `ncaf` 和 `2024`。
 - **找不到。** `$D fill 沒有這個人喔喔 --nth 2`，`$D wait --text 找不到人`。`$D click --role button --name 清除篩選`，`$D wait --gone 找不到人`。
 - **隨機。** `$D click --role button --name 幫我挑一組`，`$D wait --url sort=random`。再按一次，`seed` 會變。
 - **證據。** `$D screenshot radio`、`$D errors`。

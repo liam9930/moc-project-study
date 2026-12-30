@@ -51,8 +51,8 @@ export function SiteHeader({ issue }: { issue: string }) {
   const text = useSearchText();
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    // 已經在藝人頁就不用跳頁（打字時已經篩好了）；從其他頁搜尋，預設找全部單位、所有年份
-    if (!onRadio) router.push(`/radio?funder=all&year=all&q=${encodeURIComponent(text.trim())}`);
+    // 已經在藝人頁就不用跳頁（打字時已經篩好了）；從其他頁搜尋，找的是預設的全部單位、所有年份
+    if (!onRadio) router.push(`/radio?q=${encodeURIComponent(text.trim())}`);
   }
   return (
     // 刊頭黏在頂端。縮小時上下留白變少，少掉的高度補成 margin，下面的內容才不會跟著跳

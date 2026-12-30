@@ -1,6 +1,6 @@
 // 歌單牆的篩選與排序。純函式，不碰畫面。
 import Fuse from "fuse.js";
-import { ALL, DEFAULT_FUNDER, FUNDERS, LAST_YEAR, toAD, type FunderChoice } from "./constants";
+import { ALL, FUNDERS, toAD, type FunderChoice } from "./constants";
 import { shortProgram } from "./format";
 import type { ArtistSummary, Cell, FunderStat, OtherGrant } from "./types";
 
@@ -29,16 +29,15 @@ export const SORT_LABELS: Record<SortKey, string> = {
 
 const FUNDER_KEYS = new Set<string>([...FUNDERS.map((f) => f.key), ALL]);
 
-/** 網址：?funder=hakka（沒寫是影視局，all 是全部），?year=2026（沒寫是最新一年，all 是九年合計）。 */
+/** 網址：?funder=hakka、?year=2026，沒寫就是全部單位、歷年合計；舊連結的 all 意思相同，照樣能用。 */
 export function parseQuery(p: URLSearchParams): WallQuery {
   const sort = p.get("sort") as SortKey | null;
   const f = p.get("funder");
-  const y = p.get("year");
-  const ad = Number(y);
+  const ad = Number(p.get("year"));
   const seed = Number(p.get("seed"));
   return {
-    funder: f && FUNDER_KEYS.has(f) ? (f as FunderChoice) : DEFAULT_FUNDER,
-    year: y === "all" ? null : Number.isInteger(ad) && ad > 1911 ? ad - 1911 : LAST_YEAR,
+    funder: f && FUNDER_KEYS.has(f) ? (f as FunderChoice) : ALL,
+    year: Number.isInteger(ad) && ad > 1911 ? ad - 1911 : null,
     q: p.get("q") ?? "",
     program: p.get("program"),
     nominated: p.get("nom") === "1",
@@ -49,9 +48,8 @@ export function parseQuery(p: URLSearchParams): WallQuery {
 
 export function toSearch(q: WallQuery): string {
   const p = new URLSearchParams();
-  if (q.funder !== DEFAULT_FUNDER) p.set("funder", q.funder);
-  if (q.year === null) p.set("year", "all");
-  else if (q.year !== LAST_YEAR) p.set("year", String(toAD(q.year)));
+  if (q.funder !== ALL) p.set("funder", q.funder);
+  if (q.year !== null) p.set("year", String(toAD(q.year)));
   if (q.q) p.set("q", q.q);
   if (q.program) p.set("program", q.program);
   if (q.nominated) p.set("nom", "1");

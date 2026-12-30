@@ -58,8 +58,8 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
   // 網址上已經選了的，還是留著，免得選了卻找不到按鈕
   const funderChips = useMemo(
     () => [
-      ...FUNDERS.filter((f) => f.key === query.funder || list.some((a) => a.cells.some((c) => c.funder === f.key))).map((f) => ({ key: f.key as FunderChoice, name: f.name as string })),
       { key: ALL as FunderChoice, name: "全部單位" },
+      ...FUNDERS.filter((f) => f.key === query.funder || list.some((a) => a.cells.some((c) => c.funder === f.key))).map((f) => ({ key: f.key as FunderChoice, name: f.name as string })),
     ],
     [list, query.funder],
   );
@@ -160,12 +160,12 @@ export function Radio({ list, stats }: { list: ArtistSummary[]; stats: SiteStats
             value={query.year === null ? "all" : String(query.year)}
             onChange={(e) => update({ year: e.target.value === "all" ? null : Number(e.target.value) })}
           >
+            <option value="all">歷年合計</option>
             {years.map((y) => (
               <option key={y} value={y}>
                 {y + 1911} 年
               </option>
             ))}
-            <option value="all">歷年合計</option>
           </select>
         </div>
         <div role="group" aria-label="補助類型" className="-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
