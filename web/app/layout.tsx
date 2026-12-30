@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_DESCRIPTION, absoluteUrl, jsonLd, rootMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { Anton, Inter, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
+import { Anton, Inter } from "next/font/google";
 import { AuroraGlow } from "@/components/aurora-glow";
 import { InkBackdrop } from "@/components/ink-backdrop";
 import { PlayerBar, SiteHeader, TabBar } from "@/components/site-chrome";
@@ -10,9 +10,13 @@ import { getArtistList } from "@/lib/data";
 import { INTRO_REPLAY_HREF } from "@/lib/intro";
 import "./globals.css";
 
-// 中文字型沒有中文子集可預載，preload 關掉，由瀏覽器按需下載。
-const notoSans = Noto_Sans_TC({ variable: "--font-sans", weight: ["400", "500", "700"], preload: false });
-const notoSerif = Noto_Serif_TC({ variable: "--font-noto-serif", weight: ["700", "900"], preload: false });
+// 中文字型（思源黑體、宋體）不走 next/font：它會把幾百段 unicode-range 的 @font-face 寫進網站的 CSS，
+// 壓縮後近 200KB 又會擋住畫面，沒有快取時（第一次來、無痕模式）要等好幾秒才畫得出東西。
+// 改由腳本插入 Google Fonts 的樣式表，不擋畫面：先用系統字，字型到了再換上。
+// 網址和開場導覽（public/intro/index.html）用的一模一樣，兩邊共用快取。字型名稱寫在 globals.css 的 :root。
+const TC_FONT_CSS =
+  "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap";
+const TC_FONT_SCRIPT = `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(TC_FONT_CSS)};document.head.appendChild(l);})();`;
 const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", weight: ["500", "600"], subsets: ["latin"] });
 
@@ -39,9 +43,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // 是刻意的；只略過 <html> 這一層的屬性比對，裡面照常檢查
     <html
       lang="zh-Hant-TW"
-      className={`${notoSans.variable} ${notoSerif.variable} ${anton.variable} ${inter.variable} h-full antialiased`}
+      className={`${anton.variable} ${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <script dangerouslySetInnerHTML={{ __html: TC_FONT_SCRIPT }} />
+        <noscript dangerouslySetInnerHTML={{ __html: `<link rel="stylesheet" href="${TC_FONT_CSS}">` }} />
+      </head>
       <body className="paper relative flex min-h-full flex-col pb-40 md:pb-28">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(WEBSITE_LD) }} />
         <AuroraGlow />

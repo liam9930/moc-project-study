@@ -63,6 +63,7 @@ export default function HomePage() {
         </section>
 
         <StatStrip
+          className="rise rise-3"
           stats={[
             { ...amountParts(latest.total), label: `${toAD(LAST_YEAR)} 年${funder.name}補助` },
             { value: latest.artistCount, label: "組今年獲得補助" },

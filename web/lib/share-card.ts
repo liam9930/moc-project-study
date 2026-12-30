@@ -7,7 +7,7 @@ const H = 1920;
 
 type CardArtist = { name: string; work: string | null };
 
-/** next/font 產生的字型名稱放在 CSS 變數裡（例如 --font-noto-serif），canvas 要用真正的名稱。 */
+/** 字型名稱放在 CSS 變數裡（例如 --font-noto-serif，見 globals.css 與 next/font），canvas 要用真正的名稱。 */
 function family(variable: string, fallback: string): string {
   const v = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
   return v || fallback;
@@ -121,7 +121,7 @@ export async function drawShareCard({
   const more = rest > 0 ? `⋯⋯還有 ${rest} 組` : "";
   const cta = "你也來聽聽 →";
 
-  // canvas 不會自己去下載字型，先把要用到的字載好（next/font 依字分成好幾個檔）
+  // canvas 不會自己去下載字型，先把要用到的字載好（字型依字分成好幾個檔）
   await Promise.all([
     document.fonts.load(`900 48px ${serif}`, siteName + "組" + shown.map((a) => a.name + artGlyph(a.name)).join("")),
     document.fonts.load(`500 36px ${sans}`, lead + more + cta + siteUrl + shown.map((a) => (a.work ? `《${a.work}》` : "")).join("")),

@@ -6,6 +6,12 @@
 
 /* 視覺：D 極光雜誌。深紫黑底、紫到橘漸層、霧面玻璃；字體是思源宋體粗黑大標、Anton 數字、Inter 英文小字。 */
 
+/* 中文字型由 app/layout.tsx 插入 Google Fonts 樣式表（不擋畫面）；還沒到之前先用系統的黑體、宋體 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-noto-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -612,9 +618,12 @@
     width 0.35s var(--ease-out),
     height 0.35s var(--ease-out);
 }
-/* 錨點、scrollIntoView 停下來時別被黏住的刊頭蓋住 */
+/* 錨點、scrollIntoView 停下來時別被黏住的刊頭蓋住。
+   捲軸的位置一律先留好：開場導覽時 html 是 overflow: hidden，收場拿掉後捲軸才冒出來，
+   整頁會往左推一下；換頁時短頁（不用捲）切到長頁也一樣 */
 html {
   scroll-padding-top: 4.5rem;
+  scrollbar-gutter: stable;
 }
 
 /* 全站頂端的紫色光暈（components/aurora-glow.tsx）：捲動時比內容慢一點，滑鼠移動時微微偏移 */
@@ -697,32 +706,94 @@ html {
 /* 目錄列滑過的霧面光維持原樣：試過換成紙片，列表一多就顯得雜亂 */
 
 /* 首頁的開場導覽（components/intro-overlay.tsx）：<html data-intro> 時蓋上整個畫面，
-   底色和導覽的 loading 畫面同一片夜空，iframe 載好之前也不會先看到首頁；看完淡出 */
+   底色和導覽的 loading 畫面同一片夜空，iframe 載好之前也不會先看到首頁 */
 .intro-cover {
   display: none;
 }
-html[data-intro] {
+/* 播放時不能捲（捲動會穿透到底下的首頁），捲軸的位置也不留，導覽才是滿版；
+   一進入收場（leaving）就恢復捲軸。版面只在收場第一幀調整一次，那時夜空還不透明、首頁標題還沒浮上，看不出來 */
+html[data-intro="1"] {
   overflow: hidden;
+  scrollbar-gutter: auto;
 }
 html[data-intro] .intro-cover {
   display: block;
   position: fixed;
-  inset: 0;
+  /* 寬度用 100vw 而不是 inset: 0：收場時捲軸回來，寬度也不變，iframe 裡的 3D 場景才不會在淡出時重新排版 */
+  inset: 0 auto 0 0;
+  width: 100vw;
   z-index: 100;
   background: radial-gradient(ellipse 80% 60% at 50% 40%, #3b2f7e 0%, #1a1440 58%, #0e0a24 100%);
-  transition:
-    opacity 0.9s ease,
-    visibility 0.9s;
 }
-html[data-intro] .intro-cover.intro-leaving {
-  opacity: 0;
-  visibility: hidden;
-}
+/* iframe 由首頁先跑的腳本直接放進 <body>（lib/intro.ts），不在 .intro-cover 裡，自己蓋在夜空上 */
 .intro-frame {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 101;
   display: block;
-  width: 100%;
+  width: 100vw;
   height: 100%;
   border: 0;
+  background: transparent;
+  /* 導覽頁畫出來之前不接滑鼠，點擊穿到底下夜空上的「略過」；導覽通知畫好了，腳本才加上 .ready */
+  pointer-events: none;
+}
+.intro-frame.ready {
+  pointer-events: auto;
+}
+/* 夜空上的「略過」：位置、大小、樣式和導覽頁裡的 .chip#skip 一樣（public/intro/index.html），
+   導覽畫出來後剛好被它蓋住。數值照抄導覽頁，Tailwind 沒有對應的 */
+.intro-skip {
+  position: absolute;
+  top: 14px;
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(201, 200, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(26, 20, 64, 0.62);
+  backdrop-filter: blur(10px);
+  color: #f4f0fc;
+  font-size: 14px;
+  cursor: pointer;
+}
+.intro-skip:focus-visible {
+  outline: 2px solid #ffd9a8;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .intro-skip {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+/* 收場（腳本把 data-intro 改成 leaving）分三段接力，不要同時淡出，否則一眨眼就沒了：
+   1. 0–0.6 秒：立體書沉進同色的夜空
+   2. 0.45–1.35 秒：夜空化開，露出首頁
+   3. 0.6 秒起：首頁標題一層層浮上（.rise 在導覽播放時停在起點，見下面） */
+html[data-intro="leaving"] .intro-frame {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.6s ease-in,
+    visibility 0s 0.6s;
+}
+html[data-intro="leaving"] .intro-cover {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.9s ease-out 0.45s,
+    visibility 0s 1.35s;
+}
+/* 首頁的進場動畫：導覽播放時暫停在起點（透明、偏下、模糊），收場才播；
+   最晚一層 0.6 + 0.27 + 0.9 ≈ 1.77 秒播完，腳本 1.8 秒才拿掉 data-intro，延遲改回來時不會跳 */
+html[data-intro="1"] .rise {
+  animation-play-state: paused;
+}
+html[data-intro="leaving"] .rise {
+  animation-delay: calc(600ms + var(--i, 0) * 90ms);
 }
 
 /* 我的：聽過的作品一張張翻開（components/flip-card.tsx）。

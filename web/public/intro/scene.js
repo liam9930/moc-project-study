@@ -63,6 +63,10 @@ const H = createHarness({
   moods: { ...MOODS, violet: MOOD }, mood: 'violet', autoOpen: false, roam: true, crossTurn: 30,
 });
 const { THREE } = H;
+// 摺紙是同步的，一口氣摺完會卡住主執行緒好幾秒，loading 時按「略過」沒反應（首頁和這頁同源，連外層也一起卡）。
+// 每摺一段就看看時間，超過 50ms 讓出一下，按鈕才接得到。模組頂層可以 await，index.html 的 import() 會等全部摺完
+let lastBreath = performance.now();
+const breathe = async () => { if (performance.now() - lastBreath < 50) return; await new Promise((r) => setTimeout(r, 0)); lastBreath = performance.now(); };
 const D = P2.draw2;
 let rnd = P2.rng(11);
 const between = (a, b) => a + rnd() * (b - a);
@@ -155,6 +159,7 @@ H.printGround(({ g, ppu, X, Z, rnd: r, washes, torn, bandOf, drifts, water }) =>
   });
 });
 
+await breathe();
 // ---- 共用的印刷手法 ----------------------------------------------------------------------------------------------
 const finish = (P, k = 0.35) => { P.marks('dot', { color: '#20142a', alpha: 0.1, size: 0.025, density: 0.4 }); P.innerShade('#1e1430', { alpha: k, blurPx: 8 }); };
 const paintParts = (draw, glow = null, k = 0.32) => (P) => { P.parts((g, ink) => draw(g, ink)); if (glow) P.glow((g) => glow(g)); finish(P, k); };
@@ -217,6 +222,7 @@ forceStation = 1;
     { paper: H.paper, seed: 75, thickness: 0.06, edgeWidth: 0.05, folds: ['bottom'], pxPerUnit: 48, back: 'kraft', paint: (P) => { P.gradient('#d8d2e4', '#a49cb8'); P.marks('stripe', { color: '#7f7698', alpha: 0.35, size: 0.12 }); finish(P); } });
   tank.position.set(1.4, -0.3, 0); node.userData.ridge.add(tank);
 }
+await breathe();
 // 窗邊抱吉他的人（坐在凳子上）
 {
   const draw = (g, ink) => {
@@ -235,6 +241,7 @@ forceStation = 1;
   put(...piece(draw, { w: 3.8, h: 3.7, name: 'guitarist' }), { x: 17.2, z: 3.4, scale: 1.05 });
   mark(17.2, 3.4, 1.6);
 }
+await breathe();
 // 腳邊的樂譜紙、小桌、桌燈
 {
   const sheetDraw = (g, ink) => { g.fillStyle = ink(C.cream); D.poly(g, [[-0.7, 0], [0.6, 0], [0.75, 1.0], [-0.55, 1.05]]); g.fillStyle = ink(P2.shade(C.cream, -0.06)); D.poly(g, [[-0.3, 0], [0.9, 0.05], [0.95, 0.9], [-0.25, 0.85]]);
@@ -249,6 +256,7 @@ forceStation = 1;
   mark(19.3, 3.9, 1.0);
 }
 
+await breathe();
 // ---- 第二站：錄音室 --------------------------------------------------------------------------------------------
 forceStation = 2;
 {
@@ -281,6 +289,7 @@ forceStation = 2;
   glowable(h.group, 1.4, 2, 0.6);
   mark(x, z, 5.6);
 }
+await breathe();
 // 錄音室門口的小小演奏會：有人吹薩克斯風，有人放唱片，有人坐在凳子上聽
 {
   // 吹薩克斯風的人
@@ -335,6 +344,7 @@ forceStation = 2;
   for (const [sx, sz] of [[-12.2, -4.2], [-11.0, -3.4]]) { put(...piece(spk, { w: 1.3, h: 2.0, name: 'speaker' }), { x: sx, z: sz, scale: sx < -12 ? 1.1 : 0.85 }); mark(sx, sz, 0.9); }
 }
 
+await breathe();
 // ---- 第三站：舞台 -----------------------------------------------------------------------------------------------
 forceStation = 3;
 let stageDeck = null, stageH = null;
@@ -348,6 +358,7 @@ let stageDeck = null, stageH = null;
   stageDeck = node.userData.deck;
   mark(x, z - d / 2, 8.5);
 }
+await breathe();
 // 舞台背板：紫色布幕、一串小燈泡、一彎月亮
 {
   const W = 15, Hh = 6.2;
@@ -368,6 +379,7 @@ let stageDeck = null, stageH = null;
   const h = put(pts, paint, { x: -21, z: -39.4, yaw: 0, level: true });
   glowable(h.group, 1.5, 3, 1.4);
 }
+await breathe();
 // 台上的人：主唱、吉他手、鼓手、鍵盤手（站在舞台的台面上）
 {
   const base = stageH.order + 0.4;
@@ -401,6 +413,7 @@ let stageDeck = null, stageH = null;
 lampAt(-24, 5.5, -30.5, 1.1, 16, 3, 1.2);
 lampAt(-17.5, 5.5, -30.5, 1.1, 16, 3, 1.5);
 
+await breathe();
 // ---- 第四站：台下的聽眾，每人手上一盞燈 --------------------------------------------------------------------------
 forceStation = 4;
 const LANTERNS = [];
@@ -424,6 +437,7 @@ const LANTERNS = [];
 lampAt(-26, 3.2, -27, 0.7, 10, 4, 1.4);
 lampAt(-16, 3.2, -27.5, 0.7, 10, 4, 2.4);
 
+await breathe();
 // ---- 巷子兩側：成群的街景 ---------------------------------------------------------------------------------------
 forceStation = 0;
 rnd = P2.rng(202);
@@ -447,12 +461,14 @@ const banyan = crossV(5, (i) => {
   };
   return [pts, paint];
 });
+await breathe();
 const palm = crossV(3, (i) => {
   const h = 8 + i;
   const pts = P2.fromDrawing((g) => { D.rect(g, -0.2, 0, 0.4, h * 0.8); for (let k = 0; k < 7; k++) { const a = Math.PI * (0.08 + k * 0.14); D.poly(g, [[0, h * 0.8], [Math.cos(a) * h * 0.32 - 0.15, h * 0.8 + Math.sin(a) * h * 0.18], [Math.cos(a) * h * 0.34, h * 0.8 + Math.sin(a) * h * 0.18 - 0.4], [0.1, h * 0.78]]); } }, { w: h * 0.75, h: h * 1.02, name: 'palm' });
   const paint = (P) => { P.gradient(C.sage, P2.shade(C.teal, -0.15)); P.layer((g) => g.fillRect(-0.2, 0, 0.4, h * 0.8), '#7a6a5a', { lip: 0.7 }); P.marks('stripe', { color: '#5a4a3a', alpha: 0.4, size: 0.04, region: { ...P.box, x0: -0.2, x1: 0.2, y1: h * 0.8 } }); P.marks('tick', { color: P2.shade(C.sageL, 0.1), alpha: 0.5, size: 0.06, region: { ...P.box, y0: h * 0.78 } }); finish(P); };
   return [pts, paint];
 });
+await breathe();
 const pot = variants(5, (i) => {
   const w = 1.4 + i * 0.2, leaf = [C.sage, C.teal, '#7a9a6a', C.sageL, '#5f7a62'][i], potC = [C.brick, '#c98a6a', C.cream, '#8a7aa8', C.flame][i];
   const dr = (g, ink) => { g.fillStyle = ink(leaf); D.ell(g, 0, 1.05, w * 0.5, 0.75); D.ell(g, -w * 0.28, 1.35, w * 0.25, 0.45); D.ell(g, w * 0.25, 1.4, w * 0.22, 0.5);
@@ -460,12 +476,14 @@ const pot = variants(5, (i) => {
     g.fillStyle = ink(potC); D.poly(g, [[-w * 0.36, 0.75], [w * 0.36, 0.75], [w * 0.28, 0], [-w * 0.28, 0]]); g.fillStyle = ink(P2.shade(potC, -0.15)); D.rect(g, -w * 0.38, 0.68, w * 0.76, 0.14); };
   return piece(dr, { w: w * 1.1, h: 2.1, name: 'pot' });
 });
+await breathe();
 const bush = variants(5, (i) => {
   const w = 3.2 + i * 0.4, col = [C.teal, C.sage, '#5a7468', '#6a8676', '#4f6a62'][i];
   const pts = P2.roughen(P2.shape.mound(P2.rng(80 + i), { w, h: w * 0.48, lobes: 6, depth: 0.2 }), P2.rng(90 + i));
   const paint = (P) => { P.gradient(P2.shade(col, 0.08), P2.shade(col, -0.18)); P.marks('leaf', { color: P2.shade(col, 0.25), alpha: 0.75, size: 0.16 }); P.marks('dab', { color: i % 2 ? C.moon : '#d99ab0', alpha: 0.7, size: 0.07, density: 0.25 }); finish(P, 0.4); };
   return [pts, paint];
 });
+await breathe();
 const scooter = variants(3, (i) => {
   const body = [C.cream, '#9fb4d8', C.flame][i];
   const dr = (g, ink) => { g.fillStyle = ink('#2a2232'); D.ell(g, -0.95, 0.38, 0.38, 0.38); D.ell(g, 1.0, 0.38, 0.38, 0.38);
@@ -474,27 +492,32 @@ const scooter = variants(3, (i) => {
     g.fillStyle = ink(C.moon, 'print'); D.ell(g, 1.05, 1.42, 0.08, 0.06); g.fillStyle = ink('#6a6080', 'print'); D.ell(g, -0.95, 0.38, 0.14, 0.14); D.ell(g, 1.0, 0.38, 0.14, 0.14); };
   return piece(dr, { w: 3.0, h: 1.8, name: 'scooter' });
 });
+await breathe();
 const mailbox = variants(1, () => {
   const dr = (g, ink) => { for (const [mx, col] of [[-0.36, C.green], [0.36, C.red]]) { g.fillStyle = ink(col); D.rect(g, mx - 0.38, 0, 0.76, 1.6, 0.1); D.ell(g, mx, 1.6, 0.38, 0.24); g.fillStyle = ink(P2.shade(col, -0.3)); D.rect(g, mx - 0.25, 1.15, 0.5, 0.08); g.fillStyle = ink(C.cream, 'print'); D.rect(g, mx - 0.2, 0.75, 0.4, 0.18); } };
   return piece(dr, { w: 1.8, h: 1.9, name: 'mailbox' });
 });
+await breathe();
 const bench = variants(2, (i) => {
   const wood = ['#9a6a4a', '#7a5a7a'][i];
   const dr = (g, ink) => { g.fillStyle = ink('#3a2e4a'); D.rect(g, -1.2, 0, 0.12, 0.8); D.rect(g, 1.08, 0, 0.12, 0.8); g.fillStyle = ink(wood); D.rect(g, -1.4, 0.7, 2.8, 0.18, 0.04); D.rect(g, -1.4, 1.05, 2.8, 0.16, 0.04); D.rect(g, -1.4, 1.35, 2.8, 0.16, 0.04); g.fillStyle = ink('#3a2e4a'); D.rect(g, -1.25, 0.8, 0.1, 0.7); D.rect(g, 1.15, 0.8, 0.1, 0.7); };
   return piece(dr, { w: 3.0, h: 1.6, name: 'bench' });
 });
+await breathe();
 const cat = variants(2, (i) => {
   const fur = ['#d98a3e', '#4a4058'][i];
   const dr = (g, ink) => { g.fillStyle = ink(fur); D.ell(g, 0, 0.42, 0.55, 0.38); D.ell(g, 0.45, 0.85, 0.28, 0.26); D.poly(g, [[0.25, 1.0], [0.32, 1.25], [0.42, 1.05]]); D.poly(g, [[0.5, 1.05], [0.62, 1.28], [0.68, 1.02]]); D.poly(g, [[-0.5, 0.35], [-0.95, 0.75], [-0.85, 0.82], [-0.42, 0.5]]); D.rect(g, -0.4, 0, 0.8, 0.3, 0.1);
     g.fillStyle = ink(C.moon, 'print'); D.ell(g, 0.4, 0.88, 0.05, 0.035); D.ell(g, 0.56, 0.88, 0.05, 0.035); };
   return piece(dr, { w: 2.0, h: 1.35, name: 'cat' });
 });
+await breathe();
 const wall = variants(3, (i) => {
   const w = 4 + i;
   const pts = P2.fromDrawing((g) => { D.rect(g, -w / 2, 0, w, 1.1); for (let k = 0; k < Math.floor(w / 0.9); k++) D.rect(g, -w / 2 + k * 0.9 + 0.1, 1.0, 0.6, 0.35); }, { w: w + 0.2, h: 1.5, name: 'wall' });
   const paint = (P) => { P.gradient('#c9a090', '#a47a6a'); P.marks('brick', { color: '#6a4038', alpha: 0.45, size: 0.09 }); P.marks('leaf', { color: C.sage, alpha: 0.6, size: 0.1, density: 0.25, region: { ...P.box, y0: 0.7 } }); finish(P); };
   return [pts, paint];
 });
+await breathe();
 const vending = variants(2, (i) => {
   const col = ['#d65a4a', '#4a7ab0'][i];
   const dr = (g, ink) => { g.fillStyle = ink(col); D.rect(g, -0.65, 0, 1.3, 2.6, 0.06); g.fillStyle = ink(C.window); D.rect(g, -0.5, 1.2, 0.8, 1.2, 0.03); g.fillStyle = ink('#2a2232'); D.rect(g, -0.5, 0.3, 0.8, 0.3); D.rect(g, 0.38, 1.4, 0.15, 0.4);
@@ -502,6 +525,7 @@ const vending = variants(2, (i) => {
   const [pts, paint0] = piece(dr, { w: 1.4, h: 2.7, name: 'vending' });
   return [pts, (P) => { paint0(P); P.glow((g) => g.fillRect(-0.5, 1.2, 0.8, 1.2)); }];
 });
+await breathe();
 const signV = variants(3, (i) => {
   const col = [C.flame, C.apricot, '#d99ab0'][i];
   const dr = (g, ink) => { g.fillStyle = ink('#3a2e4a'); D.rect(g, -0.08, 0, 0.16, 2.0); g.fillStyle = ink(col); D.rect(g, -0.42, 1.8, 0.84, 2.4, 0.06); g.fillStyle = ink(C.cream); D.rect(g, -0.3, 1.95, 0.6, 2.1, 0.04);
@@ -509,12 +533,15 @@ const signV = variants(3, (i) => {
   const [pts, paint0] = piece(dr, { w: 1.0, h: 4.3, name: 'sign' });
   return [pts, (P) => { paint0(P); P.glow((g) => g.fillRect(-0.3, 1.95, 0.6, 2.1)); }];
 });
+await breathe();
 const lampPost = variants(1, () => {
   const dr = (g, ink) => { g.fillStyle = ink('#2e2440'); D.rect(g, -0.08, 0, 0.16, 4.2); D.rect(g, -0.25, 0, 0.5, 0.2); D.poly(g, [[0, 4.1], [0.9, 4.35], [0.9, 4.45], [0, 4.25]]);
     g.fillStyle = ink(C.window); D.ell(g, 0.9, 4.2, 0.26, 0.16); };
   const [pts, paint0] = piece(dr, { w: 2.5, h: 4.6, name: 'lamp post' });
   return [pts, (P) => { paint0(P); P.glow((g) => { g.beginPath(); g.ellipse(0.9, 4.2, 0.24, 0.15, 0, 0, 7); g.fill(); }); }];
 });
+await breathe();
+await breathe();
 // 店屋：遠一點的街廓，二樓有窗、一樓有騎樓的燈
 function shophouse(x, z, yaw, i) {
   const w = 4.2 + (i % 3) * 0.8, d = 3.4, wallH = 4.4 + (i % 2) * 1.2, roofH = 0.7;
@@ -535,6 +562,7 @@ function shophouse(x, z, yaw, i) {
   return h;
 }
 
+await breathe();
 // 看得到的範圍：每一站的鏡頭和最後的全景（橫式與這個視窗的比例）
 const camFor = (v, fov, aspect) => { const c = new THREE.PerspectiveCamera(fov, aspect, 1, 800); const p = 47 * Math.PI / 180, a = v.az * Math.PI / 180; c.position.set(v.t[0] + Math.sin(a) * Math.cos(p) * v.dist, v.t[1] + Math.sin(p) * v.dist, v.t[2] + Math.cos(a) * Math.cos(p) * v.dist); c.lookAt(...v.t); c.updateMatrixWorld(); return c; };
 const VIEWS = [...S.map((s) => s.view), FINAL, COVER];
@@ -544,10 +572,11 @@ const _v = new THREE.Vector3();
 const seen = (x, z, m = 0.1, y = 1) => cams.some((c) => { _v.set(x, y, z).project(c); return Math.abs(_v.x) < 1 + m && _v.y > -1 - m * 2 && _v.y < 1 + m; });
 const nearSeen = (x, z, m = 0.1) => cams.slice(0, 8).some((c) => { _v.set(x, 1, z).project(c); return Math.abs(_v.x) < 1 + m && _v.y > -1 - m * 2 && _v.y < 1 + m; });
 
+await breathe();
 // 手擺的地標：店屋沿著巷子的外側排，路燈沿著巷子
 {
   const rows = [[29, 22, -0.45], [35, 13, -0.4], [7, 12, 0.1], [12, 17, 0.25], [28, -8, -0.25], [-14, -16, 0.35], [6, -16, -0.2], [12, -12, -0.15], [-18, -9, 0.25], [-30, -20, 0.3], [-2, -26, -0.1], [-34, -42, 0.15], [-9, -43, -0.1], [-38, -30, 0.35], [2, 22, 0.1], [40, 2, -0.35], [-26, 2, 0.2], [18, -24, -0.2], [-42, -8, 0.3], [24, 30, -0.2]];
-  rows.forEach(([x, z, yaw], i) => { if (free(x, z, 2.5) && seen(x, z, 0.05, 3)) shophouse(x, z, yaw, i); });
+  for (const [i, [x, z, yaw]] of rows.entries()) { await breathe(); if (free(x, z, 2.5) && seen(x, z, 0.05, 3)) shophouse(x, z, yaw, i); }
   for (let i = 10; i < LANE.pts.length - 6; i += 24) {
     const [x, z] = LANE.pts[i], [bx, bz] = LANE.pts[i + 1], tx = bx - x, tz = bz - z, n = Math.hypot(tx, tz), sd = (i / 24) % 2 ? 1 : -1;
     const px = x - tz / n * 2.7 * sd, pz = z + tx / n * 2.7 * sd;
@@ -560,6 +589,7 @@ lampAt(16.2, 4.6, 7.5, 1.0, 13, 1, 0.35);   // 小屋前巷口的路燈
 lampAt(-3.0, 4.4, -2.0, 0.9, 12, 2, 0.6);   // 錄音室門口
 { const h = stamp(lampPost, { x: 15.6, z: 7.2, yaw: 0.1, scale: 1.1, station: 1 }); glowable(h.group, 1.6, 1, 0.2); mark(15.6, 7.2, 0.8); }
 { const h = stamp(lampPost, { x: -2.6, z: -1.6, yaw: -0.1, scale: 1.05, station: 2 }); glowable(h.group, 1.6, 2, 0.4); mark(-2.6, -1.6, 0.8); }
+await breathe();
 // 每站門口的小景（2–3 種不同的東西）
 for (const [x, z, kinds] of [[24.6, 4.0, ['pot', 'cat', 'pot']], [12.6, 1.5, ['scooter', 'pot']], [-11.8, -1.0, ['bench', 'pot']], [1.4, -9.5, ['vending', 'pot', 'mailbox']], [-31.5, -29.0, ['pot', 'bench']], [-10.5, -30.0, ['vending', 'cat']], [9.5, 5.5, ['mailbox', 'pot']]]) {
   clusterLayout(x, z, { n: kinds.length, size: 3.2, seed: Math.round(x * 13 + z * 7) & 1023 }).forEach((c, i) => {
@@ -570,6 +600,7 @@ for (const [x, z, kinds] of [[24.6, 4.0, ['pot', 'cat', 'pot']], [12.6, 1.5, ['s
     mark(c.x, c.z, 1.0);
   });
 }
+await breathe();
 // 填滿：慢慢變化的雜訊決定樹（高）、成群的小物（中）、空地（低），只放看得到的地方
 {
   const cellSeed = (gx, gz, salt) => (Math.imul(Math.round(gx * 10), 73856093) ^ Math.imul(Math.round(gz * 10), 19349663) ^ Math.imul(salt, 83492791)) >>> 0;
@@ -579,6 +610,7 @@ for (const [x, z, kinds] of [[24.6, 4.0, ['pot', 'cat', 'pot']], [12.6, 1.5, ['s
   const DRESS = ['bush', 'bush', 'pot', 'pot', 'wall', 'scooter', 'bench', 'sign', 'cat', 'mailbox', 'vending'];
   const CAP = { cat: 3, mailbox: 3, vending: 4, sign: 6, bench: 5, scooter: 6 }, used = {};
   for (let gz = -70; gz <= 38; gz += 4.4) for (let gx = -66; gx <= 62; gx += 4.4) {
+    await breathe();
     rnd = P2.rng(cellSeed(gx, gz, 19));
     const near = nearSeen(gx, gz, 0.15);
     if (!near && rnd() < 0.35) continue;           // 只在全景裡看得到的地方，放疏一點
@@ -610,6 +642,7 @@ for (const [x, z, kinds] of [[24.6, 4.0, ['pot', 'cat', 'pot']], [12.6, 1.5, ['s
   }
 }
 
+await breathe();
 // ---- 飄起來的紙音符（從屋頂、錄音室、舞台背後冒出來，到高處縮掉） ------------------------------------------------------
 const NOTE_PTS = P2.fromDrawing((g) => { D.ell(g, -0.15, 0.22, 0.26, 0.19, -0.4); D.rect(g, 0.04, 0.22, 0.09, 0.95); D.poly(g, [[0.08, 1.17], [0.5, 0.86], [0.46, 0.72], [0.1, 0.95]]); }, { w: 1.0, h: 1.3, name: 'note' });
 const notes = [];
@@ -624,6 +657,7 @@ const notes = [];
   }
 }
 
+await breathe();
 // ---- 河上的紙水燈：第二站起從上游一盞盞漂下來，流到舞台旁的池子 ------------------------------------------------
 const riverAt = (d) => { let acc = 0; const P = RIVER.pts; for (let i = 1; i < P.length; i++) { const L = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (acc + L >= d) { const t = (d - acc) / L; return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * t, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * t]; } acc += L; } return P[P.length - 1]; };
 const floats = [];

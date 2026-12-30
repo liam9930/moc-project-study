@@ -8,7 +8,9 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<!-- 字型樣式表不擋畫面：先用系統字把 loading 畫出來，字型到了再換上（media=print 載完才改成 all） -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:dark;--ink:#f4f0fc;--dim:#d4d0f0;--glass:rgba(26,20,64,.62);--line:rgba(201,200,255,.16);--lilac:#c08bff;--peach:#ff8a5c;--moon:#ffd9a8}
 *{box-sizing:border-box;min-width:0}
@@ -92,6 +94,13 @@ p{margin:0;color:var(--dim);font-size:16.5px}
 @media (prefers-reduced-motion:reduce){.moonbg,.bar2 i{animation:none}.card{animation:none;transform:none}.slow{animation:none;opacity:1}.sheet,.dots i{transition:none}}
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+<!-- loading 畫面畫出來的同時先下載場景用的程式（不擋畫面），等到要摺紙時就不用再等網路 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js">
+<link rel="modulepreload" href="./scene.js">
+<link rel="modulepreload" href="./harness.js">
+<link rel="modulepreload" href="./papercraft/lib/paperkit-3d.js">
 </head>
 <body>
 <header class="bar">
@@ -143,6 +152,10 @@ p{margin:0;color:var(--dim);font-size:16.5px}
   </div>
 </div>
 
+<script>
+// 嵌在網站首頁裡（iframe）：畫面畫出來了就通知外層，外層才把滑鼠交給這頁（在那之前點的是外層夜空上的「略過」）
+if (window.parent !== window) requestAnimationFrame(() => requestAnimationFrame(() => window.parent.postMessage({ type: 'intro-ready' }, location.origin)));
+</script>
 <script type="module">
 // 看完或略過：嵌在網站首頁裡（iframe）就通知外層淡出；直接開這一頁就回首頁。摺紙還沒好也能略過
 let finished = false;
