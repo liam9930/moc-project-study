@@ -40,11 +40,16 @@ function fib(k: number, m: number) {
 export function DropSphere({
   items,
   land,
+  hold = false,
+  delay = 0,
   className,
 }: {
   items: SphereItem[];
   /** 水滴落在誰身上；n 每滴一次加一，同一組被滴到兩次也會再轉一次 */
   land: { id: string; n: number } | null;
+  /** 先藏著不展開（外面的開場還沒輪到球）；放開後過 delay 毫秒才從中心長出來 */
+  hold?: boolean;
+  delay?: number;
   className?: string;
 }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -67,12 +72,18 @@ export function DropSphere({
     dragged: false,
     srcRect: null as DOMRect | null,
     closing: false,
-    born: 0,
+    /** 開始展開的時間；Infinity＝還藏著 */
+    born: Infinity,
   });
 
   useLayoutEffect(() => {
     live.current.items = items;
   }, [items]);
+
+  // 放開了才開始展開（減少動態效果時不等）
+  useEffect(() => {
+    live.current.born = hold ? Infinity : performance.now() + (reduced() ? 0 : delay);
+  }, [hold, delay]);
 
   // 水滴落地：算出讓那張轉到正前方的角度，多繞一圈半再停下
   useEffect(() => {
@@ -99,7 +110,6 @@ export function DropSphere({
     const el = stage.current;
     if (!el) return;
     const L = live.current;
-    L.born = performance.now();
     let raf = 0;
     let last = 0;
     let cardPx = 0;
@@ -137,8 +147,9 @@ export function DropSphere({
         el.style.setProperty("--card", `${px}px`);
       }
       const cy = Math.cos(r.yaw), sy = Math.sin(r.yaw), cp = Math.cos(r.pitch), sp = Math.sin(r.pitch);
-      // 一開始從中心長出來
-      const grow = still ? 1 : easeOut(clamp((now - L.born) / 1100, 0, 1));
+      // 一開始從中心長出來；還藏著（born＝Infinity）就是 0。卡片邊長邊淡入，才不會先在中心疊成一團
+      const grow = L.born === Infinity ? 0 : still ? 1 : easeOut(clamp((now - L.born) / 1100, 0, 1));
+      const fade = clamp(grow * 2.5, 0, 1);
       L.items.forEach((it, k) => {
         const node = nodes.current.get(it.id);
         if (!node) return;
@@ -149,12 +160,15 @@ export function DropSphere({
         const z2 = p.y * sp + z1 * cp;
         const front = (z2 + 1) / 2;
         const hit = L.landed === it.id && !L.spin;
-        const rr = R * grow;
+        // 從四成半徑長出來，不從一個點：一百多張卡擠在中心會互相穿插，瀏覽器每幀要把它們切碎再排前後
+        // （preserve-3d 的深度排序），合成器一幀要畫 50–60ms，正好卡在支流流到球心的時候。
+        // 實測起點 0 → 畫格間隔最長 64ms；0.4 → 沒有超過 25ms 的
+        const rr = R * (0.4 + 0.6 * grow);
         // 朝外的角度打個折，背面的卡才不會翻成鏡像
         const ry = (Math.atan2(x1, Math.abs(z2)) * 0.55 * 180) / Math.PI;
         const rx = (Math.asin(clamp(y2, -1, 1)) * 0.55 * 180) / Math.PI;
         const s = hit ? 1.9 : 1;
-        const o = L.open === it.id ? 0 : hit ? 1 : (small ? clamp((front - 0.25) / 0.15, 0, 1) : 1) * (0.1 + 0.9 * front ** 3) * (L.landed && !L.spin ? 0.55 : 1);
+        const o = fade * (L.open === it.id ? 0 : hit ? 1 : (small ? clamp((front - 0.25) / 0.15, 0, 1) : 1) * (0.1 + 0.9 * front ** 3) * (L.landed && !L.spin ? 0.55 : 1));
         node.style.transform = `translate3d(${(x1 * rr).toFixed(1)}px,${(y2 * rr).toFixed(1)}px,${(z2 * rr + (hit ? 80 : 0)).toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${s.toFixed(3)})`;
         node.style.opacity = o.toFixed(3);
         node.style.visibility = o < 0.01 ? "hidden" : "visible";

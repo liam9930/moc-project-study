@@ -872,6 +872,47 @@ html[data-intro="leaving"] .rise {
 .drop-bob {
   animation: drop-bob 2.2s ease-in-out infinite;
 }
+/* 「一滴入河」的開場（components/tax-drop.tsx 的 data-show）：先全部藏著，量好版面後一起開演。
+   0–0.9 秒：分流帶一段段展開 → 0.25–1.4 秒：支流從分流帶流向球心（描線）→
+   0.85 秒起：唱片球從中心展開（drop-sphere 的 delay，GROW_DELAY）→ 1.4 秒：水面的流光、漣漪、水滴按鈕淡入。
+   只用 backwards：播完就交回元素自己的樣式，點單位時的透明度轉場照常 */
+[data-show="wait"] .drop-seg,
+[data-show="wait"] .drop-stream,
+[data-show="wait"] .drop-late {
+  opacity: 0;
+}
+[data-show="play"] .drop-seg {
+  animation: drop-seg 0.5s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes drop-seg {
+  from {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+}
+/* 支流的 path 設了 pathLength=1：虛線長度 1、位移 1 是整條藏著，位移到 0 就是水流到了球心 */
+[data-show="play"] .drop-stream {
+  stroke-dasharray: 1;
+  animation: drop-stream 0.75s cubic-bezier(0.4, 0, 0.6, 1) backwards;
+  animation-delay: calc(250ms + var(--i, 0) * 35ms);
+}
+@keyframes drop-stream {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+[data-show="play"] .drop-late {
+  animation: drop-late 0.6s ease backwards 1.4s;
+}
+@keyframes drop-late {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes drop-land {
   from {
     opacity: 0;

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { BandArt } from "@/components/band-art";
 import { DropSphere, type SphereItem } from "@/components/drop-sphere";
 import { COLOR } from "@/components/river";
@@ -15,6 +15,8 @@ import type { RiverArtist, RiverFunder, RiverYear } from "@/lib/types";
  */
 
 const DURATION = 1700;
+/** 開場時唱片球等多久才展開（毫秒）：第一批支流流到球心的時候，和 globals.css 的 .drop-stream 對齊。 */
+const GROW_DELAY = 850;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeIn = (t: number) => t * t * t;
 const sum = (fs: RiverFunder[], k: "total" | "matched") => fs.reduce((s, f) => s + f[k], 0);
@@ -62,6 +64,10 @@ export function TaxDrop({ year }: { year: RiverYear }) {
   // 量版面：分流帶的位置、唱片球的中心與半徑（支流、水滴、漣漪都照這個畫；render 裡不能讀 ref）
   const wrap = useRef<HTMLDivElement>(null);
   const [geo, setGeo] = useState({ w: 0, barY: 0, barB: 0, ballY: 0, R: 0 });
+  // 開場：分流帶、支流、唱片球原本各自冒出來（支流要等量完版面、球要等封面掛上），看起來零零落落。
+  // 改成先全部藏著（wait），量好版面、支流也畫進去之後一起開演（play）：
+  // 分流帶展開 → 支流一條條流向球心 → 水到了，唱片球才從中心展開（時間軸見 globals.css 的 .drop-seg）
+  const [show, setShow] = useState<"wait" | "play">("wait");
   const measure = () => {
     const b = bar.current, s = ball.current, w = wrap.current;
     if (!b || !s || !w) return;
@@ -78,9 +84,14 @@ export function TaxDrop({ year }: { year: RiverYear }) {
     measure();
     const ro = new ResizeObserver(measure);
     if (wrap.current) ro.observe(wrap.current);
+    // 等支流以藏著的樣子畫上去一次（兩個畫格），再一起開演，動畫才會從頭播
+    let r2 = 0;
+    const r1 = requestAnimationFrame(() => (r2 = requestAnimationFrame(() => setShow("play"))));
     return () => {
       ro.disconnect();
       cancelAnimationFrame(raf.current);
+      cancelAnimationFrame(r1);
+      cancelAnimationFrame(r2);
     };
   }, []);
   const still = useSyncExternalStore(subscribeMotion, () => matchMedia(MOTION).matches, () => false);
@@ -169,7 +180,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
       </div>
 
       {/* 分流帶＋唱片球：小螢幕接在標題下面，大螢幕在右欄占滿兩列 */}
-      <div ref={wrap} className="relative min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div ref={wrap} data-show={show} className="relative min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <div className="flex h-12 items-center justify-between text-xs text-dim">
           <span>你繳的稅，照歷年比例分流</span>
           <span className="hidden sm:inline">亮的一段：已對應到網站音樂人</span>
@@ -184,8 +195,8 @@ export function TaxDrop({ year }: { year: RiverYear }) {
             <div
               key={f.name}
               title={`${f.name} ${pctText(f)}%`}
-              className="relative overflow-hidden rounded-full transition-opacity duration-500"
-              style={{ flex: f.total, background: COLOR[f.name], opacity: fi >= 0 && i !== fi ? 0.28 : 0.9 }}
+              className="drop-seg relative overflow-hidden rounded-full transition-opacity duration-500"
+              style={{ flex: f.total, background: COLOR[f.name], opacity: fi >= 0 && i !== fi ? 0.28 : 0.9, "--i": i } as CSSProperties}
             >
               <span aria-hidden className="river-sheen absolute inset-0" />
               <span
@@ -204,14 +215,18 @@ export function TaxDrop({ year }: { year: RiverYear }) {
                 <path
                   key={st.f.name}
                   d={st.d}
+                  pathLength={1}
                   fill="none"
                   stroke={COLOR[st.f.name]}
                   strokeWidth={st.width}
                   strokeLinecap="round"
                   opacity={fi < 0 ? 0.3 : i === fi ? 0.65 : 0.1}
-                  className="transition-opacity duration-500"
+                  className="drop-stream transition-opacity duration-500"
+                  style={{ "--i": i } as CSSProperties}
                 />
               ))}
+              {/* 水面上流動的光：支流流到了才出現（river-flow 自己有動畫，淡入放在外面這層） */}
+              <g className="drop-late">
               <g className="river-flow" fill="none" strokeLinecap="round" stroke="#fff4dc">
                 {streams.map((st, i) => (
                   <path
@@ -224,10 +239,11 @@ export function TaxDrop({ year }: { year: RiverYear }) {
                   />
                 ))}
               </g>
+              </g>
             </svg>
             <div
               aria-hidden
-              className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+              className="drop-late pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
               style={{ left: geo.w / 2, top: geo.ballY + geo.R * 0.95, width: geo.R * 2.8, height: geo.R * 0.6 }}
             >
               <span className="absolute inset-[18%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(255_217_168/16%),transparent)]" />
@@ -244,10 +260,12 @@ export function TaxDrop({ year }: { year: RiverYear }) {
           </>
         )}
         <div ref={ball} className="relative mt-3">
-          <DropSphere items={sphere} land={land} className="-mx-5 h-[24rem] md:mx-0 lg:h-[clamp(22rem,calc(100svh-15rem),36rem)]" />
+          <DropSphere items={sphere} land={land} hold={show === "wait"} delay={GROW_DELAY} className="-mx-5 h-[24rem] md:mx-0 lg:h-[clamp(22rem,calc(100svh-15rem),36rem)]" />
         </div>
 
         {phase === "idle" && (
+          // 外層只管開場的淡入，按鈕本身有上下浮動的動畫；外層不定位，按鈕仍以整塊為準
+          <div className="drop-late">
           <button
             type="button"
             aria-label="它會流向誰"
@@ -256,6 +274,7 @@ export function TaxDrop({ year }: { year: RiverYear }) {
           >
             <span aria-hidden className="size-4 rounded-full bg-[#fff4dc] shadow-[0_0_0_10px_rgba(255,217,168,.18)]" />
           </button>
+          </div>
         )}
         {drop && (
           <span
