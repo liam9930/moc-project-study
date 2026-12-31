@@ -8,7 +8,7 @@ import { StatStrip } from "@/components/stat-strip";
 import { TicketStub } from "@/components/ticket-stub";
 import { TocRow } from "@/components/toc-row";
 import { DEFAULT_FUNDER, LAST_YEAR, funderInfo, toAD } from "@/lib/constants";
-import { getArtistList, getStats, getUpcomingShows } from "@/lib/data";
+import { getArtist, getArtistList, getStats, getUpcomingShows } from "@/lib/data";
 import { amountParts, formatAmount, perPerson, shortProgram } from "@/lib/format";
 import type { UpcomingShow } from "@/lib/types";
 import { INTRO_SHOW_SCRIPT } from "@/lib/intro";
@@ -37,6 +37,8 @@ export default function HomePage() {
   const coverAmount = amountIn(cover, scope);
   const coverWork = workIn(cover, scope)!;
   const coverProgram = cellsIn(cover, scope)[0]?.programs[0];
+  // 補助常是給整套計畫（行銷、巡演、品牌經營），不只一張作品，所以寫出公告上的案名
+  const coverCases = getArtist(cover.id)!.grants.filter((g) => g.funder === funder.name && g.year === LAST_YEAR).map((g) => g.caseName);
   const coverShow = shows.find((s) => s.artists.some((a) => a.id === cover.id));
   // 每組藝人最近的一場
   const showSoon = new Map<string, UpcomingShow>();
@@ -80,7 +82,8 @@ export default function HomePage() {
             全部 {list.length} 組
           </Link>
         </div>
-        <div className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
+        {/* 1024–1279px 時封面故事占掉右欄，左欄放不下兩欄目錄（名字會被擠到看不見），xl 才分兩欄 */}
+        <div className="grid grid-cols-1 gap-x-8 xl:grid-cols-2">
           {toc.map((a, i) => {
             const s = showSoon.get(a.id);
             const cell = cellsIn(a, scope)[0];
@@ -122,13 +125,13 @@ export default function HomePage() {
           <StatStrip
             size="md"
             stats={[
-              { ...amountParts(coverAmount), label: "這張作品獲得的補助" },
+              { ...amountParts(coverAmount), label: `${toAD(LAST_YEAR)} 年獲得的補助` },
               { value: perPerson(coverAmount), unit: "元", label: "你出了約" },
             ]}
           />
           <p className="mt-2 text-xs text-soft">
-            本期焦點：{toAD(LAST_YEAR)} 年獲得{funder.name}補助的作品{cover.won ? "，這組音樂人也曾在金曲／金音得獎" : cover.nominated ? "，這組音樂人也曾入圍金曲／金音" : ""}。
-            {coverProgram && <>補助項目：{shortProgram(coverProgram)}。</>}
+            本期焦點：{toAD(LAST_YEAR)} 年獲得{funder.name}補助的音樂人{cover.won ? "，也曾在金曲／金音得獎" : cover.nominated ? "，也曾入圍金曲／金音" : ""}。
+            {coverProgram && <>補助項目：{shortProgram(coverProgram)}{coverCases.length > 0 && `，用於「${coverCases.join("」「")}」`}。</>}
           </p>
         </div>
         <div className="relative flex flex-wrap gap-2.5 px-5.5 pt-5">

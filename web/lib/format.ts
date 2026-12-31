@@ -42,6 +42,15 @@ export function shortProgram(p: string): string {
   return p.replace(/^製作發行-/, "").replace(/（(季報表|補助明細表)）$/, "");
 }
 
+/**
+ * 補助紀錄的標題。製作發行、本土語言專輯補助的是作品本身，寫作品名；
+ * 行銷、巡演、品牌經紀、演出這些補助的是整套計畫，寫公告上的完整案名，才不會讓人以為錢全用在一張作品。
+ */
+export function grantTitle(g: { program: string; work: string; caseName: string }): string {
+  const forWork = g.program.startsWith("製作發行-") || g.program === "本土語言專輯";
+  return g.work && (forWork || !g.caseName) ? `《${g.work}》` : g.caseName;
+}
+
 /** 外部試聽：各平台的搜尋頁（還沒有精確的藝人連結）。 */
 export function listenLinks(name: string) {
   const q = encodeURIComponent(name);
