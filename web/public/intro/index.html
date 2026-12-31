@@ -189,11 +189,13 @@ frame().then(frame)
     setTimeout(() => loader.remove(), 1000);
   })
   .catch((e) => {
+    console.error(e);
+    // 嵌在首頁裡：不停在錯誤畫面，通知外層直接收場露出首頁。單獨打開這一頁才顯示下面的說明
+    if (window.parent !== window) { window.parent.postMessage({ type: 'intro-failed' }, location.origin); return; }
     loader.classList.add('err');
     document.getElementById('loadTitle').textContent = '紙摺不起來了';
     document.getElementById('loadText').textContent = '這台裝置打不開 3D 場景，換一個瀏覽器或電腦試試看。（' + e.message + '）';
     document.getElementById('loadSlow').remove();
-    console.error(e);
   });
 </script>
 </body>

@@ -10,7 +10,8 @@ export default function RiverPage() {
   const years = getRiver();
   const all = years.find((y) => y.key === "all");
   return (
-    <main className="mx-auto max-w-[90rem] px-5 pt-5 pb-6 md:px-10 md:pt-7">
+    // 唱片球底下的漣漪比欄位寬，放大時會撐出左右捲軸，超出頁面的部分裁掉（clip 不會變成捲動容器）
+    <main className="mx-auto max-w-[90rem] overflow-x-clip px-5 pt-5 pb-6 md:px-10 md:pt-7">
       {/* 一滴入河：互動放最上面，先玩再看全貌 */}
       {all && (
         <div className="mb-14 border-b border-paper/16 pb-10 lg:mb-20 lg:pb-14">

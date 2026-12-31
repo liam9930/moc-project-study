@@ -14,7 +14,7 @@ import { artBackground, artGlyph } from "@/lib/art";
 import { buildTime, getArtist, getArtistIds } from "@/lib/data";
 import { absoluteUrl, jsonLd, musicEventLd, pageMetadata } from "@/lib/seo";
 import type { Show } from "@/lib/types";
-import { amountParts, formatAmount, formatYears, listenLinks, perPerson, shortProgram } from "@/lib/format";
+import { grantTitle, amountParts, formatAmount, formatYears, listenLinks, perPerson, shortProgram } from "@/lib/format";
 
 export const dynamicParams = false;
 
@@ -126,7 +126,7 @@ export default async function ArtistPage({ params }: PageProps<"/artist/[id]">) 
                   <div className="flex items-baseline gap-3">
                     <span className="font-display text-[1.625rem] text-grad">{toAD(g.year)}</span>
                     <p className="min-w-0 flex-1 font-serif text-[1.0625rem] font-bold [overflow-wrap:anywhere]">
-                      {g.work ? `《${g.work}》` : g.caseName}
+                      {grantTitle(g)}
                     </p>
                   </div>
                   <div className="mt-2 flex items-center gap-3">
